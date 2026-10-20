@@ -86,10 +86,10 @@ export const books: Book[] = [
             {
               judge: "黄金从高点回落",
               contrast: {
-                left: "5627",
-                leftLabel: "1 月 29 日高点，美元/盎司",
+                left: "5502",
+                leftLabel: "1 月 29 日伦敦上午定盘",
                 right: "4256",
-                rightLabel: "9 月 24 日伦敦定盘，约 −24%",
+                rightLabel: "9 月 24 日伦敦定盘，约 −23%",
               },
               anchor: "备用的钱也会跌。年内涨跌幅这次没有重算。",
               so: "贵，不等于今年还在创新高。",
@@ -149,10 +149,10 @@ export const books: Book[] = [
             {
               judge: "Gold is down from the high",
               contrast: {
-                left: "5627",
-                leftLabel: "29 Jan peak, $/oz",
+                left: "5502",
+                leftLabel: "29 Jan London AM fix, $/oz",
                 right: "4256",
-                rightLabel: "24 Sep London fix, about −24%",
+                rightLabel: "24 Sep London fix, about −23%",
               },
               anchor: "A cash reserve can fall. Year-to-date percentages were not recalculated.",
               so: "Expensive does not mean it is still making highs.",
@@ -185,9 +185,9 @@ export const books: Book[] = [
             left: {
               name: "黄金：备用的钱",
               lines: [
-                "1 月 29 日高点约 5,627 美元/盎司",
+                "1 月 29 日伦敦上午定盘约 5,502 美元/盎司",
                 "6 月 30 日低点约 3,955",
-                "9 月 24 日伦敦定盘 4,256，较高点约 −24%",
+                "9 月 24 日伦敦定盘 4,256，较高点约 −23%",
                 "它不是手机里用掉的那点金属",
               ],
             },
@@ -211,9 +211,9 @@ export const books: Book[] = [
             left: {
               name: "Gold: the cash reserve",
               lines: [
-                "Peak about $5,627/oz on 29 January",
+                "London AM fix about $5,502/oz on 29 January",
                 "Trough about $3,955 on 30 June",
-                "London fix $4,256 on 24 September, about −24% from the peak",
+                "London fix $4,256 on 24 September, about −23% from the peak",
                 "This is not the trace of metal inside a phone",
               ],
             },
@@ -388,23 +388,23 @@ export const books: Book[] = [
         id: "precious",
         released: true,
         chart: "bar",
-        values: [5627, 3955, 4256],
-        source: "1 月 29 日高点与 6 月 30 日低点见调研稿；Westmetall 伦敦定盘 2026-09-24 为 4,255.55",
+        values: [5502, 3955, 4256],
+        source: "LBMA / Westmetall：1 月 29 日上午定盘 5,501.70；9 月 24 日上午定盘 4,255.55。5,626.80 是当天纽约期货盘中高点，不拿来和定盘相减",
         zh: {
           title: "黄金：备用的钱也会跌",
-          stance: "较高点大约低了 24%",
+          stance: "较高点大约低了 23%",
           summary:
-            "黄金不是手机里用掉的那种金属。它更像家里留着的备用现金：不是明天要花，是不想只拿一种钱。1 月高点 5,627，6 月低点 3,955，9 月 24 日伦敦定盘 4,256。峰值不能拿来给金矿估值。年内涨跌幅这次没有重算。",
-          categories: ["1 月高点", "6 月低点", "9 月 24 日"],
+            "黄金不是手机里用掉的那种金属。它更像家里留着的备用现金：不是明天要花，是不想只拿一种钱。1 月 29 日伦敦上午定盘 5,502，6 月低点 3,955，9 月 24 日上午定盘 4,256。峰值不能拿来给金矿估值。年内涨跌幅这次没有重算。",
+          categories: ["1 月定盘", "6 月低点", "9 月 24 日"],
           seriesName: "黄金美元/盎司",
           suffix: "",
         },
         en: {
           title: "Gold: the cash reserve can fall",
-          stance: "About 24% below the high",
+          stance: "About 23% below the high",
           summary:
-            "Gold is not the metal a phone uses up. It is closer to cash kept at home: not for tomorrow’s shopping, but so you are not holding only one kind of money. The January high was 5,627, the June low 3,955, and the 24 September London fix 4,256. Do not value a gold mine on the peak. Year-to-date percentages were not recalculated.",
-          categories: ["Jan peak", "Jun low", "24 Sep"],
+            "Gold is not the metal a phone uses up. It is closer to cash kept at home: not for tomorrow’s shopping, but so you are not holding only one kind of money. The 29 January London morning fix was 5,502, the June low 3,955, and the 24 September morning fix 4,256. Do not value a gold mine on the peak. Year-to-date percentages were not recalculated.",
+          categories: ["Jan fix", "Jun low", "24 Sep"],
           seriesName: "Gold $/oz",
           suffix: "",
         },
@@ -545,10 +545,10 @@ export const books: Book[] = [
             {
               judge: "黄金看离高点多远",
               contrast: {
-                left: "5627",
-                leftLabel: "1 月 29 日，美元/盎司",
+                left: "5502",
+                leftLabel: "1 月 29 日伦敦上午定盘",
                 right: "4256",
-                rightLabel: "9 月 24 日，大约 −24%",
+                rightLabel: "9 月 24 日，大约 −23%",
               },
               anchor: "备用的钱从高点跌下来了。",
               so: "年内涨了还是跌了，这次没有重算。",
@@ -580,10 +580,10 @@ export const books: Book[] = [
             {
               judge: "Gold: distance from the high",
               contrast: {
-                left: "5627",
-                leftLabel: "29 January, $/oz",
+                left: "5502",
+                leftLabel: "29 Jan London AM fix, $/oz",
                 right: "4256",
-                rightLabel: "24 September, about −24%",
+                rightLabel: "24 September, about −23%",
               },
               anchor: "The cash reserve is down from the peak.",
               so: "The year-to-date percentage was not recalculated.",

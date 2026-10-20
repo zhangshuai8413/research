@@ -162,12 +162,12 @@ function GoldPathSketch({ locale }: { locale: string }) {
   const zh = locale !== "en";
   const points = zh
     ? [
-        ["1月高点", "5627"],
+        ["1月上午定盘", "5502"],
         ["6月低点", "3955"],
         ["9月24日", "4256"],
       ]
     : [
-        ["Jan peak", "5627"],
+        ["Jan AM fix", "5502"],
         ["Jun low", "3955"],
         ["24 Sep", "4256"],
       ];
@@ -199,7 +199,7 @@ function metalsSketch(chapterId: string, locale: string) {
   const pair = (zh
     ? {
         summary: ["机房建设", "50", "万吨", "30–70 的中枢", "其中 AI", "10–20", "万吨", "真正多出来的"],
-        panorama: ["黄金", "−24", "%", "高点 5,627，现 4,256", "铜升水", "106", "美元", "8月17日曾到 544"],
+        panorama: ["黄金", "−23", "%", "上午定盘 5,502 到 4,256", "铜升水", "106", "美元", "8月17日曾到 544"],
         copper: ["8月17日", "544", "美元", "现货比三个月贵", "9月下旬", "106", "美元", "升水收到这里"],
         uranium: ["现货", "90", "美元", "每磅，9月中", "长期合同", "97", "美元", "电费愿意签长约"],
         "ai-tiers": ["机房", "50", "万吨", "大约等于今年增量", "AI 那一层", "10–20", "万吨", "不要整栋都算 AI"],
@@ -208,11 +208,11 @@ function metalsSketch(chapterId: string, locale: string) {
         zijin: ["矿产金", "+13.4", "%", "46,702 千克", "碳酸锂", "4.4", "万吨", "正式半年报"],
         lithium: ["上半年", "4.4", "万吨", "紫金当量碳酸锂", "9月28日", "12.2", "万元", "电池级，每吨"],
         tin: ["8月中", "5535", "吨", "当时约等于 3 天", "9月25日", "4590", "吨", "仓库更少了"],
-        "tin-leaders": ["黄金", "−24", "%", "较高点，9月24日", "锡库存", "4590", "吨", "9月25日"],
+        "tin-leaders": ["黄金", "−23", "%", "较高点，9月24日", "锡库存", "4590", "吨", "9月25日"],
       }
     : {
         summary: ["Data centers", "0.50", " Mt", "midpoint of 0.30–0.70", "AI-only slice", "0.10–0.20", " Mt", "the extra from AI designs"],
-        panorama: ["Gold", "−24", "%", "peak 5,627, now 4,256", "Cu premium", "106", "", "was 544 on 17 Aug"],
+        panorama: ["Gold", "−23", "%", "AM fix 5,502 to 4,256", "Cu premium", "106", "", "was 544 on 17 Aug"],
         copper: ["17 Aug", "544", "", "$/t cash over 3M", "late Sep", "106", "", "premium narrowed"],
         uranium: ["Spot", "90", "", "$/lb, mid-Sep", "Term", "97", "", "utilities pay for a lock-in"],
         "ai-tiers": ["Buildings", "0.50", " Mt", "about this year’s growth", "AI slice", "0.10–0.20", " Mt", "do not count the whole site"],
@@ -221,7 +221,7 @@ function metalsSketch(chapterId: string, locale: string) {
         zijin: ["Mined gold", "+13.4", "%", "46,702 kg", "Lithium", "44", " kt", "formal half-year"],
         lithium: ["First half", "44", " kt", "Zijin LCE", "28 Sep", "122k", "", "yuan per tonne"],
         tin: ["Mid-Aug", "5535", " t", "then about 3 days", "25 Sep", "4590", " t", "the warehouse is smaller"],
-        "tin-leaders": ["Gold", "−24", "%", "from the peak, 24 Sep", "Tin stocks", "4590", " t", "25 Sep"],
+        "tin-leaders": ["Gold", "−23", "%", "from the peak, 24 Sep", "Tin stocks", "4590", " t", "25 Sep"],
       })[chapterId];
   if (!pair) return null;
   const [lt, lv, lu, ln, rt, rv, ru, rn] = pair;
