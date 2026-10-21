@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-const APP_ID = process.env.NEXT_PUBLIC_ANALYTICS_APP_ID || "";
+const APP_ID = process.env.NEXT_PUBLIC_ANALYTICS_APP_ID || "research";
 const ENDPOINT = process.env.NEXT_PUBLIC_ANALYTICS_ENDPOINT || "/api/track";
 
 function sessionId() {

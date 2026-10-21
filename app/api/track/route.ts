@@ -14,6 +14,7 @@ function corsHeaders(request: Request): HeadersInit | null {
   if (!allowed.includes(origin.replace(/\/$/, ""))) return null;
   return {
     "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Credentials": "true",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     Vary: "Origin",
