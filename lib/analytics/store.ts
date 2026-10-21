@@ -2,6 +2,37 @@ import { promises as fs } from "fs";
 import path from "path";
 import type { AnalyticsEvent, BookStat, DaySummary, PathStat, RangeSummary } from "./types";
 
+type AnalyticsDatabase = {
+  prepare(query: string): {
+    bind(...values: unknown[]): {
+      run(): Promise<unknown>;
+      all<T>(): Promise<{ results?: T[] }>;
+    };
+  };
+};
+
+type StoredEvent = {
+  type: AnalyticsEvent["type"];
+  session_id: string;
+  path: string;
+  title: string | null;
+  referrer: string | null;
+  ms: number | null;
+  ts: number;
+  ua: string | null;
+};
+
+async function analyticsDatabase(): Promise<AnalyticsDatabase | null> {
+  try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    const { env } = await getCloudflareContext({ async: true });
+    const database = (env as { ANALYTICS_DB?: AnalyticsDatabase }).ANALYTICS_DB;
+    return database ?? null;
+  } catch {
+    return null;
+  }
+}
+
 const ROOT = path.join(process.cwd(), "data", "analytics");
 
 function dayKey(ts: number) {
@@ -24,14 +55,68 @@ export function isAllowedAppId(appId: string) {
   return allowedAppIds().includes(appId);
 }
 
+function rowToEvent(appId: string, row: StoredEvent): AnalyticsEvent {
+  return {
+    appId,
+    type: row.type,
+    sessionId: row.session_id,
+    path: row.path,
+    title: row.title || undefined,
+    referrer: row.referrer || undefined,
+    ms: typeof row.ms === "number" ? row.ms : undefined,
+    ts: row.ts,
+    ua: row.ua || undefined,
+  };
+}
+
 export async function appendEvent(event: AnalyticsEvent) {
-  const date = dayKey(event.ts);
-  const file = fileFor(event.appId, date);
+  const database = await analyticsDatabase();
+  if (database) {
+    await database
+      .prepare(
+        `INSERT INTO analytics_events (app_id, day, type, session_id, path, title, referrer, ms, ts, ua)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(
+        event.appId,
+        dayKey(event.ts),
+        event.type,
+        event.sessionId,
+        event.path,
+        event.title ?? null,
+        event.referrer ?? null,
+        event.ms ?? null,
+        event.ts,
+        event.ua ?? null,
+      )
+      .run();
+    return;
+  }
+  if (process.env.APP_ENV === "production" || process.env.APP_ENV === "test") {
+    throw new Error("analytics database is not bound");
+  }
+  const file = fileFor(event.appId, dayKey(event.ts));
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.appendFile(file, `${JSON.stringify(event)}\n`, "utf8");
 }
 
 async function readDayEvents(appId: string, date: string): Promise<AnalyticsEvent[]> {
+  const database = await analyticsDatabase();
+  if (database) {
+    const result = await database
+      .prepare(
+        `SELECT type, session_id, path, title, referrer, ms, ts, ua
+         FROM analytics_events
+         WHERE app_id = ? AND day = ?
+         ORDER BY ts ASC`,
+      )
+      .bind(appId, date)
+      .all<StoredEvent>();
+    return (result.results ?? []).map((row) => rowToEvent(appId, row));
+  }
+  if (process.env.APP_ENV === "production" || process.env.APP_ENV === "test") {
+    throw new Error("analytics database is not bound");
+  }
   try {
     const text = await fs.readFile(fileFor(appId, date), "utf8");
     const events: AnalyticsEvent[] = [];

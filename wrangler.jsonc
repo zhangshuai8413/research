@@ -22,11 +22,19 @@
       "service": "research"
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "ANALYTICS_DB",
+      "database_name": "research-analytics",
+      "database_id": "8451ecb7-7bdc-404c-aafe-6aca4a8f2ba8",
+      "migrations_dir": "migrations"
+    }
+  ],
   "vars": {
     "APP_ENV": "production",
     "NEXT_PUBLIC_SITE_URL": "https://research.alan-design.win",
     "NEXT_PUBLIC_ANALYTICS_APP_ID": "research",
     "ANALYTICS_APP_IDS": "research,logoDesign",
-    "ANALYTICS_CORS_ORIGINS": "https://research.alan-design.win,https://test.research.alan-design.win,http://localhost:3000"
+    "ANALYTICS_CORS_ORIGINS": "https://research.alan-design.win,https://test.research.alan-design.win,https://home.alan-design.win,https://alan-design.win,http://localhost:3000,http://localhost:8787,http://127.0.0.1:8787"
   }
 }
