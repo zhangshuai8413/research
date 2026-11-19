@@ -1,3 +1,4 @@
+import { formatLocation, maskIp } from "@/lib/analytics/geo";
 import { appendEvent, isAllowedAppId } from "@/lib/analytics/store";
 import type { AnalyticsEvent, AnalyticsEventType } from "@/lib/analytics/types";
 import { analyticsCorsOrigins } from "@/lib/env";
@@ -57,6 +58,29 @@ export async function POST(request: Request) {
     return Response.json({ error: "invalid" }, { status: 400, headers });
   }
 
+  const rawIp =
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "";
+  const ip = maskIp(rawIp);
+
+  let cf: { country?: string; region?: string; city?: string } | undefined = (request as unknown as { cf?: { country?: string; region?: string; city?: string } }).cf;
+  if (!cf) {
+    try {
+      const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+      const ctx = await getCloudflareContext({ async: true });
+      cf = ctx?.cf as { country?: string; region?: string; city?: string } | undefined;
+    } catch {}
+  }
+  if (!cf) {
+    const country = request.headers.get("cf-ipcountry") || undefined;
+    const region = request.headers.get("cf-region") || undefined;
+    const city = request.headers.get("cf-ipcity") || request.headers.get("cf-city") || undefined;
+    if (country || region || city) cf = { country, region, city };
+  }
+  const location = formatLocation(cf, rawIp);
+
   const event: AnalyticsEvent = {
     appId,
     type,
@@ -67,6 +91,8 @@ export async function POST(request: Request) {
     ms,
     ts,
     ua: (request.headers.get("user-agent") ?? "").slice(0, 240) || undefined,
+    ip: ip || undefined,
+    location: location || undefined,
   };
 
   await appendEvent(event);

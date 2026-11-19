@@ -11,6 +11,8 @@ export type AnalyticsEvent = {
   ms?: number;
   ts: number;
   ua?: string;
+  ip?: string;
+  location?: string;
 };
 
 export type PathStat = {
@@ -30,10 +32,12 @@ export type BookStat = {
 
 export type WorkStat = {
   workId: string;
+  title?: string;
   path: string;
   views: number;
   sessions: number;
   avgStaySec: number;
+  locations?: Array<{ name: string; sessions: number }>;
 };
 
 export type DaySummary = {
@@ -80,4 +84,5 @@ export type RangeSummary = {
   works: WorkStat[];
   days: DaySummary[];
   topPaths: PathStat[];
+  locations?: Array<{ name: string; count: number; sessions: number }>;
 };

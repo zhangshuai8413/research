@@ -22,10 +22,12 @@ type ChapterStat = {
 };
 type WorkStat = {
   workId: string;
+  title?: string;
   path: string;
   views: number;
   sessions: number;
   avgStaySec: number;
+  locations?: Array<{ name: string; sessions: number }>;
 };
 type DaySummary = {
   date: string;
@@ -50,6 +52,7 @@ type Summary = {
   works: WorkStat[];
   days: DaySummary[];
   topPaths: PathStat[];
+  locations?: Array<{ name: string; count: number; sessions: number }>;
 };
 
 const APP_LABELS: Record<string, string> = {
@@ -270,32 +273,87 @@ export default function AdminAnalyticsPage() {
                 />
               </section>
 
+              {data.locations && data.locations.length ? (
+                <section>
+                  <h2>客户地域分布 (IP 归属)</h2>
+                  <FunnelBars
+                    total={Math.max(...data.locations.map((loc) => loc.sessions), 1)}
+                    items={data.locations.slice(0, 8).map((loc) => [
+                      `${loc.name} · ${loc.sessions} 会话 (${loc.count} 浏览)`,
+                      loc.sessions,
+                    ])}
+                  />
+                </section>
+              ) : null}
+
               <section>
                 <h2>热门作品</h2>
                 <table className="matrix">
                   <thead>
                     <tr>
                       <th>作品</th>
+                      <th>客户归属地</th>
                       <th>会话</th>
                       <th>PV</th>
                       <th>平均停留</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {data.works.map((work) => (
-                      <tr key={work.workId}>
-                        <td>
-                          <code>{work.workId}</code>
-                          <div className="muted">{work.path}</div>
-                        </td>
-                        <td>{work.sessions}</td>
-                        <td>{work.views}</td>
-                        <td>{formatStay(work.avgStaySec)}</td>
-                      </tr>
-                    ))}
+                    {data.works.map((work) => {
+                      const displayTitle = work.title || work.workId;
+                      const targetUrl = `https://home.alan-design.win${work.path}`;
+                      return (
+                        <tr key={work.workId}>
+                          <td>
+                            <a
+                              href={targetUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{
+                                fontWeight: 600,
+                                color: "inherit",
+                                textDecoration: "underline",
+                                textUnderlineOffset: "3px",
+                              }}
+                              title={`在设计站打开：${displayTitle}`}
+                            >
+                              {displayTitle}
+                            </a>
+                            <div className="muted" style={{ fontSize: "12px", marginTop: "2px" }}>
+                              <code>{work.workId}</code>
+                            </div>
+                          </td>
+                          <td>
+                            {work.locations && work.locations.length ? (
+                              <div style={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
+                                {work.locations.slice(0, 3).map((loc) => (
+                                  <span
+                                    key={loc.name}
+                                    style={{
+                                      fontSize: "12px",
+                                      background: "var(--paper, #f0ede6)",
+                                      padding: "1px 6px",
+                                      borderRadius: "4px",
+                                      border: "1px solid rgba(0, 0, 0, 0.08)",
+                                    }}
+                                  >
+                                    {loc.name} ({loc.sessions}人)
+                                  </span>
+                                ))}
+                              </div>
+                            ) : (
+                              <span className="muted">—</span>
+                            )}
+                          </td>
+                          <td>{work.sessions}</td>
+                          <td>{work.views}</td>
+                          <td>{formatStay(work.avgStaySec)}</td>
+                        </tr>
+                      );
+                    })}
                     {!data.works.length ? (
                       <tr>
-                        <td colSpan={4}>还没有作品详情访问</td>
+                        <td colSpan={5}>还没有作品详情访问</td>
                       </tr>
                     ) : null}
                   </tbody>
@@ -440,7 +498,21 @@ export default function AdminAnalyticsPage() {
               <tbody>
                 {data.topPaths.map((row) => (
                   <tr key={row.path}>
-                    <td>{row.path}</td>
+                    <td>
+                      {profile === "logoDesign" ? (
+                        <a
+                          href={`https://home.alan-design.win${row.path}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "2px" }}
+                          title={`在设计站打开：${row.path}`}
+                        >
+                          {row.path}
+                        </a>
+                      ) : (
+                        row.path
+                      )}
+                    </td>
                     <td>{row.views}</td>
                     <td>{formatStay(row.avgStaySec)}</td>
                   </tr>

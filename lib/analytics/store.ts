@@ -20,6 +20,8 @@ type StoredEvent = {
   ms: number | null;
   ts: number;
   ua: string | null;
+  ip?: string | null;
+  location?: string | null;
 };
 
 async function analyticsDatabase(): Promise<AnalyticsDatabase | null> {
@@ -66,6 +68,8 @@ function rowToEvent(appId: string, row: StoredEvent): AnalyticsEvent {
     ms: typeof row.ms === "number" ? row.ms : undefined,
     ts: row.ts,
     ua: row.ua || undefined,
+    ip: row.ip || undefined,
+    location: row.location || undefined,
   };
 }
 
@@ -74,8 +78,8 @@ export async function appendEvent(event: AnalyticsEvent) {
   if (database) {
     await database
       .prepare(
-        `INSERT INTO analytics_events (app_id, day, type, session_id, path, title, referrer, ms, ts, ua)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO analytics_events (app_id, day, type, session_id, path, title, referrer, ms, ts, ua, ip, location)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .bind(
         event.appId,
@@ -88,6 +92,8 @@ export async function appendEvent(event: AnalyticsEvent) {
         event.ms ?? null,
         event.ts,
         event.ua ?? null,
+        event.ip ?? null,
+        event.location ?? null,
       )
       .run();
     return;
@@ -105,7 +111,7 @@ async function readDayEvents(appId: string, date: string): Promise<AnalyticsEven
   if (database) {
     const result = await database
       .prepare(
-        `SELECT type, session_id, path, title, referrer, ms, ts, ua
+        `SELECT type, session_id, path, title, referrer, ms, ts, ua, ip, location
          FROM analytics_events
          WHERE app_id = ? AND day = ?
          ORDER BY ts ASC`,
@@ -234,6 +240,12 @@ function eachDate(from: string, to: string) {
   return out;
 }
 
+function cleanWorkTitle(raw?: string | null): string | undefined {
+  if (!raw) return undefined;
+  const parts = raw.split(" · ");
+  return parts[0].trim() || raw;
+}
+
 export async function summarizeRange(appId: string, from: string, to: string): Promise<RangeSummary> {
   const days: DaySummary[] = [];
   const allEvents: AnalyticsEvent[] = [];
@@ -270,11 +282,29 @@ export async function summarizeRange(appId: string, from: string, to: string): P
   const siteFunnel = { home: 0, about: 0, work: 0, other: 0 };
   const bookMap = new Map<string, { views: number; sessions: Set<string>; stays: number[]; chapterViews: number; tocViews: number }>();
   const chapterMap = new Map<string, { bookId: string; chapterId: string; path: string; views: number; stays: number[] }>();
-  const workMap = new Map<string, { path: string; views: number; sessions: Set<string>; stays: number[] }>();
+  const workMap = new Map<
+    string,
+    {
+      path: string;
+      title?: string;
+      views: number;
+      sessions: Set<string>;
+      stays: number[];
+      locations: Map<string, Set<string>>;
+    }
+  >();
+  const locationMap = new Map<string, { count: number; sessions: Set<string> }>();
   const pathViews = new Map<string, number>();
   const pathStay = new Map<string, number[]>();
 
   for (const event of allEvents) {
+    if (event.location && event.location !== "未知地域") {
+      const loc = locationMap.get(event.location) ?? { count: 0, sessions: new Set<string>() };
+      loc.count += 1;
+      loc.sessions.add(event.sessionId);
+      locationMap.set(event.location, loc);
+    }
+
     if (event.type !== "pageview") continue;
     pathViews.set(event.path, (pathViews.get(event.path) ?? 0) + 1);
 
@@ -283,12 +313,22 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     if (site.kind === "work" && site.workId) {
       const work = workMap.get(site.workId) ?? {
         path: event.path.split("?")[0],
+        title: cleanWorkTitle(event.title),
         views: 0,
         sessions: new Set<string>(),
         stays: [],
+        locations: new Map<string, Set<string>>(),
       };
+      if (!work.title && event.title) {
+        work.title = cleanWorkTitle(event.title);
+      }
       work.views += 1;
       work.sessions.add(event.sessionId);
+      if (event.location && event.location !== "未知地域") {
+        const locSet = work.locations.get(event.location) ?? new Set<string>();
+        locSet.add(event.sessionId);
+        work.locations.set(event.location, locSet);
+      }
       workMap.set(site.workId, work);
     }
 
@@ -387,10 +427,14 @@ export async function summarizeRange(appId: string, from: string, to: string): P
   const works = [...workMap.entries()]
     .map(([workId, value]) => ({
       workId,
+      title: value.title,
       path: value.path,
       views: value.views,
       sessions: value.sessions.size,
       avgStaySec: Math.round(avg(value.stays) / 1000),
+      locations: [...value.locations.entries()]
+        .map(([name, set]) => ({ name, sessions: set.size }))
+        .sort((a, b) => b.sessions - a.sessions),
     }))
     .sort((a, b) => b.views - a.views)
     .slice(0, 20);
@@ -402,6 +446,14 @@ export async function summarizeRange(appId: string, from: string, to: string): P
       sessions: value.sessions.size,
     }))
     .sort((a, b) => b.views - a.views);
+
+  const locations = [...locationMap.entries()]
+    .map(([name, val]) => ({
+      name,
+      count: val.count,
+      sessions: val.sessions.size,
+    }))
+    .sort((a, b) => b.sessions - a.sessions || b.count - a.count);
 
   return {
     appId,
@@ -420,5 +472,6 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     works,
     days,
     topPaths,
+    locations,
   };
 }
