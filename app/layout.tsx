@@ -13,9 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = (await headers()).get("x-locale") === "en" ? "en" : "zh";
   return (
-    <html lang="zh">
+    <html lang={locale}>
       <body>
         {children}
         <AnalyticsTracker />

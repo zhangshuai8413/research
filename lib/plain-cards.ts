@@ -1,0 +1,199 @@
+import type { Locale } from "./types";
+
+export type PlainCard = {
+  /** One plain sentence connecting the topic to everyday life (shown on the Hall page). */
+  oneLiner: string;
+  /** What is this industry / company in everyday words? */
+  what: string;
+  /** How does it actually make money? */
+  money: string;
+  /** The single most important number or signal to watch. */
+  watch: string;
+  /** What could go wrong? */
+  risk: string;
+};
+
+type LocalizedPlainCard = Record<Locale, PlainCard>;
+
+export const plainCards: Record<string, LocalizedPlainCard> = {
+  mining: {
+    zh: {
+      oneLiner: "家里的电线用铜、盖房的钢筋用铁、压箱底的是黄金——挖矿企业就靠卖这些原料赚钱。",
+      what: "从地下把铜、铁、黄金等矿石挖出来，洗干净卖给工厂和盖房的人。",
+      money: "矿价涨了就多赚，但到手的钱还得先扣掉挖矿电费人工，以及当地政府抽走的税。",
+      watch: "分清是哪种金属：铜看电网和机房建多少，铁矿看国内盖房用多少钢筋。",
+      risk: "全球经济变慢导致工厂少买原料，或者矿山所在国突然加税、停产。",
+    },
+    en: {
+      oneLiner: "Copper is the wire in your walls, iron is the rebar in apartments, and gold is backup cash.",
+      what: "Companies that dig copper, iron, and gold out of the ground and sell them to factories and builders.",
+      money: "Higher metal prices help, but profits only remain after digging costs and the local government's tax cut.",
+      watch: "Name the metal first: copper follows power grids and data centers; iron ore follows apartment construction.",
+      risk: "A slower global economy cutting demand, or sudden mine shutdowns and tax hikes abroad.",
+    },
+  },
+  pharma: {
+    zh: {
+      oneLiner: "新药研发像十年磨一剑，真正最舍得花高价买新药的钱包在美国。",
+      what: "药企花很多年和很多钱研究治病的新药，审批通过后再卖给医院和病人。",
+      money: "一种好药能卖很多年高价；中国药企也常把新药的海外卖药权卖给欧美大厂，先收一笔定金。",
+      watch: "别只看新闻里“几十亿美元大单”的总数字，要看先打到账上的首付款有多少。",
+      risk: "临床试验失败血本无归，或者医保谈判大幅降价。",
+    },
+    en: {
+      oneLiner: "New drugs take a decade to build, and the biggest wallet paying top dollar is in the US.",
+      what: "Drugmakers spend years and billions creating new medicines, then sell them once regulators approve.",
+      money: "Winning drugs earn high margins for years; many Chinese drugmakers license overseas rights to Western giants for an upfront fee.",
+      watch: "Ignore the huge headline deal total—check how much cash actually arrives upfront.",
+      risk: "Clinical trials failing, or government insurance pushing prices down sharply.",
+    },
+  },
+  solar: {
+    zh: {
+      oneLiner: "房顶和荒地上的光伏发电板已经很便宜了，现在全行业都在比谁更能熬过价格战。",
+      what: "把太阳光变成电的整条产业链：从硅料、电池片，到最后铺在屋顶上的发电板。",
+      money: "以前扩厂就能赚，现在厂子太多互相杀价，只有离成品板越远、技术越独特或躲开价格战的环节才赚钱。",
+      watch: "亏钱的小厂有没有真的关门停产，以及龙头公司能不能靠新技术或海外高价市场突围。",
+      risk: "价格战打太久大家一起流血，或者海外关税把中国产能挡在门外。",
+    },
+    en: {
+      oneLiner: "Solar panels are now dirt cheap, so the whole industry is a survival race over who outlasts the price war.",
+      what: "The chain that turns sunlight into electricity—from raw polysilicon to cells and rooftop panels.",
+      money: "Too many factories caused brutal price cuts; profits now hide in niches further away from standard panels.",
+      watch: "Whether money-losing factories actually shut down, and who has protected overseas markets.",
+      risk: "A prolonged price war draining cash, or foreign tariffs blocking exports.",
+    },
+  },
+  robots: {
+    zh: {
+      oneLiner: "能走路干活的人形机器人像当年的智能手机，光组装外壳赚不到钱，值钱的是“大脑”和核心关节。",
+      what: "制造能进工厂搬东西、甚至以后进家庭干活的智能机器人，代表玩家是特斯拉和宇树。",
+      money: "单纯买零件拼装的利润很薄，真正高毛利的是核心电机、减速器和自己研发的控制软件。",
+      watch: "机器人能不能真正进工厂稳定干活，以及成本能不能降到比雇人划算。",
+      risk: "演示视频很炫酷，但真干活效率太低、落地比大家想的慢很多。",
+    },
+    en: {
+      oneLiner: "Humanoid robots are like early smartphones: assembling the body pays little; the brains and joints hold the profit.",
+      what: "Makers of walking, working robots for factories and eventually homes—led by names like Tesla and Unitree.",
+      money: "Simple assembly earns thin margins; real money sits in key parts and full-stack in-house software.",
+      watch: "Whether robots do reliable factory shifts and cost less than human labor.",
+      risk: "Flashy demo videos that take far longer than expected to work in real life.",
+    },
+  },
+  semiconductor: {
+    zh: {
+      oneLiner: "手机、电脑、汽车都离不开芯片；国外不卖给我们高端设备和材料，国内厂子就得自己顶上。",
+      what: "做芯片的整套工具和工厂，包括画图纸、造光刻/刻蚀机器、卖特种材料和代工生产。",
+      money: "国产化率越低的上游设备和核心材料，一旦做出来验证通过，订单增长空间最大。",
+      watch: "各个环节目前的国产化率有多低，以及国内大晶圆厂有没有持续下单采购。",
+      risk: "技术攻关卡脖子进度慢，或者下游手机电脑需求降温导致扩产放缓。",
+    },
+    en: {
+      oneLiner: "Phones, cars, and computers all run on chips; where foreign gear is restricted, domestic makers step in.",
+      what: "The tools, materials, design, and factories needed to manufacture microchips.",
+      money: "Upstream equipment and specialty materials—where local share is still tiny—have the biggest room to grow.",
+      watch: "How low domestic share still is in each step, and whether local chip fabs keep buying.",
+      risk: "Tough engineering bottlenecks taking longer, or weaker phone/PC demand slowing factory expansion.",
+    },
+  },
+  moutai: {
+    zh: {
+      oneLiner: "茅台在国内宴请送礼几乎无可替代，但年轻人喝得少了，所以大家都在看它能不能卖到国外。",
+      what: "中国最头部的高端白酒公司，靠极强品牌力和稀缺性卖酒。",
+      money: "成本很低、售价很高、几乎不愁卖，但收入绝大部分还是靠国内市场。",
+      watch: "国内批价稳不稳、全国白酒总产量收缩到哪了，以及海外收入占比有没有真正起量。",
+      risk: "商务宴请消费变淡，而海外消费者短期内还是更习惯喝威士忌和红酒。",
+    },
+    en: {
+      oneLiner: "Moutai dominates high-end dining in China, and investors are testing whether it can win drinkers abroad.",
+      what: "China's flagship luxury liquor maker, backed by unmatched brand prestige.",
+      money: "Very low production cost and very high selling prices, with almost all sales still inside China.",
+      watch: "Domestic wholesale prices, industry-wide volume contraction, and whether overseas share moves the needle.",
+      risk: "Softer business banquets at home while foreign drinkers stick to whiskey and wine.",
+    },
+  },
+  hog: {
+    zh: {
+      oneLiner: "菜市场猪肉一会儿贵一会儿便宜，养猪大户比的就是“谁养一头猪花的成本最低”。",
+      what: "规模化养猪卖肉的行业，牧原是全国养得最多、成本控制最狠的龙头。",
+      money: "猪价高时大家一起赚，猪价跌到成本线以下时，谁养一斤猪花钱最少、兜里现金最多，谁就能熬死对手。",
+      watch: "猪价和牧原每公斤养殖成本之间的差价，以及公司负债和现金流安不安全。",
+      risk: "猪价长期低迷、玉米豆粕饲料大涨，或者爆发猪瘟疫情。",
+    },
+    en: {
+      oneLiner: "Pork prices swing up and down; the winning hog farmer is simply the one who raises each pig for less.",
+      what: "Industrial hog farming, led in China by Muyuan—the largest and lowest-cost producer.",
+      money: "Everyone profits when pork is pricey; during downturns, lowest cost per kg and strong cash decide who survives.",
+      watch: "The gap between market hog prices and Muyuan's full farming cost, plus cash safety.",
+      risk: "Long stretches of cheap pork, rising feed costs, or animal disease outbreaks.",
+    },
+  },
+  meituan: {
+    zh: {
+      oneLiner: "手机上点外卖、买菜、订酒店基本都绕不开美团，它正经历一场大厂砸钱抢客的硬仗。",
+      what: "连接餐厅、超市、酒店和消费者的本地跑腿与生活服务平台。",
+      money: "每单向商家收服务费和推广费，单笔赚得不多，但靠每天几千万单积少成多。",
+      watch: "外卖和闪购的市场份额有没有守住、新业务亏钱有没有收窄，以及出海品牌 Keeta 跑得顺不顺。",
+      risk: "竞争对手持续砸钱发大额补贴抢用户，逼着美团也得花钱防守。",
+    },
+    en: {
+      oneLiner: "Ordering takeout, groceries, or hotels on your phone in China usually runs through Meituan.",
+      what: "China's leading local delivery and services app linking restaurants, shops, hotels, and riders.",
+      money: "Small commissions and ad fees per order, multiplied across tens of millions of daily deliveries.",
+      watch: "Whether delivery market share holds up, new-business losses shrink, and overseas app Keeta scales.",
+      risk: "Big rivals pouring subsidies into delivery, forcing Meituan to spend heavily to defend share.",
+    },
+  },
+  midea: {
+    zh: {
+      oneLiner: "欧洲夏天越来越热，但以前很多老房子不让打孔装空调——美的靠一款“免打孔空调”打开了大门。",
+      what: "咱们家家户户都熟悉的家电龙头美的，正在把空调和采暖设备卖向欧洲等海外市场。",
+      money: "国内家电已经家家都有了，增长慢；欧洲空调装机率还很低、单价高，卖出一台赚得比国内厚。",
+      watch: "欧洲空调的家庭普及率升得快不快，以及美的免安装新品和海外自有品牌卖得怎么样。",
+      risk: "欧洲某年夏天不热导致销量回落，或者当地环保法规和渠道竞争加剧。",
+    },
+    en: {
+      oneLiner: "European summers keep getting hotter, and Midea is unlocking old homes that couldn't easily install AC.",
+      what: "China's appliance giant Midea, expanding air conditioners and heat pumps across Europe and beyond.",
+      money: "China's market is saturated; Europe has far fewer ACs per home and higher prices, offering better margins.",
+      watch: "European household AC adoption and sales of Midea's easy-install models and own-brand gear.",
+      risk: "A cooler European summer slowing demand, or stiffer local rules and brand competition.",
+    },
+  },
+  h1: {
+    zh: {
+      oneLiner: "用大白话复盘 2026 年上半年：为什么大家总说钱流向了美股，而 A 股不同板块涨跌差这么大。",
+      what: "一份半年度股市体检报告，把上半年的大盘涨跌和资金去向拆开讲清楚。",
+      money: "看懂资金在追什么方向、躲什么风险，避免看着新闻盲目追高。",
+      watch: "资金出海是买美股还是买全球资产，以及国内哪些行业真有业绩撑着。",
+      risk: "把过去半年的涨跌直接当成下半年剧本，忽略了市场风格会随时切换。",
+    },
+    en: {
+      oneLiner: "A plain-English checkup on the first half of 2026: where money actually flowed and why stocks split apart.",
+      what: "A half-year market review separating headlines about US inflows from what moved China's indexes.",
+      money: "Helps everyday readers see what drove gains and losses instead of chasing news.",
+      watch: "The two layers behind overseas capital flows and which sectors have real earnings.",
+      risk: "Assuming the first half's winners will automatically keep winning in the second half.",
+    },
+  },
+  roadmap: {
+    zh: {
+      oneLiner: "把下半年 8 到 12 月的市场节奏拆成几步，讲清资金为什么换方向、不同板块分哪几档。",
+      what: "一份面向下半年的市场观察地图，按时间节点梳理板块强弱和切换逻辑。",
+      money: "不是让你照抄买股票，而是帮你分清哪些板块偏防守、哪些偏进攻。",
+      watch: "8 月的三个资金切换信号有没有兑现，以及后续政策和财报季的验证。",
+      risk: "市场节奏随时可能被突发宏观事件打乱，路线图只是参考而不是保证。",
+    },
+    en: {
+      oneLiner: "A step-by-step map for August through December showing how market focus shifts across sectors.",
+      what: "A second-half playbook organizing market timing and sector tiers along a clear timeline.",
+      money: "Not a stock-picking tip sheet—it helps separate defensive sectors from growth bets.",
+      watch: "Whether August's three rotation shifts hold through earnings and policy windows.",
+      risk: "Sudden macro surprises can break any roadmap; treat it as a reference, not a forecast.",
+    },
+  },
+};
+
+export function plainCardOf(bookId: string, locale: Locale): PlainCard | null {
+  return plainCards[bookId]?.[locale] ?? null;
+}

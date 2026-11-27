@@ -1,0 +1,61 @@
+import type { Locale } from "./types";
+
+export type GlossaryEntry = {
+  term: string;
+  plain: string;
+};
+
+export const glossary: Record<Locale, GlossaryEntry[]> = {
+  zh: [
+    { term: "现货升水", plain: "现在马上提货比等三个月再提货更贵，说明眼前仓库里的货很紧俏。" },
+    { term: "精铜过剩", plain: "算一整年的总账，全世界炼出来的铜比用掉的稍微多一点。" },
+    { term: "挤兑", plain: "大家都急着在同一时间把货或钱抢到手，导致眼前突然不够分。" },
+    { term: "渗透率", plain: "100 户家庭（或 100 件商品）里有多少已经用上了。越低，说明以后能卖的空间越大。" },
+    { term: "市占率", plain: "全行业卖出去 100 块钱的东西，这家公司占了多少块。越高说明老大地位越稳。" },
+    { term: "毛利率", plain: "卖 100 块钱东西，扣掉直接做出来的原料和人工成本，还剩多少钱。越高越容易赚钱。" },
+    { term: "毛利", plain: "卖东西收的钱，减去直接生产成本后剩下的钱（还没扣房租、广告和税）。" },
+    { term: "净利率", plain: "卖 100 块钱东西，把所有成本、工资、广告和税都扣完，最后真正落进兜里的钱。" },
+    { term: "现金流", plain: "公司账上真金白银流进流出的钱。利润可以是账面数字，现金流才是过日子的活钱。" },
+    { term: "现金成本", plain: "每生产一件东西（比如养一斤猪）当下必须掏出的真金白银，不算以前买厂房的折旧。" },
+    { term: "完全成本", plain: "把饲料、人工、电费、厂房折旧、利息全算进去的真实总成本。" },
+    { term: "产能出清", plain: "行业太卷亏钱后，撑不住的小厂关门退出，剩下的大厂竞争变小、开始重新赚钱。" },
+    { term: "国产替代", plain: "以前主要买国外公司的设备或零件，现在慢慢换成国内企业自己造的。" },
+    { term: "国产化率", plain: "国内总共买 100 件这类产品里，有多少件是国内企业自己造出来的。" },
+    { term: "首付", plain: "药企把新药海外卖药权卖给大厂时，对方先打到账上的第一笔真金白银（不会退）。" },
+    { term: "里程碑", plain: "合同里画的大饼：新药以后每通过一个试验关口才给一笔钱，失败了就拿不到。" },
+    { term: "支付方", plain: "真正掏钱买单的人，比如医保局、商业保险公司或病人自己。" },
+    { term: "价值链", plain: "一件商品从挖原料、做零件到卖给消费者的全过程，看看哪一步最赚钱。" },
+    { term: "全栈自研", plain: "从硬件零件到软件大脑全都是自己公司研发，不靠买别人的现成方案拼装。" },
+    { term: "即时零售", plain: "像点外卖一样，在手机上下单买菜、买药、买日用品，半小时左右骑手送到家。" },
+    { term: "减亏", plain: "业务还在亏钱，但亏得比以前少了，说明正在往止血赚钱的方向走。" },
+    { term: "出栏", plain: "猪养到够重、可以卖给屠宰场上市的数量。" },
+    { term: "周期", plain: "行业像四季一样轮流冷热：赚钱时大家拼命扩产→货太多跌价亏钱→小厂倒闭→货变少又涨价。" },
+    { term: "估值", plain: "市场现在给这家公司定的“标价”贵不贵，类似买房看每平米多少钱。" },
+    { term: "敞口", plain: "一家公司有多少生意暴露在某个涨跌因素下（比如海外收入占多少）。" },
+    { term: "期权", plain: "先花小代价占个位置：成了能赚大钱，不成也没伤筋动骨。" },
+    { term: "护城河", plain: "别人很难抄走的真本事（比如品牌、低成本或专利），能保护公司长期赚钱。" },
+    { term: "同比", plain: "和去年同一个时期比（比如今年 8 月比去年 8 月），用来排除季节影响。" },
+    { term: "环比", plain: "和紧挨着的上一个时期比（比如今年 8 月比今年 7 月），用来看最近的变化快慢。" },
+    { term: "CAGR", plain: "年均复合增长率：把好几年的总增长折算成“平均每年涨百分之几”。" },
+    { term: "换手", plain: "股票在不同买卖人手里转手的频率，换手高说明大家分歧大、交易很热闹。" },
+    { term: "去银", plain: "光伏电池里本来要用昂贵的白银做导电线，现在想办法少用或改用更便宜的铜来省钱。" },
+    { term: "钙钛矿", plain: "一种正在研发的新型光伏发电材料，理论发电效率比现在的硅片更高。" },
+  ],
+  en: [
+    { term: "cash over 3M", plain: "Buying metal right now costs more than buying it 3 months later—a sign of tight local supply." },
+    { term: "squeeze", plain: "Many buyers rush for limited physical supply at once, pushing immediate prices sharply higher." },
+    { term: "penetration", plain: "The share of households or customers already using a product. Lower means more room to grow." },
+    { term: "market share", plain: "The slice of total industry sales captured by one company." },
+    { term: "gross margin", plain: "How much of each $100 in sales stays after direct production costs." },
+    { term: "cash flow", plain: "Real money moving in and out of the bank account—more reliable than accounting profit." },
+    { term: "upfront", plain: "The guaranteed first cash payment received immediately when licensing a drug." },
+    { term: "milestone", plain: "Conditional future payments that only arrive if a drug passes later trial hurdles." },
+    { term: "full-stack", plain: "Building both the hardware and the software in-house instead of assembling off-the-shelf parts." },
+    { term: "domestic substitution", plain: "Replacing imported equipment or parts with locally manufactured alternatives." },
+    { term: "value chain", plain: "Every step from raw materials to the finished product—showing where profits actually sit." },
+    { term: "valuation", plain: "How expensive or cheap a company's stock price is relative to its earnings or sales." },
+    { term: "exposure", plain: "How much of a company's business is affected by a specific region, price, or trend." },
+    { term: "CAGR", plain: "Compound Annual Growth Rate—the smoothed average yearly growth rate over several years." },
+    { term: "option", plain: "A small bet with limited downside if it fails, and big upside if it works." },
+  ],
+};

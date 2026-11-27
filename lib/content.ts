@@ -10,6 +10,7 @@ export const books: Book[] = [
     id: "mining",
     shelf: "industry",
     updated: "2026-09-30",
+    beginnerPick: true,
     frame: {
       zh: {
         title: "读这本先问三句",
@@ -3497,7 +3498,7 @@ export const books: Book[] = [
   },
   {
     id: "moutai",
-    shelf: "industry",
+    shelf: "company",
     updated: "2026-06-30",
     frame: {
       zh: {
@@ -3710,7 +3711,7 @@ export const books: Book[] = [
   },
   {
     id: "hog",
-    shelf: "industry",
+    shelf: "company",
     updated: "2026-06-30",
     frame: {
       zh: {
@@ -3923,8 +3924,9 @@ export const books: Book[] = [
   },
   {
     id: "meituan",
-    shelf: "industry",
+    shelf: "company",
     updated: "2026-08-05",
+    beginnerPick: true,
     frame: {
       zh: {
         title: "读美团先抓这三问",
@@ -4117,8 +4119,9 @@ export const books: Book[] = [
   },
   {
     id: "midea",
-    shelf: "industry",
+    shelf: "company",
     updated: "2026-06-30",
+    beginnerPick: true,
     frame: {
       zh: {
         title: "读美的与欧洲空调先抓这三问",

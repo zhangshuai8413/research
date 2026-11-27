@@ -167,6 +167,9 @@ function LineChart({
         {points.map((point) => (
           <g key={point.name}>
             <circle cx={point.x} cy={point.y} r="4.5" fill="#8a4b32" />
+            <text x={point.x} y={Math.max(12, point.y - 8)} textAnchor="middle" className="line-val">
+              {formatValue(point.value, suffix)}
+            </text>
             <text x={point.x} y={height - 8} textAnchor="middle" className="line-label">
               {point.name}
             </text>

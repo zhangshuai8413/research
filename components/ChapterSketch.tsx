@@ -424,89 +424,16 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   return null;
 }
 
-function layoutFallback(layout: string, chart?: string) {
-  const kind = layout === "chart" ? chart ?? "bar" : layout;
-  if (kind === "bar") {
-    return (
-      <Frame>
-        <rect x="48" y="48" width="36" height="24" rx="4" fill={green} />
-        <rect x="100" y="34" width="36" height="38" rx="4" fill={copper} />
-        <rect x="152" y="24" width="36" height="48" rx="4" fill={green} />
-        <rect x="204" y="16" width="36" height="56" rx="4" fill={ink} />
-      </Frame>
-    );
-  }
-  if (kind === "line") {
-    return (
-      <Frame>
-        <path d="M40 60 L100 50 L160 42 L220 28 L280 22" fill="none" stroke={green} strokeWidth="3" />
-        <circle cx="280" cy="22" r="5" fill={copper} />
-      </Frame>
-    );
-  }
-  if (kind === "pie") {
-    return (
-      <Frame>
-        <circle cx="100" cy="44" r="28" fill={green} />
-        <path d="M100 44 L100 16 A28 28 0 0 1 124 60 Z" fill={copper} />
-        <rect x="160" y="28" width="14" height="14" rx="3" fill={green} />
-        <rect x="160" y="50" width="14" height="14" rx="3" fill={copper} />
-      </Frame>
-    );
-  }
-  if (kind === "compare") {
-    return (
-      <Frame>
-        <rect x="36" y="18" width="110" height="52" rx="8" fill="none" stroke={green} strokeWidth="2" />
-        <rect x="174" y="18" width="110" height="52" rx="8" fill="none" stroke={copper} strokeWidth="2" />
-        <text x="152" y="50" fill={copper} fontSize="14" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-          vs
-        </text>
-      </Frame>
-    );
-  }
-  if (kind === "timeline") {
-    return (
-      <Frame>
-        <line x1="40" y1="44" x2="280" y2="44" stroke={line} strokeWidth="3" />
-        <circle cx="70" cy="44" r="7" fill={green} />
-        <circle cx="160" cy="44" r="7" fill={copper} />
-        <circle cx="250" cy="44" r="7" fill={ink} />
-      </Frame>
-    );
-  }
-  if (kind === "matrix") {
-    return (
-      <Frame>
-        <rect x="48" y="18" width="224" height="52" rx="6" fill="none" stroke={green} strokeWidth="2" />
-        <line x1="48" y1="36" x2="272" y2="36" stroke={line} strokeWidth="1.5" />
-        <line x1="48" y1="54" x2="272" y2="54" stroke={line} strokeWidth="1.5" />
-        <line x1="120" y1="18" x2="120" y2="70" stroke={line} strokeWidth="1.5" />
-        <line x1="196" y1="18" x2="196" y2="70" stroke={line} strokeWidth="1.5" />
-      </Frame>
-    );
-  }
-  return (
-    <Frame>
-      <rect x="48" y="22" width="220" height="12" rx="3" fill={green} />
-      <rect x="48" y="42" width="160" height="8" rx="2" fill={line} />
-      <rect x="48" y="58" width="190" height="8" rx="2" fill={line} />
-    </Frame>
-  );
-}
-
 export function ChapterSketch({
   bookId,
   chapterId,
-  layout,
-  chart,
   locale = "zh",
 }: {
   bookId: string;
   chapterId: string;
-  layout: string;
+  layout?: string;
   chart?: string;
   locale?: string;
 }) {
-  return sketchFor(bookId, chapterId, locale) ?? layoutFallback(layout, chart);
+  return sketchFor(bookId, chapterId, locale);
 }

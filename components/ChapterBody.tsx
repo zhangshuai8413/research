@@ -1,4 +1,5 @@
 import { Chart } from "@/components/Chart";
+import { GlossaryText } from "@/components/GlossaryText";
 import { chartOf, layoutOf } from "@/lib/chapter";
 import type { Chapter, ChapterCopy, Locale } from "@/lib/types";
 
@@ -22,7 +23,9 @@ export function ChapterBody({
               <span className="thesis-index" aria-hidden="true">
                 {index + 1}
               </span>
-              <p className="thesis-judge">{point.judge}</p>
+              <p className="thesis-judge">
+                <GlossaryText text={point.judge} locale={locale} />
+              </p>
             </div>
             {point.contrast ? (
               <div className="thesis-contrast" aria-hidden="true">
@@ -37,8 +40,12 @@ export function ChapterBody({
                 </div>
               </div>
             ) : null}
-            <p className="thesis-anchor">{point.anchor}</p>
-            <p className="thesis-so">{point.so}</p>
+            <p className="thesis-anchor">
+              <GlossaryText text={point.anchor} locale={locale} />
+            </p>
+            <p className="thesis-so">
+              <GlossaryText text={point.so} locale={locale} />
+            </p>
           </li>
         ))}
       </ol>
@@ -51,7 +58,9 @@ export function ChapterBody({
         {copy.timeline.map((event) => (
           <li key={`${event.when}-${event.what}`}>
             <div className="when">{event.when}</div>
-            <div className="what">{event.what}</div>
+            <div className="what">
+              <GlossaryText text={event.what} locale={locale} />
+            </div>
           </li>
         ))}
       </ol>
@@ -66,7 +75,9 @@ export function ChapterBody({
           <h2>{left.name}</h2>
           <ul>
             {left.lines.map((line) => (
-              <li key={line}>{line}</li>
+              <li key={line}>
+                <GlossaryText text={line} locale={locale} />
+              </li>
             ))}
           </ul>
         </div>
@@ -74,7 +85,9 @@ export function ChapterBody({
           <h2>{right.name}</h2>
           <ul>
             {right.lines.map((line) => (
-              <li key={line}>{line}</li>
+              <li key={line}>
+                <GlossaryText text={line} locale={locale} />
+              </li>
             ))}
           </ul>
         </div>

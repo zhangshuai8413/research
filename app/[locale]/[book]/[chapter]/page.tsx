@@ -1,5 +1,6 @@
 import { ChapterBody } from "@/components/ChapterBody";
 import { ChapterSketch, LayoutGlyph } from "@/components/ChapterSketch";
+import { GlossaryText } from "@/components/GlossaryText";
 import { QuestionBox } from "@/components/QuestionBox";
 import { chartOf, layoutOf } from "@/lib/chapter";
 import { chapterCopy, getReleasedChapter, visibleChapters } from "@/lib/content";
@@ -34,6 +35,7 @@ export default async function ChapterPage({
   const previous = chapters[index - 1];
   const next = chapters[index + 1];
   const layout = layoutOf(chapter);
+  const progressPct = chapters.length > 0 ? Math.round(((index + 1) / chapters.length) * 100) : 0;
 
   return (
     <main>
@@ -49,9 +51,30 @@ export default async function ChapterPage({
           {presentationLabel(locale, chapter)}
         </span>
       </p>
+      <div className="progress-track" aria-hidden="true">
+        <div className="progress-fill" style={{ width: `${progressPct}%` }} />
+      </div>
       <h1>{copy.title}</h1>
-      <p className="stance">{copy.stance}</p>
+      {copy.stance ? (
+        <p className="stance">
+          <GlossaryText text={copy.stance} locale={locale} />
+        </p>
+      ) : null}
+      <p className="glossary-tip">{ui.glossaryTip}</p>
       <ChapterSketch bookId={book.id} chapterId={chapter.id} layout={layout} chart={chapter.chart} locale={locale} />
+      <ChapterBody chapter={chapter} copy={copy} locale={locale} />
+      {copy.summary ? (
+        <p className="chapter-summary">
+          <GlossaryText text={copy.summary} locale={locale} />
+        </p>
+      ) : null}
+      <p className="muted chapter-meta">{ui.source}：{chapter.source}</p>
+      <p className="muted chapter-meta">{ui.disclaimer}</p>
+      <nav className="nav">
+        {previous ? <a href={`/${locale}/${book.id}/${previous.id}`}>← {ui.prev}</a> : null}
+        {next ? <a className="primary-cta" href={`/${locale}/${book.id}/${next.id}`}>{ui.next} →</a> : null}
+        <a href={`/${locale}/${book.id}`}>{ui.backBook}</a>
+      </nav>
       <QuestionBox
         locale={locale}
         bookId={book.id}
@@ -63,15 +86,6 @@ export default async function ChapterPage({
         doneLabel={ui.questionDone}
         errorLabel={ui.questionError}
       />
-      <ChapterBody chapter={chapter} copy={copy} locale={locale} />
-      <p>{copy.summary}</p>
-      <p className="muted">{ui.source}：{chapter.source}</p>
-      <p className="muted">{ui.disclaimer}</p>
-      <nav className="nav">
-        {previous ? <a href={`/${locale}/${book.id}/${previous.id}`}>{ui.prev}</a> : null}
-        {next ? <a href={`/${locale}/${book.id}/${next.id}`}>{ui.next}</a> : null}
-        <a href={`/${locale}/${book.id}`}>{ui.backBook}</a>
-      </nav>
     </main>
   );
 }

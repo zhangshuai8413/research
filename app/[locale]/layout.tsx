@@ -1,3 +1,4 @@
+import { FontSizeToggle } from "@/components/FontSizeToggle";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { copyOf, isLocale } from "@/lib/ui";
 import { notFound } from "next/navigation";
@@ -18,7 +19,10 @@ export default async function LocaleLayout({
       <div className="wrap">
         <header className="top">
           <a className="brand" href={`/${locale}`}>{copy.site}</a>
-          <LanguageSwitch locale={locale} />
+          <div className="top-controls">
+            <FontSizeToggle locale={locale} />
+            <LanguageSwitch locale={locale} />
+          </div>
         </header>
         {children}
       </div>

@@ -1,5 +1,5 @@
 export type Locale = "zh" | "en";
-export type Shelf = "industry" | "allocation";
+export type Shelf = "industry" | "company" | "allocation";
 
 /** Page composition for a chapter. */
 export type ChapterLayout = "chart" | "thesis" | "timeline" | "compare" | "matrix";
@@ -68,6 +68,8 @@ export type Book = {
   id: string;
   shelf: Shelf;
   updated: string;
+  /** Highlight on the hall page as a gentle first read for beginners. */
+  beginnerPick?: boolean;
   /** Industry-specific reading frame shown above the TOC. */
   frame?: { zh: BookFrame; en: BookFrame };
   zh: { title: string; stance: string; blurb: string };
