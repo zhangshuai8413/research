@@ -3,7 +3,40 @@ import { chartOf, layoutOf } from "./chapter";
 
 export const ui = {
   zh: {
-    site: "行业笔记",
+    site: "明账",
+    siteSub: "Clear Ledger",
+    heroKicker: "AI 深度调研 · 替普通人算清每一笔商业明账",
+    heroTitle: "用 AI 把百页财报与行业研报，译成 8 分钟能读完的图解书。",
+    heroLead:
+      "不堆研报套话，不讲晦涩行话。每本书先给大白话名片与鲜明判断，用图和生活例子拆清钱怎么赚、水分在哪、最怕什么——每个数字都标明公开财报与机构来源。",
+    heroCta: "先读本期封面专题",
+    heroSecondary: "浏览全部书架",
+    heroSteps: [
+      { num: "01", title: "啃下百页原稿", desc: "SEC 招股书 · 季报 · 行业公开数据" },
+      { num: "02", title: "AI 核验拆水分", desc: "统一口径 · 剔除一次性收益 · 配生活例子" },
+      { num: "03", title: "8 分钟一图一结论", desc: "瀑布图 / 加速流 / 标尺卡 · 虚线词即点即懂" },
+    ],
+    hallStats: (books: number, chapters: number) => `${books} 本专题 · ${chapters} 章图解 · 中英双语`,
+    featuredKicker: "本期重磅",
+    featuredTitle: "最新深度拆解",
+    featuredLeadBadge: "本期封面 · 最新",
+    featuredSecondBadge: "重磅新书",
+    featuredOpen: "立即翻开阅读",
+    shelfDesc: {
+      industry: "拆清一条产业链谁最赚钱、景气处在周期哪一段、技术怎么改写格局。",
+      company: "拿公开招股书与季报做全景体检，看穿商业模式、利润成色与估值赔率。",
+      allocation: "把宏观资金流向与阶段轮动收成清晰的观察地图，分清底仓与交易。",
+    },
+    filterAll: "全部书架",
+    filterBeginner: "新手友好",
+    searchPlaceholder: "搜公司、行业或关键词（如 SpaceX / Claude / 铜 / 美的）",
+    searchEmpty: "没有找到匹配的专题，换个关键词或点「全部书架」看看。",
+    searchClear: "清空",
+    cardRead: "翻开阅读",
+    newBadge: "新上架",
+    colophon:
+      "本站以 AI 深度调研公开财报、招股书与权威行业数据为基础，再经口径核对与大白话改写，让普通人也能轻松看懂商业世界。所有内容仅为研究整理，不是投资建议。",
+    colophonTags: ["免费开放 · 无广告", "大字版友好", "财经词点选即懂", "数字标明来源"],
     introTitle: "一份行业研究，收成能读完的章节。",
     introPoints: [
       "每个行业用最合适的展示：柱状、饼图、折线、结论卡、时间线。",
@@ -59,7 +92,40 @@ export const ui = {
     notFound: "没有这一页",
   },
   en: {
-    site: "Industry Notes",
+    site: "Clear Ledger",
+    siteSub: "",
+    heroKicker: "AI-Powered Research · Plain-Language Earnings & Industry Library",
+    heroTitle: "AI-distilled filings & industry research, turned into 8-minute illustrated books.",
+    heroLead:
+      "No Wall Street jargon or filler. Every book opens with a 30-second plain card and a clear stance—using custom charts and everyday analogies to show how money is made and where the traps hide.",
+    heroCta: "Read cover story",
+    heroSecondary: "Browse all shelves",
+    heroSteps: [
+      { num: "01", title: "Digest 100-page filings", desc: "SEC S-1s · 10-Qs · verified industry data" },
+      { num: "02", title: "AI fact-check & strip noise", desc: "Align metrics · flag non-op gains · add real analogies" },
+      { num: "03", title: "Finish in 8 minutes", desc: "Waterfalls, causal flows & tap-to-define glossary" },
+    ],
+    hallStats: (books: number, chapters: number) => `${books} books · ${chapters} chapters · Bilingual`,
+    featuredKicker: "Featured issues",
+    featuredTitle: "Latest deep dives",
+    featuredLeadBadge: "Cover story · New",
+    featuredSecondBadge: "New deep dive",
+    featuredOpen: "Open issue",
+    shelfDesc: {
+      industry: "See who captures profit along a value chain, where the cycle sits, and what shifts the moat.",
+      company: "Full checkups built straight from public filings—business model, profit quality, and valuation odds.",
+      allocation: "Turn macro capital flows and sector rotations into a calm, time-boxed roadmap.",
+    },
+    filterAll: "All shelves",
+    filterBeginner: "Beginner-friendly",
+    searchPlaceholder: "Search company, industry, or keyword (e.g. SpaceX, Claude, copper, Midea)",
+    searchEmpty: "No matching books found. Try another keyword or switch back to All shelves.",
+    searchClear: "Clear",
+    cardRead: "Read book",
+    newBadge: "New",
+    colophon:
+      "Built by combining AI-assisted deep research on public filings, prospectuses, and primary industry data with plain-language editing—making corporate finance approachable for everyday readers. Research notes only, not investment advice.",
+    colophonTags: ["Open & ad-free", "Large-text mode", "Tap-to-explain jargon", "Sourced figures"],
     introTitle: "An industry memo, cut into chapters you can finish.",
     introPoints: [
       "Each industry picks its best form: bars, pie, line, thesis cards, or timeline.",

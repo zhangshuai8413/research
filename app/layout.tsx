@@ -7,8 +7,8 @@ import "./globals.css";
 export async function generateMetadata(): Promise<Metadata> {
   const host = (await headers()).get("host");
   return {
-    title: "行业笔记",
-    description: "把行业研究收成一章一图。",
+    title: "明账 · Clear Ledger",
+    description: "用 AI 把百页财报与行业研报，译成 8 分钟能读完的图解书。",
     robots: isPublicSite(host) ? undefined : { index: false, follow: false },
   };
 }

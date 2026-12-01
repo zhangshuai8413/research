@@ -1,4 +1,4 @@
-# 行业笔记 / Industry Notes
+# 明账 / Clear Ledger
 
 个人投资者向的行业研究 H5：大厅 → 书 → 章。图表优先，中英 URL 分语言。
 

@@ -56,7 +56,7 @@ type Summary = {
 };
 
 const APP_LABELS: Record<string, string> = {
-  research: "行业笔记",
+  research: "明账",
   logoDesign: "设计站",
 };
 
@@ -156,7 +156,7 @@ export default function AdminAnalyticsPage() {
 
   const maxViews = useMemo(() => Math.max(...(data?.days.map((day) => day.pageviews) ?? [1]), 1), [data]);
   const profile = data?.profile ?? (appId === "logoDesign" ? "logoDesign" : "research");
-  const title = profile === "logoDesign" ? "设计站访问监控" : profile === "research" ? "行业笔记访问监控" : "访问监控";
+  const title = profile === "logoDesign" ? "设计站访问监控" : profile === "research" ? "明账访问监控" : "访问监控";
   const lead =
     profile === "logoDesign"
       ? "看首页、关于我们、作品详情谁有人停留。"
@@ -166,7 +166,7 @@ export default function AdminAnalyticsPage() {
     return (
       <main className="admin">
         <h1>访问监控</h1>
-        <p className="muted">行业笔记与设计站共用后台，进门后按项目切换视图。</p>
+        <p className="muted">明账（Clear Ledger）与设计站共用后台，进门后按项目切换视图。</p>
         <form className="admin-login" onSubmit={onLogin}>
           <input
             type="password"

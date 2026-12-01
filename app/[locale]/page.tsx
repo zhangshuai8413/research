@@ -1,4 +1,5 @@
-import { BookCover, ReadingSketch } from "@/components/BookCover";
+import { BookCover } from "@/components/BookCover";
+import { HallLibrary, type HallBookCard, type HallShelfMeta } from "@/components/HallLibrary";
 import { books, visibleChapters } from "@/lib/content";
 import { plainCardOf } from "@/lib/plain-cards";
 import { copyOf, isLocale } from "@/lib/ui";
@@ -16,69 +17,158 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const copy = copyOf(locale);
-  const groups: { shelf: Shelf; label: string }[] = [
-    { shelf: "industry", label: copy.industry },
-    { shelf: "company", label: copy.company },
-    { shelf: "allocation", label: copy.allocation },
-  ];
+
+  const latestUpdated = books.reduce((max, book) => (book.updated > max ? book.updated : max), "");
+
+  const cards: HallBookCard[] = books.map((book) => {
+    const text = book[locale];
+    const plain = plainCardOf(book.id, locale);
+    const releasedCount = visibleChapters(book, locale).filter((ch) => ch.released).length;
+    const minutes = Math.max(2, Math.round(releasedCount * 0.8));
+    const summary = plain ? plain.oneLiner : text.blurb;
+    return {
+      id: book.id,
+      shelf: book.shelf,
+      updated: book.updated,
+      isNew: book.updated === latestUpdated,
+      beginnerPick: Boolean(book.beginnerPick),
+      title: text.title,
+      stance: text.stance,
+      summary,
+      chapters: releasedCount,
+      minutes,
+      metaText: copy.bookMeta(releasedCount, minutes),
+      searchText: `${book.id} ${text.title} ${text.stance} ${summary} ${text.blurb}`.toLowerCase(),
+    };
+  });
+
+  const totalChapters = cards.reduce((sum, item) => sum + item.chapters, 0);
+
+  // Pick top 2 newest issues for the editorial Cover Story spotlight (preserving newest-first tiebreak).
+  const featured = [...cards]
+    .reverse()
+    .sort((a, b) => b.updated.localeCompare(a.updated))
+    .slice(0, 2);
+  const leadBook = featured[0];
+  const companionBook = featured[1];
+
+  // Display newest books first within each shelf so fresh deep dives appear at the top.
+  const orderedCards = [...cards]
+    .reverse()
+    .sort((a, b) => b.updated.localeCompare(a.updated));
+
+  const shelves: HallShelfMeta[] = (
+    [
+      { shelf: "company", label: copy.company, desc: copy.shelfDesc.company },
+      { shelf: "industry", label: copy.industry, desc: copy.shelfDesc.industry },
+      { shelf: "allocation", label: copy.allocation, desc: copy.shelfDesc.allocation },
+    ] satisfies Array<{ shelf: Shelf; label: string; desc: string }>
+  ).map((item) => ({
+    ...item,
+    count: cards.filter((c) => c.shelf === item.shelf).length,
+  }));
 
   return (
-    <main>
-      <section className="intro">
-        <h1>{copy.site}</h1>
-        <p className="lead">{copy.introTitle}</p>
-        <div className="intro-body">
-          <ul>
-            {copy.introPoints.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-          <ReadingSketch />
+    <main className="hall-main">
+      <section className="hall-hero">
+        <div className="hero-top">
+          <span className="hero-kicker">{copy.heroKicker}</span>
+          <span className="hero-stats">{copy.hallStats(cards.length, totalChapters)}</span>
         </div>
-      </section>
-      <p className="library-lead">{copy.libraryLead}</p>
-      <nav className="shelf-nav" aria-label={copy.site}>
-        {groups.map(({ shelf, label }) => {
-          const count = books.filter((book) => book.shelf === shelf).length;
-          return (
-            <a key={shelf} href={`#shelf-${shelf}`}>
-              {label}
-              <span className="shelf-count">{count}</span>
+        <h1 className="hero-title">{copy.heroTitle}</h1>
+        <p className="hero-lead">{copy.heroLead}</p>
+        <div className="hero-actions">
+          {leadBook ? (
+            <a className="primary-cta" href={`/${locale}/${leadBook.id}`}>
+              {copy.heroCta} →
             </a>
-          );
-        })}
-      </nav>
-      {groups.map(({ shelf, label }) => (
-        <section key={shelf} id={`shelf-${shelf}`}>
-          <h2>{label}</h2>
-          <ul className="book-list">
-            {books.filter((book) => book.shelf === shelf).map((book) => {
-              const text = book[locale];
-              const plain = plainCardOf(book.id, locale);
-              const releasedCount = visibleChapters(book, locale).filter((ch) => ch.released).length;
-              const minutes = Math.max(2, Math.round(releasedCount * 0.8));
-              return (
-                <li key={book.id}>
-                  <a className="block" href={`/${locale}/${book.id}`}>
-                    <BookCover id={book.id} />
-                    <div>
-                      <div className="kicker-row">
-                        <span className="kicker">
-                          {copy.bookMeta(releasedCount, minutes)} · {copy.updated} {book.updated}
-                        </span>
-                        {book.beginnerPick ? <span className="badge">{copy.beginnerPick}</span> : null}
-                      </div>
-                      <h3 className="stance">{text.title}</h3>
-                      <p className="book-stance">{text.stance}</p>
-                      <p className="muted">{plain ? plain.oneLiner : text.blurb}</p>
-                    </div>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+          ) : null}
+          <a className="hero-secondary" href="#library-shelves">
+            {copy.heroSecondary}
+          </a>
+        </div>
+        <ol className="hero-method">
+          {copy.heroSteps.map((step) => (
+            <li key={step.num} className="hero-step">
+              <span className="hero-step-num" aria-hidden="true">
+                {step.num}
+              </span>
+              <div>
+                <div className="hero-step-title">{step.title}</div>
+                <div className="hero-step-desc">{step.desc}</div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {leadBook ? (
+        <section className="hall-featured" aria-label={copy.featuredTitle}>
+          <div className="featured-bar">
+            <span className="featured-kicker">{copy.featuredKicker}</span>
+            <h2 className="featured-heading">{copy.featuredTitle}</h2>
+          </div>
+          <div className="featured-grid">
+            <a className="featured-lead" href={`/${locale}/${leadBook.id}`}>
+              <div className="featured-lead-body">
+                <div className="featured-meta">
+                  <span className="featured-pill is-lead">{copy.featuredLeadBadge}</span>
+                  <span className="featured-date">{leadBook.metaText} · {leadBook.updated}</span>
+                </div>
+                <h3 className="featured-title">{leadBook.title}</h3>
+                <p className="featured-stance">{leadBook.stance}</p>
+                <p className="featured-summary">{leadBook.summary}</p>
+                <span className="featured-cta">{copy.featuredOpen} →</span>
+              </div>
+              <div className="featured-cover-wrap">
+                <BookCover id={leadBook.id} />
+              </div>
+            </a>
+
+            {companionBook ? (
+              <a className="featured-sub" href={`/${locale}/${companionBook.id}`}>
+                <div className="featured-sub-top">
+                  <BookCover id={companionBook.id} />
+                  <div>
+                    <span className="featured-pill is-sub">{copy.featuredSecondBadge}</span>
+                    <div className="featured-sub-meta">{companionBook.metaText} · {companionBook.updated}</div>
+                  </div>
+                </div>
+                <h3 className="featured-sub-title">{companionBook.title}</h3>
+                <p className="featured-sub-stance">{companionBook.stance}</p>
+                <p className="featured-sub-summary">{companionBook.summary}</p>
+                <span className="featured-sub-cta">{copy.cardRead} →</span>
+              </a>
+            ) : null}
+          </div>
         </section>
-      ))}
+      ) : null}
+
+      <HallLibrary
+        locale={locale}
+        shelves={shelves}
+        cards={orderedCards}
+        labels={{
+          filterAll: copy.filterAll,
+          filterBeginner: copy.filterBeginner,
+          beginnerPick: copy.beginnerPick,
+          newBadge: copy.newBadge,
+          searchPlaceholder: copy.searchPlaceholder,
+          searchEmpty: copy.searchEmpty,
+          searchClear: copy.searchClear,
+          cardRead: copy.cardRead,
+          updated: copy.updated,
+        }}
+      />
+
+      <footer className="hall-footer">
+        <p className="hall-colophon">{copy.colophon}</p>
+        <ul className="hall-tags" aria-hidden="true">
+          {copy.colophonTags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+      </footer>
     </main>
   );
 }
