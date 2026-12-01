@@ -1,8 +1,10 @@
 const palette = ["#1e4d3a", "#8a4b32", "#1c1917", "#5f584e", "#3f6f5a", "#a66b4a"];
 
+const numberFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+
 function formatValue(value: number, suffix: string) {
   const sign = value < 0 ? "−" : "";
-  return `${sign}${Math.abs(value)}${suffix}`;
+  return `${sign}${numberFormatter.format(Math.abs(value))}${suffix}`;
 }
 
 export function Chart({

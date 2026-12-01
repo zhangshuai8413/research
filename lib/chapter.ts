@@ -20,5 +20,9 @@ export function chapterReady(chapter: Chapter, copy: ChapterCopy | undefined): b
   if (layout === "matrix") {
     return Boolean(copy.matrix?.headers?.length && copy.matrix.rows?.length);
   }
+  if (layout === "bridge") return Boolean(copy.bridge?.steps?.length);
+  if (layout === "flow") return Boolean(copy.flow?.stages?.length);
+  if (layout === "scenarios") return Boolean(copy.scenarios?.cards?.length);
+  if (layout === "horizons") return Boolean(copy.horizons?.tiers?.length);
   return false;
 }

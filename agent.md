@@ -69,6 +69,10 @@
 | `compare` | 双栏 | 存量 vs 边际、脉冲 vs 大盘含义 |
 | `timeline` | 时间线 | 政策/并购节点 |
 | `matrix` | 对照表 | 受益排序、厂商敞口 |
+| `bridge` | 瀑布拆解 | 利润桥接、现金流/非经营项拆水 |
+| `flow` | 加速流 | 因果链（现状卡点 → 拆墙 → 提速结果 + 时间窗标签） |
+| `scenarios` | 情景标尺 | 换股比例切分条、基准锚定多情景市值区间（可选跟踪指针） |
+| `horizons` | 演进蓝图 | 分层时间轴远景（近中期兑现 → 远期愿景 + 实现前提） |
 
 **同一本书内 layout 要多样**，避免全书只剩柱图。  
 **一章一个主视觉**；不要堆第二张完整大图。次要数字进 summary / contrast / 表单元格。
@@ -161,6 +165,7 @@
 | `meituan` | `meituan_3690_deep_research_report.md` |
 | `midea` | `欧洲高温与美的家电分析报告.md` |
 | `anthropic` | `anthropic_claude_deep_research_report.md` |
+| `spacex-tesla` | `spacex_tesla_merger_deep_research_report.md` |
 
 两份矿业稿合成一本书 `mining`。旧地址 `/metals` 转到 `/mining`。
 

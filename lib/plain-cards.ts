@@ -176,6 +176,22 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "Nearly $900B in non-cancelable 10-year compute commitments—if open-weight or rival price cuts erode pricing power, fixed bills bite hard.",
     },
   },
+  "spacex-tesla": {
+    zh: {
+      oneLiner: "马斯克想把造车机器人、造火箭卫星、建超算和芯片厂中间的围墙推倒，合并成一座 3.4 万亿美元的「超级工业城」。",
+      what: "SpaceX（已吸收 xAI、X 与 Cursor 并于 2026 年 6 月上市）与特斯拉正由独立董事特别委员会推进全股票合并谈判。",
+      money: "合体后单季营收 426 亿美元、账上现金 1,354 亿：靠特斯拉车队与储能 + 星链 1,360 万用户 + AI 算力出租共同托举芯片、机器人与太空基建。",
+      watch: "换股溢价怎么定（溢价超 13.1% 特斯拉股东权益即反超半数）、特斯拉全体股本能否过 50% 赞成，以及中美双向防火墙方案。",
+      risk: "上海超级工厂与美军绝密星盾卫星共处一室，极易卡死在中美欧国安与反垄断审查；另须防 SpaceX 头号算力租客 Anthropic 在 2027 年初解约。",
+    },
+    en: {
+      oneLiner: "Musk wants to tear down the walls between his cars, robots, rockets, AI compute, and chip fab—forming a $3.4T industrial mega-city.",
+      what: "Independent board committees at SpaceX (which absorbed xAI, X, and Cursor before its June 2026 IPO) and Tesla are negotiating an all-stock merger.",
+      money: "$42.6B quarterly combined revenue and $135.4B cash: Tesla auto/Megapacks, 13.6M Starlink users, and AI compute leasing fund chips, robotics, and orbital infra.",
+      watch: "The swap premium (>13.1% flips majority economic equity to Tesla holders), the >50% all-shares Tesla vote hurdle, and a US-China regulatory firewall.",
+      risk: "Putting Tesla's Shanghai factory and SpaceX's Pentagon Starshield under one roof faces severe geopolitical pushback—plus Anthropic's 90-day compute exit window in early 2027.",
+    },
+  },
   h1: {
     zh: {
       oneLiner: "用大白话复盘 2026 年上半年：为什么大家总说钱流向了美股，而 A 股不同板块涨跌差这么大。",

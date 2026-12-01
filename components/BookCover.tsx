@@ -151,6 +151,17 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "spacex-tesla") {
+    return (
+      <Frame>
+        <ellipse cx="48" cy="54" rx="26" ry="12" transform="rotate(-24 48 54)" fill="none" stroke={copper} strokeWidth="2.5" />
+        <circle cx="40" cy="58" r="11" fill={green} opacity="0.92" />
+        <circle cx="58" cy="48" r="9" fill={copper} opacity="0.92" />
+        <path d="M48 20 L54 34 L48 31 L42 34 Z" fill={ink} />
+        <line x1="48" y1="31" x2="48" y2="82" stroke={ink} strokeWidth="1.8" strokeDasharray="3 3" />
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>

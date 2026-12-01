@@ -2,10 +2,77 @@ export type Locale = "zh" | "en";
 export type Shelf = "industry" | "company" | "allocation";
 
 /** Page composition for a chapter. */
-export type ChapterLayout = "chart" | "thesis" | "timeline" | "compare" | "matrix";
+export type ChapterLayout =
+  | "chart"
+  | "thesis"
+  | "timeline"
+  | "compare"
+  | "matrix"
+  | "bridge"
+  | "flow"
+  | "scenarios"
+  | "horizons";
 
 /** Visual for chart layout — pick what fits the numbers. */
 export type ChartKind = "bar" | "pie" | "line";
+
+export type BridgeStep = {
+  label: string;
+  value: number;
+  kind: "base" | "add" | "sub" | "total";
+  display: string;
+  note: string;
+};
+
+export type FlowStage = {
+  title: string;
+  badge: string;
+  tone?: "fast" | "mid" | "long" | "warn";
+  bottleneck: string;
+  catalyst: string;
+  result: string;
+  metric: string;
+};
+
+export type ScenarioCard = {
+  tag: string;
+  title: string;
+  headline: string;
+  tone?: "bull" | "base" | "bear";
+  split?: {
+    leftPct: number;
+    leftLabel: string;
+    rightPct: number;
+    rightLabel: string;
+  };
+  range?: {
+    min: number;
+    max: number;
+    scaleMax: number;
+    baseline?: number;
+    baselineLabel?: string;
+    unit: string;
+  };
+  metrics: Array<{ label: string; value: string }>;
+  premise: string;
+  verdict: string;
+};
+
+export type WatchGauge = {
+  index: string;
+  label: string;
+  signal: string;
+};
+
+export type HorizonTier = {
+  horizon: string;
+  altitude: string;
+  title: string;
+  vision: string;
+  milestones: string[];
+  unlock: string;
+  tone?: "near" | "mid" | "far";
+};
 
 export type ThesisPoint = {
   judge: string;
@@ -46,6 +113,10 @@ export type ChapterCopy = {
   timeline?: TimelineEvent[];
   compare?: { left: CompareSide; right: CompareSide };
   matrix?: { headers: string[]; rows: MatrixRow[] };
+  bridge?: { caption: string; steps: BridgeStep[] };
+  flow?: { caption?: string; stages: FlowStage[] };
+  scenarios?: { caption?: string; cards: ScenarioCard[]; gauges?: { title: string; items: WatchGauge[] } };
+  horizons?: { caption?: string; tiers: HorizonTier[] };
 };
 
 export type Chapter = {

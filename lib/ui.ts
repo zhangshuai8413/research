@@ -45,6 +45,10 @@ export const ui = {
       timeline: "时间线",
       compare: "双栏对照",
       matrix: "对照表",
+      bridge: "瀑布拆解",
+      flow: "加速流",
+      scenarios: "情景标尺",
+      horizons: "演进蓝图",
     } satisfies Record<ChapterLayout, string>,
     charts: {
       bar: "柱状图",
@@ -97,6 +101,10 @@ export const ui = {
       timeline: "Timeline",
       compare: "Side-by-side",
       matrix: "Table",
+      bridge: "Bridge",
+      flow: "Causal flow",
+      scenarios: "Scenarios",
+      horizons: "Horizons",
     } satisfies Record<ChapterLayout, string>,
     charts: {
       bar: "Bar",

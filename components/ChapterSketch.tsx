@@ -68,6 +68,34 @@ export function LayoutGlyph({
           <line x1="8" y1="4" x2="8" y2="16" stroke={line} strokeWidth="1.2" />
         </>
       ) : null}
+      {kind === "bridge" ? (
+        <>
+          <rect x="3" y="10" width="3.5" height="7" rx="0.8" fill={green} />
+          <rect x="8.2" y="6" width="3.5" height="4.5" rx="0.8" fill={copper} />
+          <rect x="13.5" y="4" width="3.5" height="13" rx="0.8" fill={ink} />
+        </>
+      ) : null}
+      {kind === "flow" ? (
+        <>
+          <rect x="2" y="7" width="4.5" height="6" rx="1" fill={copper} />
+          <rect x="7.8" y="7" width="4.5" height="6" rx="1" fill={green} />
+          <rect x="13.5" y="7" width="4.5" height="6" rx="1" fill={ink} />
+        </>
+      ) : null}
+      {kind === "scenarios" ? (
+        <>
+          <rect x="3" y="4" width="14" height="3" rx="1.5" fill={green} />
+          <rect x="3" y="9" width="11" height="3" rx="1.5" fill={ink} />
+          <rect x="3" y="14" width="8" height="3" rx="1.5" fill={copper} />
+        </>
+      ) : null}
+      {kind === "horizons" ? (
+        <>
+          <rect x="3" y="13" width="14" height="3" rx="1" fill={green} />
+          <rect x="5" y="8.5" width="12" height="3" rx="1" fill={ink} />
+          <rect x="8" y="4" width="9" height="3" rx="1" fill={copper} />
+        </>
+      ) : null}
     </svg>
   );
 }
@@ -134,21 +162,32 @@ function PairSketch({
     side: { title: string; value: string; unit: string; note: string },
     x: number,
     stroke: string,
-  ) => (
-    <g>
-      <rect x={x} y="16" width="292" height="212" rx="16" fill="#fffdf8" stroke={stroke} strokeWidth="2.5" />
-      <text x={x + 146} y="52" textAnchor="middle" fill={stroke} fontSize="16" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-        {side.title}
-      </text>
-      <text x={x + 146} y="118" textAnchor="middle" fill={ink} fontSize="40" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-        {side.value}
-        <tspan fontSize="18" fontWeight="600">{side.unit}</tspan>
-      </text>
-      <text x={x + 146} y="156" textAnchor="middle" fill={ink} fontSize="14" fontFamily="ui-sans-serif, system-ui">
-        {side.note}
-      </text>
-    </g>
-  );
+  ) => {
+    const dense = side.value.length + side.unit.length > 7;
+    return (
+      <g>
+        <rect x={x} y="16" width="292" height="212" rx="16" fill="#fffdf8" stroke={stroke} strokeWidth="2.5" />
+        <text x={x + 146} y="52" textAnchor="middle" fill={stroke} fontSize="16" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {side.title}
+        </text>
+        <text
+          x={x + 146}
+          y="118"
+          textAnchor="middle"
+          fill={ink}
+          fontSize={dense ? "32" : "40"}
+          fontFamily="ui-sans-serif, system-ui"
+          fontWeight="700"
+        >
+          {side.value}
+          <tspan fontSize={dense ? "16" : "18"} fontWeight="600">{side.unit}</tspan>
+        </text>
+        <text x={x + 146} y="156" textAnchor="middle" fill={ink} fontSize="13" fontFamily="ui-sans-serif, system-ui">
+          {side.note}
+        </text>
+      </g>
+    );
+  };
   return (
     <svg className="chapter-sketch ai-metal-sketch" viewBox="0 0 640 244" aria-hidden="true">
       <rect x="1" y="1" width="638" height="242" rx="16" fill={paper} stroke={line} />
@@ -344,7 +383,100 @@ function anthropicSketch(chapterId: string, locale: string) {
   );
 }
 
+function spacexTeslaSketch(chapterId: string, locale: string) {
+  const zh = locale !== "en";
+  if (chapterId === "arc") {
+    return (
+      <TriSketch
+        items={
+          zh
+            ? [
+                { title: "2026.02 收 xAI", value: "$1.25T", note: "SpaceX 吸并 xAI 与 X", accent: "green" },
+                { title: "2026.06 上市", value: "$75B", note: "SPCX 募资 · 估值 1.77T", accent: "copper" },
+                { title: "2026.11 冲刺", value: "$3.41T", note: "特别委员会谈判换股合并", accent: "green" },
+              ]
+            : [
+                { title: "Feb ’26 xAI", value: "$1.25T", note: "SpaceX absorbs xAI + X", accent: "green" },
+                { title: "Jun ’26 IPO", value: "$75B", note: "SPCX raises at $1.77T", accent: "copper" },
+                { title: "Nov ’26 Talks", value: "$3.41T", note: "All-stock merger push", accent: "green" },
+              ]
+        }
+      />
+    );
+  }
+  if (chapterId === "vision") {
+    return (
+      <TriSketch
+        items={
+          zh
+            ? [
+                { title: "2027–2029 地面", value: "无人网", note: "Cybercab + 工业母机", accent: "green" },
+                { title: "2029–2033 轨道", value: "100万星", note: "Starmind 太空算力环", accent: "green" },
+                { title: "2033–2040+ 深空", value: "月球→火星", note: "Optimus 先遣建基地", accent: "copper" },
+              ]
+            : [
+                { title: "2027–29 Earth", value: "Fleets", note: "Cybercab + bot fabs", accent: "green" },
+                { title: "2029–33 Orbit", value: "1M Sats", note: "Starmind solar compute", accent: "green" },
+                { title: "2033+ Deep", value: "Moon→Mars", note: "Optimus pioneer crews", accent: "copper" },
+              ]
+        }
+      />
+    );
+  }
+  if (chapterId === "future") {
+    return (
+      <TriSketch
+        items={
+          zh
+            ? [
+                { title: "2030 悲观", value: "$1.8–2.5T", note: "监管卡死或综合折价", accent: "copper" },
+                { title: "2030 中性", value: "$3.2–4.9T", note: "稳健协同 · 工程延期", accent: "green" },
+                { title: "2030 乐观", value: "$5.5–9.5T", note: "物理 AI + 太空爆发", accent: "green" },
+              ]
+            : [
+                { title: "2030 Bear", value: "$1.8–2.5T", note: "Blocked or discounted", accent: "copper" },
+                { title: "2030 Base", value: "$3.2–4.9T", note: "Steady synergy, slow bets", accent: "green" },
+                { title: "2030 Bull", value: "$5.5–9.5T", note: "Physical AI + orbital", accent: "green" },
+              ]
+        }
+      />
+    );
+  }
+  const pair = (zh
+    ? {
+        scale: ["合体总市值", "3.41", "万亿", "SpaceX 1.81T + 特斯拉 1.60T", "较历史第一纪录", "17", "×", "沃达丰-曼内斯曼 ~2,020 亿"],
+        why: ["马斯克投票权", "56", "%", "37% 权益锁控股（巴克莱）", "标普 500 买盘", "~10", "%", "SpaceX 流通盘（摩根大通）"],
+        "profit-bridge": ["主业营业利润", "27.9", "亿美元", "星链 23.7 亿 + 算力租约", "非经营+税收项", "+16.1", "亿美元", "推高至 44 亿（含 ~10 亿币盈）"],
+        ledger: ["合并现金弹药", "1,354", "亿美元", "SpaceX 899 + 特斯拉 454.5 亿", "Q3 合并营收", "426.3", "亿美元", "年化 >1,700 亿 · CapEx 近千亿"],
+        accelerate: ["合体算力池", "120万+", "GPU", "Colossus 1–2 GW + Cortex", "审批准入减速窗", "12–24", "月", "交割前禁抢跑 · 交割后提速"],
+        swap: ["+20% 主流溢价", "3.5–3.6", "股", "SPCX/TSLA · 权益反超 51.5%", "全体赞成红线", ">50", "%", "弃权=反对 · 堵 2025 薪酬漏洞"],
+        hurdles: ["上海工厂 vs 星盾", "死结", "", "中美双向国安与数据审查", "Anthropic 租约", "34.5", "%", "Q3 营收 · 2027 初 90 天解约窗"],
+        ripples: ["直接受益阵营", "Intel", "", "绑定千亿级 Terafab 晶圆厂", "重度承压赛道", "6 大", "", "航天/Waymo/电信/纯大模型"],
+      }
+    : {
+        scale: ["Combined cap", "$3.41", "T", "SpaceX $1.81T + Tesla $1.60T", "vs prior record", "17", "×", "Vodafone–Mannesmann ~$202B"],
+        why: ["Musk vote share", "56", "%", "on ~37% equity (Barclays)", "S&P 500 passive", "~10", "%", "of SPCX float (JPMorgan)"],
+        "profit-bridge": ["Operating profit", "$2.79", "B", "Starlink $2.37B + AI leases", "Non-op + tax", "+$1.61", "B", "lifts net to $4.40B (~$1B BTC)"],
+        ledger: ["Combined cash", "$135.4", "B", "SpaceX $89.9B + Tesla $45.5B", "Q3 combined rev", "$42.63", "B", ">$170B run-rate · ~$80–100B capex"],
+        accelerate: ["Unified AI pool", "1.2M+", "GPUs", "Colossus 1–2 GW + Cortex 230k+", "Review drag", "12–24", " mo", "No gun-jumping pre-close"],
+        swap: ["+20% swap ratio", "3.5–3.6", "×", "SPCX/TSLA · TSLA hits 51.5%", "Vote hurdle", ">50", "%", "of ALL shares · fix pay trap"],
+        hurdles: ["Shanghai vs DoD", "Deadlock", "", "Starshield vs China factory", "Anthropic lease", "34.5", "%", "of Q3 rev · 90-day exit ’27"],
+        ripples: ["Key ally winner", "Intel", "", "Terafab US foundry anchor", "Pressured fields", "6", "", "Space / Waymo / telco / LLMs"],
+      })[chapterId];
+  if (!pair) return null;
+  const [lt, lv, lu, ln, rt, rv, ru, rn] = pair;
+  return (
+    <PairSketch
+      left={{ title: lt, value: lv, unit: lu, note: ln }}
+      right={{ title: rt, value: rv, unit: ru, note: rn }}
+    />
+  );
+}
+
 function sketchFor(bookId: string, chapterId: string, locale: string) {
+  if (bookId === "spacex-tesla") {
+    return spacexTeslaSketch(chapterId, locale);
+  }
   if (bookId === "anthropic") {
     return anthropicSketch(chapterId, locale);
   }
