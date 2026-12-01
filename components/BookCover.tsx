@@ -162,6 +162,23 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "google") {
+    return (
+      <Frame>
+        <path
+          d="M 62 39 A 18 18 0 1 0 66 54 L 50 54"
+          fill="none"
+          stroke={green}
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <rect x="28" y="76" width="10" height="8" rx="2" fill={copper} />
+        <rect x="42" y="72" width="10" height="12" rx="2" fill={green} />
+        <rect x="56" y="66" width="10" height="18" rx="2" fill={ink} />
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>

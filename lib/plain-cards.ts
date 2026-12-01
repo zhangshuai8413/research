@@ -192,6 +192,22 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "Putting Tesla's Shanghai factory and SpaceX's Pentagon Starshield under one roof faces severe geopolitical pushback—plus Anthropic's 90-day compute exit window in early 2027.",
     },
   },
+  google: {
+    zh: {
+      oneLiner: "一楼靠搜索收全网过路费、二楼用 YouTube 霸占全美客厅电视、后院自造芯片发电卖云算力——谷歌已变成唯一不交「英伟达税」的全栈 AI 帝国。",
+      what: "谷歌母公司 Alphabet（代码 GOOGL / GOOG，市值约 3.5 万亿美元），同时手握搜索、YouTube、安卓系统、Google Cloud 与无人车龙头 Waymo。",
+      money: "单季营收 1,276 亿美元、主业营业利润 406 亿：搜索和 YouTube 贡献四成高利润现金牛，Google Cloud 靠出租自研 TPU 算力实现收入翻倍（+103%）。",
+      watch: "2027 年初年报公布的资本开支是否见顶重启回购、搜索增速能否守住 8%–10%，以及云业务能否扛住即将到来的巨额机器折旧。",
+      risk: "一年狂砸约 2,000 亿美元建机房导致自由现金流连续两季转负、暂停回购，若下游 AI 赚钱慢于预期，未来几年的折旧账单会严重挤压利润。",
+    },
+    en: {
+      oneLiner: "Search collects the web's toll downstairs, YouTube rules living-room TVs upstairs, and in-house TPU chips power a doubling cloud out back—making Alphabet the only full-stack AI giant skipping the Nvidia tax.",
+      what: "Google parent Alphabet (GOOGL / GOOG, ~$3.5T market cap), owning Search, YouTube, Android, Google Cloud, and autonomous ride leader Waymo.",
+      money: "$127.6B quarterly revenue and $40.6B operating profit: 40%-margin Search and YouTube fund the empire while Google Cloud (+103% YoY) monetizes custom TPU silicon.",
+      watch: "Whether early-2027 CapEx guidance peaks so share buybacks resume, whether Search holds 8–10%+ growth, and whether Cloud margins absorb rising depreciation.",
+      risk: "Roughly $200B in annual AI CapEx has turned free cash flow negative for two quarters; if AI demand slows, multi-year depreciation bills will squeeze earnings.",
+    },
+  },
   h1: {
     zh: {
       oneLiner: "用大白话复盘 2026 年上半年：为什么大家总说钱流向了美股，而 A 股不同板块涨跌差这么大。",

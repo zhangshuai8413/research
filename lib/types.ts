@@ -114,7 +114,7 @@ export type ChapterCopy = {
   compare?: { left: CompareSide; right: CompareSide };
   matrix?: { headers: string[]; rows: MatrixRow[] };
   bridge?: { caption: string; steps: BridgeStep[] };
-  flow?: { caption?: string; stages: FlowStage[] };
+  flow?: { caption?: string; kickers?: [string, string, string]; stages: FlowStage[] };
   scenarios?: { caption?: string; cards: ScenarioCard[]; gauges?: { title: string; items: WatchGauge[] } };
   horizons?: { caption?: string; tiers: HorizonTier[] };
 };

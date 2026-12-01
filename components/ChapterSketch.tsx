@@ -473,7 +473,100 @@ function spacexTeslaSketch(chapterId: string, locale: string) {
   );
 }
 
+function googleSketch(chapterId: string, locale: string) {
+  const zh = locale !== "en";
+  if (chapterId === "buffett") {
+    return (
+      <TriSketch
+        items={
+          zh
+            ? [
+                { title: "2025 Q3 破冰", value: "1,790万股", note: "巴菲特亲推 · 约 49 亿", accent: "green" },
+                { title: "2026.06 定增", value: "$10B", note: "成本 ~$350 · 助建 AI 基建", accent: "copper" },
+                { title: "2026 Q3 压舱", value: "1.06亿股", note: "市值 363.7 亿 · 占组合 12%", accent: "green" },
+              ]
+            : [
+                { title: "Q3 ’25 Entry", value: "17.9M sh", note: "Buffett-led ~$4.9B stake", accent: "green" },
+                { title: "Jun ’26 Pipe", value: "$10B", note: "~$350/sh AI infra raise", accent: "copper" },
+                { title: "Q3 ’26 Core", value: "106M sh", note: "$36.4B · 12% of portfolio", accent: "green" },
+              ]
+        }
+      />
+    );
+  }
+  if (chapterId === "options") {
+    return (
+      <TriSketch
+        items={
+          zh
+            ? [
+                { title: "Anthropic 13.7%", value: "~$148B", note: "11月上市 · 投 330 亿暴赚", accent: "green" },
+                { title: "Waymo 无人车", value: "$126B", note: "周破 50 万单 · 出海英日", accent: "green" },
+                { title: "SpaceX 股权", value: "~$94B", note: "6月上市 · 叠加 320 亿收 Wiz", accent: "copper" },
+              ]
+            : [
+                { title: "Anthropic 13.7%", value: "~$148B", note: "Nov ’26 IPO on ~$33B cost", accent: "green" },
+                { title: "Waymo Fleet", value: "$126B", note: "500k+ paid rides/wk", accent: "green" },
+                { title: "SpaceX Stake", value: "~$94B", note: "Jun ’26 IPO + $32B Wiz", accent: "copper" },
+              ]
+        }
+      />
+    );
+  }
+  if (chapterId === "verdict") {
+    return (
+      <TriSketch
+        items={
+          zh
+            ? [
+                { title: "2028 悲观", value: "$210–240", note: "折旧压低利润 · 回购停摆", accent: "copper" },
+                { title: "2028 中性", value: "$350–407", note: "云高增扛住折旧 · 重启回购", accent: "green" },
+                { title: "2028 乐观", value: "$470–550", note: "TPU v8 + 搜索 Agent 双击", accent: "green" },
+              ]
+            : [
+                { title: "2028 Bear", value: "$210–240", note: "Depreciation bites OPM", accent: "copper" },
+                { title: "2028 Base", value: "$350–407", note: "Cloud offsets D&A, buybacks", accent: "green" },
+                { title: "2028 Bull", value: "$470–550", note: "TPU v8 + AI ads re-rating", accent: "green" },
+              ]
+        }
+      />
+    );
+  }
+  const pair = (zh
+    ? {
+        empire: ["Q3 合并营收", "1,275.8", "亿美元", "同比 +25% · 营业利润 405.8 亿", "YouTube 美电视份额", "15.8", "%", "全美第一 · 会员破 1.25 亿"],
+        peers: ["Google Cloud 增速", "+103", "%", "单季 307.1 亿 · OPM 36.2%", "2027E 预期市盈率", "19.4", "×", "较微软/亚马逊折价 30%–40%"],
+        "profit-bridge": ["Q3 主业营业利润", "405.8", "亿美元", "同比大涨 +30%（OPM 31.8%）", "单季股权公允波动", "−82.2", "亿美元", "SpaceX 回调 · 前9月浮盈 1,273 亿"],
+        tpu: ["TPU v7 推理性价比", "+50", "%", "特定 FP8 领先 B200 · 外销大厂", "TPU v8 推理内存", "288", "GB", "博通+联发科双设计防卡脖子"],
+        membership: ["AI Pro 主力月费", "$19.99", "", "送 5TB 云盘 + $10 Cloud API", "Gemini 生态月活", "10亿+", "", "Ultra 打包 YT 家庭版 6 人免广告"],
+        search: ["全球传统搜索份额", "91.0", "%", "Q3 搜索营收 633.5 亿（+12%）", "AIO 自然外跳降幅", "−38~58", "%", "倒逼广告主买顶部位 · 驳回强拆"],
+        culture: ["创始人总投票权", "52.7", "%", "B 类股 10 票 · GOOG/GOOGL 买便宜的", "Q3 股权激励 SBC", "86.3", "亿美元", "暂停回购致总股本 +1.35% 扩张"],
+        capex: ["2026 CapEx 指引", "~2,000", "亿美元", "2028E 年折旧奔向 ~880 亿", "现金与有价证券", "2,651", "亿美元", "长债 1,251 亿 · 锁 1.39GW 核电"],
+      }
+    : {
+        empire: ["Q3 total revenue", "$127.6", "B", "+25% YoY · $40.6B op income", "YouTube US TV share", "15.8", "%", "#1 streamer · 125M+ paid subs"],
+        peers: ["Google Cloud YoY", "+103", "%", "$30.7B in Q3 · 36.2% margin", "2027E Forward P/E", "19.4", "×", "30–40% cheaper than MSFT/AMZN"],
+        "profit-bridge": ["Q3 operating profit", "$40.6", "B", "+30% YoY (31.8% margin)", "Q3 equity mark swing", "−$8.22", "B", "SpaceX dip · +$127.3B 9M gains"],
+        tpu: ["TPU v7 perf/$ edge", "+50", "%", "vs baseline B200 · sold externally", "TPU v8i memory", "288", "GB", "Broadcom + MediaTek dual track"],
+        membership: ["AI Pro monthly", "$19.99", "", "5TB storage + $10 Cloud API", "Gemini MAUs", "1B+", "", "Ultra bundles 6-seat YT Family"],
+        search: ["Global search share", "91.0", "%", "Q3 Search $63.35B (+12% YoY)", "AIO organic click drop", "−38–58", "%", "pushes ad demand · breakup rejected"],
+        culture: ["Founder vote lock", "52.7", "%", "10-vote Class B · buy cheaper ticker", "Q3 SBC expense", "$8.63", "B", "paused buybacks grew shares +1.35%"],
+        capex: ["FY26 CapEx guide", "~$200", "B", "2028E D&A climbs toward ~$88B", "Cash & securities", "$265.1", "B", "$125.1B debt · 1.39GW nuclear"],
+      })[chapterId];
+  if (!pair) return null;
+  const [lt, lv, lu, ln, rt, rv, ru, rn] = pair;
+  return (
+    <PairSketch
+      left={{ title: lt, value: lv, unit: lu, note: ln }}
+      right={{ title: rt, value: rv, unit: ru, note: rn }}
+    />
+  );
+}
+
 function sketchFor(bookId: string, chapterId: string, locale: string) {
+  if (bookId === "google") {
+    return googleSketch(chapterId, locale);
+  }
   if (bookId === "spacex-tesla") {
     return spacexTeslaSketch(chapterId, locale);
   }

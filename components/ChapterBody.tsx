@@ -204,11 +204,12 @@ export function ChapterBody({
             const marker = isWarn ? "!" : String(stepIndex);
             const kickers = isWarn
               ? zh
-                ? ["审批约束", "现实摩擦", "短期影响"]
-                : ["Legal limit", "Friction", "Near-term impact"]
-              : zh
-                ? ["现状卡点", "合并拆墙", "提速结果"]
-                : ["Bottleneck", "Post-merger shift", "Acceleration"];
+                ? ["治理约束", "现实摩擦", "股东影响"]
+                : ["Governance limit", "Friction", "Investor impact"]
+              : (copy.flow?.kickers ??
+                (zh
+                  ? ["现状卡点", "合并拆墙", "提速结果"]
+                  : ["Bottleneck", "Post-merger shift", "Acceleration"]));
             return (
               <li key={stage.title} className={`flow-card is-${stage.tone ?? "fast"}`}>
                 <div className="flow-head">

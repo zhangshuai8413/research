@@ -6386,6 +6386,900 @@ export const books: Book[] = [
     ],
   },
   {
+    id: "google",
+    shelf: "company",
+    updated: "2026-12-01",
+    beginnerPick: true,
+    frame: {
+      zh: {
+        title: "读谷歌（Alphabet）深度调研先抓这三问",
+        points: [
+          "半万亿美元年化营收里，到底谁是眼下最暴利的现金奶牛，谁又是最不怕 AI 颠覆的第一垄断王牌。",
+          "为什么谷歌成了唯一不用交「英伟达税」的全栈巨头，AI 会员靠什么让用户觉得白送，用了二十年的搜索还会被替代吗。",
+          "一年狂砸约 2,000 亿美元建机房致现金流转负，为什么巴菲特反而掏百亿重仓，而华尔街大佬却裂成两派。",
+        ],
+      },
+      en: {
+        title: "Read Alphabet (Google) through three questions",
+        points: [
+          "Inside a half-trillion-dollar revenue run-rate, which unit prints the fattest cash today—and which holds the most AI-proof monopoly.",
+          "How custom TPU chips skip the Nvidia tax, why bundled perks make Google AI memberships feel free, and whether Search will really be replaced.",
+          "With ~$200B in 2026 CapEx turning free cash flow negative, why did Berkshire invest $36B while hedge fund titans split in two.",
+        ],
+      },
+    },
+    zh: {
+      title: "谷歌（Alphabet）全栈 AI 与垄断家底调研",
+      stance: "唯一集齐「自研芯片 + 顶级模型 + 公有云 + 十亿级入口」的四层闭环巨头，正站在云爆发与两千亿折旧大考的十字路口",
+      blurb: "拆解 2026 Q3 财报勾稽、YouTube 与搜索谁更垄断、TPU 套利经济学、AI 会员捆绑账、巴菲特百亿定增、超三千亿隐形筹码与 2028 三情景估值。",
+    },
+    en: {
+      title: "Alphabet (Google): full-stack AI & monopoly deep dive",
+      stance: "The only giant owning custom silicon, frontier models, hyperscale cloud, and billion-user funnels—caught between a doubling cloud and a $200B CapEx test",
+      blurb: "Full breakdown of Q3 2026 earnings bridge, YouTube vs Search moats, TPU economics, AI bundle math, Berkshire’s $10B pipe, $360B+ hidden assets, and 2028 scenarios.",
+    },
+    chapters: [
+      {
+        id: "empire",
+        released: true,
+        chart: "pie",
+        values: [63.35, 30.71, 14.29, 11.21, 8.02],
+        source: "Alphabet 2026 Q3 财报（截至 2026-09-30）与 Nielsen 全美电视收视报告（2026 夏季）",
+        zh: {
+          title: "半万亿帝国拆账：谁最赚钱，谁才是第一垄断王牌？",
+          stance: "搜索是当期最暴利的印钞机，但论零替代品与抗 AI 颠覆，真正的护城河之王是 YouTube",
+          summary:
+            "把谷歌想象成一座三层商业综合体：一楼大厅收全网搜索过路费（单季 633.5 亿美元，+12%），二楼开着全球最大的免费电视与视频城 YouTube（广告 112.1 亿 + 超 1.25 亿付费会员，年化破 600 亿），后院自建电厂对外卖 AI 云算力（307.1 亿，同比翻倍 +103%）。2026 Q3 合并营收达 1,275.8 亿美元（+25%），合并营业利润 405.8 亿（Services 赚 391.6 亿 + Cloud 赚 111.0 亿 − Other Bets 亏 20.5 亿 − 集团未分配研发法务 76.3 亿，分毫不差）。如果问哪块业务垄断质量最好：答案不是正忙着防 AI 分流的搜索，而是独占全美电视总收视时长 15.8%（稳压 Netflix 第一）、连 AI 视频工具都在帮它降本增产的 YouTube。",
+          categories: ["Google 搜索及其他", "Google Cloud 云与算力", "订阅、平台与硬件", "YouTube 广告", "联盟广告及其他对冲"],
+          seriesName: "2026 Q3 分部营收结构（十亿美元，总计 $127.58B）",
+          suffix: "B",
+        },
+        en: {
+          title: "Inside the $500B+ run-rate: cash cow vs strongest moat",
+          stance: "Search prints the most cash today, but YouTube is the most irreplaceable, AI-proof monopoly",
+          summary:
+            "Picture Alphabet as a three-story mall: the ground floor collects web search tolls ($63.35B in Q3, +12%), the second floor runs the world’s largest TV network YouTube ($11.21B ads + 125M+ paid subscribers, >$60B run-rate), and the backyard power plant sells AI cloud compute ($30.71B, +103% YoY). Q3 2026 revenue hit $127.58B (+25%) with $40.58B in operating income (Services $39.16B + Cloud $11.10B − Other Bets $2.05B − $7.63B unallocated corporate/AI R&D). While Search leads current profits, YouTube holds the cleanest monopoly—capturing a record 15.8% of all US TV watch-time ahead of Netflix and benefiting directly from AI creator tools.",
+          categories: ["Google Search & other", "Google Cloud", "Subscriptions, platforms & devices", "YouTube ads", "Network, Other Bets & hedging"],
+          seriesName: "Q3 2026 revenue mix ($B, total $127.58B)",
+          suffix: "B",
+        },
+      },
+      {
+        id: "peers",
+        released: true,
+        layout: "matrix",
+        source: "Alphabet / Microsoft / Amazon / Meta 2026 Q3 财报、Nvidia FY27 Q3 财报及市场一致预期（2026-11-30）",
+        zh: {
+          title: "五大巨头同台算账：云增速翻倍，标价为何打了七折？",
+          stance: "两千亿美元烧钱不是谷歌一家发疯，它在三大云巨头里反而交出了最高增速与最低估值",
+          summary:
+            "单看谷歌一年砸 2,000 亿美元建机房容易吓一跳，但把隔壁几家账本摊开一比就清楚了：亚马逊全年现金资本开支高达 2,200 亿美元（比谷歌还猛），微软也接近 1,750 亿。同样开连锁云超市，谷歌云体量（单季 307 亿）已追到微软 Azure（332 亿）脚后跟，同比增速（+103%）却是微软和亚马逊的两倍多，预期市盈率（19.4 倍）反而比它们便宜了三到四成。",
+          matrix: {
+            headers: ["总市值", "预期市盈率", "Q3 云/核心单季", "2026 全年 CapEx", "自研 AI 芯片底牌"],
+            rows: [
+              { label: "Alphabet (谷歌)", cells: ["~$3.5T", "19.4× (27E)", "GCP $30.7B (+103%)", "$195–205B", "最强：TPU v7/v8 大规模外销"] },
+              { label: "Microsoft (微软)", cells: ["~$3.9T", "28–32×", "Azure $33.2B (+48%)", "~$170–175B", "偏弱：强依赖英伟达 GPU"] },
+              { label: "Amazon (亚马逊)", cells: ["~$2.8T", "30–35×", "AWS $46.0B (+39.3%)", "~$220B（最高）", "中强：Trainium 自用与出租"] },
+              { label: "Meta", cells: ["~$1.6T", "22–25×", "广告 $63.1B (+26%)", "$135–145B", "中等：MTIA 仅限内部推荐与推理"] },
+              { label: "Nvidia (英伟达)", cells: ["~$3.63T", "13–16×", "数据中心 $107.6B (+110%)", "轻资产设计", "绝对霸主：Vera Rubin 首季近 $20B"] },
+            ],
+          },
+        },
+        en: {
+          title: "Big-five peer check: double the cloud growth at a 35% discount",
+          stance: "Massive AI CapEx is industry-wide—yet Alphabet pairs the fastest cloud growth with the lowest cloud-giant multiple",
+          summary:
+            "Seeing Alphabet spend ~$200B on data centers looks alarming in isolation—until you open rival ledgers: Amazon guides ~$220B in 2026 cash CapEx and Microsoft tracks near ~$175B. Among the three cloud supermarkets, Google Cloud ($30.7B) now trails Azure ($33.2B) by a hair while growing more than twice as fast (+103% vs +48% and +39.3%), yet trades at ~19.4× 2027E earnings—roughly 30–40% cheaper than Microsoft and Amazon.",
+          matrix: {
+            headers: ["Market cap", "Forward P/E", "Q3 cloud / core", "2026 CapEx", "Custom AI silicon"],
+            rows: [
+              { label: "Alphabet", cells: ["~$3.5T", "19.4× (27E)", "GCP $30.7B (+103%)", "$195–205B", "Strongest: TPU v7/v8 sold externally"] },
+              { label: "Microsoft", cells: ["~$3.9T", "28–32×", "Azure $33.2B (+48%)", "~$170–175B", "Light: heavy reliance on Nvidia"] },
+              { label: "Amazon", cells: ["~$2.8T", "30–35×", "AWS $46.0B (+39.3%)", "~$220B (highest)", "Solid: Trainium / Inferentia"] },
+              { label: "Meta", cells: ["~$1.6T", "22–25×", "Ads $63.1B (+26%)", "$135–145B", "Internal only (MTIA)"] },
+              { label: "Nvidia", cells: ["~$3.63T", "13–16×", "Data Center $107.6B (+110%)", "Fabless", "Dominant: Vera Rubin ~$20B ramp"] },
+            ],
+          },
+        },
+      },
+      {
+        id: "profit-bridge",
+        released: true,
+        layout: "bridge",
+        source: "Alphabet 2026 Q3 季报与 Form 10-Q（截至 2026-09-30）、Anthropic 招股书（2026-11）",
+        zh: {
+          title: "利润排雷：为什么净利“跌 24%”，行情软件却显示 15 倍市盈率？",
+          stance: "炒股软件上的静态 15 倍市盈率是会计幻觉，下季度还会再出一次千亿级数字假象",
+          summary:
+            "就像一家红火餐馆今年炒菜多赚了 30%，只因老板早年入股隔壁火箭厂（SpaceX），这季度火箭厂股价回落，会计按规矩记了 82.2 亿美元纸面减值，外人只看最后一行还以为餐馆生意垮了。反过来，2026 年前 9 个月这类股权浮盈累计高达 1,273 亿美元（超过主业利润），又把过去 12 个月表观静态市盈率硬压到 14–15 倍。提前打个预防针：Anthropic 刚在 11 月完成史上最大 IPO，谷歌所持 13.7% 股权将在 2026 四季报再度制造上千亿美元账面暴增——看谷歌永远只盯 405.8 亿主业营业利润！",
+          bridge: {
+            caption: "Alphabet 2026 Q3：从主业营业利润到账面 GAAP 净利润拆解（十亿美元）",
+            steps: [
+              {
+                label: "主业营业利润（Operating Income）",
+                value: 40.58,
+                kind: "base",
+                display: "$40.58B",
+                note: "真本事硬指标：同比增长 +30%，合并营业利润率升至 31.8%（其中云利润率飙至 36.2%）。",
+              },
+              {
+                label: "− 其他非经营亏损（SpaceX 等股价回调）",
+                value: 8.22,
+                kind: "sub",
+                display: "−$8.22B",
+                note: "去年同期为 +127.6 亿美元浮盈，单季正负落差近 210 亿，主要是 SpaceX 上市后三季度股价波动所致。",
+              },
+              {
+                label: "− 所得税费用（Income Taxes）",
+                value: 5.89,
+                kind: "sub",
+                display: "−$5.89B",
+                note: "扣除税费后的常规调节项。",
+              },
+              {
+                label: "= 账面 GAAP 净利润（同比表观 −24%）",
+                value: 26.47,
+                kind: "total",
+                display: "$26.47B",
+                note: "排雷结论：切忌被单季 −24% 吓跑，也别被前 9 月浮盈压出的 15 倍静态 PE 骗进场，真实 27E 主业 PE 约 19.4 倍。",
+              },
+            ],
+          },
+        },
+        en: {
+          title: "Profit trap: why did GAAP net fall 24% while trailing P/E looks like 15×?",
+          stance: "Screeners showing 14–15× trailing P/E are distorted by equity swings—and Q4 will trigger another $100B+ paper spike",
+          summary:
+            "Imagine a thriving restaurant whose kitchen profit jumped 30%, yet its bottom line shrank because shares the owner bought years ago in a rocket maker (SpaceX) dipped this quarter. Conversely, across the first nine months of 2026 Alphabet booked $127.3B in equity gains—artificially compressing trailing P/E to 14–15×. Heads-up for Q4 2026 earnings: Anthropic’s blockbuster November IPO will revalue Alphabet’s 13.7% stake into marketable securities and create another massive non-operating windfall. Anchor strictly on $40.58B of core operating income.",
+          bridge: {
+            caption: "Alphabet Q3 2026: core operating income to GAAP net income bridge ($B)",
+            steps: [
+              {
+                label: "Core operating income",
+                value: 40.58,
+                kind: "base",
+                display: "$40.58B",
+                note: "Recurring operational power: up +30% YoY with operating margin expanding to 31.8% (Cloud at 36.2%).",
+              },
+              {
+                label: "− Other income / expense loss (SpaceX mark-to-market)",
+                value: 8.22,
+                kind: "sub",
+                display: "−$8.22B",
+                note: "Nearly a $21B swing vs Q3 2025’s +$12.76B gain, driven by Q3 share-price pullback in SpaceX.",
+              },
+              {
+                label: "− Income tax provision",
+                value: 5.89,
+                kind: "sub",
+                display: "−$5.89B",
+                note: "Quarterly tax provision after non-operating adjustments.",
+              },
+              {
+                label: "= Reported GAAP net income (headline −24% YoY)",
+                value: 26.47,
+                kind: "total",
+                display: "$26.47B",
+                note: "Valuation rule: ignore both Q3’s −24% optical drop and the 15× trailing P/E mirage; normalized 2027E P/E is ~19.4×.",
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: "tpu",
+        released: true,
+        layout: "thesis",
+        source: "Google Cloud 发布材料、SemiAnalysis / InferenceX 基准评测与供应链调研（2026）",
+        zh: {
+          title: "自研芯片 TPU 破局：免交“英伟达税”，反手租给死敌与苹果",
+          stance: "Google Cloud 利润率冲上 36.2% 不是靠涨价，而是把十年自研芯片变成了对外赚钱的印钞机",
+          summary:
+            "别的云大厂像开网约车公司，全得排队高价买同一家豪车厂（英伟达）的轿车；谷歌十年前就自己造出了省油耐跑的专车（TPU），不仅自家拉客成本砍掉一大截，2026 年还把整支车队成批租给外部大客户。",
+          points: [
+            {
+              judge: "TPU v7（Ironwood）把单位推理成本打下来，绕开英伟达高毛利溢价",
+              contrast: {
+                left: "+50%",
+                leftLabel: "特定 FP8 推理性价比领先 B200",
+                right: "36.2%",
+                rightLabel: "Google Cloud Q3 营业利润率",
+              },
+              anchor: "2026 年 4 月全面商用的第七代 TPU Ironwood 配备 192GB HBM3E、单集群扩展至 9,216 颗芯片；InferenceX 第三方评测显示其在特定多轮推理档位性价比最高领先基准 B200 约 50%。",
+              so: "别人买显卡是在给英伟达交七成毛利的过路费，谷歌用自家芯片跑云和 Gemini，省下的全是实打实的利润率。",
+            },
+            {
+              judge: "下一代 TPU v8 一拆为二，引入“博通 + 联发科”双供应商防卡脖子",
+              contrast: {
+                left: "9,600 颗",
+                leftLabel: "8t（博通设计）训练超算集群",
+                right: "288 GB",
+                rightLabel: "8i（联发科设计）大内存推理芯片",
+              },
+              anchor: "瞄准 2027 下半年商用的第八代不再一刀切，而是拆成训练专用线 Sunfish（8t，联手博通）与推理专用线 Zebrafish（8i，引入联发科，目标再提 ~80% 性价比），共享台积电先进制程与多源 HBM4。",
+              so: "既精准押注“未来八成算力消耗在 Agent 推理”，又打破单一芯片设计商独大，压低供应链议价成本。",
+            },
+            {
+              judge: "打破“仅限自用”传统，拿下 Anthropic、苹果与甲骨文巨额算力合同",
+              contrast: {
+                left: "+103%",
+                leftLabel: "Q3 Google Cloud 营收同比暴增",
+                right: "3 大巨头",
+                rightLabel: "Anthropic / Apple / Oracle 外部买单",
+              },
+              anchor: "过去 TPU 只在谷歌内部消化，2025–2026 年成功作为云服务与系统方案大规模对外输出，连头号大模型对手 Anthropic 和向来挑剔的苹果都签下重磅算力承诺。",
+              so: "外部高毛利订单反过来分摊芯片研发固定成本，验证了谷歌云的高利润率具备长期壁垒而非短期缺卡红利。",
+            },
+            {
+              judge: "清醒认知边界：头部大厂爱省钱选 TPU，中小公司图省事仍认英伟达",
+              contrast: {
+                left: "JAX / XLA",
+                leftLabel: "谷歌深度定制高性价比栈",
+                right: "CUDA",
+                rightLabel: "英伟达开箱即用通用护城河",
+              },
+              anchor: "尽管谷歌已大幅打通 PyTorch 与 vLLM 生态，但迁移底层算子仍需顶尖工程团队调优，普通企业缺乏改造能力。",
+              so: "TPU 不会消灭英伟达，但它牢牢切走了全球最肥的一块蛋糕——超大规模头部 AI 实验室的长期推理账单。",
+            },
+          ],
+        },
+        en: {
+          title: "Custom TPU silicon: skipping the Nvidia tax and selling to rivals",
+          stance: "Google Cloud’s 36.2% operating margin comes from turning a decade of internal chip R&D into an external profit engine",
+          summary:
+            "Most cloud giants run ride-hailing fleets that must buy pricey luxury cars from one automaker (Nvidia). Google spent a decade building its own fuel-efficient fleet (TPUs)—cutting internal serving costs and now leasing massive fleets to outside giants.",
+          points: [
+            {
+              judge: "TPU v7 (Ironwood) slashes token serving cost by bypassing merchant GPU markups",
+              contrast: {
+                left: "+50%",
+                leftLabel: "FP8 perf/$ edge vs baseline B200",
+                right: "36.2%",
+                rightLabel: "Q3 Google Cloud operating margin",
+              },
+              anchor: "Generally available since April 2026, seventh-gen Ironwood packs 192GB HBM3E and scales to 9,216-chip pods; third-party InferenceX benchmarks show up to ~50% better performance-per-dollar in targeted FP8 serving brackets.",
+              so: "Avoiding merchant GPU retail margins flows straight into Google Cloud’s operating profitability and Gemini’s token economics.",
+            },
+            {
+              judge: "TPU v8 splits training from inference and pairs Broadcom with MediaTek",
+              contrast: {
+                left: "9,600 chips",
+                leftLabel: "8t (Broadcom) training superpod",
+                right: "288 GB",
+                rightLabel: "8i (MediaTek) inference memory",
+              },
+              anchor: "Targeting late-2027 GA on TSMC advanced nodes, Google bifurcated v8 into Sunfish (8t training with Broadcom) and Zebrafish (8i inference with MediaTek, targeting ~80% perf/$ gains) backed by multi-sourced HBM4.",
+              so: "Dual-sourcing ASIC partners curbs supplier pricing power while tailoring silicon for multi-turn agentic inference.",
+            },
+            {
+              judge: "External commercialization wins Anthropic, Apple, and Oracle commitments",
+              contrast: {
+                left: "+103%",
+                leftLabel: "Q3 Google Cloud revenue YoY",
+                right: "Top 3",
+                rightLabel: "Anthropic, Apple & Oracle deals",
+              },
+              anchor: "Breaking its internal-only tradition, Google scaled TPUs to external cloud and enterprise buyers—anchoring multi-gigawatt and system commitments with leading AI labs.",
+              so: "External revenue amortizes silicon R&D faster, proving Cloud’s margin leap is structural rather than a temporary shortage spike.",
+            },
+            {
+              judge: "Realistic boundary: hyperscalers pick TPUs for TCO; mainstream enterprises stick to CUDA",
+              contrast: {
+                left: "JAX / XLA",
+                leftLabel: "Hyperscale TCO optimization",
+                right: "CUDA",
+                rightLabel: "Zero-friction general enterprise default",
+              },
+              anchor: "Even with PyTorch and vLLM support, squeezing peak TPU efficiency favors elite engineering teams over smaller IT shops.",
+              so: "TPUs won’t displace Nvidia everywhere, but they capture the highest-volume prize: frontier AI inference at scale.",
+            },
+          ],
+        },
+      },
+      {
+        id: "membership",
+        released: true,
+        layout: "compare",
+        source: "Google One / Google AI 官方订阅方案与产品公告（截至 2026-12）",
+        zh: {
+          title: "AI 会员争夺战：为什么大量用户最终把月费交给了谷歌？",
+          stance: "对手收 20 美元只卖一个对话框，谷歌把全家人要用的云盘、办公套件和 YouTube 会员打包白送",
+          summary:
+            "这就像办商场会员卡：隔壁精品店收 20 美元只让你进一间 VIP 问答室；谷歌收 19.99 美元（Pro 档），直接送你全家共享的大仓库（5TB 云盘）、整套智能办公桌（Docs/Gmail）和每月 10 美元开发抵扣券，重度 Ultra 档甚至把价值 22.99 美元/月的 YouTube 家庭版 6 人免广告会员包了进去。对本来就要买相册空间和看视频的用户来说，顶级 AI 几乎等于倒贴白送。",
+          compare: {
+            left: {
+              name: "Google AI 生态捆绑包（Plus $4.99 / Pro $19.99 / Ultra $99.99+）",
+              lines: [
+                "捆绑性价比倒挂：Pro 送 5TB 家庭共享云盘 + 每月 $10 Cloud API 抵扣；Ultra 送 20TB+ 云盘 + 完整 YouTube Premium 家庭版（6人免广告+音乐）",
+                "零搬运个人上下文锁死：Gmail 邮件、Drive/Docs 文档、Photos 相册、Calendar 日程原生一键读写，无需反复上传下载",
+                "自研 TPU 算力底气：从 Gemini 3 到 Gemini 4（Hydrogen / Argon / Neon / Carbon 分层），同价位给足多模态长视频额度，月活破 10 亿",
+                "全价格带收割：$4.99/月 Plus 档（400GB 云盘）+ 高校学生折扣卡位下沉与年轻人群；Ultra 优先解锁 Antigravity 开发平台与 Spark 助手",
+              ],
+            },
+            right: {
+              name: "纯大模型独立订阅（ChatGPT / Claude $20 – $200/月）",
+              lines: [
+                "权益单一：月费几乎全部对应“独立聊天窗口 + 模型算力配额”，不含家庭云盘存储、无长视频流媒体免广告权益",
+                "高上下文搬运摩擦：处理个人邮件、历史表格与家庭相册时需手动导出上传或配置第三方连接器，迁移门槛低",
+                "外购算力成本硬约束：底层高度依赖租赁或采购英伟达 GPU，面对高频长上下文推理与家庭共享时毛利压力更重",
+                "核心优势仍在极客心智：ChatGPT 占先发对话习惯，Claude 占企业编程高地，但在大众家庭综合续费账本上难拼谷歌全家桶",
+              ],
+            },
+          },
+        },
+        en: {
+          title: "The AI subscription war: why everyday users pick Google’s plan",
+          stance: "Rivals charge $20 for a standalone chat box; Google bundles family cloud storage, Workspace, and YouTube so the AI feels free",
+          summary:
+            "Think of mall memberships: a boutique rival charges $20/month just to enter one consulting room. Google’s $19.99 AI Pro plan hands your family a 5TB storage warehouse, native AI inside Gmail/Docs, and $10 in monthly Cloud API credits—while Ultra ($99.99–$199.99) throws in 20TB+ storage and a full 6-person YouTube Premium Family plan. For households already paying for storage or YouTube, Gemini’s marginal price drops near zero.",
+          compare: {
+            left: {
+              name: "Google AI ecosystem bundle (Plus $4.99 / Pro $19.99 / Ultra $99.99+)",
+              lines: [
+                "Inverted bundle math: Pro includes 5TB shared storage + $10/mo Cloud API credit; Ultra packs 20TB+ storage + full YouTube Premium Family (6 seats)",
+                "Zero-friction personal context: native read/write across Gmail, Drive, Docs, Photos, and Calendar without manual file uploads",
+                "TPU-backed quota generosity: spans Gemini 3 to Gemini 4 (Hydrogen / Argon / Neon / Carbon tiers), pushing Gemini app ecosystem past 1B MAUs",
+                "Full price-ladder coverage: $4.99 Plus (400GB) + student promos capture budget users; Ultra unlocks Antigravity agent IDE & Gemini Spark",
+              ],
+            },
+            right: {
+              name: "Standalone model subscriptions (ChatGPT / Claude $20–$200/mo)",
+              lines: [
+                "Single-utility bill: monthly fee buys chat access and compute quotas alone—no terabyte cloud backup or ad-free video streaming",
+                "Context-switching friction: analyzing personal inboxes, spreadsheets, or photo libraries requires manual uploads or third-party connectors",
+                "External GPU cost floor: heavy reliance on rented merchant GPUs limits how aggressively family sharing and multimodal quotas can be subsidized",
+                "Enduring specialist edge: ChatGPT leads consumer mindshare and Claude leads coding, but matching Google’s household bundle economics is tough",
+              ],
+            },
+          },
+        },
+      },
+      {
+        id: "search",
+        released: true,
+        layout: "thesis",
+        source: "StatCounter（2026-10）、Similarweb、Alphabet 2026 Q3 财报、美国联邦法院反垄断裁决与欧盟委员会公告",
+        zh: {
+          title: "灵魂拷问：用了二十年的谷歌搜索，还会被替代吗？",
+          stance: "“十条蓝色链接”正在死去，但谷歌作为全球掏钱包买东西第一入口的霸权并没有动摇",
+          summary:
+            "把网上查资料分成两拨人就全明白了：问菜谱、改简历、查代码的顾客确实大量去了隔壁聊天室（ChatGPT），但真正准备掏钱比机票、找附近修水管、挑跑鞋的人，还是回到商品价目表和商家地图最全的超级百货大楼（Google）。",
+          points: [
+            {
+              judge: "份额与真金白银双验证：“搜索崩塌论”在 2026 年被硬数据证伪",
+              contrast: {
+                left: "91.04%",
+                leftLabel: "2026.10 全球传统网页搜索份额",
+                right: "+12%",
+                rightLabel: "Q3 搜索单季营收 $633.5 亿同比增速",
+              },
+              anchor: "StatCounter 显示微软 Bing 份额仅 4.77%；更重要的是谷歌搜索在年化超 2,500 亿美元的巨无霸基数上依然保持 12% 同比增长。",
+              so: "如果搜索真在被迅速颠覆，广告主绝不可能每个季度还往里面多砸近七十亿美元真金白银。",
+            },
+            {
+              judge: "流量分层真相：ChatGPT 抢走的是“不赚钱问答”，谷歌守住的是“高商业意图”",
+              contrast: {
+                left: ">56%",
+                leftLabel: "ChatGPT 占独立 AI 网页流量（Gemini ~25%）",
+                right: "高转化闭环",
+                rightLabel: "Shopping Graph + Google Maps 商家竞价",
+              },
+              anchor: "百科解释、写代码与翻译总结在传统搜索里本来就不怎么挂广告；而比价购物、本地生活、机酒金融强依赖实时商品库、地图点评与成熟竞价系统。",
+              so: "纯聊天机器人拿走了大量“只看不买”的流量，谷歌却把利润最肥的“交易收银台”攥在手里。",
+            },
+            {
+              judge: "AI Overviews 的商业悖论：自然外跳大跌，反而逼广告主更抢顶部付费位",
+              contrast: {
+                left: "−38% ~ −58%",
+                leftLabel: "出现 AI 摘要时传统自然链接点击降幅",
+                right: "量价齐升",
+                rightLabel: "付费点击双位数增长 · CPC 温和上行",
+              },
+              anchor: "谷歌主动把 AI Overviews 和 AI Mode 铺向数十亿用户，把传统免费链接挤到屏幕下方，迫使商家更依赖购买顶部推广位；目前唯独深度对话 AI Mode 变现率仍在追赶传统搜索。",
+              so: "免费内容站承受了流量阵痛，谷歌自己的广告收银机反而守住了增长韧性。",
+            },
+            {
+              judge: "欧美反垄断“核弹”拆除：免于分拆 Chrome 与安卓，苹果甚至出面力挺谷歌",
+              contrast: {
+                left: "0 分拆",
+                leftLabel: "美国两案均驳回强拆 Chrome/Android/AdX",
+                right: "€8.9 亿",
+                rightLabel: "欧盟 DMA 自我优待与 Play 反引导罚单",
+              },
+              anchor: "美国法院仅限制默认搜索合同最长 1 年一签并共享部分索引数据（DOJ 仍在上诉求彻底禁绝分成）；有趣的是每年收谷歌约 200 亿美元 TAC 分成的苹果主动提交意见书力挺谷歌付费权，并推进 Siri 接入 Gemini。",
+              so: "伤筋动骨的分家风险基本解除，未来转入每年交点罚款、改改合同条款的长期消耗战。",
+            },
+          ],
+        },
+        en: {
+          title: "Will Google Search be replaced? Ad math & global antitrust",
+          stance: "Ten blue links are dying, but Google’s grip on high-intent commercial queries remains intact",
+          summary:
+            "Split online queries into two crowds: people asking for recipes, essay edits, or code fixes have flocked to chat rooms (ChatGPT), while shoppers comparing flights, local plumbers, or running shoes still walk into the department store with live prices and maps (Google).",
+          points: [
+            {
+              judge: "Share and cash flow refute the ‘Search is dead’ narrative",
+              contrast: {
+                left: "91.04%",
+                leftLabel: "Oct 2026 global web search share",
+                right: "+12%",
+                rightLabel: "Q3 Search revenue YoY ($63.35B)",
+              },
+              anchor: "StatCounter puts Bing at just 4.77%, while Google Search grew 12% YoY atop a quarter-trillion-dollar annual run-rate.",
+              so: "Advertisers don’t wire billions more every quarter into a dying funnel.",
+            },
+            {
+              judge: "Query stratification: chatbots win unmonetized Q&A, Google keeps commercial intent",
+              contrast: {
+                left: ">56%",
+                leftLabel: "ChatGPT share of standalone AI web traffic",
+                right: "Closed loop",
+                rightLabel: "Shopping Graph + Maps + ad auctions",
+              },
+              anchor: "Coding help and concept summaries rarely carried ads anyway; transactional queries rely on live merchant inventory, local reviews, and auction plumbing.",
+              so: "Chatbots absorbed zero-margin curiosity while Google kept the cash register.",
+            },
+            {
+              judge: "The AI Overviews paradox: organic clicks plunge, pushing advertisers into paid slots",
+              contrast: {
+                left: "−38% to −58%",
+                leftLabel: "Organic outbound click drop under AIO",
+                right: "Resilient",
+                rightLabel: "Paid clicks up double digits · CPC steady",
+              },
+              anchor: "Pushing organic blue links below AI summaries forces brands to bid on top sponsored placements; only deep conversational AI Mode still lags classic search monetization.",
+              so: "Web publishers bore the traffic hit while Google’s ad engine stayed surprisingly durable.",
+            },
+            {
+              judge: "Antitrust nuclear risk cleared: no breakup of Chrome or Android, and Apple backs Google",
+              contrast: {
+                left: "No breakup",
+                leftLabel: "US courts rejected Chrome/Android/AdX divestiture",
+                right: "€890M",
+                rightLabel: "EU DMA fines (Shopping + Play steering)",
+              },
+              anchor: "US courts capped default contracts at 1-year terms with limited index sharing instead of structural breakups; as DOJ appeals to ban ~$20B Safari TAC payouts, Apple filed in support of Google while integrating Gemini into Siri.",
+              so: "Existential breakup risk has faded into manageable regulatory friction and annual contract renewals.",
+            },
+          ],
+        },
+      },
+      {
+        id: "culture",
+        released: true,
+        layout: "flow",
+        source: "Alphabet 2026 委托书（DEF 14A，截至 2026-04-06）、2026 Q3 Form 10-Q 与组织调整报道",
+        zh: {
+          title: "文化与治理重塑：从“硅谷养老院”切换至战时 AI 机器",
+          stance: "创始人归位把大象逼出了创业速度，但绝对投票权也意味着小股东拦不住烧钱与增发",
+          summary:
+            "谷歌发明了大模型的底层架构 Transformer，当年却因内部山头林立、福利太好怕砸招牌而被对手抢了先机。2025–2026 年这头巨象彻底换了活法——同时看清它的三层股权账本，你也就懂了买 GOOGL 还是买 GOOG 的标准答案。",
+          flow: {
+            caption: "三大战时组织变革 + 一项三层股权与股本稀释警示",
+            kickers: ["过去痛点", "战时重塑", "经营兑现"],
+            stages: [
+              {
+                title: "Sundar Pichai 铁腕集权：全面推行 AI Everywhere",
+                badge: "组织推墙",
+                tone: "fast",
+                bottleneck: "早期科研实验室各自为政、只发论文不管落地，产品审批链条冗长且非核心编制膨胀。",
+                catalyst: "CEO 强行打通模型研发与搜索、云、办公产品线，扁平化层级、严控人员扩张，一切预算向算力 ROI 让路。",
+                result: "合并营业利润率逆势推高至 31.8%，AI 功能在十亿级产品矩阵中按月快速铺开。",
+                metric: "Q3 合并营收 +25%，营业利润 +30% 快于营收增速。",
+              },
+              {
+                title: "联合创始人 Sergey Brin 重返山景城一线写代码",
+                badge: "创始人督战",
+                tone: "fast",
+                bottleneck: "大公司官僚惯性拖慢模型迭代，工程师文化一度偏向安稳守成。",
+                catalyst: "Brin 直接驻扎核心研发团队参与编码与技术拍板，把车库创业期的高压迭代节奏重新注入团队。",
+                result: "从 Gemini 3 到 Gemini 4 多档模型闪电迭代，彻底扭转外界对谷歌“起大早赶晚集”的印象。",
+                metric: "Gemini App 月活突破 10 亿，衍生出 Antigravity 与 Spark 等 Agent 新品。",
+              },
+              {
+                title: "DeepMind 告别独立象牙塔，转向工业级模型引擎",
+                badge: "科研转商用",
+                tone: "mid",
+                bottleneck: "伦敦 DeepMind 历史上保持浓厚学术自治色彩，纯长线探索与商业交付存在温差。",
+                catalyst: "诺奖得主 Demis Hassabis 转向 Alphabet 首席科学家统筹长远 AGI 与制药，Gemini 日常工程交付交由务实派掌舵。",
+                result: "科研底座直接服务云与消费端变现，但部分纯学术理想派人才选择离职创业。",
+                metric: "旗下 AI 制药 Isomorphic Labs 于 2026 年 11 月获 50 亿美元 C 轮融资。",
+              },
+              {
+                title: "治理与稀释警示：52.7% 创始人铁票与总股本反增",
+                badge: "⚠️ 股东必看",
+                tone: "warn",
+                bottleneck: "Page 与 Brin 凭 1 股 10 票的非上市 B 类股锁死 52.7% 投票权，外部股东无力干预 2,000 亿烧钱或 6 月 800 亿股权融资。",
+                catalyst: "Q3 股权激励（SBC）飙至 86.3 亿美元（占营收 6.8%），同时公司暂停股票回购（$0），叠加 6 月增发新股。",
+                result: "稀释后总股本由去年 122.03 亿股反增至 123.68 亿股（+1.35%）。选股口诀：1 票的 GOOGL 与 0 票的 GOOG 分红权益完全一样，谁便宜买谁（11/30 收盘 GOOG 便宜 1.15%）。",
+                metric: "Page 27.4% + Brin 25.3% = 52.7% 投票权；剩余回购授权 695 亿美元待重启。",
+              },
+            ],
+          },
+        },
+        en: {
+          title: "Culture & governance: from academic campus to wartime AI machine",
+          stance: "Founder urgency restored startup speed, while 52.7% insider voting control leaves public holders along for the CapEx ride",
+          summary:
+            "Google invented the Transformer yet initially let rivals steal the spotlight due to silos and caution. Across 2025–2026 management rewired the culture for industrial speed—and understanding its tri-class share math makes choosing between GOOGL and GOOG effortless.",
+          flow: {
+            caption: "Three wartime cultural shifts + one governance & share-dilution warning",
+            kickers: ["Legacy drag", "Wartime shift", "Outcome"],
+            stages: [
+              {
+                title: "Sundar Pichai centralizes command around ‘AI Everywhere’",
+                badge: "Silo teardown",
+                tone: "fast",
+                bottleneck: "Research labs published papers in isolation while product sign-offs lagged and non-core headcount bloated.",
+                catalyst: "Flattened hierarchies, strict headcount discipline, and forced integration of Gemini across Search, Cloud, and Workspace.",
+                result: "Consolidated operating margin climbed to 31.8% even as AI shipped across billion-user funnels.",
+                metric: "Q3 revenue +25% YoY; operating income +30% YoY.",
+              },
+              {
+                title: "Co-founder Sergey Brin returns to the Mountain View trenches",
+                badge: "Founder intensity",
+                tone: "fast",
+                bottleneck: "Big-company bureaucracy slowed training loops and bred risk-averse engineering habits.",
+                catalyst: "Brin embedded directly with Gemini engineers, writing code and enforcing startup-grade iteration velocity.",
+                result: "Rapid progression from Gemini 3 into the Gemini 4 model family closed the frontier perception gap.",
+                metric: "Gemini ecosystem passed 1B MAUs alongside Antigravity and Spark launches.",
+              },
+              {
+                title: "DeepMind pivots from autonomous lab to commercial engine",
+                badge: "Lab to product",
+                tone: "mid",
+                bottleneck: "DeepMind’s historic academic autonomy in London sat a step removed from quarterly product shipping.",
+                catalyst: "Demis Hassabis stepped up to Alphabet Chief Scientist overseeing AGI horizons and Isomorphic Labs, handing daily Gemini delivery to pragmatic engineering leads.",
+                result: "Tighter commercial execution, paired with natural turnover among pure academic researchers.",
+                metric: "Spin-out Isomorphic Labs raised a $5B Series C in November 2026.",
+              },
+              {
+                title: "Governance & dilution check: 52.7% insider lock and +1.35% share creep",
+                badge: "⚠️ Dilution watch",
+                tone: "warn",
+                bottleneck: "Page and Brin hold 52.7% voting power via 10-vote Class B shares—meaning outside investors cannot block $200B CapEx or June’s $80B equity raise.",
+                catalyst: "Q3 SBC jumped to $8.63B (6.8% of revenue) while share buybacks paused ($0) atop June’s share issuance.",
+                result: "Diluted shares rose +1.35% YoY (12.20B → 12.37B), reversing years of shrinkage. Ticker rule: 1-vote GOOGL and 0-vote GOOG share identical economics—simply buy whichever trades cheaper (GOOG by 1.15% on Nov 30).",
+                metric: "Page 27.4% + Brin 25.3% = 52.7% votes; $69.5B buyback authorization waiting.",
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: "buffett",
+        released: true,
+        layout: "timeline",
+        source: "SEC Form 13F（截至 2026-09-30，2026-11-16 披露）与 Alphabet 2026 年 6 月股权融资公告",
+        zh: {
+          title: "巴菲特百亿定增与华尔街大分裂：谁在买，谁在撤？",
+          stance: "看五年垄断的老钱趁扩建打折重仓压舱，看下季现金流的快钱嫌折旧太重先撤为敬",
+          summary:
+            "这幕分歧就像老字号大酒楼停发红包、还发新股筹钱把整条街买下来扩建中央厨房：巴菲特和李录盯着五年后没人抢得走的垄断地段往里冲（目前现价约 295 美元，比伯克希尔 6 月约 350 美元的定增成本还便宜约 15%）；而索罗斯门徒 Druckenmiller、Ackman 和 Tepper 则不愿陪坐两年的现金流冷板凳。",
+          timeline: [
+            { when: "2025 Q3 破冰", what: "伯克希尔哈撒韦首次披露建仓约 1,790 万股 Alphabet（当时市值约 49 亿美元），巴菲特证实由其亲自拍板，弥补早年错失谷歌的著名遗憾。" },
+            { when: "2026.06 百亿定增", what: "谷歌启动史无前例的 800 亿美元股权融资扩建 AI 算力；新任 CEO Greg Abel 与巴菲特绕开二级市场，直接认购 100 亿美元定增（50 亿 GOOGL @$351.81 + 50 亿 GOOG @$348.20）。" },
+            { when: "2026 Q3 坚守与买入派", what: "11 月中旬披露的 Q3 13F 显示：伯克希尔持仓 1.0598 亿股（363.7 亿美元，占组合 12.0%）一股未动；李录（喜马拉雅资本）重仓占美股组合高达 45%–48% 纹丝不动；TCI 稳守，Viking Global 逆势新建仓 173 万股。" },
+            { when: "2026 Q3 减持与清仓派", what: "同一份 13F 里宏观与对冲大佬集中撤退：Bill Ackman 与 Stanley Druckenmiller 彻底清仓，David Tepper 大砍 45%–46% 转投 Oracle/美光，Tiger Global 减持 42%，段永平年中大幅削减正股敞口（含卖 Put 策略未在 13F 体现）。" },
+          ],
+        },
+        en: {
+          title: "Berkshire’s $10B pipe & the great superinvestor split",
+          stance: "Five-year moat buyers are averaging in below Buffett’s $350 pipe, while macro and FCF traders step aside",
+          summary:
+            "Picture a landmark restaurant pausing buybacks and issuing shares to buy the whole block for a giant central kitchen: multi-year compounding legends like Berkshire and Li Lu hold tight (with today’s ~$295 stock sitting ~15% below Berkshire’s ~$350 June private-placement price), while macro and momentum funds refuse to sit through negative quarterly free cash flow.",
+          timeline: [
+            { when: "Q3 2025 Entry", what: "Berkshire Hathaway surprises Wall Street with an initial 17.9M-share Alphabet stake (~$4.9B), personally initiated by Warren Buffett after years of regretting missing Google." },
+            { when: "Jun 2026 $10B Pipe", what: "Inside Alphabet’s historic $80B AI infrastructure equity raise, new Berkshire CEO Greg Abel and Buffett invest $10B directly ($5B GOOGL @$351.81 + $5B GOOG @$348.20)." },
+            { when: "Q3 2026 High-Conviction Bulls", what: "Mid-November 13F filings show Berkshire holding all 105.98M shares ($36.37B, 12.0% of portfolio); Li Lu’s Himalaya Capital keeps 45–48% of its US 13F in Alphabet; TCI holds steady and Viking Global initiates 1.73M shares." },
+            { when: "Q3 2026 Sellers & Exits", what: "Bill Ackman and Stanley Druckenmiller exit completely; David Tepper cuts 45–46% (rotating to Oracle/Micron); Tiger Global trims 42%; Duan Yongping scales back direct shares mid-year alongside options strategies." },
+          ],
+        },
+      },
+      {
+        id: "capex",
+        released: true,
+        chart: "line",
+        values: [21, 31, 60, 88],
+        source: "Alphabet 2026 Q3 Form 10-Q、Kairos Power / Constellation 核电协议及卖方折旧模型估算",
+        zh: {
+          title: "两千亿美元豪赌与折旧洪峰：钱和电够烧到拐点吗？",
+          stance: "2026 年痛在现金流转负，2027–2028 年真正的考题是每年近九百亿美元的机器折旧账单",
+          summary:
+            "买两千亿美元服务器就像分期买重卡车队：第一年只是账上活钱流出去（Q3 单季 CapEx 513.6 亿，自由现金流 −90.6 亿，连续两季为负），真正的利润大考在后三年——按 5–6 年摊销，年度折旧将从 2025 年约 210 亿一路爬向 2028 年近 880 亿美元，每个月硬扣利润表。好在谷歌底牌够硬：账上躺着 2,651 亿美元现金与有价证券（对比长债 1,251 亿），连最卡脖子的电也提前锁了 1.39 吉瓦核电（Kairos Power 500 MW 小型核反应堆 + Constellation 890 MW 核电长协）。",
+          categories: ["2025", "2026E", "2027E", "2028E"],
+          seriesName: "年度固定资产折旧爬坡路径估算（十亿美元）",
+          suffix: "B",
+        },
+        en: {
+          title: "The $200B CapEx bet & coming depreciation wave: enough cash and power?",
+          stance: "2026 hurts free cash flow, while 2027–2028 tests margins with ~$88B in annual depreciation",
+          summary:
+            "Buying $200B of AI servers works like financing a heavy truck fleet: year one drains cash (Q3 CapEx hit $51.36B, pushing FCF to −$9.06B for a second straight quarter), while years two through four hit the income statement as annual depreciation climbs from ~$21B in 2025 toward ~$88B by 2028. Alphabet’s cushion is fortress-grade: $265.1B in cash and marketable securities against $125.1B in long-term debt, plus 1.39 GW of locked nuclear power (500 MW Kairos Power SMRs + 890 MW Constellation PPA).",
+          categories: ["2025", "2026E", "2027E", "2028E"],
+          seriesName: "Estimated annual depreciation ramp ($B)",
+          suffix: "B",
+        },
+      },
+      {
+        id: "options",
+        released: true,
+        layout: "horizons",
+        source: "Anthropic 与 SpaceX 2026 上市文件、Waymo / Isomorphic 融资公告、Wiz 交割公告及 Android XR 发布信息",
+        zh: {
+          title: "三层增长与超三千亿隐形金库：被广告掩盖的帝国",
+          stance: "光 Anthropic、SpaceX 两张上市股票加 Waymo 无人车，价值就超过 3,600 亿美元",
+          summary:
+            "很多人给谷歌算账时只盯着一楼铺面的广告租金，却忘了打开它的地下金库和后院车库。按兑现远近把这七张底牌排成三级阶梯，并严格剔除账面重复计算后，整座大厦的 SOTP 分部加总价值落在 3.41–4.29 万亿美元——现价约 3.5 万亿几乎等于白送了远期期权。",
+          horizons: {
+            caption: "按资产确定性分层：已上市金库 → 规模放量独角兽 → 下一代入口与科学期权",
+            tiers: [
+              {
+                altitude: "第一层 · 已兑现上市金库",
+                horizon: "当下即值 $240–270B（税后净底垫）",
+                title: "Anthropic + SpaceX 双超级 IPO 股权 + 净现金堡垒",
+                tone: "near",
+                vision: "两笔早期战略投资在 2026 年先后迎来史诗级上市，直接变成高流动性硬通货。",
+                milestones: [
+                  "累计投入约 330 亿美元持有 Anthropic 13.7% 股权，2026 年 11 月上市后市值高达约 1,470–1,490 亿美元，且深度绑定谷歌云与 TPU 采购。",
+                  "早期入股的 SpaceX 于 2026 年 6 月上市后持股价值约 941 亿美元（已含在 Q3 2,651 亿现金及有价证券内）；扣长债与潜在资本利得税后，净现金+双股权实打实托底 2,400–2,700 亿美元。",
+                ],
+                unlock: "锁定期满后的资产配置纪律（持有收息协同或择机变现回补回购）。",
+              },
+              {
+                altitude: "第二层 · 商业化放量王牌",
+                horizon: "2026–2028 中期爆发",
+                title: "Waymo 无人出租霸主 + 320 亿美元 Wiz 多云安全底座",
+                tone: "mid",
+                vision: "一个在街头跑通无人驾驶商业闭环，一个帮谷歌云敲开跨国大企业安全大门。",
+                milestones: [
+                  "Waymo 全美每周付费载客突破 50 万单（旧金山、洛杉矶、凤凰城、奥斯汀、亚特兰大），完成 160 亿美元融资锚定 1,260 亿美元估值，并启动伦敦、东京出海。",
+                  "2026 年 3 月 11 日以 320 亿美元全现金交割史上最大并购 Wiz，保留支持 AWS/Azure 多云安全，成为拉动大型企业迁入 Google Cloud 的关键抓手。",
+                ],
+                unlock: "Waymo 新一代车型硬件降本跑通单城盈利 + 海外右舵/复杂路况顺利落地。",
+              },
+              {
+                altitude: "第三层 · 后手机入口与前沿科学",
+                horizon: "2028–2032+ 远期十倍期权",
+                title: "Android XR 智能眼镜 + AI 制药 + Willow 量子计算",
+                tone: "far",
+                vision: "用极小估值占比卡位下一代个人计算终端、新药研发与终极算力范式。",
+                milestones: [
+                  "携手三星、高通及 Warby Parker / Gentle Monster 推出内置 Gemini 的智能眼镜，2026 年 12 月 10 日正式开售（395 美元起）。",
+                  "AI 制药子公司 Isomorphic Labs 于 2026 年 11 月获 50 亿美元 C 轮融资，联手礼来、诺华、强生、默沙东冲刺临床；Willow 量子芯片率先攻克随规模扩大指数级降错瓶颈。",
+                ],
+                unlock: "轻量化全天佩戴智能眼镜跨过百万级销量拐点 + 首款 AI 设计药物通过人体临床。",
+              },
+            ],
+          },
+        },
+        en: {
+          title: "Three growth horizons & $360B+ in hidden balance-sheet gems",
+          stance: "Public stakes in Anthropic and SpaceX plus Waymo alone top $360B—meaning today’s ~$3.5T cap prices long-term options near zero",
+          summary:
+            "Most investors value Alphabet purely on ground-floor ad rent while overlooking the vault downstairs. Stacked by commercial readiness and strictly deduplicated for balance-sheet overlap and taxes, sum-of-the-parts (SOTP) lands at $3.41T–$4.29T.",
+          horizons: {
+            caption: "Ordered by tangibility: liquid IPO stakes → scaling commercial leaders → frontier options",
+            tiers: [
+              {
+                altitude: "Tier 1 · Liquid Vault",
+                horizon: "Immediate $240–270B net cushion",
+                title: "Anthropic & SpaceX IPO windfalls + net cash fortress",
+                tone: "near",
+                vision: "Two landmark 2026 tech IPOs turned Alphabet’s minority bets into massive liquid backing.",
+                milestones: [
+                  "Alphabet’s ~13.7% stake in Anthropic (~$33B cost) reached ~$147–149B following November 2026’s record IPO, cemented by multi-billion-dollar Cloud/TPU contracts.",
+                  "Its SpaceX stake hit ~$94.1B post-June 2026 IPO (inside Q3’s $265.1B cash & marketable securities); net of $125.1B debt and ~21% deferred tax on gains, liquid assets plus Anthropic clear $240–270B.",
+                ],
+                unlock: "Disciplined post-lockup capital allocation toward AI CapEx or resumed buybacks.",
+              },
+              {
+                altitude: "Tier 2 · Scaling Category Leaders",
+                horizon: "2026–2028",
+                title: "Waymo robotaxi dominance + $32B Wiz multi-cloud security",
+                tone: "mid",
+                vision: "Autonomous rides scale across cities while Wiz unlocks Fortune 500 cloud migrations.",
+                milestones: [
+                  "Waymo passed 500,000 paid weekly US rides, anchored a $126B valuation in its $16B funding round, and mapped expansions into London and Tokyo.",
+                  "Closed March 11, 2026 in all cash, $32B Wiz remains multi-cloud across AWS/Azure while giving Google Cloud a premier enterprise security wedge.",
+                ],
+                unlock: "Lower-cost next-gen Waymo hardware hitting city-level unit profitability + smooth international launches.",
+              },
+              {
+                altitude: "Tier 3 · Next-Gen Compute & Bio",
+                horizon: "2028–2032+",
+                title: "Android XR eyewear + Isomorphic Labs + Willow quantum",
+                tone: "far",
+                vision: "Low-cost call options on post-smartphone hardware, AI drug design, and fault-tolerant quantum.",
+                milestones: [
+                  "Gemini-powered Android XR smart glasses built with Samsung, Qualcomm, Warby Parker, and Gentle Monster launch at retail December 10, 2026 (~$395).",
+                  "Isomorphic Labs closed a $5B Series C in Nov 2026 alongside Lilly, Novartis, J&J, and Merck pipelines; Willow demonstrated exponential quantum error reduction.",
+                ],
+                unlock: "Mainstream consumer eyewear adoption + positive Phase I/II human clinical readouts.",
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: "verdict",
+        released: true,
+        layout: "scenarios",
+        source: "S&P Global / 华尔街 2027–2028 一致预期、Alphabet 2026 Q3 10-Q 与本书折旧压力模型",
+        zh: {
+          title: "2028 三情景股价标尺与 6 根季度跟踪指针",
+          stance: "现价约 295 美元自带不对称赔率，2027 年初年报的 CapEx 指引是全场最关键发令枪",
+          summary:
+            "把所有故事浓缩成一张冷冰冰的赔率表：华尔街一致预期 2028 年谷歌营收冲向约 8,100 亿美元，但在近 880 亿美元年度折旧压制下，合并营业利润率预计走平在 31% 左右。对比今日 GOOGL 295.16 美元（GOOG 291.78 美元，比伯克希尔 350 美元定增价低约 15%），向下有巨额净资产与云业务托底，向上有重启回购与估值修复空间。",
+          scenarios: {
+            caption: "2028 年常态化主业目标股价推演（竖线锚定现价 $295，已按不同情景动态匹配股本）",
+            cards: [
+              {
+                tag: "乐观情景 · 全栈 AI 戴维斯双击",
+                title: "TPU v8 领跑推理 + 搜索 Agent 广告跑通，市值剑指 5.6–6.5 万亿",
+                headline: "$470–550",
+                tone: "bull",
+                range: {
+                  min: 470,
+                  max: 550,
+                  scaleMax: 600,
+                  baseline: 295,
+                  baselineLabel: "现价 $295",
+                  unit: " 美元",
+                },
+                metrics: [
+                  { label: "2028E 常态化 EPS", value: "$20.5–$22.0" },
+                  { label: "合并营业利润率", value: "33%–34%" },
+                  { label: "目标市盈率 / 市值", value: "23–25× · $5.6–6.5T" },
+                ],
+                premise: "搜索增速重回 12%+，Google Cloud 维持 65%+ 狂飙且利润率扩至 37%+，2027 上半年自由现金流快速转正并大举重启回购（股本缩至 ~119 亿股）。",
+                verdict: "同时证明“搜索不死”与“非英伟达第一算力底座”，重夺科技巨头估值溢价。",
+              },
+              {
+                tag: "中性情景 · 贴近华尔街一致预期",
+                title: "云高增长稳稳消化折旧洪峰，2027 下半年重启回购修复估值",
+                headline: "$350–407",
+                tone: "base",
+                range: {
+                  min: 350,
+                  max: 407,
+                  scaleMax: 600,
+                  baseline: 295,
+                  baselineLabel: "现价 $295",
+                  unit: " 美元",
+                },
+                metrics: [
+                  { label: "2028E 常态化 EPS", value: "$17.5–$18.5" },
+                  { label: "合并营业利润率", value: "30.5%–31.5%" },
+                  { label: "目标市盈率 / 市值", value: "20–22× · $4.2–4.9T" },
+                ],
+                premise: "搜索稳守 8%–10% 增长，Cloud 维持 50%–60% 强增，2027 年 CapEx 见顶平台化，2027 下半年至 2028 初 FCF 转正重启回购（股本约 121 亿股）。",
+                verdict: "先回到伯克希尔 350 美元定增成本线之上，稳健赚取主业盈利复利（较现价 +19% 至 +38%）。",
+              },
+              {
+                tag: "悲观情景 · 折旧反噬与估值压制",
+                title: "AI 变现慢于烧钱速度，巨额折旧挤压利润且回购长期停摆",
+                headline: "$210–240",
+                tone: "bear",
+                range: {
+                  min: 210,
+                  max: 240,
+                  scaleMax: 600,
+                  baseline: 295,
+                  baselineLabel: "现价 $295",
+                  unit: " 美元",
+                },
+                metrics: [
+                  { label: "2028E 常态化 EPS", value: "$13.5–$15.0" },
+                  { label: "合并营业利润率", value: "跌破 28%" },
+                  { label: "目标市盈率 / 市值", value: "15–16× · $2.6–3.0T" },
+                ],
+                premise: "AI Mode 广告变现滞后拖累搜索降至 5%–6%，Cloud 回落至 35%–40%，折旧高峰压垮利润率，回购推迟至 2029 年后（股本扩至 ~124 亿股）。",
+                verdict: "市场按重资产公用事业给搜索打折，但超三千亿隐形资产与净现金封堵极端暴跌空间（较现价 −19% 至 −29%）。",
+              },
+            ],
+            gauges: {
+              title: "未来 4 个季度（2026 Q4 – 2027 Q4）必盯 6 根硬指针",
+              items: [
+                { index: "1", label: "2027 CapEx 指引与回购开关（2027.01–02 年报）", signal: "全场头号催化剂：看 2027 CapEx 是否告别翻倍进入平台期，以及是否重启 695 亿美元剩余股票回购授权（切记剥离 Anthropic 上市浮盈噪音）。" },
+                { index: "2", label: "Google Search 8%–10% 增速生命线", signal: "验证付费点击量与 AI Mode 原生购物广告能否持续抵消自然链接点击下滑；若连续两季跌破 7% 则需警惕。" },
+                { index: "3", label: "Google Cloud 增速与 33%–35%+ 利润率", signal: "高基数下维持 50%+ 增长且守住三成以上营业利润率，证明 TPU 外销不是赔本赚吆喝。" },
+                { index: "4", label: "SBC 占比与总股本拐点", signal: "盯紧股权激励占营收比能否从 Q3 的 6.8% 回落，配合回购重启扭转 +1.35% 的股本扩张。" },
+                { index: "5", label: "DOJ 巡回法院上诉与苹果分成协议（2027 上半年）", signal: "观察苹果 Safari 约 200 亿美元年度默认协议能否按“一年一签”保留，以及 iOS 端谷歌搜索自然留存率。" },
+                { index: "6", label: "Waymo 冲刺百万周单 & 12.10 XR 眼镜口碑", signal: "12 月 10 日开售的智能眼镜看初代用户留存；Waymo 盯紧迈向 100 万单/周斜率与伦敦/东京落地进度。" },
+              ],
+            },
+          },
+        },
+        en: {
+          title: "2028 three-case price ruler & six quarterly gauges",
+          stance: "At ~$295 (~15% below Berkshire’s $350 pipe), risk-reward skews favorable—with early-2027 CapEx guidance as the master trigger",
+          summary:
+            "Ground the thesis in clean math: consensus expects Alphabet revenue to approach ~$810B by 2028 while ~$88B in annual depreciation keeps operating margins near ~31%. Against $295.16 today (GOOG $291.78), $240B+ in liquid/IPO assets and Cloud’s breakout cushion the downside while buyback resumption drives upside.",
+          scenarios: {
+            caption: "2028E normalized share-price ruler (vertical marker = $295 today; share count dynamically matched per case)",
+            cards: [
+              {
+                tag: "Bull · Full-stack AI re-rating",
+                title: "TPU v8 leads inference & AI Search ads fire, lifting cap to $5.6–6.5T",
+                headline: "$470–550",
+                tone: "bull",
+                range: {
+                  min: 470,
+                  max: 550,
+                  scaleMax: 600,
+                  baseline: 295,
+                  baselineLabel: "Today $295",
+                  unit: " USD",
+                },
+                metrics: [
+                  { label: "2028E core EPS", value: "$20.5–$22.0" },
+                  { label: "Operating margin", value: "33%–34%" },
+                  { label: "Multiple / Cap", value: "23–25× · $5.6–6.5T" },
+                ],
+                premise: "Search rebounds above 12%+, Cloud sustains 65%+ growth at 37%+ margins, and FCF turns positive in H1 2027 to restart heavy buybacks (~11.9B shares).",
+                verdict: "Proves both Search durability and non-Nvidia silicon leadership—reclaiming a premium multiple.",
+              },
+              {
+                tag: "Base · Aligned with Street consensus",
+                title: "Cloud hypergrowth absorbs depreciation wave; buybacks resume in H2 2027",
+                headline: "$350–407",
+                tone: "base",
+                range: {
+                  min: 350,
+                  max: 407,
+                  scaleMax: 600,
+                  baseline: 295,
+                  baselineLabel: "Today $295",
+                  unit: " USD",
+                },
+                metrics: [
+                  { label: "2028E core EPS", value: "$17.5–$18.5" },
+                  { label: "Operating margin", value: "30.5%–31.5%" },
+                  { label: "Multiple / Cap", value: "20–22× · $4.2–4.9T" },
+                ],
+                premise: "Search holds 8–10%, Cloud compounds at 50–60%, 2027 CapEx plateaus, and FCF flips positive by late 2027 to resume buybacks (~12.1B shares).",
+                verdict: "Reclaims Berkshire’s $350 private-placement mark and compounds core earnings (+19% to +38% vs today).",
+              },
+              {
+                tag: "Bear · Depreciation squeeze & multiple drag",
+                title: "AI monetization lags spending, compressing margins and freezing buybacks",
+                headline: "$210–240",
+                tone: "bear",
+                range: {
+                  min: 210,
+                  max: 240,
+                  scaleMax: 600,
+                  baseline: 295,
+                  baselineLabel: "Today $295",
+                  unit: " USD",
+                },
+                metrics: [
+                  { label: "2028E core EPS", value: "$13.5–$15.0" },
+                  { label: "Operating margin", value: "<28%" },
+                  { label: "Multiple / Cap", value: "15–16× · $2.6–3.0T" },
+                ],
+                premise: "AI Mode ad lag slows Search to 5–6%, Cloud cools to 35–40%, rising depreciation squeezes margins, and buybacks stay paused past 2028 (~12.4B shares).",
+                verdict: "Multiple compresses on capital intensity, though $360B+ in hidden stakes and net cash buffer extreme downside (−19% to −29%).",
+              },
+            ],
+            gauges: {
+              title: "Six quarterly gauges to track (Q4 2026 – Q4 2027)",
+              items: [
+                { index: "1", label: "2027 CapEx guide & buyback restart (Jan/Feb ’27 print)", signal: "Top catalyst: watch whether 2027 CapEx plateaus and $69.5B in remaining buybacks resume (strip out Anthropic’s Q4 IPO paper gain)." },
+                { index: "2", label: "Search 8–10%+ growth floor", signal: "Confirms paid clicks and native AI Mode shopping ads offset lower organic outbound clicks; two quarters below 7% is a warning." },
+                { index: "3", label: "Cloud 50%+ growth & 33–35%+ margin", signal: "Proves external TPU demand sustains high-margin scale even as server depreciation steps up." },
+                { index: "4", label: "SBC discipline & diluted share count", signal: "Watch for SBC/revenue easing down from Q3’s 6.8% and net share shrinkage resuming." },
+                { index: "5", label: "D.C. Circuit DOJ appeal & Apple Safari deal (H1 ’27)", signal: "Track whether annual ~$20B Safari revenue-share renewals survive appeal and iOS organic retention holds." },
+                { index: "6", label: "Waymo toward 1M rides/wk & Dec 10 XR launch", signal: "Early reviews on Dec 10 Android XR glasses plus Waymo’s ramp toward 1M weekly paid rides and London/Tokyo entry." },
+              ],
+            },
+          },
+        },
+      },
+    ],
+  },
+  {
     id: "h1",
     shelf: "allocation",
     updated: "2026-07-15",
