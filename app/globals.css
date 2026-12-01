@@ -857,6 +857,8 @@ textarea {
   .pie-body { grid-template-columns: 1fr; }
   .pie-legend li { grid-template-columns: 12px minmax(0, 1fr); }
   .pie-legend .chart-value { grid-column: 2; }
+  .contrast-num { font-size: 22px; }
+  .contrast-side.is-heavy .contrast-num { font-size: 24px; }
 }
 
 

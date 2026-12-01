@@ -139,6 +139,18 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "anthropic") {
+    return (
+      <Frame>
+        <path d="M26 76 L44 26 L52 26 L34 76 Z" fill={green} />
+        <path d="M46 26 L54 26 L70 76 L62 76 Z" fill={copper} />
+        <rect x="34" y="56" width="26" height="5" rx="2" fill={ink} />
+        <circle cx="48" cy="20" r="3.5" fill={copper} />
+        <circle cx="28" cy="84" r="3" fill={green} />
+        <circle cx="66" cy="84" r="3" fill={ink} />
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>

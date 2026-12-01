@@ -233,7 +233,121 @@ function metalsSketch(chapterId: string, locale: string) {
   );
 }
 
+function TriSketch({
+  items,
+}: {
+  items: Array<{ title: string; value: string; note: string; accent?: "green" | "copper" }>;
+}) {
+  return (
+    <svg className="chapter-sketch ai-metal-sketch" viewBox="0 0 640 216" aria-hidden="true">
+      <rect x="1" y="1" width="638" height="214" rx="16" fill={paper} stroke={line} />
+      {items.map((item, index) => {
+        const x = 16 + index * 204;
+        const stroke = item.accent === "copper" ? copper : green;
+        return (
+          <g key={item.title}>
+            <rect x={x} y="16" width="192" height="184" rx="16" fill="#fffdf8" stroke={stroke} strokeWidth="2.5" />
+            <text x={x + 96} y="54" textAnchor="middle" fill={stroke} fontSize="15" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+              {item.title}
+            </text>
+            <text
+              x={x + 96}
+              y="114"
+              textAnchor="middle"
+              fill={ink}
+              fontSize={item.value.length > 6 ? "26" : "34"}
+              fontFamily="ui-sans-serif, system-ui"
+              fontWeight="700"
+            >
+              {item.value}
+            </text>
+            <text x={x + 96} y="156" textAnchor="middle" fill={ink} fontSize="12" fontFamily="ui-sans-serif, system-ui">
+              {item.note}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function anthropicSketch(chapterId: string, locale: string) {
+  const zh = locale !== "en";
+  if (chapterId === "origin") {
+    return (
+      <TriSketch
+        items={
+          zh
+            ? [
+                { title: "2021.01 创立", value: "7 人", note: "7 位核心至今全员在岗", accent: "green" },
+                { title: "2025 全年", value: "$4.59B", note: "Code 商用 · 营收 45.9 亿", accent: "copper" },
+                { title: "2026.11 上市", value: "$83", note: "发行价 · 总募 1,073 亿", accent: "green" },
+              ]
+            : [
+                { title: "Jan 2021", value: "7", note: "ex-OpenAI, all onboard", accent: "green" },
+                { title: "FY 2025", value: "$4.59B", note: "Claude Code sparked B2B", accent: "copper" },
+                { title: "Nov 2026 IPO", value: "$83", note: "ANT IPO · $107B raised", accent: "green" },
+              ]
+        }
+      />
+    );
+  }
+  if (chapterId === "verdict") {
+    return (
+      <TriSketch
+        items={
+          zh
+            ? [
+                { title: "2030 悲观", value: "$0.6–0.9T", note: "价格战 + 算力账单反噬", accent: "copper" },
+                { title: "2030 中性", value: "$1.8–2.8T", note: "企业三强稳健复利", accent: "green" },
+                { title: "2030 乐观", value: "$3.5–5.0T", note: "白领 Agent + MCP 底座", accent: "green" },
+              ]
+            : [
+                { title: "2030 Bear", value: "$0.6–0.9T", note: "price war + $900B bite", accent: "copper" },
+                { title: "2030 Base", value: "$1.8–2.8T", note: "trio steady compounding", accent: "green" },
+                { title: "2030 Bull", value: "$3.5–5.0T", note: "Cowork + MCP agent OS", accent: "green" },
+              ]
+        }
+      />
+    );
+  }
+  const pair = (zh
+    ? {
+        growth: ["2026 前 9 月", "332.4", "亿美元", "同比 +1,206%（2023 仅 0.41 亿）", "老客户扩张", "900", "%", "NRR 约翻 9 倍 · ARR 破 810 亿"],
+        culture: ["人均营收", "660", "万美元+", "TTM 超英伟达 510 万", "2 年核心留存", "80", "%", "拒跟亿元挖角 · 硬刚五角大楼"],
+        coding: ["头部用户消耗", "20", "×", "Claude Code vs 普通聊天", "AI 主导内部研发", "26", "%", "2026.08（2 月还不到 1%）"],
+        moats: ["亚马逊+谷歌持股", "28.4", "%", "Class N 股 · 0 投票权 0 席位", "AWS 算力扩约", "5", " GW", "四芯片池调度 · 防单厂卡脖子"],
+        "vs-openai": ["企业编程份额", "54", "%", "vs OpenAI 21%（Menlo）", "企业 API 份额", "40", "%", "vs 27% · 须留意总额法口径"],
+        mix: ["美国市场占比", "71", "%", "2026 前 9 月 234.7 亿美元", "云市场渠道", "44–48", "%", "对应 52–58% 净应收账款"],
+        disruption: ["冲击传统软件", "席位", "", "Cowork 动摇按人头订阅模式", "下游开发改制", "按量", "", "Cursor/Copilot 转向 AI Credits"],
+        financials: ["现金+短期投资", "1,318", "亿美元", "IPO 前底仓 · H1 FCF +34.5 亿", "十年保底算力", "9,000", "亿美元", "照付不议 + 12.15 起阶梯解禁"],
+        valuation: ["基础股本市值", "1.39", "万亿", "11.30 收 $106.45 · ~17× ARR", "全稀释市值", "1.5–1.9", "万亿", "~18.5–24× ARR · 低于 PLTR 60×"],
+      }
+    : {
+        growth: ["9M 2026 rev", "$33.24", "B", "+1,206% YoY (vs $0.04B in ’23)", "Net retention", "900", "%", "NRR ~9× · ARR past $81B"],
+        culture: ["Rev / employee", "$6.6", "M+", "TTM beats Nvidia’s ~$5.1M", "2-yr retention", "80", "%", "beat $100M+ raids · DoD clash"],
+        coding: ["Power-user spend", "20", "×", "Claude Code vs normal chat", "AI-led R&D", "26", "%", "Aug ’26 (up from <1% in Feb)"],
+        moats: ["AMZN + GOOG", "28.4", "%", "Class N · 0 votes, 0 board seats", "AWS capacity", "5", " GW", "4-chip fungible compute pool"],
+        "vs-openai": ["Coding share", "54", "%", "vs OpenAI 21% (Menlo)", "Enterprise API", "40", "%", "vs 27% · note gross vs net"],
+        mix: ["US revenue", "71", "%", "$23.47B in 9M 2026", "Cloud channels", "44–48", "%", "52–58% of net receivables"],
+        disruption: ["Legacy SaaS hit", "Seats", "", "Cowork pressures per-head seats", "Dev tool pivot", "Metered", "", "Cursor/Copilot → AI Credits"],
+        financials: ["Pre-IPO cash", "$131.8", "B", "H1 FCF +$3.45B before $81B IPO", "10-yr compute", "$900", "B", "take-or-pay + Dec 15 unlocks"],
+        valuation: ["Basic mkt cap", "$1.39", "T", "Nov 30 $106.45 · ~17× ARR", "Fully diluted", "$1.5–1.9", "T", "~18.5–24× ARR vs PLTR ~60×"],
+      })[chapterId];
+  if (!pair) return null;
+  const [lt, lv, lu, ln, rt, rv, ru, rn] = pair;
+  return (
+    <PairSketch
+      left={{ title: lt, value: lv, unit: lu, note: ln }}
+      right={{ title: rt, value: rv, unit: ru, note: rn }}
+    />
+  );
+}
+
 function sketchFor(bookId: string, chapterId: string, locale: string) {
+  if (bookId === "anthropic") {
+    return anthropicSketch(chapterId, locale);
+  }
   if (bookId === "mining" && chapterId === "ai") {
     return <AiMetalSketch locale={locale} />;
   }

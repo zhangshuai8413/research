@@ -160,6 +160,22 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "A cooler European summer slowing demand, or stiffer local rules and brand competition.",
     },
   },
+  anthropic: {
+    zh: {
+      oneLiner: "OpenAI 像市中心的免费大游乐园，Anthropic 像写字楼地下的工业电网——企业一写代码跑流程，它的电表就在飞转。",
+      what: "AI 助手 Claude 的母公司，2021 年由 7 位离开 OpenAI 的研究者创立，2026 年 11 月在纳斯达克上市（代码 ANT）。",
+      money: "约八成收入来自企业和程序员付费调用（写代码、跑办公流程），按消耗算力收钱，老客户一年后平均多花 9 倍。",
+      watch: "推理毛利率能不能守住 80%、企业是不是从程序员扩到全白领，以及 12 月 15 日起多轮股票解禁怎么消化。",
+      risk: "签下了未来十年约 9,000 亿美元「用不完也得付」的保底算力大单；一旦开源模型把价格打下来，高毛利就会承压。",
+    },
+    en: {
+      oneLiner: "OpenAI is a free downtown theme park; Anthropic is the industrial power grid under the office towers—every coding job spins its meter.",
+      what: "Maker of Claude, founded in 2021 by seven ex-OpenAI researchers and listed on Nasdaq (ANT) in November 2026.",
+      money: "Roughly 80% of revenue comes from enterprises and developers paying by token for coding and workflow agents, with ~900% net retention.",
+      watch: "Whether inference margins hold above 80%, Cowork spreads beyond engineers, and how staggered lock-ups starting Dec 15 clear.",
+      risk: "Nearly $900B in non-cancelable 10-year compute commitments—if open-weight or rival price cuts erode pricing power, fixed bills bite hard.",
+    },
+  },
   h1: {
     zh: {
       oneLiner: "用大白话复盘 2026 年上半年：为什么大家总说钱流向了美股，而 A 股不同板块涨跌差这么大。",

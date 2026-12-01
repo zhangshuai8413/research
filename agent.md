@@ -160,6 +160,7 @@
 | `hog` | `muyuan_hog_industry_research_report.md` |
 | `meituan` | `meituan_3690_deep_research_report.md` |
 | `midea` | `欧洲高温与美的家电分析报告.md` |
+| `anthropic` | `anthropic_claude_deep_research_report.md` |
 
 两份矿业稿合成一本书 `mining`。旧地址 `/metals` 转到 `/mining`。
 

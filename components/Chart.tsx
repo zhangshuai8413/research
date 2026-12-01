@@ -135,8 +135,8 @@ function LineChart({
 }) {
   const width = 320;
   const height = 160;
-  const padX = 18;
-  const padTop = 16;
+  const padX = 28;
+  const padTop = 18;
   const padBottom = 28;
   const min = Math.min(...values, 0);
   const max = Math.max(...values, 1);

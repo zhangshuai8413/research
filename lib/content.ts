@@ -4668,6 +4668,610 @@ export const books: Book[] = [
     ],
   },
   {
+    id: "anthropic",
+    shelf: "company",
+    updated: "2026-12-01",
+    frame: {
+      zh: {
+        title: "读 Anthropic（Claude 母公司）先抓这三问",
+        points: [
+          "它凭什么在 B 端反超 OpenAI——是模型更强，还是选对了代码与企业战场，会计口径里又藏了多少水分。",
+          "1.39 万亿基础市值（全稀释 1.5–1.9 万亿）背后，85.5% 推理毛利率与 9,000 亿美元保底算力账单哪个才是真相。",
+          "12 月 15 日阶梯解禁、开源价格战与 26% 内部研发自动化，未来四个季度该盯紧哪几根指针。",
+        ],
+      },
+      en: {
+        title: "Read Anthropic (Claude) through three questions",
+        points: [
+          "How it overtook OpenAI in enterprise—better models, coding focus, or how much sits in gross-vs-net accounting.",
+          "Behind a $1.39T basic ($1.5–1.9T diluted) market cap: 85.5% inference margin versus $900B in take-or-pay compute bills.",
+          "With staggered lock-ups starting Dec 15, open-weight price pressure, and 26% AI-led R&D—which gauges matter next.",
+        ],
+      },
+    },
+    zh: {
+      title: "Anthropic（Claude）深度调研",
+      stance: "不做流量最大的聊天框，只做企业最离不开的「AI 发动机」",
+      blurb: "拆解 Claude 母公司从 7 人出走到纳斯达克史上最大科技 IPO 的全貌：起源文化、代码壁垒、反超 OpenAI 真相、产业链冲击、万亿市值算术与 9,000 亿算力豪赌。",
+    },
+    en: {
+      title: "Anthropic (Claude) deep dive",
+      stance: "Not the busiest consumer chatbox—the industrial AI engine enterprises cannot switch off",
+      blurb: "From seven ex-OpenAI founders to the largest tech IPO on Nasdaq: culture, coding moat, enterprise lead over OpenAI, SaaS disruption, S-1 math, and a $900B compute bet.",
+    },
+    chapters: [
+      {
+        id: "growth",
+        released: true,
+        chart: "line",
+        values: [0.04, 0.39, 4.59, 33.24],
+        source: "Anthropic SEC Form S-1/A（2026 年 10–11 月，实现营收按 GAAP 经审计/审阅口径）",
+        zh: {
+          title: "增长曲线：不到三年放大 800 倍",
+          stance: "消费级聊天赚注意力，企业写代码跑流程赚真金白银",
+          summary:
+            "如果把大模型比作一座城市，OpenAI 像市中心热闹的免费大游乐园，Anthropic 则像埋在写字楼地下的「工业电网」——只要企业开工写代码、跑流程，电表就 24 小时飞转。招股书显示其营收从 2023 年 0.41 亿美元跃升至 2026 前 9 月 332.4 亿美元（同比 +1,206%），10 月底 ARR 破 810 亿美元，老客户 NRR 约 900%（一年后平均多花 9 倍）。",
+          categories: ["2023", "2024", "2025", "26 9M"],
+          seriesName: "实现营收（十亿美元，GAAP）",
+          suffix: "B",
+        },
+        en: {
+          title: "The revenue curve: 800× in under three years",
+          stance: "Consumer chat wins attention; enterprise coding and workflows capture real budgets",
+          summary:
+            "Think of OpenAI as a crowded downtown theme park and Anthropic as the industrial power grid beneath the office towers—every coding shift spins its meter. Realized GAAP revenue jumped from $0.04B in 2023 to $33.24B in the first nine months of 2026 (+1,206% YoY), with late-October ARR past $81B and ~900% NRR (existing clients spending roughly 9× a year later).",
+          categories: ["2023", "2024", "2025", "9M’26"],
+          seriesName: "Realized GAAP revenue ($B)",
+          suffix: "B",
+        },
+      },
+      {
+        id: "origin",
+        released: true,
+        layout: "timeline",
+        source: "Anthropic S-1 招股书、官方模型发布档案与纳斯达克上市公告（截至 2026-11-19）",
+        zh: {
+          title: "起源与五年路：从 7 人出走到纳斯达克",
+          stance: "创始 7 位科学家全员在岗，零内耗跑完五年上市路",
+          summary:
+            "2019 年微软入股 OpenAI 后，时任研究副总裁 Dario Amodei 等骨干因不满商业抢跑压过安全节奏，于 2021 年 1 月集体出走创立公益公司（PBC）Anthropic。与硅谷常见草台搭档不同，创始 7 人（Dario 与 Daniela 兄妹、Jared Kaplan、Chris Olah、Tom Brown、Sam McCandlish、Jack Clark）清一色为科学家与底层架构师，且截至上市全员仍在核心岗位。",
+          timeline: [
+            { when: "2021.01", what: "7 位前 OpenAI 核心研究者创立 Anthropic，注册为公益公司（PBC），奠定安全与商业并重的法律外壳。" },
+            { when: "2022–2023", what: "发表《宪法 AI》论文，设立独立长期利益信托（LTBT）与负责任缩放政策（RSP），获亚马逊、谷歌首批数十亿美元投资。" },
+            { when: "2024.06–11", what: "发布 Claude 3.5 Sonnet 首次在编程实用性上击穿 GPT-4 防线；推出 Computer Use 并开源 MCP 协议。" },
+            { when: "2025 全年", what: "发布 Claude 3.7 / 4 / 4.5；终端编程代理 Claude Code 商用并于年底破 10 亿美元 ARR，全年营收飙至 45.85 亿美元。" },
+            { when: "2026.02–09", what: "G/H 轮估值从 3,800 亿跳至 9,650 亿美元；推 Claude Cowork；硬刚五角大楼；5.5 代全线降本 ~40%；15 亿美元和解版权案。" },
+            { when: "2026.11.19", what: "发布旗舰 Fable / Mythos 5.2；登陆纳斯达克（代码 ANT），发行价 83 美元，IPO 募 813 亿（含基石私募共 1,073 亿美元）。" },
+          ],
+        },
+        en: {
+          title: "Origin and five-year arc: 7 founders to Nasdaq",
+          stance: "All seven scientist-founders stayed onboard from day one through the IPO",
+          summary:
+            "After Microsoft invested in OpenAI in 2019, research VP Dario Amodei and six peers split over commercialization outpacing safety, founding Anthropic as a Public Benefit Corporation in January 2021. Unlike typical Silicon Valley teams, all seven co-founders (Dario & Daniela Amodei, Jared Kaplan, Chris Olah, Tom Brown, Sam McCandlish, Jack Clark) are core scientists or architects—and all seven remained in key roles through the November 2026 listing.",
+          timeline: [
+            { when: "Jan 2021", what: "Seven ex-OpenAI researchers launch Anthropic as a Public Benefit Corporation (PBC) to pair safety governance with frontier research." },
+            { when: "2022–2023", what: "Publishes Constitutional AI, creates the Long-Term Benefit Trust (LTBT) and RSP, and secures initial multibillion backing from Amazon and Google." },
+            { when: "Jun–Nov 2024", what: "Claude 3.5 Sonnet breaks GPT-4’s lead in real-world coding; launches Computer Use and open-sources MCP." },
+            { when: "FY 2025", what: "Ships Claude 3.7, 4, and 4.5; Claude Code goes GA and tops $1B ARR by year-end; full-year GAAP revenue hits $4.59B." },
+            { when: "Feb–Sep 2026", what: "Private valuation jumps from $380B (Series G) to $965B (Series H); launches Cowork; clashes with the Pentagon; 5.5 models cut costs ~40%." },
+            { when: "19 Nov 2026", what: "Releases Fable / Mythos 5.2 and debuts on Nasdaq (ANT) at $83/share, raising $81.3B ($107.3B with concurrent private placements)." },
+          ],
+        },
+      },
+      {
+        id: "culture",
+        released: true,
+        layout: "compare",
+        source: "SEC S-1 招股书、Observer / Business Insider、AP News 与哥伦比亚特区上诉法院裁决（2026-09）",
+        zh: {
+          title: "文化、人效与大考：660 万/人与五角大楼冲突",
+          stance: "大原则上有骨气，但上市后已不再是 50 人的安全修道院",
+          summary:
+            "Anthropic 精准引入 Instagram 联合创始人 Mike Krieger（2026 转任 Anthropic Labs 联席负责人）、CFO Krishna Rao 与原 OpenAI 对齐领袖 Jan Leike。5,300–6,000 人撑起超 660 万美元 TTM 人均创收（高于英伟达 ~510 万、Meta ~250 万），2 年核心留存 ~80%。2026 年它同时承受来自五角大楼与安全界内部的双向拷问。",
+          compare: {
+            left: {
+              name: "科研底色与硬红线",
+              lines: [
+                "使命优先、低自我文化：拒绝跟进 Meta 4 年 1–3 亿美元纯现金挖角，2 年核心留存 ~80%",
+                "超高人效杠杆：S-1 经审计 TTM 人均营收超 660 万美元，靠内部用 Claude 写代码 + 云渠道省人力",
+                "硬刚五角大楼：拒绝放开「国内大规模监控」与「无人类介入全自主武器」，证明底线不是公关口号",
+              ],
+            },
+            right: {
+              name: "万亿上市后的双向压力",
+              lines: [
+                "2026.03 遭美防长定性为「供应链风险」，9 月上诉法院 2–1 支持国防部，军方切向 OpenAI 与 Gemini",
+                "员工一年多翻倍至 5,300–6,000 人，内部从早期学术修道院转向高压商业组织",
+                "IPO 前 S-1 调整 RSP 自动化研发阈值口径，引发安全中心（CAIS）与部分前员工公开抗议",
+              ],
+            },
+          },
+        },
+        en: {
+          title: "Culture, leverage & stress tests: $6.6M/head vs the Pentagon",
+          stance: "Real spine on red lines, yet no longer a 50-person safety monastery",
+          summary:
+            "Anthropic bolstered its seven founders with Instagram co-founder Mike Krieger (co-leading Anthropic Labs), CFO Krishna Rao, and ex-OpenAI alignment lead Jan Leike. Roughly 5,300–6,000 staff generate >$6.6M TTM revenue per employee (ahead of Nvidia ~$5.1M and Meta ~$2.5M) with ~80% two-year retention—while 2026 brought brutal pressure from both Washington and safety purists.",
+          compare: {
+            left: {
+              name: "Research ethos & hard red lines",
+              lines: [
+                "Mission-first culture: refused Meta’s $100M–$300M cash raids and kept ~80% two-year core retention",
+                "Extreme leverage: >$6.6M TTM revenue/employee via heavy internal Claude use and cloud marketplace reach",
+                "Pentagon red lines: refused domestic mass surveillance and fully autonomous weapons despite losing DoD contracts",
+              ],
+            },
+            right: {
+              name: "Post-IPO dual-sided strain",
+              lines: [
+                "Labeled a ‘supply-chain risk’ in Mar 2026; D.C. Circuit upheld DoD 2–1 in Sep, moving military workloads to OpenAI & Gemini",
+                "Headcount scaled rapidly from ~2,300 to ~5,300–6,000, testing early low-ego academic norms",
+                "S-1 revision to RSP automated R&D thresholds triggered public pushback from CAIS and former safety staff",
+              ],
+            },
+          },
+        },
+      },
+      {
+        id: "coding",
+        released: true,
+        layout: "thesis",
+        source: "Anthropic 官方定价文档、R&D Automation Index（2026-08）与 SWE-bench 公开追踪",
+        zh: {
+          title: "写代码为什么手感最好：RLVR、20 倍乘数与四档定价",
+          stance: "不是只会补全语法的实习生，而是会自己跑测试修 Bug 的架构师",
+          summary:
+            "编程占企业大模型支出过半，结果黑白分明、付费意愿最强。Anthropic 通过 RLVR（用真实编译器和单元测试当裁判）与工程性格训练，加上全系 100 万 Token 上下文，让 Claude Code 成为重度算力引擎——并已反过来加速 Anthropic 自己研发下一代 AI。",
+          points: [
+            {
+              judge: "代码场景带来 20 倍 Token 消费乘数",
+              contrast: {
+                left: "20×",
+                leftLabel: "Claude Code 头部企业用户",
+                right: "1×",
+                rightLabel: "普通企业对话用户",
+              },
+              anchor: "普通聊天像「问路人一句话」；Claude Code 像雇全职工程师读全库、改多文件、自己跑测试修错。2026 年初 Claude Code 破 25 亿美元 ARR（S-1 未单拆年底独立额，但超半数企业客同时用 API 与应用层）。",
+              so: "抓住了企业 AI 时代单客价值最高、最难替换的刚需入口。",
+            },
+            {
+              judge: "四档定价阶梯 + 终结「包月自助餐」",
+              contrast: {
+                left: "$0.10",
+                leftLabel: "Haiku 5.5 输入/百万 Token",
+                right: "$8",
+                rightLabel: "Fable 5.2 旗舰输入（80×）",
+              },
+              anchor: "2026 年底形成 Haiku 5.5（$0.10/$0.50）→ Sonnet 5.5（$2/$10）→ Opus 5.5（$4/$20，降本 ~40%）→ Fable 5.2（$8/$40）完整梯队；个人端分 Pro/Max/Ultra 配 5 小时滚动限额防刷爆成本。",
+              so: "用分层定价守住单位经济，并倒逼全开发生态进入按量计费时代。",
+            },
+            {
+              judge: "隐形加速器：AI 自己研发下一代 AI",
+              contrast: {
+                left: "<1%",
+                leftLabel: "2026.02 内部研发主导占比",
+                right: "26%",
+                rightLabel: "2026.08 端到端主导（AL4）",
+              },
+              anchor: "内部平台同时跑着约 30,000 个并发 Agent，核心代码库 80%–90% 合并代码由 Claude 编写或协作完成。",
+              so: "这既是甩开对手的终极看多期权，也解释了为何内部自耗算力激增。",
+            },
+          ],
+        },
+        en: {
+          title: "Why Claude feels best for coding: RLVR, 20× tokens & four tiers",
+          stance: "Not an intern repeating textbook syntax—an architect who runs tests and fixes bugs",
+          summary:
+            "Software engineering makes up over half of enterprise LLM spend because outputs compile or fail objectively. Pairing RLVR (real compilers and unit tests as judges) with crisp character training and 1M context turned Claude Code into a token multiplier—and now accelerates Anthropic’s own R&D.",
+          points: [
+            {
+              judge: "Coding creates a 20× token multiplier",
+              contrast: {
+                left: "20×",
+                leftLabel: "Top Claude Code enterprise users",
+                right: "1×",
+                rightLabel: "Standard enterprise chat",
+              },
+              anchor: "Chat is like asking a stranger for directions; Claude Code acts like a full-time engineer reading repos, editing files, and debugging tests. It passed $2.5B ARR in early 2026 (the S-1 does not break out year-end standalone ARR, though >50% of enterprise clients use both API and app tools).",
+              so: "Anthropic captured the highest-budget, stickiest wedge in enterprise AI.",
+            },
+            {
+              judge: "Four-tier pricing & the end of flat-rate buffets",
+              contrast: {
+                left: "$0.10",
+                leftLabel: "Haiku 5.5 input / MTok",
+                right: "$8",
+                rightLabel: "Fable 5.2 input (80×)",
+              },
+              anchor: "Late-2026 lineup spans Haiku 5.5 ($0.10/$0.50) → Sonnet 5.5 ($2/$10) → Opus 5.5 ($4/$20, ~40% cheaper) → Fable 5.2 ($8/$40); Pro/Max/Ultra subscriptions use rolling 5-hour caps to prevent heavy-agent margin blowups.",
+              so: "Protects unit economics and pushed the entire developer market to metered billing.",
+            },
+            {
+              judge: "Hidden engine: AI building next-gen AI",
+              contrast: {
+                left: "<1%",
+                leftLabel: "Feb 2026 internal R&D led",
+                right: "26%",
+                rightLabel: "Aug 2026 end-to-end (AL4)",
+              },
+              anchor: "Roughly 30,000 concurrent internal agents run across Anthropic, authoring or co-authoring 80%–90% of merged code in key repositories.",
+              so: "This is the ultimate bull option for widening the tech lead—and a major driver of internal compute use.",
+            },
+          ],
+        },
+      },
+      {
+        id: "moats",
+        released: true,
+        layout: "thesis",
+        source: "SEC S-1 招股书、Linux 基金会 Agentic AI Foundation 与 AWS Project Rainier 公告（2026）",
+        zh: {
+          title: "四张护城河与一面镜子：协议、安全、治理、四芯片",
+          stance: "跑分领先只管三个月，真正难抄的是协议、治理与跨芯片底座",
+          summary:
+            "Anthropic 用四道结构性壁垒锁住企业生态——但也要看清治理结构反面的「循环融资与关联交易披露」质疑，不能只看光鲜一面。",
+          points: [
+            {
+              judge: "MCP：AI 世界的 Type-C 统一接口",
+              contrast: {
+                left: "数亿次/月",
+                leftLabel: "MCP SDK 下载量",
+                right: "捐给基金会",
+                rightLabel: "Linux 基金会消除站队顾虑",
+              },
+              anchor: "过去每个模型连数据库和 CRM 像诺基亚时代各买各的充电线；MCP 统一了连接标准，2026 年升级 Skills、Tasks 与安全审批护栏。",
+              so: "谁定义行业接口，下游工具生态就按谁的语法长。",
+            },
+            {
+              judge: "把安全做成技术壁垒：核磁共振 + 双轨发布",
+              anchor: "《Claude 宪法》以 CC0 开源；机械可解释性相当于给 AI 大脑做核磁共振（MRI），直接定位神经元电路；面对零日漏洞级能力的 Mythos 5.2 仅限审核网安伙伴，公众版 Fable 5.2 加装护栏。",
+              so: "「强到必须分级管控」反而成了企业级最高信用背书。",
+            },
+            {
+              judge: "治理双刃剑：零投票权隔离 vs 循环融资质疑",
+              contrast: {
+                left: "28.4%",
+                leftLabel: "亚马逊+谷歌合计持股",
+                right: "0 票",
+                rightLabel: "Class N 无投票权 · 0 董事席",
+              },
+              anchor: "独立信托 LTBT（Class T）控多数董事、创始人（Class F）锁 50.1% 投票权，相当于「大房东出钱但不准进董事会」。反面质疑：无投票权恰好让两大巨头技术性绕开 S-1 正式「关联交易」披露，而两家又身兼渠道与超 2,245 亿美元算力承诺收款方。",
+              so: "既拿到了中立红利，也背上了市场对「循环融资」的折价审视。",
+            },
+            {
+              judge: "四芯片可互换算力池 + 5 GW 物理底座",
+              contrast: {
+                left: "4 套芯片",
+                leftLabel: "Trainium / TPU / NVDA / AMD",
+                right: "5 GW",
+                rightLabel: "AWS 十年扩约总容量",
+              },
+              anchor: "自研跨芯片编排层可动态切换硬件防卡脖子；AWS Project Rainier 园区已运行超 100 万颗 Trainium2（远期 2.2 GW），2026.04 扩约至最高 5 GW。",
+              so: "不被单一芯片商拿捏，是 85.5% 推理毛利的底层工程保障。",
+            },
+          ],
+        },
+        en: {
+          title: "Four moats & one mirror: MCP, MRI, governance & four chips",
+          stance: "Benchmarks last three months; standards, governance, and multi-silicon plumbing last years",
+          summary:
+            "Anthropic built four structural walls around its enterprise stack—yet the same non-voting governance that protects neutrality also draws Wall Street scrutiny over circular financing.",
+          points: [
+            {
+              judge: "MCP: the USB-C port of enterprise AI",
+              contrast: {
+                left: "100M+/mo",
+                leftLabel: "MCP SDK downloads",
+                right: "Linux Fdn",
+                rightLabel: "Donated for vendor neutrality",
+              },
+              anchor: "Connecting models to databases used to resemble old proprietary phone chargers; MCP unified the plug and added Skills, Tasks, and Elicitation guardrails in 2026.",
+              so: "Whoever owns the open connector shapes how the whole ecosystem builds.",
+            },
+            {
+              judge: "Safety as product: brain MRI + dual-track releases",
+              anchor: "Open-sourced Claude’s Constitution (CC0); mechanistic interpretability works like an MRI mapping live neural circuits; zero-day-capable Mythos 5.2 is gated to vetted cyber defenders while Fable 5.2 ships publicly with guardrails.",
+              so: "Being powerful enough to require tiered access doubles as enterprise proof of capability.",
+            },
+            {
+              judge: "Governance mirror: neutrality vs circular-financing doubts",
+              contrast: {
+                left: "28.4%",
+                leftLabel: "Amazon + Google equity",
+                right: "0 votes",
+                rightLabel: "Class N · zero board seats",
+              },
+              anchor: "LTBT (Class T) elects a board majority and founders (Class F) hold 50.1% general votes—landlords fund the building without touching the wheel. Flip side: non-voting stock kept both giants largely outside formal S-1 related-party disclosures despite >$224.5B in compute commitments.",
+              so: "Preserves multi-cloud independence while inviting a valuation discount for circular ties.",
+            },
+            {
+              judge: "Four-chip fungible pool + 5 GW physical footprint",
+              contrast: {
+                left: "4 chips",
+                leftLabel: "Trainium / TPU / NVDA / AMD",
+                right: "5 GW",
+                rightLabel: "Expanded 10-yr AWS capacity",
+              },
+              anchor: "An in-house orchestration layer shifts workloads dynamically across four silicon stacks; AWS Project Rainier runs >1M Trainium2 chips (2.2 GW design), expanded to up to 5 GW in Apr 2026.",
+              so: "Multi-chip bargaining power underpins Anthropic’s high inference margin.",
+            },
+          ],
+        },
+      },
+      {
+        id: "vs-openai",
+        released: true,
+        chart: "bar",
+        values: [40, 27, 54, 21],
+        source: "Menlo Ventures 企业大模型调研、Ramp 美国企业支出指数与 SEC S-1 总额法/净额法对比（2026）",
+        zh: {
+          title: "对决 OpenAI：B 端反超与会计口径还原",
+          stance: "OpenAI 在「摊大饼」，Anthropic 在「凿深井」——但要扣掉总额法滤镜",
+          summary:
+            "OpenAI 同时打消费聊天、Sora 视频、搜索、硬件与公司重组六条战线，守住了超 10 亿周活的 C 端霸权；Anthropic 放弃视频和免费内卷，靠数据不训练承诺与编程 Agent 拿下企业 API（~37–40% vs ~27–32%）、编程（54% vs 21%）、Ramp 企业付费（44% vs 40%）并抢先上市。但必须警惕会计差异：Anthropic 对云市场采用总额法记账（含 ~15%–17% 渠道分成放进销售费用），而 OpenAI 合作渠道多用净额法，拉齐口径后营收差距会更接近。",
+          categories: ["Anthropic 企业 API", "OpenAI 企业 API", "Anthropic 企业编程", "OpenAI 企业编程"],
+          seriesName: "企业级市场份额（Menlo 口径）",
+          suffix: "%",
+        },
+        en: {
+          title: "Facing OpenAI: enterprise lead & the gross-vs-net lens",
+          stance: "OpenAI fought on six fronts; Anthropic dug one deep enterprise well—mind the accounting",
+          summary:
+            "OpenAI kept its consumer crown (>1B weekly ChatGPT users) while juggling video, search, hardware, and restructuring. Anthropic skipped video and consumer ads to win enterprise API (~37–40% vs ~27–32%), coding (54% vs 21%), Ramp business spend (44% vs 40%), and beat OpenAI to Nasdaq. Key caveat: Anthropic books cloud marketplace sales on a gross revenue basis (putting ~15%–17% cloud fees in S&M), whereas OpenAI often books partner channels net—narrowing the headline top-line gap on an apples-to-apples view.",
+          categories: ["Anthropic API", "OpenAI API", "Anthropic coding", "OpenAI coding"],
+          seriesName: "Enterprise share (Menlo Ventures)",
+          suffix: "%",
+        },
+      },
+      {
+        id: "mix",
+        released: true,
+        chart: "pie",
+        values: [23.47, 9.77],
+        source: "Anthropic SEC Form S-1/A 账单地址地域拆分、客户金字塔与渠道披露（2026 前 9 月）",
+        zh: {
+          title: "地域版图与客户金字塔：71% 美国与近半云渠道",
+          stance: "本质仍是北美大企喂大的巨兽，中国缺位给开源留出腹地",
+          summary:
+            "2026 前 9 月美国营收 234.70 亿美元（71%）、国际 97.72 亿美元（29%）；客户高度分散——年消费 ≥10 万美元超 11,900 家（同比 12.5 倍）、≥100 万美元超 1,900 家、≥1,000 万美元约 250 家，无单一客户超 10%（前五大 ~25%）。但 44%–48% 营收与 52%–58% 净应收账款经过 AWS/GCP/Azure，且严控中国大陆等区域市场，客观上为 DeepSeek、Qwen 在亚太和全球南方留出了长期腹地。",
+          categories: ["美国市场", "国际市场"],
+          seriesName: "2026 前 9 月地域营收（十亿美元）",
+          suffix: " 十亿美元",
+        },
+        en: {
+          title: "Geography & customer pyramid: 71% US & cloud channels",
+          stance: "Still a North American enterprise giant—leaving APAC room for open-weight rivals",
+          summary:
+            "In 9M 2026, US billing hit $23.47B (71%) vs $9.77B international (29%). Accounts are well diversified: >11,900 spend ≥$100K/yr (12.5× YoY), >1,900 spend ≥$1M, ~250 spend ≥$10M, with no single customer >10% (top 5 ~25%). Still, 44%–48% of sales and 52%–58% of net receivables run through AWS/GCP/Azure, and strict restrictions in China leave open territory for DeepSeek and Qwen across APAC and the Global South.",
+          categories: ["US", "International"],
+          seriesName: "9M 2026 revenue by billing region ($bn)",
+          suffix: " $bn",
+        },
+      },
+      {
+        id: "disruption",
+        released: true,
+        layout: "matrix",
+        source: "Menlo Ventures、Salesforce / ServiceNow 官方合作披露与 2026 行业追踪",
+        zh: {
+          title: "五强格局与产业链冲击：它在吃掉谁的饭碗",
+          stance: "软件正从「按员工卖界面门票」转向「按 AI 干活收算力费」",
+          summary:
+            "过去公司给每位白领买一套「软件门票」（CRM、表格、报销各买一个账号）；Claude Cowork 出来后，AI 管家直接钻进后台把活干完，前台界面没人点开，引爆 2026 年「SaaS 末日论」。同时在编程上游，Claude Code 把昔日大买家 Cursor 与 Copilot 逼进了按量计费的竞合时代。",
+          matrix: {
+            headers: ["现状与受冲击点", "2026 应对与胜负手"],
+            rows: [
+              { label: "OpenAI", cells: ["企业 API ~27–32%，10 亿周活 C 端霸主", "企业营收已过半，携 Codex 反攻、瞄准 2027 IPO"] },
+              { label: "Google（Gemini）", cells: ["企业 API ~20–21%，自研 TPU 成本低", "借 Google Cloud（+103%）与 Workspace 强捆绑"] },
+              { label: "DeepSeek / 开源", cells: ["路由平台流量常超 20%，欧美大企直采受限", "极致性价比威胁 Anthropic 高端定价权"] },
+              { label: "Salesforce / ServiceNow", cells: ["按人头收席位费受 Cowork 挤压", "主动接入 Claude（Claudeforce），死守数据与权限底座"] },
+              { label: "薄壳 SaaS & IT 外包", cells: ["浅层表单/客服被原生吞噬，传统实施外包承压", "Accenture 等被迫转战 Agent 架构与 Token 优化"] },
+              { label: "Cursor / Copilot", cells: ["昔日 API 大买家直面 Claude Code 竞争", "2026 中被迫放弃无限包月，改用按量 AI Credits"] },
+            ],
+          },
+        },
+        en: {
+          title: "Five-way rivalry & value-chain shock: whose lunch it eats",
+          stance: "Software is shifting from per-seat tickets to metered AI labor",
+          summary:
+            "Companies used to buy every worker a bundle of software tickets (CRM, sheets, expenses). Claude Cowork acts like a back-office butler executing tasks straight via APIs so nobody opens the UI—sparking 2026’s ‘SaaSpocalypse’ while Claude Code pushed former pure API buyers like Cursor and Copilot into metered coopetition.",
+          matrix: {
+            headers: ["Current pressure", "2026 pivot & key lever"],
+            rows: [
+              { label: "OpenAI", cells: ["~27–32% enterprise API; >1B weekly consumer users", "Enterprise now >50% of mix; Codex push & 2027 IPO track"] },
+              { label: "Google (Gemini)", cells: ["~20–21% enterprise API; in-house TPU cost edge", "Bundled through Google Cloud (+103%) & Workspace"] },
+              { label: "DeepSeek / Open", cells: ["Often >20% on dev routers; limited Western direct buy", "Disruptive pricing threatens frontier margin premiums"] },
+              { label: "Salesforce / ServiceNow", cells: ["Per-seat pricing squeezed by Cowork agents", "Embraced Claude (‘Claudeforce’) to defend data & governance moats"] },
+              { label: "Thin SaaS & SIs", cells: ["Shallow form/support apps eaten; legacy rollouts slow", "Accenture & SIs pivoting to MCP bridges and Token FinOps"] },
+              { label: "Cursor / Copilot", cells: ["Former pure buyers now competing with Claude Code", "Abandoned flat-rate plans in mid-2026 for metered AI Credits"] },
+            ],
+          },
+        },
+      },
+      {
+        id: "financials",
+        released: true,
+        layout: "compare",
+        source: "Anthropic SEC Form S-1/A（2026-09-30 资产负债表、Q3 业绩拆解、15 亿版权和解与解禁日历）",
+        zh: {
+          title: "S-1 账本真相与 12 月 15 日解禁潮",
+          stance: "1,040 亿亏损 95% 是会计幽灵，真正考验是 9,000 亿保底账单与短期解禁",
+          summary:
+            "把 Anthropic 当成连锁餐厅看账：85.5% 毛利率只算卖一盘菜的「买菜+煤气费」（推理算力，H1 仅 23.8 亿），没算后厨研发新菜的 97.4 亿训练算力，也没扣放进销售费用的云分成；9 个月超 1,040 亿 GAAP 净亏中 94%–95% 是估值暴涨引发的可转债非现金重估（上市转股清零）。真正的博弈在下面左右两栏。",
+          compare: {
+            left: {
+              name: "真实造血与超 2,000 亿弹药库",
+              lines: [
+                "现金流已转正：2026 H1 经调整营业利润 +16.2 亿、经营现金流 +39.3 亿、自由现金流（FCF）+34.5 亿美元",
+                "厚实底仓：IPO 前（9 月底）账上现金及短投已达 1,318 亿美元（外加 150 亿未动用信贷），叠加 IPO 后破 2,000 亿",
+                "历史雷已排：2026.07 法院终审批准 15 亿美元版权和解案，确立「合法获取书籍训练属合理使用」先例",
+              ],
+            },
+            right: {
+              name: "Q3 苗头、9,000 亿账单与阶梯解禁",
+              lines: [
+                "Q3 营业利润由盈转亏（Q2 +9.74 亿 → Q3 -5.67 亿，9M 累计 -13 亿）：含 50 亿高价临时算力、20 亿非现金慈善配捐、约 6 亿降价折扣拖累",
+                "未来十年照付不议算力承诺高达 8,950–9,010 亿美元（未来 12 个月到期超 700 亿），增速一旦骤降即反噬现金流",
+                "筹码压力迫近：初始流通盘仅 ~6%（约 11 亿股），12 月 15 日首波解禁 ~3.03 亿股，1–2 月接连阶梯解禁令流通盘翻倍",
+              ],
+            },
+          },
+        },
+        en: {
+          title: "S-1 ledger truth & the Dec 15 lock-up waves",
+          stance: "95% of the $104B GAAP loss is non-cash; the real test is $900B in compute bills and lock-ups",
+          summary:
+            "Read Anthropic like a booming restaurant chain: the ~85.5% gross margin counts only live-serving inference compute ($2.38B in H1), leaving $9.74B of next-gen training compute in R&D and cloud fees in S&M. Meanwhile 94%–95% of the >$104B 9M GAAP net loss is non-cash convertible-note mark-to-market that vanishes on IPO conversion. The real balance of power sits below.",
+          compare: {
+            left: {
+              name: "Positive cash generation & $200B+ fortress",
+              lines: [
+                "Cash positive: H1 2026 adjusted operating profit +$1.62B, operating cash flow +$3.93B, and free cash flow +$3.45B",
+                "Liquidity war chest: $131.8B cash & short-term investments before the IPO (+$15B undrawn credit), crossing $200B+ post-IPO",
+                "Copyright cleared: final July 2026 approval of the $1.5B Bartz settlement affirmed fair use on lawfully acquired training books",
+              ],
+            },
+            right: {
+              name: "Q3 warning signs, $900B bills & staggered unlocks",
+              lines: [
+                "Q3 operating swing (+$974M in Q2 → -$567M in Q3; 9M -$1.3B): $5.0B costly spot compute, $2.0B non-cash charity match, ~$600M price cuts",
+                "Ten-year take-or-pay compute commitments total $895B–$901B (>$70B due within 12 months)—fixed bills bite if growth cools",
+                "Imminent float expansion: only ~6% (~1.1B shares) floated at IPO; ~303M shares unlock Dec 15, followed by Jan 5, Jan 19, and Feb 2",
+              ],
+            },
+          },
+        },
+      },
+      {
+        id: "valuation",
+        released: true,
+        layout: "matrix",
+        source: "Nasdaq / StockAnalysis / Multiples.vc / Nvidia FY27 Q3 财报（截至 2026-11-30 收盘）",
+        zh: {
+          title: "市值算术与万亿巨头对标：1.4–1.9 万亿贵不贵？",
+          stance: "倍数远低于 Palantir，折价正是在为 9,000 亿账单与解禁买保险",
+          summary:
+            "先把股本算平：11 月 30 日 ANT 收盘 106.45 美元（较 83 美元发行价 +28.3%），按约 130–131 亿基础股本（A+N 类）市值约 1.38–1.40 万亿美元（~17× ARR）；按 140–180 亿全稀释股本市值约 1.50–1.92 万亿美元（~18.5–24× ARR）。横向对比全球 AI 巨头，它不是传统意义的无脑泡沫，但容错空间并不宽松。",
+          matrix: {
+            headers: ["2026.11 市值", "最新增速", "核心倍数与逻辑"],
+            rows: [
+              { label: "Anthropic（ANT）", cells: ["1.38–1.40T（全稀释 1.5–1.9T）", "+1,206% / ARR 810亿+", "~17×（全稀释 18.5–24×）ARR；算力账单与解禁折价"] },
+              { label: "OpenAI（私有）", cells: ["1.25T", "Q3 ~100亿 / ARR 500→700亿", "~18–25× ARR；C 端霸主，拟 2027 IPO"] },
+              { label: "Palantir（PLTR）", cells: ["~4,150亿", "+96%（Q3 23.1亿）", "~60× P/S / ~115× P/E；AI 应用稀缺高溢价"] },
+              { label: "英伟达（NVDA）", cells: ["3.75–3.93T", "+103%（Q3 1,158亿）", "~9.2× EV/Rev / TTM PE 16.7–18.8×（前瞻 12–14×）"] },
+              { label: "微软（MSFT）", cells: ["3.60–3.70T", "+17–19%（Azure +48%）", "~10.1× EV/Rev / ~26× PE；成熟云软件复利"] },
+              { label: "谷歌（GOOGL）", cells: ["3.30–3.50T", "+25%（云 +103%）", "~6.6× EV/Rev / ~14.5× PE；搜索折价与重资本开支"] },
+            ],
+          },
+        },
+        en: {
+          title: "Market-cap math & big-tech comps: is $1.4–1.9T expensive?",
+          stance: "Far cheaper than Palantir on growth, discounted for $900B bills and lock-ups",
+          summary:
+            "First keep the share math straight: at Nov 30’s $106.45 close (+28.3% vs $83 IPO), ~13.0–13.1B basic Class A+N shares equal ~$1.38–1.40T (~17× ARR), while ~14–18B fully diluted shares equal ~$1.50–1.92T (~18.5–24× ARR). Against mega-cap peers, it is not priced like a blind bubble—but execution leeway is tight.",
+          matrix: {
+            headers: ["Nov ’26 value", "Latest growth", "Multiple & logic"],
+            rows: [
+              { label: "Anthropic (ANT)", cells: ["$1.38–1.40T ($1.5–1.9T dil.)", "+1,206% / $81B+ ARR", "~17× (18.5–24× dil.) ARR; compute & lock-up discount"] },
+              { label: "OpenAI (Private)", cells: ["$1.25T", "Q3 ~$10B / $50→70B ARR", "~18–25× ARR; consumer giant eyeing 2027 IPO"] },
+              { label: "Palantir (PLTR)", cells: ["~$415B", "+96% (Q3 $2.31B)", "~60× P/S / ~115× P/E; pure-play AI scarcity premium"] },
+              { label: "Nvidia (NVDA)", cells: ["$3.75–3.93T", "+103% (Q3 $115.8B)", "~9.2× EV/Rev / 16.7–18.8× TTM P/E (12–14× fwd)"] },
+              { label: "Microsoft (MSFT)", cells: ["$3.60–3.70T", "+17–19% (Azure +48%)", "~10.1× EV/Rev / ~26× P/E; mature cloud compounder"] },
+              { label: "Alphabet (GOOGL)", cells: ["$3.30–3.50T", "+25% (Cloud +103%)", "~6.6× EV/Rev / ~14.5× P/E; search & capex discount"] },
+            ],
+          },
+        },
+      },
+      {
+        id: "verdict",
+        released: true,
+        layout: "thesis",
+        source: "Dario Amodei《Machines of Loving Grace》与本书前十章 SEC S-1 / 行业公开数据汇总",
+        zh: {
+          title: "未来畅想、2030 三情景与一页结论",
+          stance: "从代码助手到「数据中心里的天才之国」，胜负由六根季度指针揭晓",
+          summary:
+            "把全书收口成四句判断，直接回答开篇三问：愿景上，Dario 瞄准 5–10 年压缩百年生命科学与医学进步；商业上，沿 Claude Code → Claude Cowork → 科研/网安基础设施三级跳；估值上，2030 年走向 5 万亿还是回撤 6,000 亿，全看未来四个季度的六项硬指标。",
+          points: [
+            {
+              judge: "赢在 B 端深井，但要给总额法留折扣",
+              contrast: {
+                left: "54%",
+                leftLabel: "Anthropic 企业编程份额",
+                right: "21%",
+                rightLabel: "OpenAI 企业编程份额",
+              },
+              anchor: "代码 20× 乘数、MCP 生态与 900% NRR 证明需求真实；但 71% 营收仍在美国、44%–48% 云市场按总额法记账且 52%–58% 应收压在云巨头手里，必须扣滤镜看。",
+              so: "它是目前企业 AI 基础设施头号赢家，而非没有短板的完人。",
+            },
+            {
+              judge: "账本胜负手：现金堡垒 vs 9,000 亿保底账单",
+              contrast: {
+                left: "$200B+",
+                leftLabel: "IPO 后现金与流动性堡垒",
+                right: "$900B",
+                rightLabel: "十年照付不议算力承诺",
+              },
+              anchor: "2026 H1 自由现金流已转正（+34.5 亿），但未来 12 个月到期算力账单超 700 亿，且 Q3 已现约 6 亿美元降价折扣苗头。",
+              so: "高增速持续时是印钞机；增速一旦断崖，刚性算力账单会立刻反噬。",
+            },
+            {
+              judge: "终极期权与 2030 三情景",
+              anchor: "乐观（3.5–5.0T）：AI 自我加速研发跑出代差、Cowork 接管全球白领（营收 3,000–4,000 亿）；中性（1.8–2.8T）：企业三强稳健复利（营收 1,800–2,500 亿）；悲观（0.6–0.9T）：开源价格战打穿 85% 毛利并被固定算力反噬。",
+              so: "买的是「企业 Agent 操作系统 + 科研加速」的赔率，必须敬畏价格战与解禁波段。",
+            },
+            {
+              judge: "未来 4 季度必盯的 6 根验证指针",
+              anchor: "① 2027 营收能否迈向 1,000–1,300 亿且降价拖累可控；② 推理毛利守住 80%（连破 70% 即预警）；③ 临时高价算力回落且 FCF 持续为正；④ NRR 自然回落后稳守 150%+；⑤ Cowork 非 IT 占比与国际占比（29%→35%+）抬升；⑥ 12 月 15 日起多轮解禁平稳换手且 1P 直销升破 55%。",
+              so: "别盯每天股价涨跌，每季对照这六条就能第一时间知道逻辑有没有破。",
+            },
+          ],
+        },
+        en: {
+          title: "Vision, 2030 scenarios & one-page verdict",
+          stance: "From coding agent to a ‘country of geniuses in a datacenter’—tracked by six quarterly gauges",
+          summary:
+            "Close the book in four lines answering the opening questions: Dario’s vision targets compressing 50–100 years of biology and science into 5–10; commercially the ladder runs Claude Code → Cowork → frontier R&D; whether 2030 lands near $5T or $0.6T hinges on six concrete metrics over the next four quarters.",
+          points: [
+            {
+              judge: "Won the enterprise well—discount gross accounting",
+              contrast: {
+                left: "54%",
+                leftLabel: "Anthropic coding share",
+                right: "21%",
+                rightLabel: "OpenAI coding share",
+              },
+              anchor: "The 20× coding multiplier, MCP standard, and ~900% NRR prove real demand; yet 71% of sales remain in the US, and gross cloud revenue (44%–48%) plus cloud receivables (52%–58%) require an apples-to-apples discount.",
+              so: "Clear enterprise infrastructure leader, not an invulnerable monopoly.",
+            },
+            {
+              judge: "The ledger race: $200B+ cash vs $900B take-or-pay",
+              contrast: {
+                left: "$200B+",
+                leftLabel: "Post-IPO liquidity fortress",
+                right: "$900B",
+                rightLabel: "10-yr non-cancelable compute",
+              },
+              anchor: "H1 2026 FCF already turned positive (+$3.45B), but >$70B of compute bills fall due in the next 12 months and Q3 showed ~$600M in pricing/discount drag.",
+              so: "A cash machine while growth compounds; a fixed-cost vise if spending stalls.",
+            },
+            {
+              judge: "Ultimate option & 2030 three-case range",
+              anchor: "Bull ($3.5–5.0T): AI self-R&D widens the gap and Cowork + MCP becomes the enterprise agent OS ($300–400B rev); Base ($1.8–2.8T): enterprise trio compounds steadily ($180–250B rev); Bear ($0.6–0.9T): open-weight price wars crush margins while fixed compute bills drain cash.",
+              so: "Payoff comes from owning the agent OS layer—respect price wars and lock-up supply.",
+            },
+            {
+              judge: "Six quarterly gauges to verify the thesis",
+              anchor: "1) 2027 revenue tracking $100–130B+ with contained discount drag; 2) inference gross margin >80% (warning if <70% for two quarters); 3) spot compute eases and FCF stays positive; 4) NRR holds >150% after natural normalization; 5) Cowork non-IT share & international mix (>35%) climb; 6) Dec 15–Feb 2 lock-up waves clear cleanly while 1P direct sales rise >55%.",
+              so: "Ignore daily price noise; check these six gauges each quarter to spot thesis breaks early.",
+            },
+          ],
+        },
+      },
+    ],
+  },
+  {
     id: "h1",
     shelf: "allocation",
     updated: "2026-07-15",
