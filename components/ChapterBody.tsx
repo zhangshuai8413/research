@@ -422,6 +422,171 @@ export function ChapterBody({
     );
   }
 
+  if (layout === "diagram" && copy.diagram) {
+    const { mode, caption, groups, relations, tracks, callout } = copy.diagram;
+    const zh = locale === "zh";
+    return (
+      <section className="diagram-wrap" aria-label={caption ?? copy.title}>
+        {caption ? <p className="diagram-caption">{caption}</p> : null}
+
+        {mode === "architecture" && groups?.length ? (
+          <div className="diagram-arch-grid">
+            {groups.map((group) => (
+              <div key={group.title} className={`diagram-group is-${group.tone ?? "core"}`}>
+                <div className="diagram-group-head">
+                  <h2 className="diagram-group-title">{group.title}</h2>
+                  {group.subtitle ? <span className="diagram-group-sub">{group.subtitle}</span> : null}
+                </div>
+                <div className="diagram-nodes">
+                  {group.nodes.map((node) => (
+                    <article key={node.title} className="diagram-node">
+                      <div className="diagram-node-top">
+                        <strong className="diagram-node-title">{node.title}</strong>
+                        {node.badge ? <span className="diagram-node-badge">{node.badge}</span> : null}
+                      </div>
+                      {node.metric ? <div className="diagram-node-metric">{node.metric}</div> : null}
+                      <p className="diagram-node-note">
+                        <GlossaryText text={node.note} locale={locale} />
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : null}
+
+        {mode === "architecture" && relations?.length ? (
+          <div className="diagram-relations">
+            <div className="diagram-relations-title">
+              {zh ? "核心传导与关系链路" : "Key flows & relationships"}
+            </div>
+            <ul className="diagram-relations-list">
+              {relations.map((rel) => (
+                <li key={`${rel.from}-${rel.to}-${rel.label}`} className={`diagram-rel is-${rel.tone ?? "neutral"}`}>
+                  <span className="diagram-rel-node">{rel.from}</span>
+                  <span className="diagram-rel-arrow" aria-hidden="true">→</span>
+                  <span className="diagram-rel-node is-target">{rel.to}</span>
+                  <span className="diagram-rel-label">
+                    <GlossaryText text={rel.label} locale={locale} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
+        {mode === "flowchart" && tracks?.length ? (
+          <div className="diagram-tracks">
+            {tracks.map((track) => (
+              <div key={track.title} className={`diagram-track is-${track.tone ?? "core"}`}>
+                <div className="diagram-track-head">
+                  <h2 className="diagram-track-title">{track.title}</h2>
+                  {track.subtitle ? <span className="diagram-track-sub">{track.subtitle}</span> : null}
+                </div>
+                <ol className="diagram-track-steps">
+                  {track.steps.map((st, idx) => (
+                    <li key={`${st.step}-${st.title}`} className="diagram-step-wrap">
+                      <div className="diagram-step-card">
+                        <div className="diagram-step-top">
+                          <span className="diagram-step-tag">{st.step}</span>
+                          {st.badge ? <span className="diagram-step-badge">{st.badge}</span> : null}
+                        </div>
+                        <div className="diagram-step-title">{st.title}</div>
+                        {st.metric ? <div className="diagram-step-metric">{st.metric}</div> : null}
+                        <p className="diagram-step-note">
+                          <GlossaryText text={st.note} locale={locale} />
+                        </p>
+                      </div>
+                      {idx < track.steps.length - 1 ? (
+                        <span className="diagram-step-connector" aria-hidden="true">→</span>
+                      ) : null}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        ) : null}
+
+        {callout ? (
+          <aside className={`feishu-callout is-${callout.tone ?? "info"}`}>
+            <div className="feishu-callout-title">{callout.title}</div>
+            <p className="feishu-callout-body">
+              <GlossaryText text={callout.body} locale={locale} />
+            </p>
+          </aside>
+        ) : null}
+      </section>
+    );
+  }
+
+  if (layout === "sheet" && copy.sheet) {
+    const { caption, kpis, headers, rows, callout } = copy.sheet;
+    const zh = locale === "zh";
+    return (
+      <section className="sheet-wrap" aria-label={caption ?? copy.title}>
+        {caption ? <p className="sheet-caption">{caption}</p> : null}
+
+        {kpis?.length ? (
+          <div className="sheet-kpis">
+            {kpis.map((kpi) => (
+              <div key={kpi.label} className={`sheet-kpi is-${kpi.tone ?? "neutral"}`}>
+                <div className="sheet-kpi-label">{kpi.label}</div>
+                <div className="sheet-kpi-value">{kpi.value}</div>
+                {kpi.note ? <div className="sheet-kpi-note">{kpi.note}</div> : null}
+              </div>
+            ))}
+          </div>
+        ) : null}
+
+        <div className="sheet-table-scroll">
+          <table className="sheet-table">
+            <thead>
+              <tr>
+                <th scope="col">{zh ? "项目 / 实体" : "Item / Entity"}</th>
+                {headers.map((header) => (
+                  <th key={header} scope="col">
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={`${row.label}-${row.sublabel ?? ""}`}>
+                  <th scope="row" className="sheet-row-head">
+                    <div className="sheet-row-title">
+                      <span>{row.label}</span>
+                      {row.badge ? (
+                        <span className={`sheet-pill is-${row.tone ?? "neutral"}`}>{row.badge}</span>
+                      ) : null}
+                    </div>
+                    {row.sublabel ? <div className="sheet-row-sub">{row.sublabel}</div> : null}
+                  </th>
+                  {row.cells.map((cell, index) => (
+                    <td key={`${row.label}-${index}`}>
+                      <GlossaryText text={cell} locale={locale} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {callout ? (
+          <aside className={`feishu-callout is-${callout.tone ?? "info"}`}>
+            <div className="feishu-callout-title">{callout.title}</div>
+            <p className="feishu-callout-body">
+              <GlossaryText text={callout.body} locale={locale} />
+            </p>
+          </aside>
+        ) : null}
+      </section>
+    );
+  }
+
   return (
     <Chart
       kind={chartOf(chapter)}

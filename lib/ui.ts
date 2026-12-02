@@ -95,6 +95,8 @@ export const ui = {
       flow: "加速流",
       scenarios: "情景标尺",
       horizons: "演进蓝图",
+      diagram: "关系/流程图",
+      sheet: "多维表",
     } satisfies Record<ChapterLayout, string>,
     charts: {
       bar: "柱状图",
@@ -197,6 +199,8 @@ export const ui = {
       flow: "Causal flow",
       scenarios: "Scenarios",
       horizons: "Horizons",
+      diagram: "Diagram",
+      sheet: "Data sheet",
     } satisfies Record<ChapterLayout, string>,
     charts: {
       bar: "Bar",

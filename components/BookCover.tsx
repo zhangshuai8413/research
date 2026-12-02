@@ -191,6 +191,23 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "intel") {
+    return (
+      <Frame>
+        <rect x="26" y="28" width="44" height="44" rx="6" fill={green} />
+        <rect x="35" y="37" width="26" height="26" rx="3" fill={paper} />
+        <rect x="41" y="43" width="14" height="14" rx="2" fill={copper} />
+        {[34, 44, 54, 62].map((pos) => (
+          <g key={pos} stroke={ink} strokeWidth="2.5" strokeLinecap="round">
+            <line x1={pos} y1="20" x2={pos} y2="27" />
+            <line x1={pos} y1="73" x2={pos} y2="80" />
+            <line x1="18" y1={pos} x2="25" y2={pos} />
+            <line x1="71" y1={pos} x2="78" y2={pos} />
+          </g>
+        ))}
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>

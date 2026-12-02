@@ -11,7 +11,83 @@ export type ChapterLayout =
   | "bridge"
   | "flow"
   | "scenarios"
-  | "horizons";
+  | "horizons"
+  | "diagram"
+  | "sheet";
+
+export type CalloutBox = {
+  title: string;
+  body: string;
+  tone?: "tip" | "warn" | "info";
+};
+
+export type DiagramNode = {
+  title: string;
+  badge?: string;
+  metric?: string;
+  note: string;
+};
+
+export type DiagramGroup = {
+  title: string;
+  subtitle?: string;
+  tone?: "core" | "growth" | "risk" | "capital";
+  nodes: DiagramNode[];
+};
+
+export type DiagramRelation = {
+  from: string;
+  to: string;
+  label: string;
+  tone?: "good" | "warn" | "neutral";
+};
+
+export type DiagramTrackStep = {
+  step: string;
+  title: string;
+  badge?: string;
+  metric?: string;
+  note: string;
+};
+
+export type DiagramTrack = {
+  title: string;
+  subtitle?: string;
+  tone?: "core" | "risk" | "neutral";
+  steps: DiagramTrackStep[];
+};
+
+export type DiagramData = {
+  mode: "architecture" | "flowchart";
+  caption?: string;
+  groups?: DiagramGroup[];
+  relations?: DiagramRelation[];
+  tracks?: DiagramTrack[];
+  callout?: CalloutBox;
+};
+
+export type SheetKpi = {
+  label: string;
+  value: string;
+  note?: string;
+  tone?: "good" | "warn" | "bad" | "neutral";
+};
+
+export type SheetRow = {
+  label: string;
+  sublabel?: string;
+  badge?: string;
+  tone?: "good" | "warn" | "bad" | "neutral" | "info";
+  cells: string[];
+};
+
+export type SheetData = {
+  caption?: string;
+  kpis?: SheetKpi[];
+  headers: string[];
+  rows: SheetRow[];
+  callout?: CalloutBox;
+};
 
 /** Visual for chart layout — pick what fits the numbers. */
 export type ChartKind = "bar" | "pie" | "line";
@@ -117,6 +193,8 @@ export type ChapterCopy = {
   flow?: { caption?: string; kickers?: [string, string, string]; stages: FlowStage[] };
   scenarios?: { caption?: string; cards: ScenarioCard[]; gauges?: { title: string; items: WatchGauge[] } };
   horizons?: { caption?: string; tiers: HorizonTier[] };
+  diagram?: DiagramData;
+  sheet?: SheetData;
 };
 
 export type Chapter = {

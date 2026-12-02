@@ -24,5 +24,11 @@ export function chapterReady(chapter: Chapter, copy: ChapterCopy | undefined): b
   if (layout === "flow") return Boolean(copy.flow?.stages?.length);
   if (layout === "scenarios") return Boolean(copy.scenarios?.cards?.length);
   if (layout === "horizons") return Boolean(copy.horizons?.tiers?.length);
+  if (layout === "diagram") {
+    return Boolean(copy.diagram?.groups?.length || copy.diagram?.tracks?.length);
+  }
+  if (layout === "sheet") {
+    return Boolean(copy.sheet?.headers?.length && copy.sheet?.rows?.length);
+  }
   return false;
 }

@@ -96,6 +96,22 @@ export function LayoutGlyph({
           <rect x="8" y="4" width="9" height="3" rx="1" fill={copper} />
         </>
       ) : null}
+      {kind === "diagram" ? (
+        <>
+          <rect x="2.5" y="4" width="6" height="4.5" rx="1" fill={green} />
+          <rect x="11.5" y="4" width="6" height="4.5" rx="1" fill={copper} />
+          <rect x="7" y="12.5" width="6" height="4.5" rx="1" fill={ink} />
+          <path d="M5.5 8.5 V11 H10 V12.5 M14.5 8.5 V11 H10" fill="none" stroke={line} strokeWidth="1.4" />
+        </>
+      ) : null}
+      {kind === "sheet" ? (
+        <>
+          <rect x="2.5" y="3.5" width="15" height="3.5" rx="0.9" fill={green} />
+          <rect x="2.5" y="8.5" width="15" height="8" rx="1" fill="none" stroke={line} strokeWidth="1.3" />
+          <line x1="2.5" y1="12.5" x2="17.5" y2="12.5" stroke={line} strokeWidth="1.1" />
+          <line x1="8" y1="8.5" x2="8" y2="16.5" stroke={line} strokeWidth="1.1" />
+        </>
+      ) : null}
     </svg>
   );
 }
@@ -887,6 +903,83 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
               </g>
             );
           })}
+        </Frame>
+      );
+    }
+  }
+
+  if (bookId === "intel") {
+    const zh = locale === "zh";
+    if (chapterId === "flywheel" || chapterId === "reconcile") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="84" height="52" rx="8" fill={green} />
+          <text x="56" y="39" textAnchor="middle" fill={paper} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "设计主业" : "Design Core"}
+          </text>
+          <text x="56" y="57" textAnchor="middle" fill={paper} fontSize="12" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            +$5.32B
+          </text>
+          <path d="M101 44 H115" stroke={ink} strokeWidth="2" />
+          <rect x="118" y="18" width="84" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="160" y="39" textAnchor="middle" fill={copper} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "代工亏损" : "Foundry"}
+          </text>
+          <text x="160" y="57" textAnchor="middle" fill={copper} fontSize="12" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            -$1.85B
+          </text>
+          <path d="M205 44 H219" stroke={ink} strokeWidth="2" />
+          <rect x="222" y="18" width="84" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="264" y="39" textAnchor="middle" fill={ink} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "合并营业利润" : "Consol. EBIT"}
+          </text>
+          <text x="264" y="57" textAnchor="middle" fill={green} fontSize="12" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            $2.52B
+          </text>
+        </Frame>
+      );
+    }
+    if (chapterId === "nodes" || chapterId === "pipeline") {
+      return (
+        <Frame>
+          <rect x="14" y="16" width="142" height="24" rx="6" fill={green} />
+          <text x="85" y="32" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            18A (70%) → 14A High-NA
+          </text>
+          <rect x="14" y="48" width="142" height="24" rx="6" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="85" y="64" textAnchor="middle" fill={copper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            N2 → A16 → A14 Low-NA
+          </text>
+          <rect x="168" y="16" width="138" height="56" rx="8" fill={paper} stroke={line} strokeWidth="2" />
+          <text x="237" y="39" textAnchor="middle" fill={ink} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "EMIB-T 封装先行变现" : "EMIB-T Monetizes First"}
+          </text>
+          <text x="237" y="57" textAnchor="middle" fill={green} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="650">
+            {zh ? "外部 6.1% → 冲刺 $10B+" : "6.1% Ext → $10B+ Goal"}
+          </text>
+        </Frame>
+      );
+    }
+    if (chapterId === "valuation" || chapterId === "trillion") {
+      return (
+        <Frame>
+          <line x1="20" y1="46" x2="300" y2="46" stroke={line} strokeWidth="4" strokeLinecap="round" />
+          <rect x="52" y="36" width="56" height="20" rx="5" fill={copper} opacity="0.25" />
+          <rect x="122" y="36" width="54" height="20" rx="5" fill={green} opacity="0.28" />
+          <rect x="190" y="36" width="84" height="20" rx="5" fill={green} />
+          <circle cx="152" cy="46" r="5.5" fill={ink} />
+          <text x="152" y="24" textAnchor="middle" fill={ink} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "现价 $62.54" : "Spot $62.54"}
+          </text>
+          <text x="80" y="72" textAnchor="middle" fill={copper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="650">
+            Bear $25–36
+          </text>
+          <text x="152" y="72" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="650">
+            Base $52–70
+          </text>
+          <text x="232" y="72" textAnchor="middle" fill={green} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            Bull $84–113
+          </text>
         </Frame>
       );
     }

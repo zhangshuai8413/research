@@ -1,5 +1,6 @@
 import type { Book, Chapter, Locale } from "./types";
 import { chapterReady } from "./chapter";
+import { intelBook } from "./books/intel";
 
 function draft(id: string, zh: string, en: string): Chapter {
   return { id, released: false, zh: { title: zh }, en: { title: en } };
@@ -8922,6 +8923,7 @@ export const books: Book[] = [
       },
     ],
   },
+  intelBook,
   {
     id: "h1",
     shelf: "allocation",

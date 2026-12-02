@@ -73,6 +73,8 @@
 | `flow` | 加速流 | 因果链（现状卡点 → 拆墙 → 提速结果 + 时间窗标签） |
 | `scenarios` | 情景标尺 | 换股比例切分条、基准锚定多情景市值区间（可选跟踪指针） |
 | `horizons` | 演进蓝图 | 分层时间轴远景（近中期兑现 → 远期愿景 + 实现前提） |
+| `diagram` | 关系/流程图 | 飞书风生态架构关系图（`architecture`）与多轨并行路线流程图（`flowchart`），支持底部高亮 Callout |
+| `sheet` | 多维表 | 飞书风结构化表格（顶部 KPI 卡片条 + 彩色状态徽章行 + 底部 Callout） |
 
 **同一本书内 layout 要多样**，避免全书只剩柱图。  
 **一章一个主视觉**；不要堆第二张完整大图。次要数字进 summary / contrast / 表单元格。
@@ -168,6 +170,7 @@
 | `spacex-tesla` | `spacex_tesla_merger_deep_research_report.md` |
 | `google` | `alphabet_google_deep_research_report.md` |
 | `berkshire` | `berkshire_hathaway_buffett_deep_research_report.md` |
+| `intel` | `intel_deep_research_report.md` |
 
 两份矿业稿合成一本书 `mining`。旧地址 `/metals` 转到 `/mining`。
 
