@@ -167,6 +167,7 @@
 | `anthropic` | `anthropic_claude_deep_research_report.md` |
 | `spacex-tesla` | `spacex_tesla_merger_deep_research_report.md` |
 | `google` | `alphabet_google_deep_research_report.md` |
+| `berkshire` | `berkshire_hathaway_buffett_deep_research_report.md` |
 
 两份矿业稿合成一本书 `mining`。旧地址 `/metals` 转到 `/mining`。
 

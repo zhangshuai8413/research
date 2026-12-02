@@ -179,6 +179,18 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "berkshire") {
+    return (
+      <Frame>
+        <polygon points="48,20 22,36 74,36" fill={green} />
+        <rect x="24" y="36" width="48" height="4" rx="1" fill={ink} />
+        <rect x="28" y="43" width="8" height="33" rx="1.5" fill={green} />
+        <rect x="44" y="43" width="8" height="33" rx="1.5" fill={copper} />
+        <rect x="60" y="43" width="8" height="33" rx="1.5" fill={ink} />
+        <rect x="22" y="78" width="52" height="5" rx="1.5" fill={ink} />
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>

@@ -208,6 +208,22 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "Roughly $200B in annual AI CapEx has turned free cash flow negative for two quarters; if AI demand slows, multi-year depreciation bills will squeeze earnings.",
     },
   },
+  berkshire: {
+    zh: {
+      oneLiner: "前厅开保险柜收进 1,785 亿美元「倒贴利息」的保费押金，后院买断全美铁路电网和苹果谷歌——巴菲特谢幕后，这台 1.22 万亿美元的复利永动机已交棒阿贝尔独立运转。",
+      what: "伯克希尔哈撒韦（代码 BRK.A / BRK.B，市值约 1.22 万亿美元），巴菲特执掌 60 余年打造的「保险浮存金 + 70 多家全资实业 + 3,500 亿全球股票 + 3,523 亿净美债」超级控股帝国。",
+      money: "2026 Q3 单季营收 1,056.5 亿美元、税后主业营业利润 127.1 亿：GEICO 等保险先白拿保费去生息炒股，BNSF 铁路、BHE 电网与制造住宅集群源源不断上缴现金流。",
+      watch: "新任 CEO 阿贝尔如何花掉超 3,500 亿美元美债弹药、每季股票回购力度（Q3 砸 96 亿），以及巴菲特慈善信托在 2034 年前逐步转换 A 类投票权后的治理演变。",
+      risk: "美联储若大幅降息会直接砍掉数十亿美元短债利息；巨无霸体量在科技大牛市里容易跑输指数，且电网业务需提防美国西部山火连带赔偿诉讼。",
+    },
+    en: {
+      oneLiner: "Insurance collects $178.5B of better-than-free upfront float out front while wholly owned railroads, power grids, and Apple/Alphabet compound out back—built to outlive Warren Buffett under CEO Greg Abel.",
+      what: "Berkshire Hathaway (BRK.A / BRK.B, ~$1.22T market cap), combining GEICO/reinsurance float, 70+ operating subsidiaries (BNSF, BHE), ~$350B in global equities, and $352.3B in core cash & T-bills.",
+      money: "$105.65B Q3 revenue and $12.71B after-tax operating profit: underwriting pays Berkshire to hold $178.5B of float while rail, utilities, and industrial units gush cash.",
+      watch: "How Greg Abel deploys $352B+ in T-bills, quarterly buyback pace ($9.6B in Q3), and the 2034 countdown as Buffett’s charitable trust converts high-vote Class A shares.",
+      risk: "Fed rate cuts directly trim billions in T-bill interest, $1.22T scale caps bull-market upside, and Western US wildfire litigation threatens utility returns.",
+    },
+  },
   h1: {
     zh: {
       oneLiner: "用大白话复盘 2026 年上半年：为什么大家总说钱流向了美股，而 A 股不同板块涨跌差这么大。",

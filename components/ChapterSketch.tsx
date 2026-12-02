@@ -563,7 +563,139 @@ function googleSketch(chapterId: string, locale: string) {
   );
 }
 
+function berkshireSketch(chapterId: string, locale: string) {
+  const zh = locale !== "en";
+  if (chapterId === "philosophy-evolution") {
+    return (
+      <TriSketch
+        items={
+          zh
+            ? [
+                { title: "1965 捡烟蒂教训", value: "纺织厂", note: "贪便宜买烂生意 · 时间成敌人", accent: "copper" },
+                { title: "1972 芒格点醒", value: "$25M→$2B+", note: "喜诗糖果 · 合理价买提价权", accent: "green" },
+                { title: "2016–26 生态跃迁", value: "苹果/日商/谷歌", note: "90岁发日元债赚5倍 · 百亿定增谷歌", accent: "green" },
+              ]
+            : [
+                { title: "1965 Cigar-Butt Trap", value: "Textiles", note: "Cheap dying mill · time as enemy", accent: "copper" },
+                { title: "1972 Munger Pivot", value: "$25M→$2B+", note: "See’s Candies · pricing power", accent: "green" },
+                { title: "2016–26 Ecosystem Era", value: "AAPL/JP/GOOG", note: "500%+ Japan trade & $10B GOOG pipe", accent: "green" },
+              ]
+        }
+      />
+    );
+  }
+  if (chapterId === "hidden-empire") {
+    return (
+      <TriSketch
+        items={
+          zh
+            ? [
+                { title: "第一层 · 危机现金库", value: "$352.3B", note: "净现金与短债 · 全球唯一百亿秒批", accent: "green" },
+                { title: "第二层 · 实业压舱石", value: "$555–665B", note: "铁路+电网+70余家实业+承保本体", accent: "green" },
+                { title: "去重 SOTP 总家底", value: "$1.08–1.27T", note: "现市值 $1.22T · 定价公允偏稳", accent: "copper" },
+              ]
+            : [
+                { title: "Tier 1 · Liquid Vault", value: "$352.3B", note: "Core cash & T-bills · instant dry powder", accent: "green" },
+                { title: "Tier 2 · Operating Core", value: "$555–665B", note: "Rail + grid + 70+ units + underwriting", accent: "green" },
+                { title: "Deduplicated SOTP", value: "$1.08–1.27T", note: "vs ~$1.22T cap today (1.60× P/B)", accent: "copper" },
+              ]
+        }
+      />
+    );
+  }
+  if (chapterId === "verdict") {
+    return (
+      <TriSketch
+        items={
+          zh
+            ? [
+                { title: "2028 悲观 (BRK.B)", value: "$455–510", note: "大幅降息砍利息 · P/B 回 1.3×", accent: "copper" },
+                { title: "2028 中性 (BRK.B)", value: "$610–670", note: "稳健复利 · A股破百万美元", accent: "green" },
+                { title: "2028 乐观 (BRK.B)", value: "$710–780", note: "趁美股调整千亿抄底 + 缩股", accent: "green" },
+              ]
+            : [
+                { title: "2028 Bear (BRK.B)", value: "$455–510", note: "Rate cuts hit T-bills · 1.3× P/B", accent: "copper" },
+                { title: "2028 Base (BRK.B)", value: "$610–670", note: "Steady compounder · BRK.A >$1M", accent: "green" },
+                { title: "2028 Bull (BRK.B)", value: "$710–780", note: "$100B+ crisis deployment + buybacks", accent: "green" },
+              ]
+        }
+      />
+    );
+  }
+  if (chapterId === "ai-power-map") {
+    return (
+      <TriSketch
+        items={
+          zh
+            ? [
+                { title: "全资 BHE 电网", value: "9,000+ MW", note: "已签 AI 机房负荷 · 联手盖茨 SMR 核电", accent: "green" },
+                { title: "雪佛龙表后气电", value: "2.67 GW", note: "Project Kilby 签微软 20 年供气电大单", accent: "green" },
+                { title: "入口+隐形卖铲人", value: "$112B+ 股", note: "苹果+谷歌 · 全资 PCC 燃机/路博润液冷", accent: "copper" },
+              ]
+            : [
+                { title: "Wholly Owned BHE", value: "9,000+ MW", note: "Contracted AI load + TerraPower SMR", accent: "green" },
+                { title: "Chevron Gas Power", value: "2.67 GW", note: "Project Kilby 20-yr Microsoft AI PPA", accent: "green" },
+                { title: "Funnels & Shovels", value: "$112B+ eq", note: "AAPL+GOOG · PCC turbines / Lubrizol cooling", accent: "copper" },
+              ]
+        }
+      />
+    );
+  }
+  const pair = (zh
+    ? {
+        empire: ["Q3 税后主业营业利润", "127.1", "亿美元", "总营收 1,056.5 亿（+11.2%）", "核心净现金与美债", "3,523", "亿美元", "总口径 3,774 亿 · 守 300 亿底线"],
+        "float-flywheel": ["保险浮存金规模", "1,785", "亿美元", "1967 年仅 0.19 亿 · 永不强平", "Q3 保险承保净赚", "13.5", "亿美元", "GEICO 综合成本率 91.4% 仍倒贴钱"],
+        "profit-bridge": ["Q3 税后营业利润", "127.1", "亿美元", "铁路 +19.3% · 制造零售 +11.8%", "单季股票公允浮盈", "+94.1", "亿美元", "GAAP 净利 221.1 亿 · 0 股权激励"],
+        "philosophy-pillars": ["前五大美股集中度", "~72", "%", "不设三振出局 · 等甜区重仓挥棒", "换股买鞋历史教训", "~217", "亿美元", "1993 发 A 股买破产鞋厂的现值代价"],
+        portfolio: ["美股 13F + 日商社", "~3,500", "亿美元", "苹果 759 亿 · 运通 461 亿 · 谷歌 364 亿", "日本五大商社持股", ">10", "%", "发低息日元债对冲 · 总回报超 500%"],
+        peers: ["2027E 主业市盈率", "24.7", "×", "市净率 1.60× · 约两倍于摩根/阿波罗", "母公司连带担保债务", "0", "美元", "铁路与电网债严格隔离 · 零挤兑"],
+        "post-buffett-governance": ["巴菲特家族投票权", "30.2", "%", "196,317 股 A 股 · 盘后微跌 −0.88%", "慈善信托清零大限", "2034", "年底", "先锋持 11.4% B 股 · First Manhattan 持 1% A 股"],
+        "abel-playbook": ["2026 三连击出资", "265", "亿美元", "OxyChem 97亿+谷歌100亿+房企68亿", "2026 前9月回购", "144", "亿美元", "Q3 单季猛砸 96 亿 · 铁路成本压至 63.9%"],
+        "valuation-toolkit": ["表观 27E 主业 PE", "24.7", "×", "仅计入股票分红 · 忽略未分配利润", "真实透视盈余 PE", "~20.3", "×", "加回 ~$10.5B/年体内存留利润还原"],
+        drawdowns: ["61 年累计暴涨", "60,993", "倍", "1964–2025 年化 19.7% vs 标普 10.5%", "史上最大回撤", "−53.9", "%", "一生四次接近腰斩 · 越跌越捡大象"],
+        "deep-risks": ["铁路成本差 vs UNP", "+4.8", "pct", "BNSF 63.9% vs 联合太平洋 59.1%", "11月新发10年日元债", "3.661", "%", "日央行 1.25%→1.5% · 股息仍稳盖利息"],
+        "retail-playbook": ["BRK.B 美股股息税", "0", "%", "59 年零分红 · 跨境免 10–30% 预扣税", "巴菲特打孔卡纪律", "20 次", "", "90/10 遗嘱配方 · 3年内用钱绝不入市"],
+        "japan-shosha": ["商社海外硬资产占比", "50–70", "%+", "赚全球美元矿产气电 · 反向受益日元贬值", "建仓 6 年综合回报", ">500", "%", "2020 破净发 1% 日元债 · 五家全超 10%"],
+        "munger-architect": ["合作搭档时长", "64", "年", "1959–2023 零争吵 · 伯克希尔真正建筑师", "两大封神托举", "喜诗/比亚迪", "", "破戒买提价权 + 力推 BYD 狂赚 20 倍"],
+        "greg-abel-profile": ["体系内深耕年限", "27", "年", "1999 并入 · 管 70+ 实业 · 比贾恩小 11 岁", "自掏腰包买 A 股", "$6,800万", "", "2022 买入 168 股 BRK.A · 现值超 1.44 亿"],
+        "apple-vs-google": ["2016 苹果建仓 PE", "10–12", "×", "极轻资产疯狂缩股 · 吃满 6 倍双击", "2026 谷歌建仓 PE", "19–22", "×", "年砸两千亿 AI 基建 · 稳健 12–18% 复利"],
+        "sees-coke": ["喜诗 2,500 万换回", "$20亿+", "", "50 年近零扩产 · 靠情人节提价权喷现金", "可乐 13 亿持 38 年", "$344亿", "", "每年现金股息已超当年总本金 60%"],
+        "famous-letters": ["传世经典名篇", "3 封", "", "2008 买美国 · 2024 芒格建筑师", "2026.09 谢幕绝笔", "绝佳人选", "", "“时间总会赢，但公司已在绝佳人选手中”"],
+      }
+    : {
+        empire: ["Q3 operating profit", "$12.71", "B", "Revenue $105.65B (+11.2% YoY)", "Core cash & T-bills", "$352.3", "B", "$377.4B gross · $30B hard floor"],
+        "float-flywheel": ["Insurance float", "$178.5", "B", "Up from $19M in 1967 · zero margin call", "Q3 underwriting net", "$1.35", "B", "GEICO 91.4% combined ratio (<100%)"],
+        "profit-bridge": ["Q3 operating profit", "$12.71", "B", "BNSF +19.3% · MSR +11.8% YoY", "Q3 equity mark gain", "+$9.41", "B", "$22.11B GAAP net · $0 SBC dilution"],
+        "philosophy-pillars": ["Top-5 13F concentration", "~72", "%", "No called strikes · wait for fat pitch", "Dexter Shoe stock cost", "~$21.7", "B", "Today’s value of BRK.A spent in 1993"],
+        portfolio: ["US 13F + Japan stakes", "~$350", "B", "AAPL $75.9B · AXP $46.1B · GOOG $36.4B", "5 Japan trading houses", ">10", "%", "Yen-bond funded · >500% total return"],
+        peers: ["2027E Operating P/E", "24.7", "×", "1.60× P/B · ~2× bank/alt peers", "Parent debt guarantee", "$0", "", "BNSF & BHE debt 100% non-recourse"],
+        "post-buffett-governance": ["Buffett trust vote", "30.2", "%", "196,317 BRK.A · −0.88% Dec 1 move", "Voting trust sunset", "2034", "year-end", "Vanguard 11.4% B · First Manhattan 1% A"],
+        "abel-playbook": ["2026 3-deal deployment", "$26.5", "B", "OxyChem $9.7B + GOOG $10B + TMHC $6.8B", "9M 2026 buybacks", "$14.4", "B", "$9.6B in Q3 · BNSF OR down to 63.9%"],
+        "valuation-toolkit": ["Headline 27E Op P/E", "24.7", "×", "Counts dividends only, misses retained EPS", "Look-through P/E", "~20.3", "×", "Adding ~$10.5B undistributed investee profit"],
+        drawdowns: ["61-year total return", "60,993", "×", "19.7% CAGR vs S&P 500’s 10.5%", "Max peak-to-trough", "−53.9", "%", "Four ~40–54% drops on the road to $1.22T"],
+        "deep-risks": ["BNSF vs UNP OR gap", "+4.8", "pts", "BNSF 63.9% vs Union Pacific 59.1%", "Nov ’26 10Y Yen bond", "3.661", "%", "BOJ 1.25%→1.5% · dividends still cover"],
+        "retail-playbook": ["BRK.B US dividend tax", "0", "%", "No dividend = zero 10–30% foreign WHT", "Buffett punch card", "20 slots", "", "90/10 will mix · zero margin leverage"],
+        "japan-shosha": ["Overseas hard assets", "50–70", "%+", "Global USD copper/LNG/iron ore · weak JPY tailwind", "6-yr total return", ">500", "%", "Bought below book on ~1% Yen debt"],
+        "munger-architect": ["Partnership span", "64", "yrs", "1959–2023 zero bitter fights · true architect", "Signature catalysts", "See’s & BYD", "", "Quality moat pivot + 20× BYD win"],
+        "greg-abel-profile": ["Berkshire tenure", "27", "yrs", "Joined 1999 · ran 70+ units · 11 yrs younger than Jain", "Personal BRK.A buy", "$68M", "", "168 BRK.A bought in 2022 (~$144M today)"],
+        "apple-vs-google": ["2016 Apple entry P/E", "10–12", "×", "Asset-light buyback rocket · 6×+ gain", "2026 Google entry P/E", "19–22", "×", "$200B AI CapEx wave · 12–18% compounder"],
+        "sees-coke": ["See’s $25M → Cash", "$2B+", "", "50 yrs near-zero CapEx · Valentine pricing", "Coke $1.3B → Value", "$34.4B", "", "Annual dividend now >60% of 1988 cost"],
+        "famous-letters": ["Iconic letters", "3 gems", "", "2008 Buy American · 2024 Munger Tribute", "Sep ’26 Farewell", "In Good Hands", "", "“Father Time wins… in excellent hands”"],
+      })[chapterId];
+  if (!pair) return null;
+  const [lt, lv, lu, ln, rt, rv, ru, rn] = pair;
+  return (
+    <PairSketch
+      left={{ title: lt, value: lv, unit: lu, note: ln }}
+      right={{ title: rt, value: rv, unit: ru, note: rn }}
+    />
+  );
+}
+
 function sketchFor(bookId: string, chapterId: string, locale: string) {
+  if (bookId === "berkshire") {
+    return berkshireSketch(chapterId, locale);
+  }
   if (bookId === "google") {
     return googleSketch(chapterId, locale);
   }

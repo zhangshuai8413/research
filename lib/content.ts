@@ -7280,6 +7280,1649 @@ export const books: Book[] = [
     ],
   },
   {
+    id: "berkshire",
+    shelf: "company",
+    updated: "2026-12-02",
+    beginnerPick: true,
+    frame: {
+      zh: {
+        title: "读伯克希尔与巴菲特深度调研先抓这三问",
+        points: [
+          "1.22 万亿美元帝国底层不是一只股票基金，而是「1,785 亿倒贴利息的保险浮存金 + 70 多家全资铁路电网实业」怎样互喂现金。",
+          "巴菲特跨越 75 年的投资哲学怎样从早年「捡便宜湿烟蒂」进化到晚年重仓苹果、日本五大商社与百亿定增谷歌——普通人能带走哪几条保命铁律。",
+          "2026 年 12 月 1 日巴菲特 96 岁安详谢幕后，格雷格·阿贝尔（Greg Abel）掌舵的伯克希尔靠什么独立运转，2034 年投票权保护罩到期后会发生什么。",
+        ],
+      },
+      en: {
+        title: "Read Berkshire Hathaway & Buffett through three questions",
+        points: [
+          "Why this $1.22T giant is not a mutual fund, but a compounding flywheel pairing $178.5B of better-than-free insurance float with 70+ wholly owned railroads, grids, and factories.",
+          "How Warren Buffett’s 75-year philosophy evolved from Graham cigar-butts to See’s Candies, Apple, Japan’s trading houses, and Alphabet—and what rules everyday investors can actually keep.",
+          "After Buffett’s peaceful passing at 96 on Dec 1, 2026, how CEO Greg Abel runs the empire—and what happens when the charitable trust’s Class A voting shield sunsets by 2034.",
+        ],
+      },
+    },
+    zh: {
+      title: "伯克希尔哈撒韦与巴菲特哲学：万亿永动机独立远航",
+      stance: "96 岁传奇谢幕盘后仅微跌 0.88%，证明「负成本浮存金 + 北美基建实业 + 3,523 亿美债防弹衣」早已从个人神庙变成制度机器",
+      blurb: "拆解 2026 Q3 财报零差额勾稽、1,785 亿浮存金飞轮、巴菲特四次哲学进化与历史败笔、3,500 亿全球重仓股、阿贝尔时代治理大考与 2028 三情景估值。",
+    },
+    en: {
+      title: "Berkshire Hathaway & Buffett’s Philosophy: The Post-Oracle Era",
+      stance: "A −0.88% after-hours reaction to Buffett’s passing at 96 proves the float-and-infrastructure machine was built to outlive its architect",
+      blurb: "Full breakdown of Q3 2026 operating earnings, the $178.5B float engine, Buffett’s 4-stage philosophy & mistakes, $350B global portfolio, Greg Abel’s playbook, and 2028 scenarios.",
+    },
+    chapters: [
+      {
+        id: "empire",
+        released: true,
+        chart: "pie",
+        values: [4.04, 2.73, 1.73, 1.61, 1.35, 1.24],
+        source: "Berkshire Hathaway 2026 Q3 Form 10-Q（截至 2026-09-30，2026-11-07 披露）",
+        zh: {
+          title: "1.22 万亿帝国拆账：你买的不是股票基金，而是一台双核印钞机",
+          stance: "炒股组合只占伯克希尔家底不到三成，真正托底的是 70 多家全资实业与超三千五百亿美债金库",
+          summary:
+            "很多人把伯克希尔误当成一只「巴菲特选股基金」，其实它更像一座前店后厂的超级庄园：前厅开着全美最稳的保险柜台（单季收保费 224.4 亿美元），后院全资拥有横贯北美的铁路大动脉 BNSF、供电大网 BHE，以及航空铸件、化工、盖房、糖果等 70 多家现金牛工厂。2026 Q3 合并营收达 1,056.5 亿美元（+11.2%），税后主业营业利润 127.05 亿美元（制造服务零售赚 40.42 亿 + 保险投资收益 27.34 亿 + BNSF 铁路 17.29 亿 + BHE 能源 16.12 亿 + 保险承保 13.52 亿 + 其他 12.36 亿，分毫不差），账上核心净现金与美国国债更高达 3,523 亿美元（总口径 3,774 亿）。",
+          categories: [
+            "制造、服务与零售 (MSR)",
+            "保险 — 投资利息与股息",
+            "BNSF 北美铁路",
+            "BHE 能源与电网",
+            "保险 — 承保纯利",
+            "其他联营与集团项",
+          ],
+          seriesName: "2026 Q3 税后主业营业利润构成（十亿美元，总计 $12.71B）",
+          suffix: "B",
+        },
+        en: {
+          title: "Inside the $1.22T fortress: not a stock fund, but a dual-core cash machine",
+          stance: "Public stocks are less than a third of the story—70+ wholly owned businesses and $352.3B in T-bills anchor the empire",
+          summary:
+            "Many newcomers mistake Berkshire for a giant mutual fund. Picture it instead as an estate with an insurance bank out front ($22.44B in Q3 premiums) and 70+ wholly owned railroads, power grids, aerospace foundries, and homebuilders out back. Q3 2026 revenue rose 11.2% to $105.65B, generating $12.705B in after-tax operating earnings (MSR $4.042B + Insurance Investment Income $2.734B + BNSF Rail $1.729B + BHE Utilities $1.612B + Insurance Underwriting $1.352B + Other $1.236B) alongside $352.3B in core Insurance & Other cash and US Treasury bills ($377.4B gross).",
+          categories: [
+            "Manufacturing, Service & Retail",
+            "Insurance — Investment Income",
+            "BNSF Railway",
+            "Berkshire Hathaway Energy",
+            "Insurance — Underwriting",
+            "Other & Corporate",
+          ],
+          seriesName: "Q3 2026 after-tax operating earnings mix ($B, total $12.71B)",
+          suffix: "B",
+        },
+      },
+      {
+        id: "float-flywheel",
+        released: true,
+        layout: "flow",
+        source: "Berkshire Hathaway 1967–2025 历年股东信与 2026 Q3 Form 10-Q",
+        zh: {
+          title: "第一垄断王牌：“倒贴利息”的 1,785 亿美元浮存金飞轮",
+          stance: "华尔街借钱炒股怕爆仓还倒贴高息，伯克希尔是别人每年塞给它 13 亿多美元请它保管 1,785 亿巨款",
+          summary:
+            "想象你在小区门口开了间超大储物柜：街坊们先把 1,785 亿美元押金交给你保管（这就是保险「浮存金」），年底结账时不仅没人催你退本金，扣除赔付后你居然还净剩 13.5 亿美元保管费，而且整整 1,785 亿美元押金全归你拿去买国债、买铁路、买苹果股票——这就是人类金融史上最完美的「负成本永续杠杆」。",
+          flow: {
+            caption: "伯克希尔保险浮存金三层引擎与唯一铁律",
+            kickers: ["资金入口", "纪律护栏", "复利放大"],
+            stages: [
+              {
+                title: "GEICO 直销车险：省去中间商佣金的国民收银机",
+                badge: "高频现金流",
+                tone: "fast",
+                bottleneck: "美国车险高度同质化，一旦为抢市场份额盲目打价格战就会陷入理赔亏损。",
+                catalyst: "砍掉传统代理人层层抽成，2026 年由新任 CEO Nancy Pierce 接棒升级远程驾驶定价，Q3 综合成本率控制在 91.4%（每收 100 美元保费净赚 8.6 美元）。",
+                result: "源源不断把数千万美国车主的预缴保费汇入奥马哈中央资金池。",
+                metric: "Q3 综合成本率 91.4%（低于 100% 盈亏线即实现负融资成本）。",
+              },
+              {
+                title: "阿吉特·贾恩（Ajit Jain）特种再保：全球唯一敢接百亿巨灾单的承保人",
+                badge: "独门印钞机",
+                tone: "mid",
+                bottleneck: "超级飓风、地震或跨国石棉长尾责任险金额动辄数十亿美元，普通保险公司资本金根本接不住。",
+                catalyst: "凭超万亿美元总资产与 AAA 级偿付信誉，在同行吓破胆撤退时独家报出高溢价保单，价格不划算时宁可闲置一整年不签单。",
+                result: "锁定长达十余年才慢慢赔付的「超长久期浮存金」，把全集团浮存金从 1967 年 1,900 万美元推升至 1,785 亿美元。",
+                metric: "浮存金规模 $178.5B；Q3 整个保险板块税后承保纯利 $1.35B。",
+              },
+              {
+                title: "BNSF 铁路与 BHE 电网：永不枯竭的重资产蓄水池",
+                badge: "物理护城河",
+                tone: "long",
+                bottleneck: "当账上资金滚到几千亿美元，光买轻资产糖果店和消费股根本花不出去。",
+                catalyst: "全资买断不可重建的北美铁路干线与受管制电网，把保险端溢出的巨量免息资金转化为每年百亿美元级重资本开支，赚取稳健准许回报。",
+                result: "形成「保险输血实业 → 实业上缴现金 → 危机时抄底美股」的反脆弱闭环，全程零追加保证金强平风险。",
+                metric: "2026 前 9 月实业 CapEx 投入 $16.1B，铁路 Q3 税后利润大涨 +19.3%。",
+              },
+              {
+                title: "铁律底线：宁丢份额不破承保纪律，严防西部电网山火黑洞",
+                badge: "⚠️ 风控红线",
+                tone: "warn",
+                bottleneck: "一旦保险为了冲规模把综合成本率做到 105% 以上，浮存金就会瞬间从「免费午餐」变成「高息毒药」；同时西部州山火判罚威胁公用事业回报。",
+                catalyst: "集团考核只认承保利润不认保费排名；BHE 明确警告若州法院把电网当无限提款机则立即停止该州投资，且母公司对子公司债务零担保。",
+                result: "哪怕遭遇南加州山火与降息逆风，2025 全年仍赚出 445 亿美元营业利润。",
+                metric: "母公司对铁路与能源债务担保额 = $0（100% 风险隔离）。",
+              },
+            ],
+          },
+        },
+        en: {
+          title: "The ultimate moat: $178.5B of better-than-free insurance float",
+          stance: "Hedge funds pay steep margin interest and risk forced liquidation; policyholders effectively pay Berkshire $1.35B a quarter to invest $178.5B",
+          summary:
+            "Imagine running a neighborhood locker room where customers hand you $178.5B in upfront deposits (‘float’). At year-end nobody asks to close the lockers, you keep $1.35B left over after claims, and you invest the entire $178.5B in US T-bills, railroads, and Apple shares with zero margin-call risk.",
+          flow: {
+            caption: "How Berkshire’s three-stage float flywheel compounds without margin calls",
+            kickers: ["Capital intake", "Discipline", "Compounding"],
+            stages: [
+              {
+                title: "GEICO direct auto insurance: low-cost household cash intake",
+                badge: "High-frequency float",
+                tone: "fast",
+                bottleneck: "Auto insurance is commoditized—chasing market share recklessly quickly breeds underwriting losses.",
+                catalyst: "Bypassing agent commissions and upgrading telematics under new CEO Nancy Pierce kept Q3’s combined ratio at a profitable 91.4%.",
+                result: "Millions of recurring auto policies feed fresh upfront cash into Omaha every month.",
+                metric: "91.4% Q3 combined ratio (<100% means negative cost of funds).",
+              },
+              {
+                title: "Ajit Jain’s super-cat reinsurance: the underwriter of last resort",
+                badge: "Irreplaceable moat",
+                tone: "mid",
+                bottleneck: "Multi-billion-dollar hurricane, quake, and long-tail retroactive risks overwhelm ordinary insurers’ balance sheets.",
+                catalyst: "Backed by $1.30T in total assets, Jain writes massive bespoke policies when rivals retreat—and happily writes nothing when pricing turns soft.",
+                result: "Creates multi-decade long-tail float, growing total float from $19M in 1967 to $178.5B in Q3 2026.",
+                metric: "$178.5B total float; $1.35B Q3 after-tax underwriting profit.",
+              },
+              {
+                title: "BNSF Rail & BHE Grid: physical monopolies that absorb billions",
+                badge: "Heavy-asset sink",
+                tone: "long",
+                bottleneck: "Once cash passes hundreds of billions, asset-light consumer brands can no longer absorb reinvestment.",
+                catalyst: "Deploying excess capital into irreplaceable transcontinental rail and regulated power grids turns float into multi-decade regulated returns.",
+                result: "Completes a recession-resistant loop with zero mark-to-market debt covenants.",
+                metric: "$16.1B 9M 2026 CapEx; BNSF Q3 operating profit jumped +19.3% YoY.",
+              },
+              {
+                title: "Hard guardrails: underwriting discipline & non-recourse wildfire ring-fence",
+                badge: "⚠️ Risk firewall",
+                tone: "warn",
+                bottleneck: "Sloppy underwriting turns float into expensive debt, while Western US wildfire litigation threatens utility economics.",
+                catalyst: "Managers are rewarded strictly on underwriting profit over volume, and parent Berkshire provides zero guarantee on BHE or BNSF debt.",
+                result: "Delivered $44.5B in full-year 2025 operating earnings despite California wildfires and rate shifts.",
+                metric: "$0 parent guarantee on BNSF/BHE debt (100% ring-fenced).",
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: "profit-bridge",
+        released: true,
+        layout: "bridge",
+        source: "Berkshire Hathaway 2026 Q3 新闻稿与 Form 10-Q（截至 2026-09-30）",
+        zh: {
+          title: "财报头号排雷：为什么巴菲特亲口痛批自家 GAAP 净利润是“误导股民的废纸”？",
+          stance: "三季度账面净利“暴跌 28%”纯属炒股浮盈波动幻觉，真正值钱的是零股权激励下的 127 亿主业实利",
+          summary:
+            "这就好比你家开连锁超市一个季度实打实赚了 127 亿美元，但因为你名下还攥着 3,500 亿美元老房子和股票，会计非逼你把这季度房价少涨的那几十亿算进超市利润表，害得外人以为超市生意垮了三成。自 2018 年美国会计准则（ASC 321）强制把未卖出股票的涨跌计入净利润后，伯克希尔单季账面净利经常上蹿下跳几百亿美元。更难得的是：硅谷大厂每年发几百亿新股奖励高管（SBC）偷偷稀释小股东，而伯克希尔高管股权激励永远是 0 美元——Q3 砸下的 96 亿美元回购，每一分钱都在实打实帮你缩股提纯！",
+          bridge: {
+            caption: "伯克希尔 2026 Q3：从税后主营营业利润到 GAAP 归母净利润拆解（十亿美元）",
+            steps: [
+              {
+                label: "非保险实业 + 其他主业利润（铁路/电网/制造零售）",
+                value: 8.62,
+                kind: "base",
+                display: "$8.62B",
+                note: "实体经济压舱石强劲增长：MSR 40.42 亿（+11.8%）+ BNSF 17.29 亿（+19.3%）+ BHE 16.12 亿（+8.3%）+ 其他 12.36 亿。",
+              },
+              {
+                label: "+ 保险双引擎利润（承保 $1.35B + 投资利息股息 $2.73B）",
+                value: 4.09,
+                kind: "add",
+                display: "+$4.09B",
+                note: "受车险投放正常化与短债利率回落影响同比收缩，但两项合计单季仍净赚超 40 亿美元。",
+              },
+              {
+                label: "+ 股票投资账面公允价值浮盈（税后，非主业现金）",
+                value: 9.41,
+                kind: "add",
+                display: "+$9.41B",
+                note: "去年同期为 +173.1 亿美元大涨浮盈——正是这近 80 亿的纸面落差制造了「净利大跌 28%」的假象。",
+              },
+              {
+                label: "= 账面归母 GAAP 净利润（估值严禁看这一行！）",
+                value: 22.11,
+                kind: "total",
+                display: "$22.11B",
+                note: "排雷结论：只锚定 $12.705B 税后主业营业利润（年化约 $48–50B，对应 27E PE ~24.7 倍），且高管 SBC 稀释 = $0。",
+              },
+            ],
+          },
+        },
+        en: {
+          title: "Accounting trap: why Buffett called Berkshire’s own GAAP net income ‘worse than useless’",
+          stance: "Q3’s headline −28% net income drop is pure stock-market mark-to-market noise—anchor on $12.71B operating profit and $0 SBC",
+          summary:
+            "Imagine your grocery chain earned $12.71B in hard cash this quarter, yet accountants forced you to add every wiggle in your $350B stock portfolio onto the store’s income statement—making profits look 28% lower just because stocks rose less than last summer. Under ASC 321 rules, unrealized equity swings wildly distort Berkshire’s GAAP bottom line. Equally vital: unlike Silicon Valley giants issuing tens of billions in stock-based compensation (SBC), Berkshire’s SBC is literally $0—meaning every dollar of Q3’s $9.6B buybacks shrinks share count cleanly.",
+          bridge: {
+            caption: "Berkshire Q3 2026: after-tax operating earnings to GAAP net earnings bridge ($B)",
+            steps: [
+              {
+                label: "Non-insurance operating units (Rail, Grid, MSR & Other)",
+                value: 8.62,
+                kind: "base",
+                display: "$8.62B",
+                note: "Broad industrial strength: MSR $4.04B (+11.8%), BNSF $1.73B (+19.3%), BHE $1.61B (+8.3%), and Other $1.24B.",
+              },
+              {
+                label: "+ Insurance operating profit (Underwriting $1.35B + Inv. Income $2.73B)",
+                value: 4.09,
+                kind: "add",
+                display: "+$4.09B",
+                note: "Cooled off peak 2025 auto margins and T-bill yields, yet still delivered >$4B in quarterly after-tax cash earnings.",
+              },
+              {
+                label: "+ After-tax equity & derivative mark-to-market gains (ASC 321)",
+                value: 9.41,
+                kind: "add",
+                display: "+$9.41B",
+                note: "Compared against +$17.31B in Q3 2025—creating the optical −28.2% GAAP headline drop.",
+              },
+              {
+                label: "= Reported GAAP net earnings (ignore for P/E valuation)",
+                value: 22.11,
+                kind: "total",
+                display: "$22.11B",
+                note: "Valuation rule: anchor strictly on $12.705B operating earnings (~24.7× 2027E) with 0.0% SBC dilution.",
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: "peers",
+        released: true,
+        layout: "matrix",
+        source: "各公司 2026 Q3 财报及 S&P / 市场一致预期（截至 2026-11-30）",
+        zh: {
+          title: "五大金融与资本巨头同台算账：凭什么伯克希尔市盈率贵出近一倍？",
+          stance: "摩根大通与阿波罗标价 12–13 倍，伯克希尔标价 24.7 倍——多付的溢价买的是「零挤兑、零刚兑、危机抄底」的国家金库属性",
+          summary:
+            "把华尔街几大管钱帝国摆上同一张桌子，新手最容易困惑：为什么阿波罗（APO）和布鲁克菲尔德（BN）也在学巴菲特「拿保险的钱买实业」，市盈率却只有 12 倍出头，而伯克希尔高达 24.7 倍？打个比方：阿波罗卖的是承诺每年刚性付 4%–5% 利息的养老理财，逼得它必须去放高息私募贷款；而伯克希尔收的是不用付利息的车险巨灾押金，外加 3,523 亿美元国债防弹衣和母公司零担保防火墙——金融海啸一来，别人忙着防挤兑救火，只有伯克希尔拿着消防水管收买全场。",
+          matrix: {
+            headers: ["总市值", "27E 预期市盈率", "底层资金来源", "危机抗暴击等级", "核心短板"],
+            rows: [
+              { label: "伯克希尔 (BRK)", cells: ["~$1.22T", "24.7× (1.60× PB)", "$178.5B 负成本财险浮存金 + 永久留存", "SSS 级：$352B 美债 + 母公司零担保", "体量太大牛市难跑赢科技股"] },
+              { label: "摩根大通 (JPM)", cells: ["~$880B", "~12.8×", "储户存款（有利息战与强监管约束）", "A+ 级：全美第一商行但受制信贷周期", "经济衰退期需计提百亿坏账拨备"] },
+              { label: "贝莱德 (BLK)", cells: ["~$180B", "~15.6×", "超 $11T 客户代管资产（随时可赎回）", "A+ 级：轻资产收管理费无负债风险", "ETF 价格战持续压低管理费率"] },
+              { label: "阿波罗 (APO)", cells: ["~$66B", "~12.5×", "寿险固定年金（必须刚兑 4%–5% 利息）", "B+ 级：资产端重仓非公开私募信贷", "违约潮来临时利差与黑箱资产承压"] },
+              { label: "布鲁克菲尔德 (BN)", cells: ["~$90B", "~12.2×", "LP 私募基金锁定期 + 项目层高杠杆", "B+ 级：手握全球优质水电电网基建", "股权架构极复杂致综合企业折价"] },
+            ],
+          },
+        },
+        en: {
+          title: "Five capital empires compared: why does Berkshire command ~2× the P/E?",
+          stance: "JPMorgan and Apollo trade near 12–13× while Berkshire commands 24.7×—paying for non-redeemable float and crisis-proof dry powder",
+          summary:
+            "Put Wall Street’s capital titans side by side and one question jumps out: Apollo (APO) and Brookfield (BN) also pair insurance money with hard assets, yet trade around 12× forward earnings versus Berkshire’s 24.7×. Here is the catch: annuity insurers must pay policyholders fixed 4–5% yields every year, forcing them into private credit, whereas Berkshire holds negative-cost P&C float, zero parent debt guarantees, and $352.3B in T-bills. In a liquidity crash, rivals play defense while Berkshire writes $10B checks.",
+          matrix: {
+            headers: ["Market cap", "2027E P/E", "Funding DNA", "Crisis resilience", "Structural drag"],
+            rows: [
+              { label: "Berkshire (BRK)", cells: ["~$1.22T", "24.7× (1.60× PB)", "$178.5B P&C float + permanent equity", "SSS: $352B T-bills · $0 parent guarantee", "Law of large numbers caps upside"] },
+              { label: "JPMorgan (JPM)", cells: ["~$880B", "~12.8×", "Customer deposits & wholesale funding", "A+: Fortress bank, credit-cycle exposed", "Recession loan-loss provisions"] },
+              { label: "BlackRock (BLK)", cells: ["~$180B", "~15.6×", "$11T+ redeemable client AUM fees", "A+: Asset-light fee compounder", "Passive ETF fee compression"] },
+              { label: "Apollo (APO)", cells: ["~$66B", "~12.5×", "Fixed annuities (rigid yield obligation)", "B+: Heavy private-credit book", "Credit spread & default cycle risk"] },
+              { label: "Brookfield (BN)", cells: ["~$90B", "~12.2×", "LP fund commitments + asset-level debt", "B+: Premier global infra & power", "Complex structure discount"] },
+            ],
+          },
+        },
+      },
+      {
+        id: "deep-risks",
+        released: true,
+        layout: "compare",
+        source: "BNSF / UNP 2026 Q3 财报、Oregon HB 3546 法案、2026 年 11 月伯克希尔日元债发行公告及 BOJ 议息纪要",
+        zh: {
+          title: "深水区压力测试：无人驾驶、铁路 4.8% 效率差与日本加息冲击",
+          stance: "把最硬的三根暗刺摊在阳光下：车险向车企责任险转移、BNSF 追赶联合太平洋，以及日本 10 年新发债利率冲上 3.661%",
+          summary:
+            "真正成熟的买方研究不只夸护城河，更要给每一条长远暗线做极限压力测试。就像检查一栋百年老宅的承重墙，我们把市场最容易忽略的三大深水区隐忧——自动驾驶颠覆 GEICO 车险、铁路与西部山火电网账本、日本央行加息压缩日元套利——拆成「冲击压力 vs 真实防线」左右对照。",
+          compare: {
+            left: {
+              name: "实体运营暗礁：无人驾驶砸车险 + 铁路落后 4.8% + 山火泥潭",
+              lines: [
+                "GEICO vs Progressive & 无人驾驶：对手靠车联网提前十年抢占先机（综合成本率常年 88–90%），GEICO 2026 Q3 正常化至 91.4%；阿吉特·贾恩直言 Waymo/FSD 普及将压缩个人车险池，但责任转向车企产品责任险反而利好资本金最厚的伯克希尔商业再保",
+                "BNSF vs 联合太平洋（UNP）真实差距：Q3 2026 BNSF 营收 68.9 亿（+15%）、运营比率 63.9%，仍落后 UNP（营收 72 亿、运营比率 59.1%）整整 4.8 个百分点——但这也意味着阿贝尔每追回 1 个点就能凭空多赚 ~2.6 亿美元税前利润",
+                "BHE 西部山火 vs AI 缺电红利冰火两重天：PacifiCorp 受 2020 山火诉讼挤压评级贴近垃圾债（母公司 $0 担保锁死风险）；反面利好是其 2030 年前排期高达 2,000 MW 超大 AI 数据中心需求，俄勒冈 HB 3546 法案自 2027 起强制科技巨头签 90–100% 保底并自费建电网",
+              ],
+            },
+            right: {
+              name: "金融工程压力测试：日本央行加息至 1.25%→1.5%，商社套利还香吗？",
+              lines: [
+                "日央行彻底告别零利率：2026 年 6 月与 9 月连续加息后日本政策利率已升至 1.25%，行长植田和男已明确指向 2026 年 12 月 17–18 日会议进一步加息至 1.50%",
+                "日元新发债票息翻倍跳涨：伯克希尔存量 ¥2.42 万亿（~$15.3B）旧日元债平均利率仅 ~1.4%；但 2026 年 4 月新发 10 年期跳至 3.084%，2026 年 11 月 19 日最新发行的 ¥1,823 亿日元债中，3 年期已达 2.624%、10 年期冲上 3.661%、30 年期达 4.571%",
+                "为什么依旧稳赚不赔？尽管未来滚续会让日元债年息从早年约 1.35 亿美元逐步升向 4–5.5 亿美元，但五大商社每年超 8.1 亿美元且持续增长的股息依然轻松覆盖债息，外加超 200 亿美元浮盈与零汇率错配安全垫——只是后来散户已无法低息抄作业",
+              ],
+            },
+          },
+        },
+        en: {
+          title: "Deep stress tests: autonomous driving, the 4.8-pt rail gap & BOJ rate hikes",
+          stance: "Testing three hidden pressures—robotaxis shrinking auto premiums, BNSF trailing UNP, and Japan’s 10Y Yen bond coupon jumping to 3.661%",
+          summary:
+            "Serious buy-side work inspects the hairline cracks in a fortress wall. Here are the three structural stress tests most headlines gloss over—autonomous vehicles reshaping auto insurance, BNSF’s margin gap and PacifiCorp’s wildfire vs AI grid split, and Bank of Japan rate hikes compressing Berkshire’s famous Yen bond carry.",
+          compare: {
+            left: {
+              name: "Operating stress tests: Robotaxis, rail margins & utility wildfires",
+              lines: [
+                "GEICO vs Progressive & AVs: Progressive’s decade-long telematics lead kept its ratio near ~88–90% while GEICO normalized to 91.4% in Q3 ’26; Ajit Jain warns Waymo/FSD will shrink personal auto pools, yet shifting risk to OEM product liability favors Berkshire’s unmatched commercial balance sheet",
+                "BNSF vs Union Pacific (UNP): Q3 BNSF revenue jumped 15% to $6.89B at a 63.9% operating ratio, still 480 bps behind UNP’s 59.1% ($7.2B rev)—meaning every 100 bps Greg Abel closes adds ~$260M in organic pre-tax earnings",
+                "BHE’s split reality: 2020 wildfire litigation pushed PacifiCorp near junk ratings ($0 parent guarantee ring-fences Berkshire), yet PacifiCorp tracks 2,000 MW of hyperscale AI data-center load by 2030 under Oregon’s POWER Act (HB 3546) forcing data centers to fund grid upgrades & 90–100% minimum capacity",
+              ],
+            },
+            right: {
+              name: "Financial stress test: BOJ 1.25%→1.50% hikes & Yen bond rollover math",
+              lines: [
+                "End of zero-rate Japan: After June and September 2026 hikes lifted the BOJ policy rate to 1.25%, Governor Ueda signaled a likely move to 1.50% at the Dec 17–18, 2026 meeting",
+                "Refinancing coupons jumped: Legacy ¥2.42T (~$15.3B) Yen debt averaged ~1.4%, but April 2026’s 10Y hit 3.084% and Nov 19, 2026’s ¥182.3B issuance priced at 2.624% (3Y), 3.661% (10Y), and 4.571% (30Y)",
+                "Why the trade still wins cleanly: Even as rolling maturities lift annual Yen interest from ~$135M–$215M toward ~$400M–$550M by 2030, >$812M in growing trading-house dividends still comfortably cover debt service with zero FX mismatch and $20B+ unrealized gains—though latecomers can no longer replicate the carry cheaply",
+              ],
+            },
+          },
+        },
+      },
+      {
+        id: "portfolio",
+        released: true,
+        chart: "bar",
+        values: [75.9, 46.1, 36.4, 35.4, 34.4, 24.8, 17.2, 14.7],
+        source: "SEC Form 13F（截至 2026-09-30，2026-11 披露）及日本财务省五大商社持股报告（2026-05）",
+        zh: {
+          title: "3,500 亿美元全球股票底牌：苹果压舱、百亿定增谷歌与日本商社封神",
+          stance: "清仓狂赚 20 倍的比亚迪、减半锁利苹果后，伯克希尔把新子弹打向了谷歌 AI 算力与日本五大商社",
+          summary:
+            "只看美国 13F 报告的人会漏掉伯克希尔最精彩的一笔跨国神作：除了 3,042 亿美元美股组合（苹果 759 亿稳坐头把交椅、运通 461 亿、2026 年百亿定增跃居第三的谷歌 364 亿），巴菲特与阿贝尔还在日本借入约 1% 超低息日元债，买下伊藤忠、三菱、三井、丸红、住友五大商社各超 10% 股份（市值超 354 亿美元）。这就像在东京用 1% 房贷利率全款买下五栋收租大厦，光每年超 8 亿美元分红就轻松盖过 1.35 亿美元利息，六年总回报飙超 500%；与此同时，持有 17 年狂赚超 20 倍的比亚迪已在 2025 年初圆满清仓落袋。",
+          categories: [
+            "苹果 (AAPL)",
+            "美国运通 (AXP)",
+            "谷歌 (GOOGL/GOOG)",
+            "日本五大商社 (非13F)",
+            "可口可乐 (KO)",
+            "美国银行 (BAC)",
+            "雪佛龙 (CVX)",
+            "西方石油 (OXY正股)",
+          ],
+          seriesName: "截至 2026 Q3 核心公开股权持仓市值（十亿美元）",
+          suffix: "B",
+        },
+        en: {
+          title: "Inside the ~$350B global stock vault: Apple, Alphabet & the Japan carry masterpiece",
+          stance: "After cashing out a 20× win in BYD and trimming Apple, Berkshire reloaded into Alphabet and >10% of Japan’s five trading houses",
+          summary:
+            "Reading US 13F filings alone ($304.2B across 30 stocks) misses Berkshire’s greatest international coup. Alongside #1 Apple ($75.9B), #2 American Express ($46.1B), and #3 Alphabet ($36.4B after June 2026’s $10B pipe), Berkshire issued ultra-cheap fixed-rate Yen bonds to acquire >10% stakes across all five Japanese sogo shosha (Itochu, Mitsubishi, Mitsui, Marubeni, Sumitomo, >$35.4B)—like locking a ~1% mortgage to buy five cash-gushing tollbooths yielding >$800M in annual dividends against ~$135M in interest (>500% return since 2020). Meanwhile, its 17-year, 20× bet on BYD was fully exited in early 2025.",
+          categories: [
+            "Apple (AAPL)",
+            "American Express (AXP)",
+            "Alphabet (GOOGL/G)",
+            "Japan 5 Sogo Shosha",
+            "Coca-Cola (KO)",
+            "Bank of America (BAC)",
+            "Chevron (CVX)",
+            "Occidental (OXY)",
+          ],
+          seriesName: "Top global public equity holdings as of Q3 2026 ($B)",
+          suffix: "B",
+        },
+      },
+      {
+        id: "apple-vs-google",
+        released: true,
+        layout: "compare",
+        source: "Berkshire 2016–2026 13F、Alphabet 2026 Q3 10-Q 与 Apple 历史财务回溯",
+        zh: {
+          title: "终极思辨：苹果的 6 倍暴赚神话，会在谷歌身上重演吗？",
+          stance: "谷歌大概率是出色的 5–10 年复利重仓，但别拿 2016 年 10 倍市盈率买轻资产苹果的剧本直接套 2026 年的谷歌",
+          summary:
+            "很多人看到伯克希尔重仓谷歌至 364 亿美元（占组合 12%），第一反应是「下一个苹果来了！」。但把两笔买卖放上同一张手术台就会发现：2016 年买苹果像用 10 倍市盈率捡走一台不用投钱扩产的「数字版喜诗糖果」；2026 年买谷歌（目前现价 ~$295 比伯克希尔 6 月 $350 定增价还便宜约 15%），则更像用 ~20 倍市盈率买下 AI 时代必须先烧两千亿建机房的「全栈数字水电煤」。",
+          compare: {
+            left: {
+              name: "2016 建仓的苹果（AAPL）：轻资产 + 估值翻三倍的 6 倍神话",
+              lines: [
+                "起点够便宜且体量适中：建仓市值仅 ~$5,000–$6,000 亿，市盈率低至 10–12 倍，后来一路重估到 30 倍吃满 3 倍估值双击",
+                "“喜诗糖果级”轻资产印钞机：几乎不烧重资本开支（CapEx），每年拿上千亿自由现金流疯狂回购注销，巴菲特躺着不动持股比例越变越高",
+                "生态几乎无正面颠覆者：20 亿+ 活跃高端硬件用户锁死在 iOS 生态内，服务毛利极高且稳如泰山",
+                "最终回报剧本：估值翻 3 倍 × 盈利翻倍 = 历史上罕见的千亿美元级 6 倍+ 暴赚传奇",
+              ],
+            },
+            right: {
+              name: "2025–2026 重仓的谷歌（GOOGL/G）：重基建 + 隐形金库的稳健复利",
+              lines: [
+                "起点更高更庞大：建仓与百亿定增时市值已达 $3.5–$4.2 万亿、27E 主业 PE ~19–22 倍，体量大了 6 倍，难靠倍数暴涨三倍",
+                "“铁路电网级”重资本周期：2026 全年砸 $1,950–$2,050 亿建 AI 机房致自由现金流连续两季转负、暂停回购且 6 月增发新股（2027–2028 须扛每年近 $880 亿折旧洪峰）",
+                "护城河极深但须打两场硬仗：91% 搜索 + 全美电视第一 YouTube + 唯一外销 TPU 云（+103%），但须跑通 AI Mode 变现并应对欧美反垄断行为约束",
+                "真实赔率剧本：叠加超 $3,600 亿隐形筹码（Anthropic/SpaceX/Waymo）托底，有望交出扎实的年化 12%–18% 基建级复合回报",
+              ],
+            },
+          },
+        },
+        en: {
+          title: "Apple vs Alphabet: will Berkshire’s Google bet repeat Apple’s 6× triumph?",
+          stance: "Alphabet looks like a strong 5–10 year compounder—but its $200B CapEx physics differ sharply from asset-light 2016 Apple",
+          summary:
+            "Seeing Berkshire build a $36.4B stake in Alphabet (12% of its 13F), investors naturally ask whether Google is ‘the next Apple.’ Put both side by side: 2016 Apple was a digital See’s Candies bought at 10–12× P/E with massive share shrinkage, whereas 2026 Alphabet (trading ~$295, ~15% below Berkshire’s ~$350 June pipe) is an AI utility giant investing ~$200B/yr before harvesting returns.",
+          compare: {
+            left: {
+              name: "2016 Apple (AAPL): asset-light multiple re-rating rocket",
+              lines: [
+                "Cheap, smaller starting line: entered around ~$500–$600B cap at 10–12× P/E, riding a ~3× multiple expansion to ~30×",
+                "See’s Candies capital intensity: minimal CapEx let Apple funnel ~$100B/yr of free cash flow straight into shrinking its share count",
+                "Unchallenged hardware lock-in: 2B+ active devices anchored high-margin Services with minimal direct disruption",
+                "Return anatomy: multiple expansion × earnings growth produced a generational 6×+ mega-cap windfall",
+              ],
+            },
+            right: {
+              name: "2025–2026 Alphabet (GOOGL/G): heavy AI utility + hidden vault compounder",
+              lines: [
+                "Mega-cap starting point: entered at $3.5–$4.2T market cap and ~19–22× forward P/E—too large for a 3× multiple jump",
+                "Railroad-grade CapEx wave: ~$200B 2026 AI CapEx turned FCF negative for two quarters, paused buybacks, and brings ~$88B/yr depreciation by 2028",
+                "Elite moats with active battles: 91% Search + #1 US TV YouTube + +103% TPU Cloud, balanced against AI Mode monetization and antitrust rules",
+                "Realistic payoff: backed by $360B+ in Anthropic/SpaceX/Waymo stakes, poised for solid 12–18% annual compounding once buybacks resume",
+              ],
+            },
+          },
+        },
+      },
+      {
+        id: "ai-power-map",
+        released: true,
+        layout: "thesis",
+        source: "BHE 2025–2026 负荷披露、TerraPower / Oregon HB 3546、Chevron Project Kilby（2026）及 2026 Q3 13F",
+        zh: {
+          title: "伯克希尔“AI + 电力”隐藏版图：不赌模型跑分，专收算力物理过路费",
+          stance: "13F 里看不见电力股，是因为伯克希尔早就把全美顶级电网全资买断了——电、气、燃机、液冷与双入口全在口袋里",
+          summary:
+            "把全球 AI 算力竞赛想象成淘金热：硅谷大厂在矿坑里拼谁的锄头更快、谁的大模型下个月跑分第一，而巴菲特和阿贝尔做的是把矿区门口唯一的发电厂、高压电线、天然气管道、散热液和五金店全买下来——不管最后哪家大模型赢，全都得按月给伯克希尔交电费和零件费。",
+          points: [
+            {
+              judge: "头号电力王牌：全资子公司 BHE 已签约超 9,000 MW 数据中心负荷，外加比尔·盖茨核电 SMR",
+              contrast: {
+                left: "9,000+ MW",
+                leftLabel: "BHE 在运及在建签约数据中心电力负荷",
+                right: "2030 冲 5 GW",
+                rightLabel: "系统数据中心峰值负荷预计翻倍以上增长",
+              },
+              anchor: "新任 CEO 阿贝尔出身 BHE：旗下 MidAmerican 爱荷华区域需求预测飙升 50%；NV Energy 联手谷歌落地清洁转型地热电价；PacifiCorp 排期 2,000 MW 并与盖茨旗下 TerraPower 在怀俄明推进美国首座商用 Natrium 钠冷快堆。",
+              so: "而且阿贝尔死守一条铁律：谁建 AI 机房谁掏钱建电网，绝不让普通居民替科技巨头买单。",
+            },
+            {
+              judge: "AI“表后自备气电”第二曲线：重仓雪佛龙 2.67 GW 微软供电大单 + 西方石油气源",
+              contrast: {
+                left: "2.67 GW",
+                leftLabel: "雪佛龙 Project Kilby 微软 20 年气电大单",
+                right: "$319 亿",
+                rightLabel: "13F 重仓雪佛龙 ($172.3 亿) + 西方石油正股",
+              },
+              anchor: "核电远水难解近渴，天然气自备电厂成为 2026–2030 年 AI 缺电最快解药。雪佛龙联手 Engine No. 1 与 GE Vernova，2026 年中落地 $70–$90 亿西德州 Project Kilby 直供微软 AI 园区；西方石油则提供二叠纪低成本气源与碳捕集（CCUS）。",
+              so: "看似传统能源仓位，实则是 AI 时代最缺的“24 小时不间断基荷电源”。",
+            },
+            {
+              judge: "藏在 70+ 全资子公司里的隐形 AI 卖铲人：燃气轮机铸件、GPU 液冷、连接器与电缆",
+              contrast: {
+                left: "PCC + 路博润",
+                leftLabel: "工业燃气轮机核心高温铸件 + GPU 浸没式液冷液",
+                right: "TTI + Marmon",
+                rightLabel: "AI 服务器元器件/连接器 + 电网电缆与液冷管道",
+              },
+              anchor: "这些工业龙头全在伯克希尔 100% 控股体系内（不上市、13F 看不到）：PCC 吃满全球抢购燃气轮机红利，路博润供应高密度芯片液冷化学配方，TTI/Mouser 与 Marmon 直供机柜与电网工程，Johns Manville 供应超大型机房隔热屋顶。",
+              so: "就算一分钱芯片股不买，科技巨头每砸 2,000 亿美元建机房，都有大把钞票流进伯克希尔实业账上。",
+            },
+            {
+              judge: "公开股双入口 + 严守能力圈边界：重仓苹果谷歌，绝不碰英伟达、微软与亚马逊",
+              contrast: {
+                left: "$1,123 亿",
+                leftLabel: "苹果 ($75.9B) + 谷歌 ($36.4B) 双重垄断入口",
+                right: "$0 持仓",
+                rightLabel: "13F 零持有 NVDA / MSFT / AMZN / TSM / SNOW",
+              },
+              anchor: "在公开股市，伯克希尔只买看懂商业护城河的两大入口（苹果 20 亿+ 硬件终端 + 谷歌 TPU/搜索/YouTube），辅以日本五大商社（>$354 亿）卡位亚太 LNG 与数据中心基建；2026 Q3 仅小仓 $6.89 亿试水欧洲软件整合商 Bending Spoons。",
+              so: "宁可错过最疯的芯片涨幅，也要确保无论 AI 格局怎么洗牌，手里的物理底座和垄断入口永远收过路费。",
+            },
+          ],
+        },
+        en: {
+          title: "Berkshire’s hidden AI & power map: skip model hype, collect physical tolls",
+          stance: "You won’t spot utility stocks in Berkshire’s 13F because it owns a top US power grid outright—plus gas power, turbines, and liquid cooling",
+          summary:
+            "Treat the AI boom like a gold rush: while Silicon Valley fights over whose model tops benchmarks next month, Buffett and Abel bought the power plants, high-voltage lines, natural gas supply, turbine foundries, and cooling chemicals outside the mine—collecting tolls no matter who wins.",
+          points: [
+            {
+              judge: "Flagship power play: wholly owned BHE contracted >9,000 MW of data-center load + TerraPower nuclear SMR",
+              contrast: {
+                left: "9,000+ MW",
+                leftLabel: "BHE contracted AI & data-center load",
+                right: "4–5 GW by ’30",
+                rightLabel: "Projected peak data-center load (from 1.8 GW)",
+              },
+              anchor: "Greg Abel’s home division leads US AI electrification: MidAmerican sees up to +50% Iowa demand growth; NV Energy pioneered Clean Transition geothermal tariffs with Google; PacifiCorp tracks 2,000 MW and hosts Bill Gates’ TerraPower Natrium SMR demo in Wyoming.",
+              so: "Regulated rate-base growth with strict rules ensuring hyperscalers—never households—fund grid upgrades.",
+            },
+            {
+              judge: "Behind-the-meter gas power: Chevron’s 2.67 GW Microsoft deal + Occidental’s Permian fuel",
+              contrast: {
+                left: "2.67 GW",
+                leftLabel: "Chevron Project Kilby 20-yr Microsoft AI PPA",
+                right: "$31.9B",
+                rightLabel: "Combined 13F stakes in Chevron ($17.2B) & OXY ($14.7B)",
+              },
+              anchor: "Before new nuclear arrives, dedicated natural gas bridges the 2026–2030 AI power gap. Chevron partnered with Engine No. 1 and GE Vernova to launch the $7–9B Project Kilby gas-fired campus for Microsoft in West Texas, while OXY pairs Permian gas with carbon capture.",
+              so: "Traditional oil & gas holdings quietly double as off-grid 24/7 AI baseload power providers.",
+            },
+            {
+              judge: "Invisible wholly owned AI shovel makers: gas turbines, immersion cooling & server parts",
+              contrast: {
+                left: "PCC & Lubrizol",
+                leftLabel: "Industrial gas-turbine castings + GPU immersion fluids",
+                right: "TTI & Marmon",
+                rightLabel: "Server passive/power parts + grid cables & cooling pipes",
+              },
+              anchor: "Hidden inside 70+ private subsidiaries: Precision Castparts supplies industrial gas-turbine alloys, Lubrizol develops liquid-cooling thermal fluids, TTI/Mouser distribute server rack components, Marmon makes utility cables/piping, and Johns Manville insulates hyperscale roofs.",
+              so: "Every $200B hyperscaler CapEx wave sends steady industrial cash straight into Omaha without paying tech multiples.",
+            },
+            {
+              judge: "Twin digital funnels & strict circle of competence: Apple + Alphabet in; NVDA, MSFT & AMZN out",
+              contrast: {
+                left: "$112.3B",
+                leftLabel: "Apple ($75.9B) + Alphabet ($36.4B) core funnels",
+                right: "$0 held",
+                rightLabel: "Zero NVDA, MSFT, AMZN, TSMC or Snowflake in 13F",
+              },
+              anchor: "In public equities Berkshire focuses on two irreplaceable ecosystems (Apple hardware + Alphabet Search/YouTube/TPU) plus Japan’s five trading houses (>$35.4B in Asian LNG/power/data centers); Q3’s sole new tech-adjacent toe-dip was $689M in Bending Spoons (0.23% of 13F).",
+              so: "Skip fragile silicon valuation swings while owning the physical power rails and consumer tollbooths.",
+            },
+          ],
+        },
+      },
+      {
+        id: "japan-shosha",
+        released: true,
+        layout: "matrix",
+        source: "三菱/三井/伊藤忠/住友/丸红 FY2026–27 财报预测、日本财务省 2026-05 大额持股披露",
+        zh: {
+          title: "日本五大商社底牌：日本经济不强，巴菲特凭啥狂赚超 500%？",
+          stance: "巴菲特买的根本不是老龄化的日本内需，而是挂着东京牌照、打六折贱卖的全球铜矿、天然气与供应链帝国",
+          summary:
+            "把五大商社想象成五家把总部设在东京的「全球包租公」：虽然日本街头的GDP增速平平，但它们 50%–70%+ 的核心资产与利润都来自澳洲铁矿、智利铜矿、北美天然气与粮食——赚的是全球美元硬通货，日元越贬值反而换算利润越暴涨。2020 年巴菲特趁它们破净（0.6–0.9 倍市净率、股息率 4–5%）时借 1% 固定利率日元债买入，等于 100% 锁死汇率、第一天就靠股息减利息白捡 3–4% 净现金流，随后踩中东京证交所逼迫分红回购改革，六年回报飙超 500%。",
+          matrix: {
+            headers: ["FY26–27 净利目标", "手里攥着的全球硬资产", "核心业务底色"],
+            rows: [
+              { label: "三菱商事 (Mitsubishi)", cells: ["~¥1.20 万亿（第一）", "澳洲焦煤、智利/秘鲁铜矿、LNG Canada 天然气、罗森便利店", "全球能源矿产 + 食品基建老大"] },
+              { label: "三井物产 (Mitsui)", cells: ["~¥1.05 万亿", "全球顶级铁矿石、全球 LNG 贸易动脉、海外电站、亚洲连锁医院 (IHH)", "矿产能源 + 医疗现金牛双核"] },
+              { label: "伊藤忠 (ITOCHU)", cells: ["~¥9,500 亿", "全资控股全家便利店 (FamilyMart)、纺织品牌、北美工程机械与 IT", "最偏非资源消费 · 抗周期最稳"] },
+              { label: "住友商事 (Sumitomo)", cells: ["~¥6,700 亿", "全球油气钢管基建、海外有线电视/电信、航空器租赁与地产", "均衡实业 + 工业租赁基础设施"] },
+              { label: "丸红 (Marubeni)", cells: ["~¥6,300 亿", "70% 非资源（约 30% 来自美国本土！）：北美粮商、海外电厂、铜矿", "农业粮食 + 美国实业敞口最高"] },
+            ],
+          },
+        },
+        en: {
+          title: "Japan’s five trading houses: why buy them when Japan’s GDP looks sluggish?",
+          stance: "Buffett didn’t bet on aging Japanese consumption—he bought discounted global copper, LNG, and supply-chain empires on 1% Yen debt",
+          summary:
+            "Think of the five sogo shosha as five mini-Berkshires headquartered in Tokyo: 50–70%+ of their underlying value and earnings come from overseas hard assets—Australian iron ore, Chilean copper, global LNG, and US agriculture—earning US dollars that surge in Yen terms whenever the Yen weakens. Buying below book value in 2020 at 4–5% dividend yields funded by ~1% fixed Yen bonds locked in instant positive carry with zero FX mismatch before Tokyo’s corporate-governance reform sparked a >500% re-rating.",
+          matrix: {
+            headers: ["FY26–27 net target", "Global hard-asset holdings", "Core DNA"],
+            rows: [
+              { label: "Mitsubishi Corp", cells: ["~¥1.20T (#1)", "Australian coal, Chilean copper, LNG Canada, overseas power, Lawson", "Global resources & infra leader"] },
+              { label: "Mitsui & Co.", cells: ["~¥1.05T", "Tier-1 iron ore, global LNG trading, power plants, Asian hospitals (IHH)", "Resources + healthcare cash cow"] },
+              { label: "ITOCHU", cells: ["~¥950B", "Wholly owned FamilyMart, textiles, North American machinery & IT", "Non-resource consumer resilience"] },
+              { label: "Sumitomo Corp", cells: ["~¥670B", "Energy tubulars, overseas telecom/media, aircraft leasing & property", "Balanced industrial & leasing"] },
+              { label: "Marubeni", cells: ["~¥630B", "~70% non-resource (~30% US-based): US ag/grain, global IPPs, copper", "Agribusiness + highest US mix"] },
+            ],
+          },
+        },
+      },
+      {
+        id: "philosophy-evolution",
+        released: true,
+        layout: "timeline",
+        source: "巴菲特合伙企业信（1957–1969）、伯克希尔历年股东信（1965–2025）及日本财务省 2026-05 申报文件",
+        zh: {
+          title: "巴菲特投资哲学（上）：从捡“免费湿烟蒂”到百亿定增谷歌的四次自我革命",
+          stance: "多数模仿者一辈子困在他 30 岁的“贪便宜”里，却没看懂他 42 岁到 95 岁三次推翻自己的进化力",
+          summary:
+            "把巴菲特 75 年的投资生涯浓缩成一个买房人的成长史：年轻时他专挑快拆迁的破平房图便宜（结果买下伯克希尔纺织厂被漏雨屋顶坑了二十年）；中年遇到搭档芒格点醒，改买市中心年年能涨房租的旺铺（喜诗糖果与可口可乐）；体量大到买不下商铺后直接包下整座城市的铁路和电网；到了八九十岁高龄，他不仅看懂了每个人离不开的苹果手机，还借近乎白送的日元贷款买下日本五大商社狂赚超 5 倍，并在谢幕前拍板百亿定增谷歌。",
+          timeline: [
+            {
+              when: "1.0 时代 (1950s–1968) · 格雷厄姆“捡烟蒂”与纺织厂惨痛教训",
+              what: "专买市值低于清算净现金的烂公司，像捡起路边别人丢掉的湿烟蒂免费抽最后一口。1965 年赌气买下伯克希尔纺织厂后痛悟：在没有壁垒的苦命行业里，每次买新织布机省下的钱全被迫降价让利给客户，「时间是优秀企业的朋友，却是平庸企业的死敌」。",
+            },
+            {
+              when: "2.0 时代 (1972–1990s) · 芒格与喜诗糖果：合理价格买伟大护城河",
+              what: "查理·芒格扭转其一生轨迹：1972 年破例以 3 倍市净率（2,500 万美元）买下加州喜诗糖果——情人节送礼谁也不敢贪便宜买杂牌，凭每年稳稳提价且几乎不用投钱扩产，累计为伯克希尔抽回超 20 亿美元税前现金，直接催生了 1988 年重仓可口可乐与美国运通的经典战役。",
+            },
+            {
+              when: "3.0 时代 (1996–2015) · 浮存金配重基建：为千亿现金找蓄水池",
+              what: "全资收编 GEICO 与通用再保后，免息浮存金滚向千亿美元，轻资产好股已装不下这么大资金。2009 年金融危机谷底豪掷 340 亿美元全资吞下 BNSF 铁路并扩建 BHE 能源电网——主动接受「不暴利但绝不死、能吞吐数百亿重资本」的国家动脉角色。",
+            },
+            {
+              when: "4.0 时代 (2016–2026) · 数字生命器官与跨国低息套利封神",
+              what: "86 岁重仓苹果（把它当成黏性超可口可乐的消费生态而非科技硬件）；90 岁发超低息日元债配对买进日本五大商社（2026 年 5 月持股全线破 10%，总回报超 500%，年收股息超 8 亿远盖过 1.35 亿利息）；95–96 岁联合阿贝尔重仓谷歌至 364 亿美元，终身学习直至最后一刻。",
+            },
+          ],
+        },
+        en: {
+          title: "Buffett’s philosophy (Part 1): four evolutions from cigar-butts to Alphabet",
+          stance: "Imitators freeze Buffett in his 1950s bargain-hunting thirties, missing three lifelong pivots that built the $1.22T empire",
+          summary:
+            "Read Buffett’s 75-year arc like a property buyer growing up: first flipping rundown cottages below scrap value (getting trapped for 20 years in a dying textile mill), then learning from Charlie Munger to pay up for prime corner storefronts that raise rent effortlessly (See’s Candies and Coca-Cola), then buying whole railroads and power grids when cash outgrew storefronts, and finally in his 80s and 90s backing Apple’s ecosystem, arbitraging cheap Yen debt into Japan’s trading houses (+500%), and committing $36.4B to Alphabet.",
+          timeline: [
+            {
+              when: "Era 1.0 (1950s–1968) · Graham cigar-butts & the textile trap",
+              what: "Buying statistically cheap ‘net-net’ companies for one last free puff. Taking control of Berkshire’s dying New England textile mills in 1965 taught him the hard way: in a commodity business, time is the enemy and every dollar of CapEx leaks away to customers.",
+            },
+            {
+              when: "Era 2.0 (1972–1990s) · Munger & See’s Candies: wonderful businesses at fair prices",
+              what: "Charlie Munger sparked the decisive pivot: paying $25M (~3× book) for See’s Candies in 1972 proved that beloved brands with effortless pricing power and minimal reinvestment needs gush cash ($2B+ pre-tax over time) to fund bets like Coca-Cola and American Express.",
+            },
+            {
+              when: "Era 3.0 (1996–2015) · Float meets heavy infrastructure sinks",
+              what: "Full ownership of GEICO and Gen Re swelled float so fast that asset-light stocks could no longer absorb the cash. Acquiring BNSF Railway in 2009 and scaling BHE utilities turned Berkshire into a regulated physical backbone capable of absorbing tens of billions in CapEx.",
+            },
+            {
+              when: "Era 4.0 (2016–2026) · Digital ecosystems & global carry mastery",
+              what: "Investing in Apple at age 86 as an indispensable consumer habit; issuing ultra-cheap Yen bonds at 90 to buy >10% of all five Japanese sogo shosha (>500% return, >$800M dividends vs ~$135M interest); and backing Alphabet ($36.4B by Q3 2026) alongside Greg Abel.",
+            },
+          ],
+        },
+      },
+      {
+        id: "sees-coke",
+        released: true,
+        layout: "compare",
+        source: "巴菲特 1983 / 1988 / 2007 致股东信及 Berkshire 2026 Q3 13F",
+        zh: {
+          title: "一生挚爱双案例：喜诗糖果与可口可乐提炼出的四大黄金心法",
+          stance: "最高级的生意不是账面赚得多，而是“不用再往里投钱就能年年提价”——这两笔交易藏着价值投资的全部密码",
+          summary:
+            "把公司分成两类你就彻底开窍了：一类像传统航空公司和纺织厂，今年辛辛苦苦赚 100 块，明年必须掏 90 块买新飞机新织布机才能保住饭碗；另一类就像巴菲特一生最爱的喜诗糖果和可口可乐，几乎不用盖巨型新工厂，只靠占领消费者脑海里的「心智份额」，就能每年稳稳涨价并把 90% 的现金源源不断抽出来。",
+          compare: {
+            left: {
+              name: "两大封神印钞机实绩拆解",
+              lines: [
+                "喜诗糖果（1972 年 $2,500 万全资买断）：当时有形净资产仅 $800 万、年税前利润 $400 万，情人节送礼没人敢买杂牌，50 年几乎零扩产累计抽回超 $20 亿税前现金",
+                "可口可乐（1988 年 $13 亿重仓建仓）：1987 股灾后约 15 倍 PE 买入，持有 38 年一股未卖至 2026 Q3 市值 $344 亿，如今每年光现金分红就超当年总本金的 60%",
+                "1,000 亿美元买不走的护城河：巴菲特名言“就算给我 1,000 亿美元让我去打败可口可乐，我也会退给你——我抢不走全球几十亿人脑子里的红罐快乐心智”",
+              ],
+            },
+            right: {
+              name: "提炼给所有投资者的四大黄金心法",
+              lines: [
+                "心法 1 · 盯紧“不花钱也能长大”的轻资产复利：极高投入资本回报率（ROIC）+ 极低维护性资本开支，利润才是真能进兜里的所有者盈余",
+                "心法 2 · “心智份额”是对抗恶性通胀的最强盾牌：通胀来临时重资产要花双倍钱更新设备，强品牌直接提价转嫁成本反而更赚钱",
+                "心法 3 · 伟大生意不怕多付合理溢价：3 倍市净率的喜诗、15 倍市盈率的可乐当年都不算白菜价，拉长 30 年回头看却便宜到像白捡",
+                "心法 4 · 最好的卖出时间是“永远”：死拿伟大会免掉几十年递延利得税（相当于免费借国债），并彻底避免卖飞好股再踩烂股雷",
+              ],
+            },
+          },
+        },
+        en: {
+          title: "Buffett’s two lifelong loves: See’s Candies, Coca-Cola & four timeless laws",
+          stance: "The greatest businesses don’t just earn high profits—they raise prices every year without needing heavy reinvestment",
+          summary:
+            "Split businesses into two buckets: airlines and textile mills earn $100 only to spend $90 replacing aging jets and looms, whereas See’s Candies and Coca-Cola capture permanent ‘share of mind,’ raise prices smoothly with inflation, and send almost every profit dollar straight back to owners.",
+          compare: {
+            left: {
+              name: "Two iconic cash-gushing case studies",
+              lines: [
+                "See’s Candies ($25M buyout in 1972): bought on just $8M of tangible equity and ~$4M pre-tax profit; Valentine’s gift pricing power returned >$2B in pre-tax cash with near-zero CapEx",
+                "Coca-Cola ($1.3B stake in 1988): bought post-1987 crash at ~15× P/E and never sold a share—worth $34.4B in Q3 2026 with annual cash dividends now exceeding 60% of 1988’s total cost",
+                "Unbuyable moat: Buffett famously said handing him $100B still wouldn’t let him take away Coca-Cola’s global ‘happiness’ mindshare across 200+ countries",
+              ],
+            },
+            right: {
+              name: "Four core laws distilled from both bets",
+              lines: [
+                "Law 1 · Prize growth that needs almost no capital: high ROIC paired with tiny maintenance CapEx turns accounting profit into spendable Owner Earnings",
+                "Law 2 · Share of mind beats inflation: heavy-asset firms drown in higher replacement costs during inflation while beloved brands simply pass prices through",
+                "Law 3 · Pay a fair price for greatness: 3× book for See’s and 15× P/E for Coke looked pricey in the moment yet proved absurdly cheap over 30 years",
+                "Law 4 · Favorite holding period is forever: never selling defers capital-gains tax for decades like an interest-free loan and avoids switching into inferior stocks",
+              ],
+            },
+          },
+        },
+      },
+      {
+        id: "munger-architect",
+        released: true,
+        layout: "thesis",
+        source: "巴菲特 2023 年度股东信《查理·芒格——伯克希尔的建筑师》及《穷查理宝典》",
+        zh: {
+          title: "查理·芒格：把巴菲特从“猩猩进化成人类”的建筑师与五大武器",
+          stance: "没有芒格画出伟大护城河的蓝图，巴菲特可能只是百亿级捡便宜高手，绝难建成 1.22 万亿帝国",
+          summary:
+            "2023 年底芒格以 99 岁高龄辞世后，巴菲特在股东信里诚恳致敬：「他画出了蓝图，我只是总包工头。」想象两位顶级棋手下棋：巴菲特早年只盯着棋盘角落捡免费小兵，是芒格一巴掌拍醒他去看全局高地，还用 64 年零争吵的毒舌纠偏陪他避开了无数致命大坑。",
+          points: [
+            {
+              judge: "历史第一托举：1972 喜诗糖果战役，逼巴菲特告别“捡湿烟蒂”改买提价权",
+              contrast: {
+                left: "$2,500 万破戒",
+                leftLabel: "3 倍市净率买喜诗糖果（格雷厄姆派大忌）",
+                right: "$20 亿+ 现金",
+                rightLabel: "几乎免扩产抽回的累计税前利润",
+              },
+              anchor: "巴菲特当年差点因 500 万差价放弃喜诗糖果，芒格硬按着他为「品牌心智与无痛提价权」多掏钱——这笔交易直接催生了后来重仓可口可乐、运通与苹果的万亿级范式跃迁。",
+              so: "普通人学价值投资切忌死抠低市盈率陷阱，好生意的长期复利远胜烂生意的表面打折。",
+            },
+            {
+              judge: "毒舌刹车阀 + 破圈催化剂：拦下烂收购，亲手促成 20 倍神作比亚迪",
+              contrast: {
+                left: "20 倍回报",
+                leftLabel: "2008 力主 $2.3 亿入股比亚迪（2025 圆满退出）",
+                right: "Say No 先生",
+                rightLabel: "唯一敢当面泼冷水骂醒世界首富的合伙人",
+              },
+              anchor: "当首富身边全是点头附和的人，只有芒格直斥蠢主意；2008 年更经李录引荐力推王传福与比亚迪，同时以 Costco「把规模红利全让给会员」的商业审美深刻影响了伯克希尔。",
+              so: "投资和创业最珍贵的资产，不是夸你的朋友，而是敢在你发热时一把拉住你的清醒搭档。",
+            },
+            {
+              judge: "两大顶层思维武器：多元思维格栅 + 逆向思考（反过来想）",
+              contrast: {
+                left: "多元格栅",
+                leftLabel: "数学 + 物理 + 生物 + 心理 + 经济交叉验证",
+                right: "逆向避坑",
+                rightLabel: "知道会死在哪里，就一辈子不去那里",
+              },
+              anchor: "「在手里只有锤子的人眼里，全世界都像钉子。」与其绞尽脑汁求一夜暴富，不如先列出必死清单（高杠杆、借钱炒股、与坏人合伙、暴跌情绪割肉）并死死绕开。",
+              so: "在充满噪音的市场里，靠「少做蠢事」就能自动击败九成试图耍小聪明的对手。",
+            },
+            {
+              judge: "人性与人生底色：看透激励机制、坐等屁股功，先让自己配得上",
+              contrast: {
+                left: "激励决定结果",
+                leftLabel: "先看高管和基金经理的奖金怎么算",
+                right: "坐等复利",
+                rightLabel: "大钱不是靠高频买卖，而是靠买对后坐稳",
+              },
+              anchor: "芒格历经青年离婚破产、痛失 9 岁爱子、54 岁左眼失明却拒绝「自怨自艾」，一针见血指出激励机制偏差与 Lollapalooza 多因子叠加效应，并告诫世人远离最愚蠢的罪——嫉妒。",
+              so: "想要得到好资产、好伙伴与好生活，最稳妥的方法是先让自己配得上拥有它。",
+            },
+          ],
+        },
+        en: {
+          title: "Charlie Munger: Berkshire’s true architect & five mental-model weapons",
+          stance: "Without Munger’s quality-moat blueprint, Buffett might have remained a brilliant bargain hunter instead of building a $1.22T empire",
+          summary:
+            "After Munger passed away at 99 in late 2023, Buffett opened his shareholder letter calling Charlie ‘the Architect of Berkshire Hathaway’ while demoting himself to general contractor. Over 64 argument-free years, Munger upgraded Buffett’s investing OS and served as the lone voice blunt enough to stop bad deals.",
+          points: [
+            {
+              judge: "The decisive pivot: 1972 See’s Candies broke the cigar-butt habit forever",
+              contrast: {
+                left: "$25M (~3× P/B)",
+                leftLabel: "Paying up for brand pricing power",
+                right: "$2B+ pre-tax",
+                rightLabel: "Cumulative cash returned with minimal CapEx",
+              },
+              anchor: "Buffett nearly walked over $5M; Munger pushed him to pay for intangible goodwill—unlocking the playbook that built Coca-Cola, Amex, and Apple.",
+              so: "Cheap statistical multiples often trap capital in dying mills; durable pricing power compounds for decades.",
+            },
+            {
+              judge: "The ‘Abominable No-Man’ & 20× BYD catalyst",
+              contrast: {
+                left: "20× gain",
+                leftLabel: "2008 $230M BYD stake championed by Munger",
+                right: "Blunt veto",
+                rightLabel: "Only partner unafraid to kill Buffett’s duds",
+              },
+              anchor: "Surrounded by yes-men, Buffett relied on Munger’s ruthless ‘think again’ vetoes—while Munger’s backing of BYD (via Li Lu) and devotion to Costco broadened Berkshire’s moat lens.",
+              so: "One brutally honest devil’s advocate saves more wealth than ten cheerful analysts.",
+            },
+            {
+              judge: "Latticework of mental models + ‘Invert, always invert’",
+              contrast: {
+                left: "Cross-discipline",
+                leftLabel: "Math, physics, biology, psychology & economics",
+                right: "Avoid stupidity",
+                rightLabel: "Know where you’ll die and never go there",
+              },
+              anchor: "To a man with only a hammer, everything looks like a nail. Listing fatal mistakes—margin debt, crooked partners, panic selling—and avoiding them beats chasing brilliance.",
+              so: "Consistent non-idiocy outperforms sporadic genius over a 30-year investing life.",
+            },
+            {
+              judge: "Incentives, sit-on-your-ass compounding & deserving what you want",
+              contrast: {
+                left: "Show incentives",
+                leftLabel: "Read how management & funds get paid first",
+                right: "Waiting pays",
+                rightLabel: "Big money lives in holding, not trading",
+              },
+              anchor: "Having survived personal tragedy and losing an eye without self-pity, Munger spotlighted incentive-caused bias, Lollapalooza effects, and the sheer folly of envy.",
+              so: "The safest way to get what you want is to make yourself deserve what you want.",
+            },
+          ],
+        },
+      },
+      {
+        id: "philosophy-pillars",
+        released: true,
+        layout: "thesis",
+        source: "《巴菲特致股东的信》、1993–2025 奥马哈股东大会实录及 Q3 2026 13F",
+        zh: {
+          title: "巴菲特投资哲学（下）：普通人能抄走的四条保命铁律与三大血泪败笔",
+          stance: "投资不需要智商 160 打败 130；看懂提价权、守住不挥棒的耐心、避开换股败家，就赢过了九成机构",
+          summary:
+            "如果把股票市场当成一场没有裁判喊「三振出局」的棒球赛：华尔街基金经理因为每月要交排名，不得不对飞过来的烂球胡乱挥棒；而普通人和巴菲特最大的特权，就是可以抱着手里的国债站在本垒板前连看三年热闹，只等一颗慢悠悠飞进胸口甜区的大好球全力一击。",
+          points: [
+            {
+              judge: "护城河唯一试金石是「无痛提价权」：涨价前要开祈祷会的都不是好生意",
+              contrast: {
+                left: "无痛提价",
+                leftLabel: "喜诗糖果 / 运通 / 苹果生态锁定",
+                right: "降价内卷",
+                rightLabel: "纺织厂 / 航空公司 / 同质化制造",
+              },
+              anchor: "巴菲特把真正经得起十年考验的护城河归纳为四种：顾客认准的心智品牌、搬家太痛的转换成本（iPhone 换机留存）、越多人用越值钱的网络效应（运通/YouTube），以及别人抄不走的极低成本（GEICO/BNSF）。",
+              so: "选股先问一句：如果这家公司明天全线提价 10%，它的老顾客会乖乖掏钱，还是立刻转头买隔壁竞品？",
+            },
+            {
+              judge: "能力圈与集中重仓：不设三振出局，前五大美股常年押注超七成仓位",
+              contrast: {
+                left: "~72%",
+                leftLabel: "前五大重仓占美股 13F 总市值",
+                right: "$377.4B",
+                rightLabel: "找不到好球时宁可躺平收息的现金美债",
+              },
+              anchor: "能力圈有多大不重要，死死知道圈子边界才保命。截至 2026 Q3，仅苹果、美国运通、谷歌、可口可乐、美银五只票就占了美股组合约 72%；而面对估值高企的大盘，他宁可囤积超三千五百亿短债也绝不勉强凑单。",
+              so: "散户最大的亏钱源头是「手里有闲钱就手痒买满十几个半懂不懂的热门股」，空仓等待本身就是顶级进攻。",
+            },
+            {
+              judge: "市场先生与反脆弱杠杆：只用永不追保的长钱，暴跌夜别人爆仓你捡漏",
+              contrast: {
+                left: "0 强平",
+                leftLabel: "浮存金 + 长期固定低息债（如日元债）",
+                right: "一跌就死",
+                rightLabel: "券商融资融券 / 短期质押借贷",
+              },
+              anchor: "巴菲特把每日股价波动比作躁郁症合伙人「市场先生」的报价——他是给你送打折礼物的仆人，不是教你估值的老师。伯克希尔虽有约 1.6 倍内生浮存金杠杆，但绝不碰任何可能被银行半夜追缴保证金的短期借款。",
+              so: "只要不借短钱炒股、留足生活现金，每一轮股灾对你就不是灭顶之灾，而是阶层跃迁的分红日。",
+            },
+            {
+              judge: "诚实复盘三大历史败笔：发自家好股买烂鞋厂，一笔赔掉现值超两百亿美元",
+              contrast: {
+                left: "~$217 亿",
+                leftLabel: "1993 发 A 股买 Dexter 破产鞋厂的现值代价",
+                right: "$100 亿减值",
+                rightLabel: "2016 乐观买贵 PCC 航空铸件商誉减值",
+              },
+              anchor: "巴菲特从不掩饰错误：① 1993 年用 25,203 股伯克希尔 A 股收购很快倒闭的 Dexter 鞋业（这批股票今天值约 217 亿美元！）；② 卡夫亨氏低估超市自有品牌冲击买贵被套；③ 早年天天给谷歌交车险广告费却「吮吸大拇指」错过黄金十年。",
+              so: "这直接立下了后巴菲特时代的死规矩：阿贝尔 2026 年收购 OxyChem 与 Taylor Morrison 全部坚持 100% 付现金，绝不乱发一股伯克希尔股票。",
+            },
+          ],
+        },
+        en: {
+          title: "Buffett’s philosophy (Part 2): four timeless rules & three costly mistakes",
+          stance: "Temperament beats IQ: pricing power, waiting for fat pitches, zero margin debt, and never trading good stock for bad businesses",
+          summary:
+            "Investing is baseball with no called strikes: Wall Street managers must swing at ugly pitches every quarter to justify fees, whereas you and Berkshire can stand at the plate holding T-bills for years until a slow pitch floats right down the middle.",
+          points: [
+            {
+              judge: "Pricing power is the single cleanest test of an economic moat",
+              contrast: {
+                left: "Effortless +10%",
+                leftLabel: "See’s / Amex / Apple ecosystem lock-in",
+                right: "Prayer session",
+                rightLabel: "Textiles / airlines / commodity mills",
+              },
+              anchor: "Buffett distilled durable moats into mental brand share, high switching costs, network effects, and structural low cost. If raising prices 10% requires a prayer meeting, you don’t own a moat.",
+              so: "Before buying any stock, ask whether customers would absorb a 10% price hike tomorrow or bolt to a rival.",
+            },
+            {
+              judge: "Circle of competence & concentration: ~72% in five stocks, $377B waiting patiently",
+              contrast: {
+                left: "~72%",
+                leftLabel: "Top 5 holdings’ share of US 13F portfolio",
+                right: "$377.4B",
+                rightLabel: "Gross cash & T-bills waiting for fat pitches",
+              },
+              anchor: "Knowing the exact perimeter of your circle of competence matters far more than its size. Apple, Amex, Alphabet, Coca-Cola, and Bank of America make up ~72% of Berkshire’s Q3 2026 13F—paired with massive cash patience when markets look rich.",
+              so: "Diworsifying into 20 half-understood themes destroys returns; sitting in T-bills until conviction strikes is an edge.",
+            },
+            {
+              judge: "Mr. Market & anti-fragile leverage: never borrow money that can be called at midnight",
+              contrast: {
+                left: "Zero margin calls",
+                leftLabel: "Long-tail float + fixed low-rate Yen bonds",
+                right: "Forced selling",
+                rightLabel: "Brokerage margin & short-term repo debt",
+              },
+              anchor: "Mr. Market is a manic-depressive partner there to serve your wallet, never to instruct your valuation. While Berkshire employs ~1.6× structural leverage via float, none of it carries mark-to-market collateral triggers.",
+              so: "Without callable leverage, market crashes transform from existential threats into generational shopping sprees.",
+            },
+            {
+              judge: "Honest post-mortems: paying in Berkshire shares for Dexter Shoe cost ~$21.7B today",
+              contrast: {
+                left: "~$21.7B",
+                leftLabel: "2026 value of 25,203 BRK.A shares spent on Dexter",
+                right: "$10B write-down",
+                rightLabel: "Overpaying for Precision Castparts in 2016",
+              },
+              anchor: "Buffett openly cataloged his worst blunders: trading priceless BRK.A stock in 1993 for doomed Dexter Shoe, overpaying for Kraft Heinz and Precision Castparts, and ‘sucking his thumb’ while GEICO wired millions to Google Search.",
+              so: "That scar is etched into Berkshire’s DNA: Greg Abel’s 2026 OxyChem and Taylor Morrison buyouts were paid 100% in cash.",
+            },
+          ],
+        },
+      },
+      {
+        id: "valuation-toolkit",
+        released: true,
+        layout: "bridge",
+        source: "巴菲特 1986/1991 股东信公式、Berkshire 2026 Q3 13F 及 2027E 一致预期测算",
+        zh: {
+          title: "巴菲特算账工具箱：透视盈余把 24.7 倍市盈率还原成 20.3 倍",
+          stance: "炒股软件只算了苹果谷歌分出来的那点股息，把每年超百亿美元体内存留利润加回来，伯克希尔其实没那么贵",
+          summary:
+            "打个比方：你入股朋友开的奶茶连锁店 10% 股份，今年它净赚 100 万，但只分红 20 万、留了 80 万去开新店。只看你银行卡进账的 2 万块分红，外人会以为这笔买卖太贵；但那 8 万块留存利润依然实打实属于你。伯克希尔重仓约 3,400 亿美元普通股（苹果、运通、谷歌、可乐、日本五大商社），会计准则只允许把 ~57 亿现金股息记进营业利润，却隐身了每年约 105 亿美元的未分配留存盈余——用巴菲特独创的「透视盈余」加回后，2027E 真实市盈率立刻从 24.7 倍降到约 20.3 倍！同时切记他的另一条算账铁律：永远用「所有者盈余（净利润 + 折旧 − 维持竞争力必花的设备更新费）」检验企业，绝不迷信剔除设备折旧的 EBITDA。",
+          bridge: {
+            caption: "2027E 伯克希尔表观主业营业利润 → 巴菲特「透视盈余」真实估值还原（十亿美元）",
+            steps: [
+              {
+                label: "2027E 表观税后主业营业利润（一致预期）",
+                value: 49.5,
+                kind: "base",
+                display: "$49.5B",
+                note: "对应现市值 $1.22T 的表观市盈率约 24.7 倍；仅包含重仓股实际派发的 ~$5.7B 现金股息。",
+              },
+              {
+                label: "+ 3,400 亿股票组合归属总盈利（按 ~5% 盈利收益率）",
+                value: 17.0,
+                kind: "add",
+                display: "+$17.0B",
+                note: "苹果、谷歌、运通、可乐、美银、油气与日本五大商社按伯克希尔持股比例归属的年度总净利。",
+              },
+              {
+                label: "− 扣除已计入表观营业利润的现金股息 + 潜在递延税折减",
+                value: 6.5,
+                kind: "sub",
+                display: "−$6.5B",
+                note: "扣除已重复计入的 ~$5.7B 股息，并对留存利润未来变现的长期递延税现值保守折减 ~$0.8B–1.3B。",
+              },
+              {
+                label: "= 2027E 真实透视盈余（Look-Through Earnings）",
+                value: 60.0,
+                kind: "total",
+                display: "~$60.0B",
+                note: "还原结论：$1.22T ÷ $60B = 约 20.3× 真实市盈率！配合 5 步体检（无杠杆 ROIC >15%、自由现金流/净利 >80%、低维护 CapEx、零稀释 SBC、跑赢美债），看穿真实定价。",
+              },
+            ],
+          },
+        },
+        en: {
+          title: "Buffett’s valuation toolkit: look-through earnings cut P/E from 24.7× to ~20.3×",
+          stance: "Screeners only count dividends received from Apple and Alphabet—adding ~$10.5B of retained investee earnings reveals the true multiple",
+          summary:
+            "Imagine owning 10% of a thriving café chain that earns $1M, pays $200K in dividends, and reinvests $800K into new stores. Counting only your $20K dividend makes the stake look pricey, ignoring the $80K compounding inside. Across ~$340B in equities, accounting rules record only ~$5.7B of cash dividends in Berkshire’s operating profit while hiding ~$10.5B in undistributed retained profits. Adding that back via Buffett’s ‘look-through earnings’ pulls 2027E P/E down from 24.7× to ~20.3×—paired with his rule to judge every business on Owner Earnings (net income + D&A − maintenance CapEx) rather than flattering EBITDA.",
+          bridge: {
+            caption: "2027E headline operating earnings → Buffett’s Look-Through Earnings ($B)",
+            steps: [
+              {
+                label: "2027E reported operating earnings (consensus)",
+                value: 49.5,
+                kind: "base",
+                display: "$49.5B",
+                note: "Implies headline ~24.7× P/E on $1.22T market cap; counts only ~$5.7B of cash stock dividends.",
+              },
+              {
+                label: "+ Proportional total earnings of ~$340B equity portfolio",
+                value: 17.0,
+                kind: "add",
+                display: "+$17.0B",
+                note: "Berkshire’s attributable share of annual net income across Apple, Alphabet, Amex, Coke, Japan sogo shosha, etc.",
+              },
+              {
+                label: "− Dividends already counted & deferred tax haircut",
+                value: 6.5,
+                kind: "sub",
+                display: "−$6.5B",
+                note: "Strips out ~$5.7B already inside operating income plus a conservative present-value capital-gains tax haircut.",
+              },
+              {
+                label: "= 2027E true Look-Through Earnings",
+                value: 60.0,
+                kind: "total",
+                display: "~$60.0B",
+                note: "True multiple: $1.22T ÷ $60B ≈ 20.3× Look-Through P/E—while Owner Earnings screens out EBITDA ‘tooth-fairy CapEx’ traps.",
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: "drawdowns",
+        released: true,
+        chart: "bar",
+        values: [48.7, 37.0, 49.4, 53.9],
+        source: "Berkshire Hathaway 2025 年度报告（1964–2025 业绩表）及历年峰谷市场回撤统计",
+        zh: {
+          title: "破除股神神话的心理疫苗：61 年涨六万倍，也曾四次接近腰斩",
+          stance: "1999 年科网泡沫时股价腰斩、《巴伦周刊》封面笑他过时——连巴菲特都要忍受跑输牛市与腰斩回撤",
+          summary:
+            "把 61 年（1964–2025）复利比作一场长跑：伯克希尔每股累计暴涨 6,099,294%（超 6 万倍，年化 19.7%），把含股息标普 500（461 倍，年化 10.5%）远远甩在身后。但赛道绝不是平坦直线——巴菲特一生亲历了四次惊心动魄的腰斩级回撤（1974 年账面净值明明涨了 5.5%，股价却腰斩 −48.7%；1998–2000 拒绝买百倍市盈率科网股跌去 −49.4%；2007–2009 次贷海啸创下 −53.9% 历史最大跌幅）。记住这四根柱子，你就明白了：未来哪怕阿贝尔在 AI 狂热期连续两年跑输纳斯达克，只要每股净值照常增厚，这台机器就丝毫没坏。",
+          categories: [
+            "1974 石油滞胀危机",
+            "1987 黑色星期一阶段回撤",
+            "1998–2000 科网泡沫背离",
+            "2007–2009 次贷金融海啸",
+          ],
+          seriesName: "伯克希尔历史上四次重大股价最大回撤幅度（%，数值越大跌得越深）",
+          suffix: "%",
+        },
+        en: {
+          title: "The anti-myth vaccine: 60,993× over 61 years still endured four ~40–54% crashes",
+          stance: "During 1999’s dot-com frenzy Berkshire fell 49.4% while Barron’s asked ‘What’s Wrong, Warren?’—short-term lag never broke the engine",
+          summary:
+            "From 1964 through 2025 Berkshire compounded market value at 19.7% annually (6,099,294% cumulative—over 60,000×) vs 10.5% (461×) for the S&P 500 with dividends. Yet the ride was never smooth: Buffett endured four brutal near-halvings—down 48.7% in 1974 even as book value grew +5.5%, plunged ~37% intraday around 1987’s Black Monday before ending the year +4.6%, dropped 49.4% during the 1998–2000 dot-com mania, and fell a record 53.9% in 2007–2009 right before buying BNSF. If Greg Abel lags an AI bull run for two years while book value climbs, the machine isn’t broken.",
+          categories: [
+            "1974 Oil Stagflation",
+            "1987 Black Monday Swing",
+            "1998–2000 Dot-Com Mania",
+            "2007–2009 Global Crisis",
+          ],
+          seriesName: "Berkshire’s four historic peak-to-trough stock drawdowns (%)",
+          suffix: "%",
+        },
+      },
+      {
+        id: "famous-letters",
+        released: true,
+        layout: "timeline",
+        source: "《纽约时报》（2008-10-16）、伯克希尔 2023 年报股东信（2024-02-24）、2025.11 感恩节信与 2026.09 告别信",
+        zh: {
+          title: "精选三封巴菲特传世名信：从海啸抄底、致敬芒格到微笑谢幕",
+          stance: "读二手成功学一百遍，不如直接读懂他人生最关键三个节点亲笔写下的这三封原信",
+          summary:
+            "巴菲特写了一辈子免费向全球公开的致股东信。我们挑出最有专属历史坐标的三封传世名篇——一封教你在暴跌恐慌夜敢于买进，一封教你伟大格局懂得把功劳让给搭档，最后一封则是 96 岁老人在谢幕前留给全世界股东最克制从容的告别。",
+          timeline: [
+            {
+              when: "2008.10.16 · 《Buy American. I Am.（买美国，我正在买）》",
+              what: "雷曼倒闭后最恐慌时刻发于《纽约时报》：“在别人贪婪时恐惧，在别人恐惧时贪婪。我丝毫不知道下个月股市涨跌，但大概率早在经济新闻好转之前，股市就会率先大幅上涨。”——教普通人永远别等坏消息出尽才敢买。",
+            },
+            {
+              when: "2024.02.24 · 《查理·芒格——伯克希尔的建筑师》",
+              what: "芒格 99 岁辞世后首封年报开篇专文：“现实中伟大的建筑永远与建筑师相连。事实上，查理才是今天伯克希尔真正的‘建筑师’，而我只是日复一日把他的愿景砌成现实的‘总包工头’。”——顶级大师从不靠贬低搭档抬高自己。",
+            },
+            {
+              when: "2025.11 感恩节 · 《Going Quiet（归于沉寂）》",
+              what: "正式卸任 CEO 前的最后节日长信：“我将不再撰写伯克希尔的年度报告，也不再在股东大会上滔滔不绝。借用英国人的说法，我大概算要‘归于沉寂’了。”——95 岁依旧幽默洒脱地退出日常舞台。",
+            },
+            {
+              when: "2026.09 · 《The Company Is in Excellent Hands（绝佳人选）》",
+              what: "卸任董事长转任名誉董事长的最终告别绝笔：“时间老人终究会赢，但他对我已格外慷慨，让我亲眼见证伯克希尔抵达前所未有的笃定时刻。公司已托付给了绝佳人选，我期待作为一名普通股东与大家同行。”（三个月后的 12 月 1 日，96 岁传奇安详谢幕。）",
+            },
+          ],
+        },
+        en: {
+          title: "Three iconic Warren Buffett letters: crisis courage, Munger tribute & farewell",
+          stance: "Skip secondhand hype—read the exact words Buffett wrote at 2008’s panic, Munger’s passing, and his own final curtain",
+          summary:
+            "Across six decades of open letters, three named milestones capture Buffett’s mind and character best: buying fear in October 2008, crediting Charlie Munger as Berkshire’s true architect in 2024, and signing off with humor and serenity in 2025–2026.",
+          timeline: [
+            {
+              when: "Oct 16, 2008 · ‘Buy American. I Am.’ (NYT Op-Ed)",
+              what: "“Be fearful when others are greedy, and be greedy when others are fearful... What is likely is that the market will move higher, perhaps substantially so, well before either sentiment or the economy turns.” — Wait for rosy headlines and you miss the rally.",
+            },
+            {
+              when: "Feb 24, 2024 · ‘Charlie Munger – The Architect of Berkshire Hathaway’",
+              what: "Opening the 2023 annual report after Munger’s passing at 99: “In reality, Charlie was the ‘architect’ of the present Berkshire, and I acted as the ‘general contractor’ to carry out the day-by-day construction of his vision.”",
+            },
+            {
+              when: "Nov 2025 · Final CEO Thanksgiving Letter (‘Going Quiet’)",
+              what: "Ahead of stepping down as CEO: “I will no longer be writing Berkshire’s annual report or talking endlessly at the annual meeting. As the British would say, I’m ‘going quiet,’ sort of.”",
+            },
+            {
+              when: "Sep 2026 · Chairman Retirement Farewell (‘In Excellent Hands’)",
+              what: "His final shareholder farewell before passing peacefully on Dec 1, 2026 at 96: “Father Time always wins. He has, however, been generous with me... The company is in excellent hands, and I look forward to remaining a shareholder alongside you.”",
+            },
+          ],
+        },
+      },
+      {
+        id: "post-buffett-governance",
+        released: true,
+        layout: "compare",
+        source: "伯克希尔 2026-12-01 官方讣告声明、巴菲特慈善信托安排及 2026 Q3 Form 10-Q 股本披露",
+        zh: {
+          title: "大股东全景、新权力铁三角与 2034 投票权保护罩倒计时",
+          stance: "讣告盘后股价仅微跌 0.88% 证明交班早已跑通，真正的制度考题在 2034 年超级投票权清零之后",
+          summary:
+            "2026 年 12 月 1 日巴菲特 96 岁辞世当晚，美股盘后伯克希尔股价几乎纹丝不动（仅微跌 0.88%）。这就像一艘提前一年就把自动驾驶和年轻船长全部换好、连试航了整整四个季度的核动力航母：行政与花钱大权归阿贝尔，文化印章归长子霍华德。但往后看十年，巴菲特生前挡住华尔街野蛮人的「30% 超级投票权防弹玻璃」，将随着慈善捐款在 2034 年底前一块块拆完。",
+          compare: {
+            left: {
+              name: "当下运行闭环：权责极其清晰的「后巴菲特新铁三角」",
+              lines: [
+                "CEO 格雷格·阿贝尔（Greg Abel，2026.01 掌印）：统管 70 多家非保险实业，并收回全集团并购、股票回购与百亿级重仓股的最高拍板权",
+                "非执行董事长霍华德·巴菲特（Howard Buffett，2026.09 接任）：不插手日常生意，唯一使命是守护去中心化诚信文化，在 CEO 偏离航道时行使换帅权",
+                "保险与选股专职大将：75 岁阿吉特·贾恩坐镇巨灾再保险，Nancy Pierce 接棒 GEICO（原 Todd Combs 于 2025.12 跳槽摩根大通），Ted Weschler 专注二级市场选股",
+                "沟通铁律不变：阿贝尔首封股东信拍板绝不开季度财报电话会、绝不给华尔街短期业绩指引，保留每年五月奥马哈股东朝圣大会",
+              ],
+            },
+            right: {
+              name: "2026–2034 治理倒计时：A 类超级投票权消退与分拆暗流",
+              lines: [
+                "大股东双层格局（2026 DEF 14A）：巴菲特持 196,317 股 A 类股（经济权益 13.7%，总投票权 30.2%，全体董监高占 38.6% A 股）；外部指数巨头集中在低票权 B 股（Vanguard 约 11.4%、BlackRock 5.8–8.6%、State Street 5.5%），老钱 First Manhattan 持约 1.03% A 股、盖茨基金会持约 0.9–1% B 股",
+                "三兄妹全票慈善信托：巴菲特剩余超 99% 股份不留私产，交由三子女（Susie / Howard / Peter）必须「全票一致同意」执行的慈善信托，限期 2034 年 12 月 31 日前全部捐完",
+                "投票权保护罩逐年变薄：每次捐款变现前 A 类股都会转为低票权 B 类股，巴菲特生前约 30% 的一票否决级铁票将在未来 8 年逐步归零",
+                "2030 年代远期博弈：前五年铁票仍在、无人能撼动；2034 年后若业绩连续跑输大盘，华尔街激进对冲基金必将跳出来施压「分拆铁路电网」或「强制高额派息」",
+              ],
+            },
+          },
+        },
+        en: {
+          title: "Major shareholders, the new power triad & the 2034 voting sunset",
+          stance: "Dec 1’s muted −0.88% after-hours move shows leadership handoff is complete—the real governance test arrives after 2034",
+          summary:
+            "When Warren Buffett passed away peacefully at 96 on December 1, 2026, BRK.B barely budged (−0.88% after hours) because the carrier had already sailed under its new captain all year: Greg Abel runs operations and capital allocation, while Howard Buffett chairs the board. Yet over the next eight years, the ~30% Class A voting shield that kept Wall Street activists at bay will steadily dissolve into charitable grants.",
+          compare: {
+            left: {
+              name: "Today’s operating machine: a clean post-Buffett triad",
+              lines: [
+                "CEO Greg Abel (since Jan 1, 2026): oversees all 70+ non-insurance subsidiaries plus final authority over M&A, buybacks, and $352B+ cash deployment",
+                "Non-Executive Chairman Howard Buffett (since Sep 2026): zero day-to-day meddling; sole mandate is safeguarding culture and replacing the CEO if ever needed",
+                "Insurance & equity specialists: Ajit Jain anchors reinsurance, Nancy Pierce leads GEICO (after Todd Combs left for JPMorgan in Dec 2025), and Ted Weschler manages public stock sleeves",
+                "Unchanged cadence: no quarterly earnings calls, no Wall Street guidance, preserving the annual shareholder letter and May Omaha gathering",
+              ],
+            },
+            right: {
+              name: "The 2026–2034 countdown: Class A voting conversion & activist math",
+              lines: [
+                "2026 DEF 14A shareholder map: Buffett holds 196,317 Class A shares (~13.7% equity, 30.2% votes; insiders hold ~38.6% of Class A), while index giants sit mainly in low-vote Class B (Vanguard ~11.4%, BlackRock 5.8–8.6%, State Street 5.5%), alongside loyal Class A holder First Manhattan (~1.03%) and the Gates Foundation (~0.9–1% B)",
+                "Unanimous sibling trust: >99% of Buffett’s remaining shares sit in a charitable trust run by Susie, Howard, and Peter Buffett requiring unanimous consent, with full distribution mandated by Dec 31, 2034",
+                "Shrinking voting shield: Class A shares convert into low-vote Class B shares before charitable disbursement, winding down Buffett’s ~30% voting lock over eight years",
+                "2030s activist horizon: insulated through ~2031, but post-2034 management must earn autonomy through performance or face breakup and payout campaigns",
+              ],
+            },
+          },
+        },
+      },
+      {
+        id: "greg-abel-profile",
+        released: true,
+        layout: "compare",
+        source: "Berkshire Hathaway 委托书与高管披露、2022 BHE 股权回购公告及 2026 年度经营进展",
+        zh: {
+          title: "接班人全景档案：为什么选中格雷格·阿贝尔？优势与终极考题",
+          stance: "巴菲特没选下一个炒股天才，而是挑了一位深耕 27 年、最懂北美电网实业且零品格瑕疵的铁腕船长",
+          summary:
+            "把伯克希尔接班比作给核动力航母换船长：早年它像一艘灵活的远洋捕鱼船（靠巴菲特个人神准选股），如今已长成载着 70 多家全资重工业与三千五百亿现金的超级航母。64 岁的加拿大送报少年出身、掌管电网与非保险实业近三十年的阿贝尔，正是为这艘航母量身长大的接棒者。",
+          compare: {
+            left: {
+              name: "为什么选中阿贝尔（对比三大热门路线）",
+              lines: [
+                "27 年体系内亲生仔：1962 年生于加拿大工薪家庭，PwC 审计起步，1999 随能源板块并入伯克希尔，2008 把 BHE 做成全美顶级电网，2018 统管全部 70+ 非保险实业",
+                "vs 保险天才阿吉特·贾恩：阿贝尔（64 岁）比贾恩（75 岁）年轻 11 岁可稳干 10–15 年，管理覆盖跨行业 70+ 实业更宽广，且贾恩本人无意做集团行政大管家",
+                "vs 二级市场选股派（Ted / Todd）：万亿伯克希尔七成家底在实业与百亿级全资并购，能镇住 70 位强势实业 CEO 的实业家远比纯基金经理稀缺（Todd Combs 已于 2025.12 离职）",
+                "vs 昔日热门索科尔：2011 索科尔因私买路博润涉嫌利益冲突出局，立下「品格零瑕疵」铁律；阿贝尔 30 年零绯闻，且 2022 卖回 1% BHE 股后自掏 $6,800 万买 168 股 BRK.A（现值超 1.44 亿）与股东彻底同船",
+              ],
+            },
+            right: {
+              name: "阿贝尔的四大核心优势 & 两大待考项",
+              lines: [
+                "优势 1 · 天生踩中 2026–2035 AI 缺电主航道：亲手打造的 BHE 已签约 9,000+ MW 数据中心负荷，未来十年最能吞吐百亿资本的正是他的老本行",
+                "优势 2 · 比晚年巴菲特更硬派的拧利润能力：用审计和实业数据严格问责，2026 Q3 已将 BNSF 铁路运营比率压降至 63.9%（单季利润大涨 +19.3%）",
+                "优势 3 · 2026 首年验明果断出击与铁律：全现金拿下 OxyChem ($9.7B)、Taylor Morrison ($6.8B)、百亿定增谷歌及前 9 月 $14.4B 回购，同时坚守零 SBC 与不开季度电话会",
+                "两大终极待考项：① 尚未经历“2008 级超级股灾夜”独立打出千亿美元抄底的封神一役；② 未来 3–5 年需妥善安排 75 岁阿吉特·贾恩退休后的巨灾再保接班梯队",
+              ],
+            },
+          },
+        },
+        en: {
+          title: "Successor profile: why Warren Buffett chose Greg Abel—edges & open tests",
+          stance: "Buffett didn’t pick another stock-picking prodigy; he chose a 27-year insider built to captain a North American industrial battleship",
+          summary:
+            "Early Berkshire was a nimble schooner steered by stock-picking genius; today’s $1.22T conglomerate is an aircraft carrier housing 70+ operating firms and $352B in cash. Born to a working-class Edmonton family in 1962, Greg Abel grew up inside Berkshire for 27 years to become the exact captain this hull requires.",
+          compare: {
+            left: {
+              name: "Why Abel won over three competing paths",
+              lines: [
+                "27-year homegrown operator: PwC accountant → CalEnergy UK M&A → joined Berkshire in 1999 → scaled BHE from 2008 → oversaw all 70+ non-insurance subsidiaries since 2018",
+                "vs Insurance wizard Ajit Jain: Abel (64) offers an 11-year longer runway than Jain (75), manages far broader cross-industry operations, and Jain openly preferred running insurance over the CEO office",
+                "vs Public stock-pickers (Weschler / Combs): With ~70% of Berkshire in wholly owned businesses and mega-buyouts, managing 70 operating CEOs beats pure portfolio management (Combs exited for JPMorgan in Dec 2025)",
+                "vs Former contender David Sokol: Sokol’s 2011 Lubrizol conflict-of-interest exit set a zero-tolerance integrity bar; Abel spent 30 spotless years and personally invested ~$68M into 168 BRK.A shares (~$144M today) after his 2022 BHE buyout",
+              ],
+            },
+            right: {
+              name: "Abel’s four edges & two remaining tests",
+              lines: [
+                "Edge 1 · Built for the 2026–2035 AI power wave: His home division BHE holds >9,000 MW in contracted data-center load—making grid CapEx his natural arena",
+                "Edge 2 · Tighter operational benchmarking: More hands-on than late-stage Buffett, driving BNSF’s Q3 2026 operating ratio down to 63.9% (+19.3% profit growth)",
+                "Edge 3 · Proven 2026 trigger discipline: Deployed $41B across all-cash OxyChem ($9.7B), Taylor Morrison ($6.8B), Alphabet ($10B PIPE), and 9M buybacks ($14.4B) with $0 SBC and no quarterly calls",
+                "Two open tests: ① Proving 2008-style nerve by deploying $100B+ solo during the next 30–40% market crash; ② Institutionalizing Ajit Jain’s super-cat reinsurance edge before Jain retires",
+              ],
+            },
+          },
+        },
+      },
+      {
+        id: "abel-playbook",
+        released: true,
+        layout: "thesis",
+        source: "Greg Abel 首封年度股东信（2026-02）、OxyChem / Taylor Morrison / Alphabet 交易公告与 2026 Q3 10-Q",
+        zh: {
+          title: "没有巴菲特的伯克希尔（下）：阿贝尔掌印首年四记重拳，以后会发股息吗？",
+          stance: "少了一点「巴菲特刷脸打折」的江湖人情，多了一把「拧紧实业螺丝 + 410 亿美元果断出击」的硬派铁腕",
+          summary:
+            "不用猜阿贝尔没有巴菲特会不会手软，他 2026 年的真实账单已经交卷了：如果说晚年巴菲特像一位仁慈的老掌柜，舍不得批评利润掉队的老部下，那工程师与能源并购出身的阿贝尔就是拿着仪表盘巡厂的严厉总工——实业抓得更紧，花钱和回购反而更果断。",
+          points: [
+            {
+              judge: "实业管理告别“无为放羊”：铁腕压降铁路成本，BNSF 利润逆势大涨近两成",
+              contrast: {
+                left: "63.9%",
+                leftLabel: "Q3 BNSF 铁路运营比率（越低越赚钱）",
+                right: "+19.3%",
+                rightLabel: "Q3 BNSF 税后营业利润同比增幅",
+              },
+              anchor: "过去几年 BNSF 铁路利润率一度被同行联合太平洋甩开；阿贝尔全面接管非保险业务后强化跨子公司KPI对标与成本纪律，Q3 单车收入提升 10.5%、单季税后净赚 17.29 亿美元。",
+              so: "70 多家全资子公司不用再靠「买新公司」也能从内部拧出几十亿美元增量利润。",
+            },
+            {
+              judge: "资本出击更果断：半年连砸 265 亿美元做三笔大买卖，全付现金不发新股",
+              contrast: {
+                left: "$165 亿全资并购",
+                leftLabel: "1月收 OxyChem ($9.7B) + 7月收房企 Taylor Morrison ($6.8B)",
+                right: "$100 亿定增",
+                rightLabel: "6月绕开二级市场直投谷歌 AI 算力基建",
+              },
+              anchor: "2026 年 1 月 2 日交割西方石油化工板块 OxyChem 卡位基础化工现金牛，6 月百亿认购谷歌定增，7 月买下全美建房龙头 Taylor Morrison 与旗下 Clayton 组成「工厂预制房 + 现场建房」双霸主。",
+              so: "粉碎了外界担心「阿贝尔只会守着现金不敢扣扳机」的疑虑，且严守 100% 现金收购纪律。",
+            },
+            {
+              judge: "失去“巴菲特光环”的真相：独门人情票变少，但三千五百亿支票簿仍是唯一霸权",
+              contrast: {
+                left: "光环减退",
+                leftLabel: "难再靠个人崇拜拿 2008 高盛式超额优先股",
+                right: "$352.3B",
+                rightLabel: "不靠银行贷款、周末独立打款百亿的地球独一份",
+              },
+              anchor: "诚然，没人再单纯为了「跟巴菲特吃顿牛排」折价卖公司；但当 2026 年 6 月谷歌急需 800 亿巨资或未来金融市场突发流动性冻结时，全地球不靠银团拼凑、48 小时能掏出两三百亿美元现金且不干预经营的金主依然只有伯克希尔。",
+              so: "制度声誉（永不恶意裁员转卖）+ 天量现金，留住了至少七成以上的最后贷款人议价权。",
+            },
+            {
+              judge: "回购与分红终局推演：先猛砸 144 亿回购缩股，2028–2030 或迎史上首次常规股息",
+              contrast: {
+                left: "$14.4B",
+                leftLabel: "2026 前 9 月回购总额（Q3 单季加速至 $9.6B）",
+                right: "$30B 底线",
+                rightLabel: "公司章程级现金安全垫（低于此数绝不回购）",
+              },
+              anchor: "伯克希尔自 1967 年误发过一次 10 美分股息后 59 年零分红。阿贝尔目前优先趁估值合理大举回购（免缴分红税）；但若未来美债现金滚破 4,000 亿美元且市净率长期站稳 1.6 倍以上导致回购变贵，引入 1%–1.5% 温和季度股息将成为水到渠成的理性选择。",
+              so: "无论继续缩股还是未来破冰分红，账上三千五百多亿真金白银终归是股东兜里的肉。",
+            },
+          ],
+        },
+        en: {
+          title: "Berkshire without Buffett (Part 2): Greg Abel’s 2026 report card & the dividend question",
+          stance: "Less ‘Buffett autograph’ mystique, more operational grit—backed by $41B in decisive 2026 buyouts, pipes, and buybacks",
+          summary:
+            "Investors don’t have to guess how Greg Abel behaves at the helm—his 2026 ledger is already in print. Where late-career Buffett governed like a forgiving patriarch, Abel operates like a sharp-penciled industrialist: tightening railroad margins while swinging the checkbook decisively in all-cash deals.",
+          points: [
+            {
+              judge: "Tighter operational reins: BNSF operating ratio improved to 63.9%, lifting profit +19.3%",
+              contrast: {
+                left: "63.9%",
+                leftLabel: "Q3 2026 BNSF operating ratio",
+                right: "+19.3%",
+                rightLabel: "Q3 BNSF after-tax profit growth ($1.73B)",
+              },
+              anchor: "After BNSF trailed Union Pacific on margins in prior years, Abel’s hands-on benchmarking drove 10.5% higher revenue per car/unit alongside tighter cost control.",
+              so: "Squeezing operational slack across 70+ subsidiaries unlocks billions in organic earnings without spending an extra dime.",
+            },
+            {
+              judge: "Faster all-cash dealmaking: $26.5B across OxyChem, Alphabet & Taylor Morrison in seven months",
+              contrast: {
+                left: "$16.5B buyouts",
+                leftLabel: "Jan OxyChem ($9.7B) + Jul Taylor Morrison ($6.8B)",
+                right: "$10.0B PIPE",
+                rightLabel: "Jun private placement into Alphabet AI buildout",
+              },
+              anchor: "Abel closed Occidental’s chemical arm on Jan 2, co-anchored Alphabet’s June raise, and finalized national homebuilder Taylor Morrison in July to pair site-built homes with Clayton’s modular empire.",
+              so: "Proves Abel can pull the trigger at scale while strictly honoring Buffett’s rule against issuing Berkshire shares.",
+            },
+            {
+              judge: "Post-halo reality check: fewer sentimental discounts, same $352.3B checkbook monopoly",
+              contrast: {
+                left: "Fading halo",
+                leftLabel: "Fewer 2008 Goldman-style reputational sweeteners",
+                right: "$352.3B",
+                rightLabel: "Only buyer able to wire $10–50B cash over a weekend",
+              },
+              anchor: "Founders won’t take a discount just to shake Buffett’s hand anymore, yet Berkshire’s 60-year ‘permanent home, no strip-and-flip’ track record plus $352B in cash still leaves it in a league of one during crunches.",
+              so: "Institutional permanence + unmatched liquidity preserves most of Berkshire’s buyer-of-last-resort edge.",
+            },
+            {
+              judge: "Buybacks first, dividend later? $14.4B 9M buybacks lead today; a modest dividend could arrive by ~2029",
+              contrast: {
+                left: "$14.4B",
+                leftLabel: "9M 2026 share buybacks ($9.6B in Q3 alone)",
+                right: "$30.0B floor",
+                rightLabel: "Hard statutory minimum cash & T-bill cushion",
+              },
+              anchor: "Berkshire hasn’t paid a dividend since 1967 ($0.10). Abel accelerated tax-efficient buybacks in Q3, but if cash swells past $400B while P/B stays >1.6×, a 1–1.5% regular dividend becomes pragmatic later this decade.",
+              so: "Shareholders win either way: opportunistic shrinkage on dips or eventual cash payouts if valuation stays rich.",
+            },
+          ],
+        },
+      },
+      {
+        id: "hidden-empire",
+        released: true,
+        layout: "horizons",
+        source: "Berkshire Hathaway 2026 Q3 Form 10-Q、13F、日本商社市值及本书去重 SOTP 估值模型",
+        zh: {
+          title: "未来十年增长前景与去重 SOTP 总账：这艘巨轮往哪开？",
+          stance: "严格剔除现金与利息重复计算后总家底值 1.08–1.27 万亿；未来主航道是北美 AI 缺电大网与危机抄底",
+          summary:
+            "给伯克希尔算总账最忌讳「一鱼两吃」——很多人既给保险利息收益乘以 15 倍估值，又把产生这笔利息的 3,523 亿美债原样加一遍。按巴菲特亲授的去重拆法算清四块硬家底，今天 1.22 万亿美元市值（市净率 1.60 倍）不贵也不算白菜价；而未来十年没有巴菲特的伯克希尔，将沿着下面三级阶梯继续滚雪球。",
+          horizons: {
+            caption: "去重 SOTP 估值底座 + 后巴菲特时代三级长期演进蓝图",
+            tiers: [
+              {
+                altitude: "第一层 · 当下硬通货金库（SOTP 净托底 $5,280–6,030 亿）",
+                horizon: "随时待命的反脆弱装甲",
+                title: "3,523 亿核心美债现金 + 约 3,030 亿税后全球股票组合",
+                tone: "near",
+                vision: "平时稳收百亿美元级国债利息与苹果/可乐/日商社分红，一旦美股或信贷崩盘立即变身千亿抄底捕鲸船。",
+                milestones: [
+                  "全球股票及优先股总市值约 3,496 亿美元（美股 3,042 亿 + 日本五大商社 >354 亿 + 西方石油优先股约 100 亿），扣除未实现浮盈约 21% 潜在利得税后净值 2,980–3,080 亿美元。",
+                  "保险及其他板块现金美债 3,523 亿美元，扣除母公司及金融部债务约 430 亿及浮存金审慎流动性准备后，净现金垫实打实贡献 2,300–2,950 亿美元。",
+                ],
+                unlock: "下一轮华尔街流动性危机或科技股估值回调带来的百亿美元级「大象猎物」。",
+              },
+              {
+                altitude: "第二层 · 2026–2030 实体印钞引擎（SOTP 估值 $5,550–6,650 亿）",
+                horizon: "中期主业增长脊梁",
+                title: "北美 AI 缺电电网升级 + 铁路动脉提效 + 全美建房双霸主",
+                tone: "mid",
+                vision: "科技巨头烧两千亿建 AI 机房最缺的是电和高压输电网，伯克希尔恰好握着全美最大的电网与铁路基础设施。",
+                milestones: [
+                  "非保险全资实业年化税后净赚 310–325 亿美元（完全剔除保险投资收益防重算），按 16–18 倍合理估值达 4,950–5,850 亿美元；外加保险承保特许权本体估值 600–800 亿美元。",
+                  "前 9 月 161 亿美元资本开支重点投向 BHE 电网扩容与 BNSF 铁路；Clayton 预制房联手新收购的 Taylor Morrison 卡位美国长期住房短缺刚需。",
+                ],
+                unlock: "BHE 在监管友好的州拿到更高电网准许收益率 + 美国按揭利率温和下行激活住宅交付。",
+              },
+              {
+                altitude: "第三层 · 2030–2035 制度终局演进",
+                horizon: "远期治理与回报重构",
+                title: "从“个人选股传奇”定型为“美国基础设施私人主权基金”",
+                tone: "far",
+                vision: "平稳跨过阿吉特·贾恩退休与 2034 慈善信托投票权清零两道大关，确立「回购 + 温和分红」双轨回报。",
+                milestones: [
+                  "培养新一代再保险定价梯队接班 75 岁的阿吉特·贾恩（车险端 GEICO 已提前完成 Nancy Pierce 交棒）。",
+                  "在 2034 年底家族信托 A 类股转完前，用持续稳健的每股营业利润增长消除华尔街分拆借口，顺势开启历史性常规分红。",
+                ],
+                unlock: "阿贝尔团队在完整牛熊周期里证明没有巴菲特依然能守住 10%+ 的内生净资产复利。",
+              },
+            ],
+          },
+        },
+        en: {
+          title: "10-year outlook & deduplicated SOTP: where does the battleship sail next?",
+          stance: "Strictly deduplicated SOTP lands at $1.08T–$1.27T—putting today’s $1.22T cap right at fair value as North American power grids lead growth",
+          summary:
+            "Never double-count Berkshire by putting a P/E multiple on insurance interest income and then adding the same $352.3B of T-bills again. Valuing operating earnings separately from after-tax investments and net cash puts intrinsic value at $1.08T–$1.27T (1.60× P/B today)—fairly priced for a fortress poised across three long-term horizons.",
+          horizons: {
+            caption: "Deduplicated SOTP foundation + three post-Buffett compounding horizons",
+            tiers: [
+              {
+                altitude: "Tier 1 · Liquid Vault ($528–603B net SOTP value)",
+                horizon: "Immediate crisis optionality",
+                title: "$352.3B core T-bills + ~$303B after-tax global equities",
+                tone: "near",
+                vision: "Collects billions in T-bill interest and Apple/Amex/Japan dividends in calm markets—ready to pounce when credit freezes.",
+                milestones: [
+                  "~$349.6B gross equities & preferreds ($304.2B US 13F + >$35.4B Japan trading houses + ~$10B OXY preferreds/warrants) equal ~$298–308B net of ~21% deferred capital-gains tax.",
+                  "$352.3B core cash/T-bills minus ~$43B parent/BHFC debt and conservative float liquidity reserves contribute $230–295B in clean net cash value.",
+                ],
+                unlock: "A market correction or credit crunch unlocking $20B–$50B ‘elephant’ acquisitions at bargain multiples.",
+              },
+              {
+                altitude: "Tier 2 · Industrial & Grid Core ($555–665B SOTP value)",
+                horizon: "2026–2030 earnings engine",
+                title: "US AI power-grid buildout + BNSF rail efficiency + housing duo",
+                tone: "mid",
+                vision: "Hyperscalers spending hundreds of billions on AI data centers desperately need power transmission—right in BHE’s wheelhouse.",
+                milestones: [
+                  "Wholly owned non-insurance units earn ~$31–32.5B after tax (excluding insurance investment income), worth $495–585B at 16–18×, plus $60–80B for the structural underwriting franchise.",
+                  "$16.1B in 9M CapEx expands regulated utility rate bases and rail capacity while Clayton + Taylor Morrison anchor US housing supply.",
+                ],
+                unlock: "Constructive state utility rate cases + easing mortgage rates unlocking pent-up US homebuilding demand.",
+              },
+              {
+                altitude: "Tier 3 · Institutional Endgame",
+                horizon: "2030–2035+",
+                title: "From founder legend to perpetual American infrastructure sovereign fund",
+                tone: "far",
+                vision: "Navigate Ajit Jain’s eventual handoff and the 2034 Class A voting sunset while evolving shareholder capital return.",
+                milestones: [
+                  "Institutionalize super-cat reinsurance underwriting depth alongside GEICO’s completed transition to CEO Nancy Pierce.",
+                  "Pair opportunistic buybacks with a potential inaugural 1–1.5% regular dividend if cash tops $400B+ at >1.6× book.",
+                ],
+                unlock: "Delivering full-cycle per-share operating earnings growth that silences post-2034 breakup activists.",
+              },
+            ],
+          },
+        },
+      },
+      {
+        id: "verdict",
+        released: true,
+        layout: "scenarios",
+        source: "Berkshire Hathaway 2026 Q3 Form 10-Q、S&P 一致预期与本书 2028 动态市净率/营业利润模型",
+        zh: {
+          title: "2028 三情景股价标尺（BRK.B）与后巴菲特时代 6 根跟踪指针",
+          stance: "现价 $574（1.60 倍市净率）不是暴富彩票，而是自带三千五百亿美债防弹衣的「抗崩盘家庭压舱石」",
+          summary:
+            "把情绪和怀念放在一边，用冷冰冰的算盘看未来两年赔率：以大众交易最多的 B 类股 BRK.B 现价 574.12 美元（A 类股 85.98 万美元）做基准，1.60 倍市净率意味着你在牛市里很难靠它一年翻倍；但它独一无二的价值在于——万一未来两年 AI 泡沫破裂或美股大跌，别人腰斩时它最抗跌，还能趁乱抄底把 A 类股送上「一股破百万美元」的历史里程碑。若股价回调向 1.35–1.40 倍市净率靠拢，则是闭眼加仓的黄金击球区。",
+          scenarios: {
+            caption: "2028 年底 BRK.B 目标股价三情景推演（竖线锚定 2026-12-01 收盘价 $574）",
+            cards: [
+              {
+                tag: "乐观情景 · 危机抄底捕鲸大年",
+                title: "美股出现调整让阿贝尔低位打出千亿现金，A 股冲破 110 万美元",
+                headline: "$710–780",
+                tone: "bull",
+                range: {
+                  min: 710,
+                  max: 780,
+                  scaleMax: 850,
+                  baseline: 574,
+                  baselineLabel: "现价 $574",
+                  unit: " 美元",
+                },
+                metrics: [
+                  { label: "2028E 税后营业利润", value: "$60B–$64B" },
+                  { label: "2028E 每B股净资产", value: "$430–$450" },
+                  { label: "目标市净率 / A股等价", value: "1.65–1.75× · $1.07–1.17M" },
+                ],
+                premise: "2027 年若市场回调，阿贝尔果断动用 800–1,200 亿美元低位鲸吞高回报实业与重仓股，BNSF 与 BHE 利润释放，配合每年 250 亿+ 缩股。",
+                verdict: "用一场实战彻底封神阿贝尔的抄底功力，实现净资产与估值溢价双升（较现价 +24% 至 +36%）。",
+              },
+              {
+                tag: "中性情景 · 稳健复利压舱石",
+                title: "温和利率下实业与回购稳步推升净值，A 类股历史性站上百万美元",
+                headline: "$610–670",
+                tone: "base",
+                range: {
+                  min: 610,
+                  max: 670,
+                  scaleMax: 850,
+                  baseline: 574,
+                  baselineLabel: "现价 $574",
+                  unit: " 美元",
+                },
+                metrics: [
+                  { label: "2028E 税后营业利润", value: "$52B–$55B" },
+                  { label: "2028E 每B股净资产", value: "$405–$420" },
+                  { label: "目标市净率 / A股等价", value: "1.50–1.60× · $0.92–1.01M" },
+                ],
+                premise: "短端美债利率稳在 3.2%–3.8%，保险承保保持常态盈利，每年回购 200–300 亿美元并完成 1–2 笔百亿级补强并购。",
+                verdict: "睡得着觉的稳健复利底仓，跑赢债券与通胀，免费附赠一张市场崩盘看跌期权（+6% 至 +17%）。",
+              },
+              {
+                tag: "悲观情景 · 降息砍利息 + 光环回吐",
+                title: "大幅降息削减美债票息叠加巨灾理赔，市净率向 1.3 倍回购底回归",
+                headline: "$455–510",
+                tone: "bear",
+                range: {
+                  min: 455,
+                  max: 510,
+                  scaleMax: 850,
+                  baseline: 574,
+                  baselineLabel: "现价 $574",
+                  unit: " 美元",
+                },
+                metrics: [
+                  { label: "2028E 税后营业利润", value: "$43B–$45B" },
+                  { label: "2028E 每B股净资产", value: "$365–$380" },
+                  { label: "目标市净率 / A股等价", value: "1.25–1.35× · $0.68–0.77M" },
+                ],
+                premise: "美联储降息至 2.5% 以下砍掉数十亿短债利息，遭遇特大飓风季或山火判罚，且市场剥离「巴菲特溢价」将估值压回 1.3 倍账面价值。",
+                verdict: "一旦跌入 1.25–1.35 倍市净率区间，伯克希尔自家三千多亿现金就会进场大举回购封死下跌底板（−11% 至 −21%）。",
+              },
+            ],
+            gauges: {
+              title: "后巴菲特时代（2026 Q4 – 2027 全年）必盯 6 根硬指针",
+              items: [
+                { index: "1", label: "2027.02 阿贝尔首封「独立时代」股东长信", signal: "巴菲特辞世后的头号纲领文件：紧盯 2026 全年回购总额、3,500 亿+现金配置表态，以及对长期分红/回购边界的最新定调。" },
+                { index: "2", label: "单季股票回购额（对比 Q3 的 $96 亿）", signal: "伯克希尔内部最诚实的「股价温度计」：阿贝尔买得越凶说明内部测算低估越多；若连续归零则提示短期估值偏满。" },
+                { index: "3", label: "税后主营营业利润（锚定单季 $120–135 亿+）", signal: "看财报第一秒先划掉 GAAP 净利润，只核对剔除炒股浮盈后的 Operating Earnings 是否稳步抬升。" },
+                { index: "4", label: "GEICO 综合成本率（90%–93% 健康带）与浮存金", signal: "检验新任 CEO Nancy Pierce 能否在车险竞争升温期守住承保盈利，确保 $1,785 亿浮存金维持负成本。" },
+                { index: "5", label: "BNSF 运营比率（<64%）与新并购整合", signal: "验证阿贝尔对铁路效率的持续挤压，以及 2026 新吞下的 OxyChem 与 Taylor Morrison 现金流贡献。" },
+                { index: "6", label: "2027.05 奥马哈股东大会与慈善信托转股节奏", signal: "观察首届没有巴菲特登台的股东大会凝聚力，以及三子女慈善信托将 A 类股转 B 类股捐赠的年度节奏（2034 截止）。" },
+              ],
+            },
+          },
+        },
+        en: {
+          title: "2028 BRK.B price ruler & six post-Buffett quarterly gauges",
+          stance: "At $574 (1.60× P/B), Berkshire isn’t a get-rich-quick ticket—it’s an indestructible anchor carrying a free crash call option",
+          summary:
+            "Set nostalgia aside and run the cold math on liquid Class B shares ($574.12 close on Dec 1, 2026; Class A $859,800). At 1.60× book value, Berkshire won’t double overnight in a raging tech bull market—its magic is holding steady when bubbles pop and deploying $100B+ on sale to push Class A past $1,000,000 per share. Pullbacks toward 1.35–1.40× book represent prime accumulation territory.",
+          scenarios: {
+            caption: "Year-end 2028E BRK.B share-price ruler (vertical marker = $574 Dec 1, 2026 close)",
+            cards: [
+              {
+                tag: "Bull · Elephant-hunting deployment",
+                title: "Market dislocation lets Abel deploy $100B+ on sale, lifting BRK.A past $1.1M",
+                headline: "$710–780",
+                tone: "bull",
+                range: {
+                  min: 710,
+                  max: 780,
+                  scaleMax: 850,
+                  baseline: 574,
+                  baselineLabel: "Today $574",
+                  unit: " USD",
+                },
+                metrics: [
+                  { label: "2028E operating profit", value: "$60B–$64B" },
+                  { label: "2028E book / BRK.B", value: "$430–$450" },
+                  { label: "P/B & BRK.A equiv.", value: "1.65–1.75× · $1.07–1.17M" },
+                ],
+                premise: "A 2027 equity or credit pullback lets Abel deploy $80–120B into high-return buyouts and equities alongside strong BNSF/BHE execution and $25B+ annual buybacks.",
+                verdict: "Cements Abel’s capital-allocation credentials and compounds both book value and multiple (+24% to +36%).",
+              },
+              {
+                tag: "Base · Steady fortress compounder",
+                title: "Moderate rates, steady buybacks & grid growth push BRK.A across $1,000,000",
+                headline: "$610–670",
+                tone: "base",
+                range: {
+                  min: 610,
+                  max: 670,
+                  scaleMax: 850,
+                  baseline: 574,
+                  baselineLabel: "Today $574",
+                  unit: " USD",
+                },
+                metrics: [
+                  { label: "2028E operating profit", value: "$52B–$55B" },
+                  { label: "2028E book / BRK.B", value: "$405–$420" },
+                  { label: "P/B & BRK.A equiv.", value: "1.50–1.60× · $0.92–1.01M" },
+                ],
+                premise: "T-bill yields settle near 3.2–3.8%, insurance stays underwriting-profitable, and Berkshire executes $20–30B in annual buybacks plus bolt-on deals.",
+                verdict: "Sleep-well-at-night wealth preservation beating inflation with free crisis optionality (+6% to +17%).",
+              },
+              {
+                tag: "Bear · Rate cuts & multiple compression",
+                title: "Sharp Fed cuts slash T-bill income while P/B compresses toward 1.3× buyback floor",
+                headline: "$455–510",
+                tone: "bear",
+                range: {
+                  min: 455,
+                  max: 510,
+                  scaleMax: 850,
+                  baseline: 574,
+                  baselineLabel: "Today $574",
+                  unit: " USD",
+                },
+                metrics: [
+                  { label: "2028E operating profit", value: "$43B–$45B" },
+                  { label: "2028E book / BRK.B", value: "$365–$380" },
+                  { label: "P/B & BRK.A equiv.", value: "1.25–1.35× · $0.68–0.77M" },
+                ],
+                premise: "Fed cuts below 2.5% shave billions off T-bill interest alongside heavy catastrophe losses, compressing valuation toward 1.25–1.35× book.",
+                verdict: "Aggressive self-funded share buybacks near ~1.3× book put a hard floor under downside (−11% to −21%).",
+              },
+            ],
+            gauges: {
+              title: "Six post-Buffett gauges to track each quarter (Q4 2026 – FY 2027)",
+              items: [
+                { index: "1", label: "Feb 2027 Greg Abel shareholder letter", signal: "First standalone post-Buffett letter: watch full-year buyback totals, cash deployment tone, and capital-return guardrails." },
+                { index: "2", label: "Quarterly buyback pace (vs Q3’s $9.6B)", signal: "Management’s cleanest valuation tell: heavy repurchases signal internal conviction; zero buybacks flag rich pricing." },
+                { index: "3", label: "After-tax operating earnings ($12–13.5B+/qtr)", signal: "Ignore headline GAAP net swings and verify recurring Operating Earnings resilience across rail, grid, and MSR." },
+                { index: "4", label: "GEICO combined ratio (<93%) & $178.5B+ float", signal: "Track whether CEO Nancy Pierce preserves profitable underwriting as auto competition normalizes." },
+                { index: "5", label: "BNSF operating ratio (<64%) & 2026 deal integration", signal: "Monitor continued rail margin gains plus cash accretion from OxyChem and Taylor Morrison." },
+                { index: "6", label: "May 2027 Omaha meeting & Class A trust conversions", signal: "Gauge shareholder cohesion at the first post-Buffett meeting and annual Class A-to-B charitable disbursements toward 2034." },
+              ],
+            },
+          },
+        },
+      },
+      {
+        id: "retail-playbook",
+        released: true,
+        layout: "matrix",
+        source: "巴菲特 2013 年致股东信遗嘱安排、中美/跨境税收协定美股股息预扣税规则与 2026 Q3 13F",
+        zh: {
+          title: "普通人实操指南：买 BRK.B vs 90/10 遗嘱组合，与跨境免税隐藏红利",
+          stance: "对中国及非美投资者来说，伯克希尔 59 年零分红天然省下 10%–30% 美股股息预扣税，但绝不要盲目照抄 13F 作业",
+          summary:
+            "把普通人学巴菲特的四种常见路子摆上桌面比一比就全明白了：很多人不知道，非美国居民直接买美股标普 ETF（SPY/VOO）或高息股，每次分红都会被美国国税局先扒一层 10%–30% 的股息预扣税；而伯克希尔 59 年一分钱不分红、全留在体内买铁路和回购股票，反而让你一分股息税都不用交。实操上请死守「20 次打孔卡」买前 5 问（涨价客户走不走、ROIC >15% 且 FCF/净利 >80%、有无 SBC 稀释、零增长安全边际、事前认错线），并牢记：3 年内要花的钱绝不入市、终身零杠杆、本金积累期优先投资主业现金流。",
+          matrix: {
+            headers: ["核心优势", "主要短板", "跨境税务红利（非美居民）", "最适合谁"],
+            rows: [
+              { label: "直接买 BRK.B", cells: ["自带 $352B 美债防弹衣 + 70+ 实业 + 零管理费与零 SBC", "单一公司治理与大数定律，牛市易跑输纳指", "极优：0% 股息预扣税（全留公司体内免税复利）", "看重抗回撤与 5–10 年稳健压舱的家庭底仓"] },
+              { label: "90/10 遗嘱组合", cells: ["90% 标普 500 永续纳入每代 AI 新王 + 10% 短债兜底", "熊市无主动抄底弹药，随大盘同步起伏", "买美股 SPY/VOO 扣 10–30% 股息税（可改爱尔兰 UCITS CSPX 降至 15%）", "没时间看财报、想吃满美股长期国运的大多数普通人"] },
+              { label: "50% 标普 + 50% BRK.B", cells: ["进攻吃科技增长 + 防守握现金期权，1.35× PB 再平衡", "顶层重仓均含苹果与谷歌，需留意轻微重叠", "综合税负大幅低于纯高息组合，波动率明显收敛", "追求攻守兼备的中高净值长期配置者"] },
+              { label: "盲目抄 13F 作业", cells: ["看似聚焦巴菲特精选个股、省去综合体折价", "三大致命坑：滞后 45 天、漏看日元债与优先股、无浮存金扛 50% 暴跌", "换手摩擦高 + 持个股分红照缴 10–30% 预扣税", "不推荐照抄（只宜作护城河研究清单）"] },
+            ],
+          },
+        },
+        en: {
+          title: "Everyday investor playbook: BRK.B vs Buffett’s 90/10 will & the 0% dividend tax edge",
+          stance: "Berkshire’s 0% dividend saves foreign investors 10–30% in US withholding tax every year—while copying 13F filings blindly is a trap",
+          summary:
+            "Compare the four realistic ways everyday investors apply Buffett’s legacy. One overlooked structural gem for non-US tax residents: US-domiciled ETFs (SPY/VOO) and dividend stocks trigger an automatic 10–30% US dividend withholding tax every quarter, whereas Berkshire’s zero-dividend policy compounds 100% tax-free inside the company. If picking individual stocks (capped under 20% of your portfolio), enforce Buffett’s 20-slot punch card (5-question pre-buy memo), never invest cash needed within 3 years, avoid margin debt forever, and prioritize growing your career earning power.",
+          matrix: {
+            headers: ["Core edge", "Key drawback", "Cross-border tax angle", "Best fit"],
+            rows: [
+              { label: "Own BRK.B directly", cells: ["$352B T-bill shield + 70+ units + 0% fee & 0% SBC", "Single-company governance & bull-market lag", "Best: 0% US dividend withholding tax (100% internal compounding)", "Sleep-well 5–10 yr core ballast"] },
+              { label: "Buffett 90/10 Will", cells: ["90% S&P 500 auto-adds every AI winner + 10% T-bills", "No active crisis deployment; full index drawdowns", "US ETFs face 10–30% WHT (Irish UCITS CSPX cuts to 15%)", "Hands-off savers riding broad US growth"] },
+              { label: "50% S&P + 50% BRK.B", cells: ["Tech offense + Berkshire crash defense; rebalance near 1.35× P/B", "Shared top exposure to Apple & Alphabet", "Blended tax drag stays minimal with lower volatility", "Balanced long-term family portfolios"] },
+              { label: "Copycat 13F picks", cells: ["Direct concentrated bets without conglomerate scale", "3 traps: 45-day lag, misses Yen bonds/preferreds, no float for −50% drops", "Turnover friction + full 10–30% dividend WHT", "Not recommended (use 13F for study only)"] },
+            ],
+          },
+        },
+      },
+    ],
+  },
+  {
     id: "h1",
     shelf: "allocation",
     updated: "2026-07-15",
