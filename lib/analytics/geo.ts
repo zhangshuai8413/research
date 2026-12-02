@@ -66,3 +66,56 @@ export function formatLocation(
   }
   return "未知地域";
 }
+
+const BOT_PATTERN =
+  /bot|crawler|spider|slurp|mediapartners|headlesschrome|phantomjs|lighthouse|pingdom|uptimerobot|curl\/|wget\/|python-requests|go-http-client|axios\/|node-fetch|ahrefs|semrush|mj12bot|dotbot|bytespider|petalbot|gptbot|claudebot|ccbot/i;
+
+export function isBotUserAgent(ua?: string | null): boolean {
+  if (!ua) return false;
+  return BOT_PATTERN.test(ua);
+}
+
+export function parseDevice(ua?: string | null): string {
+  if (!ua) return "未知设备";
+  if (/MicroMessenger/i.test(ua)) return "微信内置";
+  if (/iPad|Tablet/i.test(ua)) return "平板";
+  if (/iPhone/i.test(ua)) return "iPhone";
+  if (/Android/i.test(ua)) return "Android";
+  if (/Mobile/i.test(ua)) return "手机";
+  if (/Mac OS X|Macintosh/i.test(ua)) return "Mac 桌面";
+  if (/Windows/i.test(ua)) return "Windows 桌面";
+  if (/Linux/i.test(ua)) return "Linux 桌面";
+  return "其他桌面";
+}
+
+export function parseSource(referrer?: string | null, fullPath?: string | null, ua?: string | null): string {
+  if (fullPath && fullPath.includes("utm_source=")) {
+    const match = fullPath.match(/[?&]utm_source=([^&]+)/i);
+    if (match?.[1]) {
+      try {
+        return `UTM:${decodeURIComponent(match[1]).slice(0, 24)}`;
+      } catch {
+        return `UTM:${match[1].slice(0, 24)}`;
+      }
+    }
+  }
+  if (ua && /MicroMessenger/i.test(ua) && !referrer) return "微信分享";
+  if (!referrer) return "直接访问";
+  try {
+    const host = new URL(referrer).hostname.replace(/^www\./, "").toLowerCase();
+    if (!host) return "直接访问";
+    if (host.includes("alan-design.win") || host === "localhost" || host === "127.0.0.1") return "站内跳转";
+    if (host.includes("google.")) return "Google 搜索";
+    if (host.includes("bing.")) return "Bing 搜索";
+    if (host.includes("baidu.")) return "百度搜索";
+    if (host === "t.co" || host.includes("twitter.") || host === "x.com") return "X / Twitter";
+    if (host.includes("weixin.") || host.includes("wechat.") || host.includes("qq.com")) return "微信 / QQ";
+    if (host.includes("xiaohongshu.")) return "小红书";
+    if (host.includes("zhihu.")) return "知乎";
+    if (host.includes("github.")) return "GitHub";
+    if (host.includes("feishu.") || host.includes("larksuite.")) return "飞书";
+    return host;
+  } catch {
+    return "外部链接";
+  }
+}

@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
-import type { AnalyticsEvent, BookStat, DaySummary, PathStat, RangeSummary } from "./types";
+import { parseDevice, parseSource } from "./geo";
+import type { AnalyticsEvent, BookStat, DaySummary, EventInsights, PathStat, RangeSummary, RecentVisit } from "./types";
 
 type AnalyticsDatabase = {
   prepare(query: string): {
@@ -14,6 +15,7 @@ type AnalyticsDatabase = {
 type StoredEvent = {
   type: AnalyticsEvent["type"];
   session_id: string;
+  visitor_id?: string | null;
   path: string;
   title: string | null;
   referrer: string | null;
@@ -21,7 +23,10 @@ type StoredEvent = {
   ts: number;
   ua: string | null;
   ip?: string | null;
+  ip_hash?: string | null;
   location?: string | null;
+  event_name?: string | null;
+  meta?: string | null;
 };
 
 async function analyticsDatabase(): Promise<AnalyticsDatabase | null> {
@@ -58,10 +63,22 @@ export function isAllowedAppId(appId: string) {
 }
 
 function rowToEvent(appId: string, row: StoredEvent): AnalyticsEvent {
+  let meta: Record<string, unknown> | undefined;
+  if (row.meta) {
+    try {
+      const parsed = JSON.parse(row.meta);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        meta = parsed as Record<string, unknown>;
+      }
+    } catch {
+      // ignore malformed meta
+    }
+  }
   return {
     appId,
     type: row.type,
     sessionId: row.session_id,
+    visitorId: row.visitor_id || undefined,
     path: row.path,
     title: row.title || undefined,
     referrer: row.referrer || undefined,
@@ -69,34 +86,69 @@ function rowToEvent(appId: string, row: StoredEvent): AnalyticsEvent {
     ts: row.ts,
     ua: row.ua || undefined,
     ip: row.ip || undefined,
+    ipHash: row.ip_hash || undefined,
     location: row.location || undefined,
+    eventName: row.event_name || undefined,
+    meta,
   };
 }
 
 export async function appendEvent(event: AnalyticsEvent) {
   const database = await analyticsDatabase();
   if (database) {
-    await database
-      .prepare(
-        `INSERT INTO analytics_events (app_id, day, type, session_id, path, title, referrer, ms, ts, ua, ip, location)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      )
-      .bind(
-        event.appId,
-        dayKey(event.ts),
-        event.type,
-        event.sessionId,
-        event.path,
-        event.title ?? null,
-        event.referrer ?? null,
-        event.ms ?? null,
-        event.ts,
-        event.ua ?? null,
-        event.ip ?? null,
-        event.location ?? null,
-      )
-      .run();
-    return;
+    const metaJson = event.meta ? JSON.stringify(event.meta) : null;
+    try {
+      await database
+        .prepare(
+          `INSERT INTO analytics_events
+           (app_id, day, type, session_id, visitor_id, path, title, referrer, ms, ts, ua, ip, ip_hash, location, event_name, meta)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        )
+        .bind(
+          event.appId,
+          dayKey(event.ts),
+          event.type,
+          event.sessionId,
+          event.visitorId ?? null,
+          event.path,
+          event.title ?? null,
+          event.referrer ?? null,
+          event.ms ?? null,
+          event.ts,
+          event.ua ?? null,
+          event.ip ?? null,
+          event.ipHash ?? null,
+          event.location ?? null,
+          event.eventName ?? null,
+          metaJson,
+        )
+        .run();
+      return;
+    } catch {
+      // Fallback for D1 instances before migration 0003 is applied
+      if (event.type === "event") return;
+      await database
+        .prepare(
+          `INSERT INTO analytics_events (app_id, day, type, session_id, path, title, referrer, ms, ts, ua, ip, location)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        )
+        .bind(
+          event.appId,
+          dayKey(event.ts),
+          event.type,
+          event.sessionId,
+          event.path,
+          event.title ?? null,
+          event.referrer ?? null,
+          event.ms ?? null,
+          event.ts,
+          event.ua ?? null,
+          event.ip ?? null,
+          event.location ?? null,
+        )
+        .run();
+      return;
+    }
   }
   if (process.env.APP_ENV === "production" || process.env.APP_ENV === "test") {
     throw new Error("analytics database is not bound");
@@ -109,16 +161,29 @@ export async function appendEvent(event: AnalyticsEvent) {
 async function readDayEvents(appId: string, date: string): Promise<AnalyticsEvent[]> {
   const database = await analyticsDatabase();
   if (database) {
-    const result = await database
-      .prepare(
-        `SELECT type, session_id, path, title, referrer, ms, ts, ua, ip, location
-         FROM analytics_events
-         WHERE app_id = ? AND day = ?
-         ORDER BY ts ASC`,
-      )
-      .bind(appId, date)
-      .all<StoredEvent>();
-    return (result.results ?? []).map((row) => rowToEvent(appId, row));
+    try {
+      const result = await database
+        .prepare(
+          `SELECT type, session_id, visitor_id, path, title, referrer, ms, ts, ua, ip, ip_hash, location, event_name, meta
+           FROM analytics_events
+           WHERE app_id = ? AND day = ?
+           ORDER BY ts ASC`,
+        )
+        .bind(appId, date)
+        .all<StoredEvent>();
+      return (result.results ?? []).map((row) => rowToEvent(appId, row));
+    } catch {
+      const result = await database
+        .prepare(
+          `SELECT type, session_id, path, title, referrer, ms, ts, ua, ip, location
+           FROM analytics_events
+           WHERE app_id = ? AND day = ?
+           ORDER BY ts ASC`,
+        )
+        .bind(appId, date)
+        .all<StoredEvent>();
+      return (result.results ?? []).map((row) => rowToEvent(appId, row));
+    }
   }
   if (process.env.APP_ENV === "production" || process.env.APP_ENV === "test") {
     throw new Error("analytics database is not bound");
@@ -455,6 +520,128 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     }))
     .sort((a, b) => b.sessions - a.sessions || b.count - a.count);
 
+  // Visitor / IP / Returning rate
+  const visitorSessions = new Map<string, Set<string>>();
+  const visitorDays = new Map<string, Set<string>>();
+  const uniqueIpSet = new Set<string>();
+  const sourceMap = new Map<string, { views: number; sessions: Set<string> }>();
+  const deviceMap = new Map<string, { views: number; sessions: Set<string> }>();
+  const scrollByKey = new Map<string, number>();
+  const glossaryMap = new Map<string, number>();
+  const eventCountMap = new Map<string, number>();
+  const votes = { up: 0, down: 0 };
+  let jsErrors = 0;
+
+  for (const event of allEvents) {
+    const vid = event.visitorId || event.sessionId;
+    const vs = visitorSessions.get(vid) ?? new Set<string>();
+    vs.add(event.sessionId);
+    visitorSessions.set(vid, vs);
+    const vd = visitorDays.get(vid) ?? new Set<string>();
+    vd.add(dayKey(event.ts));
+    visitorDays.set(vid, vd);
+
+    if (event.ipHash) {
+      uniqueIpSet.add(event.ipHash);
+    } else if (event.ip && event.ip !== "本地开发") {
+      uniqueIpSet.add(event.ip);
+    }
+
+    if (event.type === "pageview") {
+      const src = parseSource(event.referrer, event.path, event.ua);
+      const srcRow = sourceMap.get(src) ?? { views: 0, sessions: new Set<string>() };
+      srcRow.views += 1;
+      srcRow.sessions.add(event.sessionId);
+      sourceMap.set(src, srcRow);
+
+      const dev = parseDevice(event.ua);
+      const devRow = deviceMap.get(dev) ?? { views: 0, sessions: new Set<string>() };
+      devRow.views += 1;
+      devRow.sessions.add(event.sessionId);
+      deviceMap.set(dev, devRow);
+    }
+
+    if (event.type === "event" && event.eventName) {
+      eventCountMap.set(event.eventName, (eventCountMap.get(event.eventName) ?? 0) + 1);
+      if (event.eventName === "scroll_depth") {
+        const depth = Number(event.meta?.depth ?? 0);
+        if (Number.isFinite(depth) && depth > 0) {
+          const key = `${event.sessionId}::${event.path}`;
+          scrollByKey.set(key, Math.max(scrollByKey.get(key) ?? 0, depth));
+        }
+      } else if (event.eventName === "glossary_click") {
+        const term = String(event.meta?.term ?? "").trim();
+        if (term) glossaryMap.set(term, (glossaryMap.get(term) ?? 0) + 1);
+      } else if (event.eventName === "chapter_vote") {
+        const v = String(event.meta?.vote ?? "");
+        if (v === "up") votes.up += 1;
+        else if (v === "down") votes.down += 1;
+      } else if (event.eventName === "js_error") {
+        jsErrors += 1;
+      }
+    }
+  }
+
+  const uniqueVisitors = visitorSessions.size;
+  const returningVisitors = [...visitorSessions.keys()].filter(
+    (vid) => (visitorSessions.get(vid)?.size ?? 0) > 1 || (visitorDays.get(vid)?.size ?? 0) > 1,
+  ).length;
+  const returningRate = uniqueVisitors ? Math.round((returningVisitors / uniqueVisitors) * 100) : 0;
+
+  // Scroll completion rate across chapter pageviews (or all pageviews with scroll data)
+  const chapterKeys = new Set<string>();
+  for (const event of allEvents) {
+    if (event.type === "pageview" && parseRoute(event.path).kind === "chapter") {
+      chapterKeys.add(`${event.sessionId}::${event.path}`);
+    }
+  }
+  const scrollDenominator = chapterKeys.size || scrollByKey.size;
+  const completedCount = chapterKeys.size
+    ? [...chapterKeys].filter((k) => (scrollByKey.get(k) ?? 0) >= 75).length
+    : [...scrollByKey.values()].filter((d) => d >= 75).length;
+  const scrollCompletionRate = scrollDenominator ? Math.round((completedCount / scrollDenominator) * 100) : 0;
+
+  const sources = [...sourceMap.entries()]
+    .map(([name, val]) => ({ name, views: val.views, sessions: val.sessions.size }))
+    .sort((a, b) => b.sessions - a.sessions || b.views - a.views)
+    .slice(0, 12);
+
+  const devices = [...deviceMap.entries()]
+    .map(([name, val]) => ({ name, views: val.views, sessions: val.sessions.size }))
+    .sort((a, b) => b.sessions - a.sessions || b.views - a.views);
+
+  const events: EventInsights = {
+    scrollCompletionRate,
+    votes,
+    topGlossaryTerms: [...glossaryMap.entries()]
+      .map(([term, count]) => ({ term, count }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 10),
+    eventCounts: [...eventCountMap.entries()]
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 10),
+    jsErrors,
+  };
+
+  const recentVisits: RecentVisit[] = allEvents
+    .filter((event) => event.type === "pageview")
+    .sort((a, b) => b.ts - a.ts)
+    .slice(0, 40)
+    .map((event) => {
+      const key = `${event.sessionId}::${event.path}`;
+      return {
+        ts: event.ts,
+        path: event.path,
+        location: event.location || "未知地域",
+        ip: event.ip || "—",
+        device: parseDevice(event.ua),
+        source: parseSource(event.referrer, event.path, event.ua),
+        staySec: Math.round((stayByKey.get(key) ?? 0) / 1000),
+        scrollPct: scrollByKey.get(key),
+      };
+    });
+
   return {
     appId,
     profile: profileOf(appId),
@@ -462,6 +649,9 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     to,
     pageviews,
     sessions,
+    uniqueVisitors,
+    uniqueIps: uniqueIpSet.size,
+    returningRate,
     avgStaySec,
     bounceRate,
     locales,
@@ -473,5 +663,9 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     days,
     topPaths,
     locations,
+    sources,
+    devices,
+    events,
+    recentVisits,
   };
 }

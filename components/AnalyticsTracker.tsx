@@ -2,42 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import {
+  ANALYTICS_APP_ID,
+  getSessionId,
+  getVisitorId,
+  isAnalyticsIgnored,
+  sendAnalytics,
+  trackEvent,
+} from "@/lib/analytics/client";
 
-const APP_ID = process.env.NEXT_PUBLIC_ANALYTICS_APP_ID || "research";
-const ENDPOINT = process.env.NEXT_PUBLIC_ANALYTICS_ENDPOINT || "/api/track";
-
-function sessionId() {
-  const key = "an_sid";
-  try {
-    const existing = localStorage.getItem(key);
-    if (existing) return existing;
-    const created = crypto.randomUUID();
-    localStorage.setItem(key, created);
-    return created;
-  } catch {
-    return `tmp_${Math.random().toString(36).slice(2)}`;
-  }
-}
-
-function send(body: Record<string, unknown>) {
-  if (!APP_ID) return;
-  const payload = JSON.stringify(body);
-  try {
-    if (navigator.sendBeacon) {
-      const blob = new Blob([payload], { type: "application/json" });
-      if (navigator.sendBeacon(ENDPOINT, blob)) return;
-    }
-  } catch {
-    // fall through
-  }
-  void fetch(ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: payload,
-    keepalive: true,
-    mode: "cors",
-  }).catch(() => undefined);
-}
+const SCROLL_MILESTONES = [25, 50, 75, 100];
 
 export function AnalyticsTracker() {
   const pathname = usePathname();
@@ -46,16 +20,19 @@ export function AnalyticsTracker() {
   const pathRef = useRef(pathname);
 
   useEffect(() => {
-    if (!APP_ID || !pathname) return;
+    if (!ANALYTICS_APP_ID || !pathname || pathname.startsWith("/monitor") || isAnalyticsIgnored()) return;
+
+    const fullPath = `${pathname}${window.location.search || ""}`;
 
     // flush previous path stay
-    if (pathRef.current && pathRef.current !== pathname && tickAt.current != null) {
+    if (pathRef.current && pathRef.current !== fullPath && tickAt.current != null) {
       visibleMs.current += Date.now() - tickAt.current;
       tickAt.current = Date.now();
-      send({
-        appId: APP_ID,
+      sendAnalytics({
+        appId: ANALYTICS_APP_ID,
         type: "leave",
-        sessionId: sessionId(),
+        sessionId: getSessionId(),
+        visitorId: getVisitorId(),
         path: pathRef.current,
         ms: visibleMs.current,
         ts: Date.now(),
@@ -63,18 +40,59 @@ export function AnalyticsTracker() {
       visibleMs.current = 0;
     }
 
-    pathRef.current = pathname;
+    pathRef.current = fullPath;
     tickAt.current = document.visibilityState === "visible" ? Date.now() : null;
 
-    send({
-      appId: APP_ID,
+    sendAnalytics({
+      appId: ANALYTICS_APP_ID,
       type: "pageview",
-      sessionId: sessionId(),
-      path: pathname,
+      sessionId: getSessionId(),
+      visitorId: getVisitorId(),
+      path: fullPath,
       title: document.title,
       referrer: document.referrer || undefined,
       ts: Date.now(),
     });
+
+    const firedDepths = new Set<number>();
+    let scrollTimer: number | null = null;
+    const checkScroll = () => {
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 0);
+      const pct = maxScroll <= 40 ? 100 : Math.min(100, Math.round((window.scrollY / maxScroll) * 100));
+      for (const milestone of SCROLL_MILESTONES) {
+        if (pct >= milestone && !firedDepths.has(milestone)) {
+          firedDepths.add(milestone);
+          trackEvent("scroll_depth", { depth: milestone }, fullPath);
+        }
+      }
+    };
+    const onScroll = () => {
+      if (scrollTimer != null) return;
+      scrollTimer = window.setTimeout(() => {
+        scrollTimer = null;
+        checkScroll();
+      }, 300);
+    };
+
+    const onCopy = () => {
+      const sel = window.getSelection()?.toString().trim() ?? "";
+      if (sel.length >= 12) {
+        trackEvent("copy_text", { length: sel.length }, fullPath);
+      }
+    };
+
+    let errorCount = 0;
+    const onError = (event: ErrorEvent) => {
+      if (errorCount >= 3) return;
+      errorCount += 1;
+      trackEvent("js_error", { message: String(event.message || "error").slice(0, 140) }, fullPath);
+    };
+    const onRejection = (event: PromiseRejectionEvent) => {
+      if (errorCount >= 3) return;
+      errorCount += 1;
+      trackEvent("js_error", { message: String(event.reason || "rejection").slice(0, 140) }, fullPath);
+    };
 
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {
@@ -82,10 +100,11 @@ export function AnalyticsTracker() {
           visibleMs.current += Date.now() - tickAt.current;
           tickAt.current = null;
         }
-        send({
-          appId: APP_ID,
+        sendAnalytics({
+          appId: ANALYTICS_APP_ID,
           type: "leave",
-          sessionId: sessionId(),
+          sessionId: getSessionId(),
+          visitorId: getVisitorId(),
           path: pathRef.current,
           ms: visibleMs.current,
           ts: Date.now(),
@@ -102,10 +121,11 @@ export function AnalyticsTracker() {
         visibleMs.current += now - tickAt.current;
         tickAt.current = now;
       }
-      send({
-        appId: APP_ID,
+      sendAnalytics({
+        appId: ANALYTICS_APP_ID,
         type: "heartbeat",
-        sessionId: sessionId(),
+        sessionId: getSessionId(),
+        visitorId: getVisitorId(),
         path: pathRef.current,
         ms: visibleMs.current,
         ts: now,
@@ -114,11 +134,20 @@ export function AnalyticsTracker() {
 
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pagehide", onVisibility);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("copy", onCopy);
+    window.addEventListener("error", onError);
+    window.addEventListener("unhandledrejection", onRejection);
 
     return () => {
       window.clearInterval(heartbeat);
+      if (scrollTimer != null) window.clearTimeout(scrollTimer);
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pagehide", onVisibility);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("copy", onCopy);
+      window.removeEventListener("error", onError);
+      window.removeEventListener("unhandledrejection", onRejection);
     };
   }, [pathname]);
 

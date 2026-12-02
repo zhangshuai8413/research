@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { trackEvent } from "@/lib/analytics/client";
 import { glossary, type GlossaryEntry } from "@/lib/glossary";
 import type { Locale } from "@/lib/types";
 
@@ -68,7 +69,12 @@ export function GlossaryText({
             type="button"
             className={isOpen ? "glossary-term is-open" : "glossary-term"}
             aria-expanded={isOpen}
-            onClick={() => setActive(isOpen ? null : entry)}
+            onClick={() => {
+              if (!isOpen) {
+                trackEvent("glossary_click", { term: entry.term, locale });
+              }
+              setActive(isOpen ? null : entry);
+            }}
           >
             {segment.text}
           </button>

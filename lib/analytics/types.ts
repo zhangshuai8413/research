@@ -1,9 +1,10 @@
-export type AnalyticsEventType = "pageview" | "heartbeat" | "leave";
+export type AnalyticsEventType = "pageview" | "heartbeat" | "leave" | "event";
 
 export type AnalyticsEvent = {
   appId: string;
   type: AnalyticsEventType;
   sessionId: string;
+  visitorId?: string;
   path: string;
   title?: string;
   referrer?: string;
@@ -12,7 +13,10 @@ export type AnalyticsEvent = {
   ts: number;
   ua?: string;
   ip?: string;
+  ipHash?: string;
   location?: string;
+  eventName?: string;
+  meta?: Record<string, unknown>;
 };
 
 export type PathStat = {
@@ -50,6 +54,25 @@ export type DaySummary = {
   topPaths: PathStat[];
 };
 
+export type RecentVisit = {
+  ts: number;
+  path: string;
+  location: string;
+  ip: string;
+  device: string;
+  source: string;
+  staySec: number;
+  scrollPct?: number;
+};
+
+export type EventInsights = {
+  scrollCompletionRate: number;
+  votes: { up: number; down: number };
+  topGlossaryTerms: Array<{ term: string; count: number }>;
+  eventCounts: Array<{ name: string; count: number }>;
+  jsErrors: number;
+};
+
 export type RangeSummary = {
   appId: string;
   profile: "research" | "logoDesign" | "generic";
@@ -57,6 +80,9 @@ export type RangeSummary = {
   to: string;
   pageviews: number;
   sessions: number;
+  uniqueVisitors: number;
+  uniqueIps: number;
+  returningRate: number;
   avgStaySec: number;
   /** Share of page stays shorter than 5 seconds. */
   bounceRate: number;
@@ -85,4 +111,8 @@ export type RangeSummary = {
   days: DaySummary[];
   topPaths: PathStat[];
   locations?: Array<{ name: string; count: number; sessions: number }>;
+  sources: Array<{ name: string; views: number; sessions: number }>;
+  devices: Array<{ name: string; views: number; sessions: number }>;
+  events: EventInsights;
+  recentVisits: RecentVisit[];
 };

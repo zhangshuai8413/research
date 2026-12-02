@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { isAnalyticsIgnored, setAnalyticsIgnored } from "@/lib/analytics/client";
 
 type PathStat = { path: string; views: number; avgStaySec: number };
 type BookStat = {
@@ -35,6 +36,23 @@ type DaySummary = {
   sessions: number;
   avgStaySec: number;
 };
+type RecentVisit = {
+  ts: number;
+  path: string;
+  location: string;
+  ip: string;
+  device: string;
+  source: string;
+  staySec: number;
+  scrollPct?: number;
+};
+type EventInsights = {
+  scrollCompletionRate: number;
+  votes: { up: number; down: number };
+  topGlossaryTerms: Array<{ term: string; count: number }>;
+  eventCounts: Array<{ name: string; count: number }>;
+  jsErrors: number;
+};
 type Summary = {
   appId: string;
   profile: "research" | "logoDesign" | "generic";
@@ -42,6 +60,9 @@ type Summary = {
   to: string;
   pageviews: number;
   sessions: number;
+  uniqueVisitors: number;
+  uniqueIps: number;
+  returningRate: number;
   avgStaySec: number;
   bounceRate: number;
   locales: Array<{ locale: string; views: number; sessions: number }>;
@@ -53,11 +74,45 @@ type Summary = {
   days: DaySummary[];
   topPaths: PathStat[];
   locations?: Array<{ name: string; count: number; sessions: number }>;
+  sources?: Array<{ name: string; views: number; sessions: number }>;
+  devices?: Array<{ name: string; views: number; sessions: number }>;
+  events?: EventInsights;
+  recentVisits?: RecentVisit[];
+};
+
+type FeedbackStatus = "new" | "accepted" | "shipped" | "ignored";
+type FeedbackItem = {
+  id: string;
+  createdAt: string;
+  locale: string;
+  bookId: string;
+  bookTitle?: string;
+  chapterId: string;
+  body: string;
+  status: FeedbackStatus;
+  ip?: string;
+  location?: string;
 };
 
 const APP_LABELS: Record<string, string> = {
   research: "明账",
   logoDesign: "设计站",
+};
+
+const EVENT_LABELS: Record<string, string> = {
+  scroll_depth: "阅读滚动深度",
+  glossary_click: "术语解释点击",
+  chapter_vote: "章末看懂了赞/踩",
+  feedback_submit: "提问反馈提交",
+  copy_text: "划词复制金句",
+  js_error: "前端 JS 异常",
+};
+
+const STATUS_LABELS: Record<FeedbackStatus, string> = {
+  new: "待处理",
+  accepted: "已采纳",
+  shipped: "已更新",
+  ignored: "已忽略",
 };
 
 function today() {
@@ -75,6 +130,18 @@ function formatStay(sec: number) {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
   return `${m}m ${s}s`;
+}
+
+function formatTime(tsOrIso: number | string) {
+  const d = new Date(tsOrIso);
+  if (Number.isNaN(d.getTime())) return String(tsOrIso);
+  return d.toLocaleString("zh-CN", {
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
 }
 
 function FunnelBars({ items, total }: { items: Array<[string, number]>; total: number }) {
@@ -104,14 +171,31 @@ export default function AdminAnalyticsPage() {
   const [from, setFrom] = useState(daysAgo(6));
   const [to, setTo] = useState(today());
   const [data, setData] = useState<Summary | null>(null);
+  const [feedback, setFeedback] = useState<FeedbackItem[]>([]);
+  const [tab, setTab] = useState<"overview" | "visits" | "feedback">("overview");
+  const [ignoreSelf, setIgnoreSelf] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    setIgnoreSelf(isAnalyticsIgnored());
     const saved = sessionStorage.getItem("analytics_admin_password");
     if (saved) {
       setPassword(saved);
       setAuthed(true);
+    }
+  }, []);
+
+  const loadFeedback = useCallback(async (pwd: string) => {
+    try {
+      const res = await fetch("/api/questions", {
+        headers: { "x-admin-password": pwd },
+      });
+      if (!res.ok) return;
+      const json = (await res.json()) as { items?: FeedbackItem[] };
+      setFeedback(json.items ?? []);
+    } catch {
+      // ignore
     }
   }, []);
 
@@ -140,8 +224,9 @@ export default function AdminAnalyticsPage() {
       setData(json.summary);
       setAuthed(true);
       sessionStorage.setItem("analytics_admin_password", pwd);
+      void loadFeedback(pwd);
     },
-    [appId, from, to],
+    [appId, from, to, loadFeedback],
   );
 
   useEffect(() => {
@@ -154,13 +239,26 @@ export default function AdminAnalyticsPage() {
     void load(password);
   }
 
+  async function onStatusChange(id: string, status: FeedbackStatus) {
+    setFeedback((prev) => prev.map((item) => (item.id === id ? { ...item, status } : item)));
+    await fetch("/api/questions", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-password": password,
+      },
+      body: JSON.stringify({ id, status }),
+    });
+  }
+
   const maxViews = useMemo(() => Math.max(...(data?.days.map((day) => day.pageviews) ?? [1]), 1), [data]);
+  const newFeedbackCount = useMemo(() => feedback.filter((item) => item.status === "new").length, [feedback]);
   const profile = data?.profile ?? (appId === "logoDesign" ? "logoDesign" : "research");
   const title = profile === "logoDesign" ? "设计站访问监控" : profile === "research" ? "明账访问监控" : "访问监控";
   const lead =
     profile === "logoDesign"
-      ? "看首页、关于我们、作品详情谁有人停留。"
-      : "看人数、停留、哪本书和哪一章有人读。";
+      ? "看首页、关于我们、作品详情的客源地域、来源与停留。"
+      : "看人数、IP 地域、来源渠道、完读深度与读者反馈。";
 
   if (!authed) {
     return (
@@ -191,72 +289,322 @@ export default function AdminAnalyticsPage() {
           <h1>{title}</h1>
           <p className="muted">{lead}</p>
         </div>
-        <button
-          className="text-button"
-          type="button"
-          onClick={() => {
-            sessionStorage.removeItem("analytics_admin_password");
-            setAuthed(false);
-            setData(null);
-          }}
-        >
-          退出
-        </button>
-      </header>
-
-      <div className="admin-filters">
-        <label>
-          项目
-          <select
-            value={appId}
-            onChange={(event) => {
-              const next = event.target.value;
-              setAppId(next);
-              void load(password, next);
+        <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
+          <label className="admin-ignore-toggle">
+            <input
+              type="checkbox"
+              checked={ignoreSelf}
+              onChange={(event) => {
+                const next = event.target.checked;
+                setIgnoreSelf(next);
+                setAnalyticsIgnored(next);
+              }}
+            />
+            <span>忽略本机浏览</span>
+          </label>
+          <button
+            className="text-button"
+            type="button"
+            onClick={() => {
+              sessionStorage.removeItem("analytics_admin_password");
+              setAuthed(false);
+              setData(null);
             }}
           >
-            {apps.map((id) => (
-              <option key={id} value={id}>
-                {APP_LABELS[id] ?? id}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          从
-          <input type="date" value={from} onChange={(event) => setFrom(event.target.value)} />
-        </label>
-        <label>
-          到
-          <input type="date" value={to} onChange={(event) => setTo(event.target.value)} />
-        </label>
-        <button className="text-button" type="button" disabled={loading} onClick={() => void load(password)}>
-          {loading ? "加载中…" : "刷新"}
+            退出
+          </button>
+        </div>
+      </header>
+
+      <div className="admin-tabs">
+        <button
+          type="button"
+          className={`admin-tab${tab === "overview" ? " is-active" : ""}`}
+          onClick={() => setTab("overview")}
+        >
+          数据总览
+        </button>
+        <button
+          type="button"
+          className={`admin-tab${tab === "visits" ? " is-active" : ""}`}
+          onClick={() => setTab("visits")}
+        >
+          访客流水 ({data?.recentVisits?.length ?? 0})
+        </button>
+        <button
+          type="button"
+          className={`admin-tab${tab === "feedback" ? " is-active" : ""}`}
+          onClick={() => setTab("feedback")}
+        >
+          用户反馈 ({feedback.length})
+          {newFeedbackCount > 0 ? <span className="admin-badge">{newFeedbackCount}</span> : null}
         </button>
       </div>
 
+      {tab !== "feedback" ? (
+        <div className="admin-filters">
+          <label>
+            项目
+            <select
+              value={appId}
+              onChange={(event) => {
+                const next = event.target.value;
+                setAppId(next);
+                void load(password, next);
+              }}
+            >
+              {apps.map((id) => (
+                <option key={id} value={id}>
+                  {APP_LABELS[id] ?? id}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="admin-presets">
+            <button type="button" className="admin-preset-btn" onClick={() => { setFrom(today()); setTo(today()); }}>
+              今天
+            </button>
+            <button type="button" className="admin-preset-btn" onClick={() => { setFrom(daysAgo(1)); setTo(daysAgo(1)); }}>
+              昨天
+            </button>
+            <button type="button" className="admin-preset-btn" onClick={() => { setFrom(daysAgo(6)); setTo(today()); }}>
+              近 7 天
+            </button>
+            <button type="button" className="admin-preset-btn" onClick={() => { setFrom(daysAgo(29)); setTo(today()); }}>
+              近 30 天
+            </button>
+          </div>
+          <label>
+            从
+            <input type="date" value={from} onChange={(event) => setFrom(event.target.value)} />
+          </label>
+          <label>
+            到
+            <input type="date" value={to} onChange={(event) => setTo(event.target.value)} />
+          </label>
+          <button className="text-button" type="button" disabled={loading} onClick={() => void load(password)}>
+            {loading ? "加载中…" : "刷新"}
+          </button>
+        </div>
+      ) : null}
+
       {error ? <p className="error">{error}</p> : null}
 
-      {data ? (
+      {tab === "feedback" ? (
+        <section>
+          <h2>读者提问与反馈收件箱</h2>
+          <p className="muted" style={{ marginBottom: "12px" }}>
+            数据已持久化至 Cloudflare D1（本地开发回退 JSON）；支持一键标记跟进状态。
+          </p>
+          <div className="sheet-table-scroll">
+            <table className="matrix">
+              <thead>
+                <tr>
+                  <th>时间</th>
+                  <th>书 / 章节</th>
+                  <th>归属地 · IP</th>
+                  <th>反馈内容</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                {feedback.map((item) => (
+                  <tr key={item.id}>
+                    <td style={{ whiteSpace: "nowrap" }}>{formatTime(item.createdAt)}</td>
+                    <td>
+                      <div style={{ fontWeight: 600 }}>{item.bookTitle || item.bookId}</div>
+                      <div className="muted" style={{ fontSize: "12px" }}>
+                        /{item.locale}/{item.bookId}/{item.chapterId}
+                      </div>
+                    </td>
+                    <td style={{ whiteSpace: "nowrap" }}>
+                      <div>{item.location || "未知地域"}</div>
+                      <div className="muted" style={{ fontSize: "12px" }}>
+                        {item.ip || "—"}
+                      </div>
+                    </td>
+                    <td style={{ maxWidth: "360px", lineHeight: 1.5 }}>{item.body}</td>
+                    <td>
+                      <select
+                        value={item.status}
+                        onChange={(event) => void onStatusChange(item.id, event.target.value as FeedbackStatus)}
+                        className="admin-status-select"
+                      >
+                        {(Object.keys(STATUS_LABELS) as FeedbackStatus[]).map((st) => (
+                          <option key={st} value={st}>
+                            {STATUS_LABELS[st]}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                  </tr>
+                ))}
+                {!feedback.length ? (
+                  <tr>
+                    <td colSpan={5}>还没有读者留言</td>
+                  </tr>
+                ) : null}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+
+      {tab === "visits" && data ? (
+        <section>
+          <h2>最近 40 条访客流水（含 IP 归属、设备、来源与滚动深度）</h2>
+          <div className="sheet-table-scroll">
+            <table className="matrix">
+              <thead>
+                <tr>
+                  <th>时间</th>
+                  <th>地域 · 脱敏 IP</th>
+                  <th>设备</th>
+                  <th>来源渠道</th>
+                  <th>访问路径</th>
+                  <th>停留</th>
+                  <th>滚动</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(data.recentVisits ?? []).map((visit, idx) => (
+                  <tr key={`${visit.ts}-${visit.path}-${idx}`}>
+                    <td style={{ whiteSpace: "nowrap" }}>{formatTime(visit.ts)}</td>
+                    <td style={{ whiteSpace: "nowrap" }}>
+                      <div>{visit.location}</div>
+                      <div className="muted" style={{ fontSize: "12px" }}>
+                        {visit.ip}
+                      </div>
+                    </td>
+                    <td style={{ whiteSpace: "nowrap" }}>{visit.device}</td>
+                    <td style={{ whiteSpace: "nowrap" }}>{visit.source}</td>
+                    <td>{visit.path}</td>
+                    <td style={{ whiteSpace: "nowrap" }}>{formatStay(visit.staySec)}</td>
+                    <td style={{ whiteSpace: "nowrap" }}>
+                      {typeof visit.scrollPct === "number" ? `${visit.scrollPct}%` : "—"}
+                    </td>
+                  </tr>
+                ))}
+                {!(data.recentVisits?.length) ? (
+                  <tr>
+                    <td colSpan={7}>该时段暂无访问流水</td>
+                  </tr>
+                ) : null}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+
+      {tab === "overview" && data ? (
         <>
-          <section className="admin-cards admin-cards-4">
+          <section className="admin-cards admin-cards-6">
             <div className="admin-card">
-              <div className="kicker">浏览量</div>
+              <div className="kicker">浏览量 (PV)</div>
               <div className="admin-num">{data.pageviews}</div>
             </div>
             <div className="admin-card">
-              <div className="kicker">用户会话</div>
-              <div className="admin-num">{data.sessions}</div>
+              <div className="kicker">独立访客 (UV)</div>
+              <div className="admin-num">{data.uniqueVisitors ?? data.sessions}</div>
+              <div className="muted" style={{ fontSize: "12px", marginTop: "2px" }}>
+                会话 {data.sessions} · 回访率 {data.returningRate ?? 0}%
+              </div>
+            </div>
+            <div className="admin-card">
+              <div className="kicker">独立 IP</div>
+              <div className="admin-num">{data.uniqueIps ?? 0}</div>
+              <div className="muted" style={{ fontSize: "12px", marginTop: "2px" }}>
+                已过滤爬虫 Bot
+              </div>
             </div>
             <div className="admin-card">
               <div className="kicker">平均停留</div>
               <div className="admin-num">{formatStay(data.avgStaySec)}</div>
             </div>
             <div className="admin-card">
-              <div className="kicker">短停占比 &lt;5s</div>
+              <div className="kicker">短停跳出 &lt;5s</div>
               <div className="admin-num">{data.bounceRate}%</div>
             </div>
+            <div className="admin-card">
+              <div className="kicker">完读率 (≥75%)</div>
+              <div className="admin-num">{data.events?.scrollCompletionRate ?? 0}%</div>
+              <div className="muted" style={{ fontSize: "12px", marginTop: "2px" }}>
+                JS 报错 {data.events?.jsErrors ?? 0} 次
+              </div>
+            </div>
           </section>
+
+          <section className="admin-split">
+            <div>
+              <h2>访问地域分布（IP 归属）</h2>
+              {data.locations && data.locations.length ? (
+                <FunnelBars
+                  total={Math.max(...data.locations.map((loc) => loc.sessions), 1)}
+                  items={data.locations.slice(0, 8).map((loc) => [
+                    `${loc.name} · ${loc.sessions} 会话 (${loc.count} 浏览)`,
+                    loc.sessions,
+                  ])}
+                />
+              ) : (
+                <p className="muted">暂无地域数据</p>
+              )}
+            </div>
+            <div>
+              <h2>来源渠道 &amp; 终端设备</h2>
+              {data.sources && data.sources.length ? (
+                <FunnelBars
+                  total={Math.max(...data.sources.map((s) => s.sessions), 1)}
+                  items={data.sources.slice(0, 5).map((s) => [`${s.name} (${s.views} PV)`, s.sessions])}
+                />
+              ) : (
+                <p className="muted">暂无来源数据</p>
+              )}
+              {data.devices && data.devices.length ? (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "12px" }}>
+                  {data.devices.map((dev) => (
+                    <span key={dev.name} className="sheet-pill is-info">
+                      {dev.name} · {dev.sessions}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </section>
+
+          {profile === "research" && data.events ? (
+            <section className="admin-split">
+              <div>
+                <h2>关键互动事件 &amp; 轻反馈</h2>
+                <div style={{ display: "flex", gap: "10px", marginBottom: "10px", flexWrap: "wrap" }}>
+                  <span className="sheet-pill is-good">👍 看懂了：{data.events.votes.up}</span>
+                  <span className="sheet-pill is-warn">🤔 没太懂：{data.events.votes.down}</span>
+                  <span className="sheet-pill is-info">💬 读者留言：{feedback.length}</span>
+                </div>
+                {data.events.eventCounts.length ? (
+                  <FunnelBars
+                    total={Math.max(...data.events.eventCounts.map((e) => e.count), 1)}
+                    items={data.events.eventCounts.map((e) => [EVENT_LABELS[e.name] ?? e.name, e.count])}
+                  />
+                ) : (
+                  <p className="muted">等待新埋点事件上报中</p>
+                )}
+              </div>
+              <div>
+                <h2>最常点击术语（科普痛点 Top 10）</h2>
+                {data.events.topGlossaryTerms.length ? (
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                    {data.events.topGlossaryTerms.map((item) => (
+                      <span key={item.term} className="sheet-pill is-warn">
+                        {item.term} ({item.count})
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="muted">暂无术语点击记录</p>
+                )}
+              </div>
+            </section>
+          ) : null}
 
           {profile === "logoDesign" ? (
             <>
@@ -272,19 +620,6 @@ export default function AdminAnalyticsPage() {
                   ]}
                 />
               </section>
-
-              {data.locations && data.locations.length ? (
-                <section>
-                  <h2>客户地域分布 (IP 归属)</h2>
-                  <FunnelBars
-                    total={Math.max(...data.locations.map((loc) => loc.sessions), 1)}
-                    items={data.locations.slice(0, 8).map((loc) => [
-                      `${loc.name} · ${loc.sessions} 会话 (${loc.count} 浏览)`,
-                      loc.sessions,
-                    ])}
-                  />
-                </section>
-              ) : null}
 
               <section>
                 <h2>热门作品</h2>
@@ -327,16 +662,7 @@ export default function AdminAnalyticsPage() {
                             {work.locations && work.locations.length ? (
                               <div style={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
                                 {work.locations.slice(0, 3).map((loc) => (
-                                  <span
-                                    key={loc.name}
-                                    style={{
-                                      fontSize: "12px",
-                                      background: "var(--paper, #f0ede6)",
-                                      padding: "1px 6px",
-                                      borderRadius: "4px",
-                                      border: "1px solid rgba(0, 0, 0, 0.08)",
-                                    }}
-                                  >
+                                  <span key={loc.name} className="sheet-pill is-info">
                                     {loc.name} ({loc.sessions}人)
                                   </span>
                                 ))}

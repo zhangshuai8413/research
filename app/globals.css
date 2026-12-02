@@ -4436,3 +4436,148 @@ html[data-text-size="large"] .gauges-title {
   line-height: 1.55;
   color: var(--ink-soft);
 }
+
+/* =========================================================
+   QuestionBox Light Vote & Monitor Dashboard v2
+   ========================================================= */
+.question-vote-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.question-vote-label {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.question-vote-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.question-vote-btn {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12.5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.question-vote-btn:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.question-vote-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border-strong);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.question-vote-btn.is-active.is-down {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn);
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.admin-tab {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-tab.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.admin-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--copper);
+  color: var(--on-accent);
+}
+
+.admin-presets {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.admin-preset-btn {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.admin-preset-btn:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.admin-ignore-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.admin-status-select {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.admin-cards-6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .admin-cards-6 {
+    grid-template-columns: 1fr 1fr;
+  }
+}

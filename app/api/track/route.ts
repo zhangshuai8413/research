@@ -1,4 +1,5 @@
-import { formatLocation, maskIp } from "@/lib/analytics/geo";
+import { createHash } from "crypto";
+import { formatLocation, isBotUserAgent, maskIp } from "@/lib/analytics/geo";
 import { appendEvent, isAllowedAppId } from "@/lib/analytics/store";
 import type { AnalyticsEvent, AnalyticsEventType } from "@/lib/analytics/types";
 import { analyticsCorsOrigins } from "@/lib/env";
@@ -6,7 +7,24 @@ import { clientKey, rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
-const TYPES: AnalyticsEventType[] = ["pageview", "heartbeat", "leave"];
+const TYPES: AnalyticsEventType[] = ["pageview", "heartbeat", "leave", "event"];
+
+function hashIp(raw: string): string | undefined {
+  if (!raw) return undefined;
+  const salt = process.env.ANALYTICS_IP_SALT || "clear-ledger-v2";
+  return createHash("sha256").update(`${salt}:${raw}`).digest("hex").slice(0, 16);
+}
+
+function sanitizeMeta(raw: unknown): Record<string, unknown> | undefined {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+  try {
+    const json = JSON.stringify(raw);
+    if (json.length > 800) return undefined;
+    return JSON.parse(json) as Record<string, unknown>;
+  } catch {
+    return undefined;
+  }
+}
 
 function corsHeaders(request: Request): HeadersInit | null {
   const origin = request.headers.get("origin");
@@ -34,7 +52,12 @@ export async function POST(request: Request) {
     return Response.json({ error: "forbidden" }, { status: 403 });
   }
 
-  if (!rateLimit(clientKey(request, "track"), 120, 60_000)) {
+  const ua = (request.headers.get("user-agent") ?? "").slice(0, 240);
+  if (isBotUserAgent(ua)) {
+    return Response.json({ ok: true, ignored: "bot" }, { headers });
+  }
+
+  if (!rateLimit(clientKey(request, "track"), 180, 60_000)) {
     return Response.json({ error: "rate_limited" }, { status: 429, headers });
   }
 
@@ -43,18 +66,29 @@ export async function POST(request: Request) {
     return Response.json({ error: "invalid" }, { status: 400, headers });
   }
 
-  const appId = String((payload as AnalyticsEvent).appId ?? "").trim();
-  const type = String((payload as AnalyticsEvent).type ?? "") as AnalyticsEventType;
-  const sessionId = String((payload as AnalyticsEvent).sessionId ?? "").trim();
-  const pathName = String((payload as AnalyticsEvent).path ?? "").trim().slice(0, 500);
-  const title = String((payload as AnalyticsEvent).title ?? "").trim().slice(0, 200);
-  const referrer = String((payload as AnalyticsEvent).referrer ?? "").trim().slice(0, 500);
-  const msRaw = (payload as AnalyticsEvent).ms;
+  const raw = payload as AnalyticsEvent;
+  const appId = String(raw.appId ?? "").trim();
+  const type = String(raw.type ?? "") as AnalyticsEventType;
+  const sessionId = String(raw.sessionId ?? "").trim();
+  const visitorId = String(raw.visitorId ?? "").trim().slice(0, 80);
+  const pathName = String(raw.path ?? "").trim().slice(0, 500);
+  const title = String(raw.title ?? "").trim().slice(0, 200);
+  const referrer = String(raw.referrer ?? "").trim().slice(0, 500);
+  const eventName = String(raw.eventName ?? "").trim().slice(0, 64);
+  const meta = sanitizeMeta(raw.meta);
+  const msRaw = raw.ms;
   const ms = typeof msRaw === "number" && Number.isFinite(msRaw) ? Math.max(0, Math.min(msRaw, 1000 * 60 * 60 * 6)) : undefined;
-  const tsRaw = (payload as AnalyticsEvent).ts;
+  const tsRaw = raw.ts;
   const ts = typeof tsRaw === "number" && Number.isFinite(tsRaw) ? tsRaw : Date.now();
 
-  if (!isAllowedAppId(appId) || !TYPES.includes(type) || !sessionId || sessionId.length > 80 || !pathName) {
+  if (
+    !isAllowedAppId(appId) ||
+    !TYPES.includes(type) ||
+    !sessionId ||
+    sessionId.length > 80 ||
+    !pathName ||
+    (type === "event" && !eventName)
+  ) {
     return Response.json({ error: "invalid" }, { status: 400, headers });
   }
 
@@ -64,6 +98,7 @@ export async function POST(request: Request) {
     request.headers.get("x-real-ip") ||
     "";
   const ip = maskIp(rawIp);
+  const ipHash = hashIp(rawIp);
 
   let cf: { country?: string; region?: string; city?: string } | undefined = (request as unknown as { cf?: { country?: string; region?: string; city?: string } }).cf;
   if (!cf) {
@@ -85,14 +120,18 @@ export async function POST(request: Request) {
     appId,
     type,
     sessionId,
+    visitorId: visitorId || undefined,
     path: pathName,
     title: title || undefined,
     referrer: referrer || undefined,
     ms,
     ts,
-    ua: (request.headers.get("user-agent") ?? "").slice(0, 240) || undefined,
+    ua: ua || undefined,
     ip: ip || undefined,
+    ipHash,
     location: location || undefined,
+    eventName: eventName || undefined,
+    meta,
   };
 
   await appendEvent(event);

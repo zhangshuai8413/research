@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { getSessionId, getVisitorId, trackEvent } from "@/lib/analytics/client";
 
 export function QuestionBox({
   locale,
@@ -25,6 +26,18 @@ export function QuestionBox({
 }) {
   const [body, setBody] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [vote, setVote] = useState<"up" | "down" | null>(null);
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const zh = locale !== "en";
+
+  function onVote(choice: "up" | "down") {
+    if (vote === choice) return;
+    setVote(choice);
+    trackEvent("chapter_vote", { vote: choice, bookId, chapterId, locale });
+    if (choice === "down") {
+      inputRef.current?.focus();
+    }
+  }
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -35,12 +48,20 @@ export function QuestionBox({
       const response = await fetch("/api/questions", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ locale, bookId, chapterId, body: text }),
+        body: JSON.stringify({
+          locale,
+          bookId,
+          chapterId,
+          body: text,
+          sessionId: getSessionId(),
+          visitorId: getVisitorId(),
+        }),
       });
       if (!response.ok) {
         setState("error");
         return;
       }
+      trackEvent("feedback_submit", { bookId, chapterId, locale });
       setBody("");
       setState("done");
     } catch {
@@ -50,9 +71,42 @@ export function QuestionBox({
 
   return (
     <form className="question" onSubmit={onSubmit}>
+      <div className="question-vote-row">
+        <span className="question-vote-label">{zh ? "这一章看懂了吗？" : "Was this chapter clear?"}</span>
+        <div className="question-vote-btns">
+          <button
+            type="button"
+            className={`question-vote-btn${vote === "up" ? " is-active" : ""}`}
+            onClick={() => onVote("up")}
+            aria-pressed={vote === "up"}
+          >
+            {zh ? "👍 看懂了" : "👍 Clear"}
+          </button>
+          <button
+            type="button"
+            className={`question-vote-btn${vote === "down" ? " is-active is-down" : ""}`}
+            onClick={() => onVote("down")}
+            aria-pressed={vote === "down"}
+          >
+            {zh ? "🤔 没太懂" : "🤔 Unclear"}
+          </button>
+        </div>
+        {vote === "up" ? (
+          <span className="muted" style={{ fontSize: "12px" }}>
+            {zh ? "收到，感谢反馈" : "Thanks for the feedback"}
+          </span>
+        ) : null}
+        {vote === "down" ? (
+          <span className="muted" style={{ fontSize: "12px" }}>
+            {zh ? "欢迎在下面写一句哪里卡住了" : "Tell us below what felt unclear"}
+          </span>
+        ) : null}
+      </div>
+
       <h2>{title}</h2>
       <p className="muted">{hint}</p>
       <textarea
+        ref={inputRef}
         maxLength={500}
         value={body}
         placeholder={placeholder}
