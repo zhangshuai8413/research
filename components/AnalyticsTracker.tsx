@@ -7,6 +7,7 @@ import {
   getSessionId,
   getVisitorId,
   isAnalyticsIgnored,
+  isNonTrackedHost,
   sendAnalytics,
   trackEvent,
 } from "@/lib/analytics/client";
@@ -24,7 +25,7 @@ export function AnalyticsTracker() {
       !ANALYTICS_APP_ID ||
       !pathname ||
       pathname.startsWith("/monitor") ||
-      window.location.hostname === "monitor.alan-design.win" ||
+      isNonTrackedHost() ||
       isAnalyticsIgnored()
     ) {
       return;

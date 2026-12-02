@@ -9,8 +9,41 @@ const SESSION_KEY = "an_sess";
 const SESSION_TS_KEY = "an_sess_ts";
 const IGNORE_KEY = "an_ignore";
 const SESSION_TTL_MS = 30 * 60 * 1000;
+const SHARED_COOKIE_ROOT = "alan-design.win";
+const NON_TRACKED_HOSTS = new Set(["monitor.alan-design.win", "test.research.alan-design.win"]);
+
+function readIgnoreCookie(): boolean {
+  if (typeof document === "undefined") return false;
+  try {
+    return document.cookie.split(";").some((part) => part.trim() === `${IGNORE_KEY}=1`);
+  } catch {
+    return false;
+  }
+}
+
+function writeIgnoreCookie(ignore: boolean) {
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+  try {
+    const value = ignore ? "1" : "";
+    const maxAge = ignore ? 31536000 : 0;
+    const base = `${IGNORE_KEY}=${value}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+    document.cookie = base;
+    const host = window.location.hostname.toLowerCase();
+    if (host === SHARED_COOKIE_ROOT || host.endsWith(`.${SHARED_COOKIE_ROOT}`)) {
+      document.cookie = `${base}; Domain=.${SHARED_COOKIE_ROOT}`;
+    }
+  } catch {
+    // ignore cookie errors
+  }
+}
+
+export function isNonTrackedHost(): boolean {
+  if (typeof window === "undefined") return false;
+  return NON_TRACKED_HOSTS.has(window.location.hostname.toLowerCase());
+}
 
 export function isAnalyticsIgnored(): boolean {
+  if (readIgnoreCookie()) return true;
   try {
     return localStorage.getItem(IGNORE_KEY) === "1";
   } catch {
@@ -19,6 +52,7 @@ export function isAnalyticsIgnored(): boolean {
 }
 
 export function setAnalyticsIgnored(ignore: boolean) {
+  writeIgnoreCookie(ignore);
   try {
     if (ignore) {
       localStorage.setItem(IGNORE_KEY, "1");
@@ -64,7 +98,7 @@ export function getSessionId(): string {
 }
 
 export function sendAnalytics(body: Record<string, unknown>) {
-  if (!ANALYTICS_APP_ID || isAnalyticsIgnored()) return;
+  if (!ANALYTICS_APP_ID || isNonTrackedHost() || isAnalyticsIgnored()) return;
   const payload = JSON.stringify(body);
   try {
     if (navigator.sendBeacon) {
@@ -88,7 +122,7 @@ export function trackEvent(
   meta?: Record<string, unknown>,
   pathOverride?: string,
 ) {
-  if (typeof window === "undefined" || isAnalyticsIgnored()) return;
+  if (typeof window === "undefined" || isNonTrackedHost() || isAnalyticsIgnored()) return;
   const pathname = pathOverride || `${window.location.pathname}${window.location.search || ""}`;
   sendAnalytics({
     appId: ANALYTICS_APP_ID,

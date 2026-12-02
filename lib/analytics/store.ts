@@ -124,30 +124,14 @@ export async function appendEvent(event: AnalyticsEvent) {
         )
         .run();
       return;
-    } catch {
-      // Fallback for D1 instances before migration 0003 is applied
-      if (event.type === "event") return;
-      await database
-        .prepare(
-          `INSERT INTO analytics_events (app_id, day, type, session_id, path, title, referrer, ms, ts, ua, ip, location)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        )
-        .bind(
-          event.appId,
-          dayKey(event.ts),
-          event.type,
-          event.sessionId,
-          event.path,
-          event.title ?? null,
-          event.referrer ?? null,
-          event.ms ?? null,
-          event.ts,
-          event.ua ?? null,
-          event.ip ?? null,
-          event.location ?? null,
-        )
-        .run();
-      return;
+    } catch (error) {
+      console.error("[analytics] appendEvent insert failed", {
+        appId: event.appId,
+        type: event.type,
+        eventName: event.eventName,
+        error: error instanceof Error ? error.message : String(error),
+      });
+      throw error;
     }
   }
   if (process.env.APP_ENV === "production" || process.env.APP_ENV === "test") {
@@ -363,6 +347,8 @@ export async function summarizeRange(appId: string, from: string, to: string): P
   const pathStay = new Map<string, number[]>();
 
   for (const event of allEvents) {
+    if (event.type !== "pageview") continue;
+
     if (event.location && event.location !== "未知地域") {
       const loc = locationMap.get(event.location) ?? { count: 0, sessions: new Set<string>() };
       loc.count += 1;
@@ -370,7 +356,6 @@ export async function summarizeRange(appId: string, from: string, to: string): P
       locationMap.set(event.location, loc);
     }
 
-    if (event.type !== "pageview") continue;
     pathViews.set(event.path, (pathViews.get(event.path) ?? 0) + 1);
 
     const site = parseSiteRoute(event.path);

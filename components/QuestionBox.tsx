@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getSessionId, getVisitorId, trackEvent } from "@/lib/analytics/client";
 
 export function QuestionBox({
@@ -29,10 +29,29 @@ export function QuestionBox({
   const [vote, setVote] = useState<"up" | "down" | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const zh = locale !== "en";
+  const voteStorageKey = `cl_vote_${bookId}_${chapterId}`;
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(voteStorageKey);
+      if (saved === "up" || saved === "down") {
+        setVote(saved);
+      } else {
+        setVote(null);
+      }
+    } catch {
+      setVote(null);
+    }
+  }, [voteStorageKey]);
 
   function onVote(choice: "up" | "down") {
-    if (vote === choice) return;
+    if (vote !== null) return;
     setVote(choice);
+    try {
+      localStorage.setItem(voteStorageKey, choice);
+    } catch {
+      // ignore storage errors
+    }
     trackEvent("chapter_vote", { vote: choice, bookId, chapterId, locale });
     if (choice === "down") {
       inputRef.current?.focus();
@@ -79,6 +98,7 @@ export function QuestionBox({
             className={`question-vote-btn${vote === "up" ? " is-active" : ""}`}
             onClick={() => onVote("up")}
             aria-pressed={vote === "up"}
+            disabled={vote !== null}
           >
             {zh ? "👍 看懂了" : "👍 Clear"}
           </button>
@@ -87,6 +107,7 @@ export function QuestionBox({
             className={`question-vote-btn${vote === "down" ? " is-active is-down" : ""}`}
             onClick={() => onVote("down")}
             aria-pressed={vote === "down"}
+            disabled={vote !== null}
           >
             {zh ? "🤔 没太懂" : "🤔 Unclear"}
           </button>

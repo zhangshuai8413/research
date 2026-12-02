@@ -253,6 +253,14 @@ export default function AdminAnalyticsPage() {
 
   const maxViews = useMemo(() => Math.max(...(data?.days.map((day) => day.pageviews) ?? [1]), 1), [data]);
   const newFeedbackCount = useMemo(() => feedback.filter((item) => item.status === "new").length, [feedback]);
+  const feedbackInRangeCount = useMemo(
+    () =>
+      feedback.filter((item) => {
+        const day = (item.createdAt || "").slice(0, 10);
+        return day >= from && day <= to;
+      }).length,
+    [feedback, from, to],
+  );
   const profile = data?.profile ?? (appId === "logoDesign" ? "logoDesign" : "research");
   const title = profile === "logoDesign" ? "设计站访问监控" : profile === "research" ? "明账访问监控" : "访问监控";
   const lead =
@@ -579,7 +587,7 @@ export default function AdminAnalyticsPage() {
                   <div style={{ display: "flex", gap: "10px", marginBottom: "10px", flexWrap: "wrap" }}>
                     <span className="sheet-pill is-good">👍 看懂了：{data.events.votes.up}</span>
                     <span className="sheet-pill is-warn">🤔 没太懂：{data.events.votes.down}</span>
-                    <span className="sheet-pill is-info">💬 读者留言：{feedback.length}</span>
+                    <span className="sheet-pill is-info">💬 区间留言：{feedbackInRangeCount}</span>
                   </div>
                   {data.events.eventCounts.length ? (
                     <FunnelBars

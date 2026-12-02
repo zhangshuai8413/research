@@ -9,7 +9,9 @@ export function appEnv(): AppEnv {
 /** True for the public production hostname / APP_ENV. */
 export function isPublicHost(host?: string | null) {
   const normalized = (host ?? "").split(":")[0].toLowerCase();
-  if (normalized === "research.alan-design.win") return true;
+  if (normalized) {
+    return normalized === "research.alan-design.win";
+  }
   return appEnv() === "production";
 }
 
