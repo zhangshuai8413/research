@@ -571,39 +571,49 @@ export default function AdminAnalyticsPage() {
             </div>
           </section>
 
-          {profile === "research" && data.events ? (
-            <section className="admin-split">
-              <div>
-                <h2>关键互动事件 &amp; 轻反馈</h2>
-                <div style={{ display: "flex", gap: "10px", marginBottom: "10px", flexWrap: "wrap" }}>
-                  <span className="sheet-pill is-good">👍 看懂了：{data.events.votes.up}</span>
-                  <span className="sheet-pill is-warn">🤔 没太懂：{data.events.votes.down}</span>
-                  <span className="sheet-pill is-info">💬 读者留言：{feedback.length}</span>
-                </div>
-                {data.events.eventCounts.length ? (
-                  <FunnelBars
-                    total={Math.max(...data.events.eventCounts.map((e) => e.count), 1)}
-                    items={data.events.eventCounts.map((e) => [EVENT_LABELS[e.name] ?? e.name, e.count])}
-                  />
-                ) : (
-                  <p className="muted">等待新埋点事件上报中</p>
-                )}
-              </div>
-              <div>
-                <h2>最常点击术语（科普痛点 Top 10）</h2>
-                {data.events.topGlossaryTerms.length ? (
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-                    {data.events.topGlossaryTerms.map((item) => (
-                      <span key={item.term} className="sheet-pill is-warn">
-                        {item.term} ({item.count})
-                      </span>
-                    ))}
+          {data.events ? (
+            profile === "research" ? (
+              <section className="admin-split">
+                <div>
+                  <h2>关键互动事件 &amp; 轻反馈</h2>
+                  <div style={{ display: "flex", gap: "10px", marginBottom: "10px", flexWrap: "wrap" }}>
+                    <span className="sheet-pill is-good">👍 看懂了：{data.events.votes.up}</span>
+                    <span className="sheet-pill is-warn">🤔 没太懂：{data.events.votes.down}</span>
+                    <span className="sheet-pill is-info">💬 读者留言：{feedback.length}</span>
                   </div>
-                ) : (
-                  <p className="muted">暂无术语点击记录</p>
-                )}
-              </div>
-            </section>
+                  {data.events.eventCounts.length ? (
+                    <FunnelBars
+                      total={Math.max(...data.events.eventCounts.map((e) => e.count), 1)}
+                      items={data.events.eventCounts.map((e) => [EVENT_LABELS[e.name] ?? e.name, e.count])}
+                    />
+                  ) : (
+                    <p className="muted">等待新埋点事件上报中</p>
+                  )}
+                </div>
+                <div>
+                  <h2>最常点击术语（科普痛点 Top 10）</h2>
+                  {data.events.topGlossaryTerms.length ? (
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                      {data.events.topGlossaryTerms.map((item) => (
+                        <span key={item.term} className="sheet-pill is-warn">
+                          {item.term} ({item.count})
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="muted">暂无术语点击记录</p>
+                  )}
+                </div>
+              </section>
+            ) : data.events.eventCounts.length ? (
+              <section>
+                <h2>关键互动事件</h2>
+                <FunnelBars
+                  total={Math.max(...data.events.eventCounts.map((e) => e.count), 1)}
+                  items={data.events.eventCounts.map((e) => [EVENT_LABELS[e.name] ?? e.name, e.count])}
+                />
+              </section>
+            ) : null
           ) : null}
 
           {profile === "logoDesign" ? (
