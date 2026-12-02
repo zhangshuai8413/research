@@ -1,4 +1,11 @@
-const palette = ["#1e4d3a", "#8a4b32", "#1c1917", "#5f584e", "#3f6f5a", "#a66b4a"];
+const palette = [
+  "var(--chart-1)",
+  "var(--chart-2)",
+  "var(--chart-3)",
+  "var(--chart-4)",
+  "var(--chart-5)",
+  "var(--chart-6)",
+];
 
 const numberFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 
@@ -105,7 +112,7 @@ function PieChart({
           {slices.map((slice) => (
             <path key={slice.name} d={slice.path} fill={slice.color} />
           ))}
-          <circle cx={cx} cy={cy} r="42" fill="#fbf9f5" />
+          <circle cx={cx} cy={cy} r="42" fill="var(--paper)" />
         </svg>
         <ul className="pie-legend">
           {slices.map((slice) => (
@@ -162,13 +169,13 @@ function LineChart({
           y1={height - padBottom}
           x2={width - padX}
           y2={height - padBottom}
-          stroke="#d9d0c2"
+          stroke="var(--line-strong)"
           strokeWidth="1"
         />
-        <polyline fill="none" stroke="#1e4d3a" strokeWidth="3" points={polyline} />
+        <polyline fill="none" stroke="var(--accent)" strokeWidth="3" points={polyline} />
         {points.map((point) => (
           <g key={point.name}>
-            <circle cx={point.x} cy={point.y} r="4.5" fill="#8a4b32" />
+            <circle cx={point.x} cy={point.y} r="4.5" fill="var(--copper)" />
             <text x={point.x} y={Math.max(12, point.y - 8)} textAnchor="middle" className="line-val">
               {formatValue(point.value, suffix)}
             </text>

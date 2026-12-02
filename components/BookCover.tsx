@@ -1,8 +1,8 @@
-const ink = "#1c1917";
-const green = "#1e4d3a";
-const copper = "#8a4b32";
-const paper = "#f7f3eb";
-const line = "#d9d0c2";
+const ink = "var(--ink)";
+const green = "var(--accent)";
+const copper = "var(--copper)";
+const paper = "var(--paper-alt)";
+const line = "var(--line-strong)";
 
 function Frame({ children }: { children: React.ReactNode }) {
   return (
@@ -213,17 +213,17 @@ export function BookCover({ id }: { id: string }) {
 export function ReadingSketch() {
   return (
     <svg className="reading-sketch" viewBox="0 0 280 72" aria-hidden="true">
-      <rect x="1" y="8" width="78" height="56" rx="6" fill="#f7f3eb" stroke="#d9d0c2" />
-      <rect x="12" y="20" width="40" height="6" rx="2" fill="#1e4d3a" />
-      <rect x="12" y="32" width="54" height="4" rx="2" fill="#d9d0c2" />
-      <rect x="12" y="42" width="36" height="4" rx="2" fill="#d9d0c2" />
-      <rect x="101" y="8" width="78" height="56" rx="6" fill="#f7f3eb" stroke="#d9d0c2" />
-      <rect x="112" y="40" width="12" height="14" rx="2" fill="#8a4b32" />
-      <rect x="128" y="28" width="12" height="26" rx="2" fill="#1e4d3a" />
-      <rect x="144" y="34" width="12" height="20" rx="2" fill="#1c1917" />
-      <rect x="201" y="8" width="78" height="56" rx="6" fill="#f7f3eb" stroke="#d9d0c2" />
-      <rect x="212" y="22" width="56" height="22" rx="4" fill="none" stroke="#1e4d3a" />
-      <path d="M248 52 l4 6 h-8 z" fill="#8a4b32" />
+      <rect x="1" y="8" width="78" height="56" rx="6" fill={paper} stroke={line} />
+      <rect x="12" y="20" width="40" height="6" rx="2" fill={green} />
+      <rect x="12" y="32" width="54" height="4" rx="2" fill={line} />
+      <rect x="12" y="42" width="36" height="4" rx="2" fill={line} />
+      <rect x="101" y="8" width="78" height="56" rx="6" fill={paper} stroke={line} />
+      <rect x="112" y="40" width="12" height="14" rx="2" fill={copper} />
+      <rect x="128" y="28" width="12" height="26" rx="2" fill={green} />
+      <rect x="144" y="34" width="12" height="20" rx="2" fill={ink} />
+      <rect x="201" y="8" width="78" height="56" rx="6" fill={paper} stroke={line} />
+      <rect x="212" y="22" width="56" height="22" rx="4" fill="none" stroke={green} />
+      <path d="M248 52 l4 6 h-8 z" fill={copper} />
     </svg>
   );
 }

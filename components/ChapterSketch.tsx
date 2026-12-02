@@ -1,8 +1,8 @@
-const ink = "#1c1917";
-const green = "#1e4d3a";
-const copper = "#8a4b32";
-const paper = "#f7f3eb";
-const line = "#d9d0c2";
+const ink = "var(--ink)";
+const green = "var(--accent)";
+const copper = "var(--copper)";
+const paper = "var(--paper-alt)";
+const line = "var(--line-strong)";
 
 function Frame({ children }: { children: React.ReactNode }) {
   return (
@@ -115,7 +115,7 @@ function AiMetalSketch({ locale }: { locale: string }) {
     stroke: string,
   ) => (
     <g>
-      <rect x={x} y="16" width="292" height="268" rx="16" fill="#fffdf8" stroke={stroke} strokeWidth="2.5" />
+      <rect x={x} y="16" width="292" height="268" rx="16" fill="var(--surface)" stroke={stroke} strokeWidth="2.5" />
       <text x={x + 146} y="52" textAnchor="middle" fill={stroke} fontSize="18" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
         {side.title}
       </text>
@@ -166,7 +166,7 @@ function PairSketch({
     const dense = side.value.length + side.unit.length > 7;
     return (
       <g>
-        <rect x={x} y="16" width="292" height="212" rx="16" fill="#fffdf8" stroke={stroke} strokeWidth="2.5" />
+        <rect x={x} y="16" width="292" height="212" rx="16" fill="var(--surface)" stroke={stroke} strokeWidth="2.5" />
         <text x={x + 146} y="52" textAnchor="middle" fill={stroke} fontSize="16" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
           {side.title}
         </text>
@@ -218,7 +218,7 @@ function GoldPathSketch({ locale }: { locale: string }) {
         const stroke = index === 1 ? copper : green;
         return (
           <g key={title}>
-            <rect x={x} y="16" width="192" height="168" rx="16" fill="#fffdf8" stroke={stroke} strokeWidth="2.5" />
+            <rect x={x} y="16" width="192" height="168" rx="16" fill="var(--surface)" stroke={stroke} strokeWidth="2.5" />
             <text x={x + 96} y="58" textAnchor="middle" fill={stroke} fontSize="16" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
               {title}
             </text>
@@ -285,7 +285,7 @@ function TriSketch({
         const stroke = item.accent === "copper" ? copper : green;
         return (
           <g key={item.title}>
-            <rect x={x} y="16" width="192" height="184" rx="16" fill="#fffdf8" stroke={stroke} strokeWidth="2.5" />
+            <rect x={x} y="16" width="192" height="184" rx="16" fill="var(--surface)" stroke={stroke} strokeWidth="2.5" />
             <text x={x + 96} y="54" textAnchor="middle" fill={stroke} fontSize="15" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
               {item.title}
             </text>
