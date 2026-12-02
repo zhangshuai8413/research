@@ -7,9 +7,11 @@ export function LanguageSwitch({ locale }: { locale: "zh" | "en" }) {
   const zhHref = pathname.replace(/^\/(zh|en)(?=\/|$)/, "/zh");
   const enHref = pathname.replace(/^\/(zh|en)(?=\/|$)/, "/en");
 
-  function choose(nextLocale: "zh" | "en", target: string) {
+  function choose(nextLocale: "zh" | "en") {
+    const livePath = typeof window !== "undefined" ? window.location.pathname : pathname;
+    const nextHref = livePath.replace(/^\/(zh|en)(?=\/|$)/, `/${nextLocale}`);
     document.cookie = `locale=${nextLocale}; path=/; max-age=31536000`;
-    window.location.href = target;
+    window.location.href = nextHref;
   }
 
   return (
@@ -19,7 +21,7 @@ export function LanguageSwitch({ locale }: { locale: "zh" | "en" }) {
         href={zhHref}
         onClick={(event) => {
           event.preventDefault();
-          choose("zh", zhHref);
+          choose("zh");
         }}
       >
         中文
@@ -29,7 +31,7 @@ export function LanguageSwitch({ locale }: { locale: "zh" | "en" }) {
         href={enHref}
         onClick={(event) => {
           event.preventDefault();
-          choose("en", enHref);
+          choose("en");
         }}
       >
         English

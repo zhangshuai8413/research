@@ -1,4 +1,5 @@
 import { BookCover } from "@/components/BookCover";
+import { BookStickyBar } from "@/components/BookStickyBar";
 import { LayoutGlyph } from "@/components/ChapterSketch";
 import { GlossaryText } from "@/components/GlossaryText";
 import { chartOf, layoutOf } from "@/lib/chapter";
@@ -30,8 +31,16 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
   const minutes = Math.max(2, Math.round(releasedChapters.length * 0.8));
 
   return (
-    <main>
-      <p className="crumb"><a href={`/${locale}`}>{copy.backLibrary}</a></p>
+    <main className="book-main">
+      <BookStickyBar
+        locale={locale}
+        bookId={book.id}
+        bookTitle={text.title}
+        metaText={copy.bookMeta(releasedChapters.length, minutes)}
+        firstChapterId={firstChapter?.id}
+        releasedChapterIds={releasedChapters.map((ch) => ch.id)}
+      />
+
       <div className="book-head">
         <BookCover id={book.id} />
         <div>
@@ -111,6 +120,27 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
           );
         })}
       </ol>
+
+      <div className="book-bottom-nav">
+        <a className="hall-back-btn" href={`/${locale}`}>
+          <svg className="hall-back-icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path
+              d="M11.5 4.5L6 10l5.5 5.5M6.5 10H15"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>{copy.backLibraryCta}</span>
+        </a>
+        {firstChapter ? (
+          <a className="primary-cta" href={`/${locale}/${book.id}/${firstChapter.id}`}>
+            {copy.startReading} →
+          </a>
+        ) : null}
+      </div>
     </main>
   );
 }

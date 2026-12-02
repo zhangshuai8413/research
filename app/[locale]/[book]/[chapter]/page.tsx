@@ -1,10 +1,10 @@
-import { ChapterBody } from "@/components/ChapterBody";
-import { ChapterSketch, LayoutGlyph } from "@/components/ChapterSketch";
-import { GlossaryText } from "@/components/GlossaryText";
-import { QuestionBox } from "@/components/QuestionBox";
-import { chartOf, layoutOf } from "@/lib/chapter";
-import { chapterCopy, getReleasedChapter, visibleChapters } from "@/lib/content";
-import { copyOf, isLocale, presentationLabel } from "@/lib/ui";
+import {
+  ChapterReader,
+  type ReaderChapterItem,
+  type ReaderNextBook,
+} from "@/components/ChapterReader";
+import { books, chapterCopy, getReleasedChapter, visibleChapters } from "@/lib/content";
+import { copyOf, isLocale } from "@/lib/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -28,64 +28,57 @@ export default async function ChapterPage({
   if (!isLocale(locale)) notFound();
   const found = getReleasedChapter(bookId, chapterId, locale);
   if (!found) notFound();
-  const { book, chapter, copy } = found;
+
+  const { book, chapter } = found;
   const ui = copyOf(locale);
-  const chapters = visibleChapters(book, locale).filter((item) => item.released && chapterCopy(item, locale));
-  const index = chapters.findIndex((item) => item.id === chapter.id);
-  const previous = chapters[index - 1];
-  const next = chapters[index + 1];
-  const layout = layoutOf(chapter);
-  const progressPct = chapters.length > 0 ? Math.round(((index + 1) / chapters.length) * 100) : 0;
+
+  const items: ReaderChapterItem[] = visibleChapters(book, locale)
+    .map((entry) => {
+      if (!entry.released) return null;
+      const entryCopy = chapterCopy(entry, locale);
+      if (!entryCopy) return null;
+      return { chapter: entry, copy: entryCopy };
+    })
+    .filter((entry): entry is ReaderChapterItem => entry !== null);
+
+  // Pick next book in shelf cycle (newest-first ordering) for seamless post-book continuation
+  const orderedBooks = [...books]
+    .reverse()
+    .sort((a, b) => b.updated.localeCompare(a.updated))
+    .filter((candidate) =>
+      visibleChapters(candidate, locale).some(
+        (ch) => ch.released && Boolean(chapterCopy(ch, locale))
+      )
+    );
+  const sameShelf = orderedBooks.filter((candidate) => candidate.shelf === book.shelf);
+  const shelfIndex = sameShelf.findIndex((candidate) => candidate.id === book.id);
+  const pickedNext =
+    sameShelf.length > 1
+      ? sameShelf[(shelfIndex + 1) % sameShelf.length]
+      : orderedBooks.find((candidate) => candidate.id !== book.id);
+
+  let nextBook: ReaderNextBook | undefined;
+  if (pickedNext) {
+    const nextChapters = visibleChapters(pickedNext, locale).filter(
+      (ch) => ch.released && Boolean(chapterCopy(ch, locale))
+    ).length;
+    const nextMinutes = Math.max(2, Math.round(nextChapters * 0.8));
+    nextBook = {
+      id: pickedNext.id,
+      title: pickedNext[locale].title,
+      stance: pickedNext[locale].stance,
+      metaText: ui.bookMeta(nextChapters, nextMinutes),
+    };
+  }
 
   return (
-    <main>
-      <p className="crumb">
-        <a href={`/${locale}`}>{ui.site}</a>
-        {" / "}
-        <a href={`/${locale}/${book.id}`}>{book[locale].title}</a>
-        {" / "}
-        {ui.chapterOf(index + 1, chapters.length)}
-        {" · "}
-        <span className="layout-tag">
-          <LayoutGlyph layout={layout} chart={chartOf(chapter)} />
-          {presentationLabel(locale, chapter)}
-        </span>
-      </p>
-      <div className="progress-track" aria-hidden="true">
-        <div className="progress-fill" style={{ width: `${progressPct}%` }} />
-      </div>
-      <h1>{copy.title}</h1>
-      {copy.stance ? (
-        <p className="stance">
-          <GlossaryText text={copy.stance} locale={locale} />
-        </p>
-      ) : null}
-      <p className="glossary-tip">{ui.glossaryTip}</p>
-      <ChapterSketch bookId={book.id} chapterId={chapter.id} layout={layout} chart={chapter.chart} locale={locale} />
-      <ChapterBody chapter={chapter} copy={copy} locale={locale} />
-      {copy.summary ? (
-        <p className="chapter-summary">
-          <GlossaryText text={copy.summary} locale={locale} />
-        </p>
-      ) : null}
-      <p className="muted chapter-meta">{ui.source}：{chapter.source}</p>
-      <p className="muted chapter-meta">{ui.disclaimer}</p>
-      <nav className="nav">
-        {previous ? <a href={`/${locale}/${book.id}/${previous.id}`}>← {ui.prev}</a> : null}
-        {next ? <a className="primary-cta" href={`/${locale}/${book.id}/${next.id}`}>{ui.next} →</a> : null}
-        <a href={`/${locale}/${book.id}`}>{ui.backBook}</a>
-      </nav>
-      <QuestionBox
-        locale={locale}
-        bookId={book.id}
-        chapterId={chapter.id}
-        title={ui.questionTitle}
-        hint={ui.questionHint}
-        placeholder={ui.questionPlaceholder}
-        submitLabel={ui.questionSubmit}
-        doneLabel={ui.questionDone}
-        errorLabel={ui.questionError}
-      />
-    </main>
+    <ChapterReader
+      locale={locale}
+      bookId={book.id}
+      bookTitle={book[locale].title}
+      initialChapterId={chapter.id}
+      items={items}
+      nextBook={nextBook}
+    />
   );
 }
