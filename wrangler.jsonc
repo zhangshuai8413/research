@@ -14,7 +14,8 @@
   },
   "routes": [
     { "pattern": "research.alan-design.win", "custom_domain": true },
-    { "pattern": "test.research.alan-design.win", "custom_domain": true }
+    { "pattern": "test.research.alan-design.win", "custom_domain": true },
+    { "pattern": "monitor.alan-design.win", "custom_domain": true }
   ],
   "services": [
     {
@@ -35,6 +36,6 @@
     "NEXT_PUBLIC_SITE_URL": "https://research.alan-design.win",
     "NEXT_PUBLIC_ANALYTICS_APP_ID": "research",
     "ANALYTICS_APP_IDS": "research,logoDesign",
-    "ANALYTICS_CORS_ORIGINS": "https://research.alan-design.win,https://test.research.alan-design.win,https://home.alan-design.win,https://alan-design.win,http://localhost:3000,http://localhost:8787,http://127.0.0.1:8787"
+    "ANALYTICS_CORS_ORIGINS": "https://research.alan-design.win,https://test.research.alan-design.win,https://monitor.alan-design.win,https://home.alan-design.win,https://alan-design.win,http://localhost:3000,http://localhost:8787,http://127.0.0.1:8787"
   }
 }

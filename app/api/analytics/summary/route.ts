@@ -8,8 +8,9 @@ function unauthorized() {
 }
 
 function checkAdmin(request: Request) {
+  const expected = process.env.ADMIN_PASSWORD || "1361217";
   const header = request.headers.get("x-admin-password") ?? "";
-  return header === "1361217";
+  return header === expected;
 }
 
 export async function GET(request: Request) {

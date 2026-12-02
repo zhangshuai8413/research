@@ -20,7 +20,15 @@ export function AnalyticsTracker() {
   const pathRef = useRef(pathname);
 
   useEffect(() => {
-    if (!ANALYTICS_APP_ID || !pathname || pathname.startsWith("/monitor") || isAnalyticsIgnored()) return;
+    if (
+      !ANALYTICS_APP_ID ||
+      !pathname ||
+      pathname.startsWith("/monitor") ||
+      window.location.hostname === "monitor.alan-design.win" ||
+      isAnalyticsIgnored()
+    ) {
+      return;
+    }
 
     const fullPath = `${pathname}${window.location.search || ""}`;
 

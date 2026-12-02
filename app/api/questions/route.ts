@@ -11,8 +11,9 @@ export const runtime = "nodejs";
 const VALID_STATUS: QuestionStatus[] = ["new", "accepted", "ignored", "shipped"];
 
 function checkAdmin(request: Request) {
+  const expected = process.env.ADMIN_PASSWORD || "1361217";
   const header = request.headers.get("x-admin-password") ?? "";
-  return header === "1361217";
+  return header === expected;
 }
 
 async function resolveGeo(request: Request) {
