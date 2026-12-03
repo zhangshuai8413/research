@@ -1121,6 +1121,144 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
     }
   }
 
+  if (bookId === "moutai") {
+    const zh = locale !== "en";
+    if (chapterId === "snapshot" || chapterId === "bridge" || chapterId === "flywheel") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="88" height="52" rx="8" fill={green} />
+          <text x="58" y="38" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "Q3 净利转正" : "Q3 Net Growth"}
+          </text>
+          <text x="58" y="56" textAnchor="middle" fill={paper} fontSize="12" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            +3.78%
+          </text>
+          <rect x="116" y="18" width="88" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="160" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "9M26 直销占比" : "9M26 Direct"}
+          </text>
+          <text x="160" y="56" textAnchor="middle" fill={green} fontSize="12" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            56.36%
+          </text>
+          <rect x="218" y="18" width="88" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="262" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "i茅台同比" : "iMoutai YoY"}
+          </text>
+          <text x="262" y="56" textAnchor="middle" fill={copper} fontSize="12" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            +361%
+          </text>
+        </Frame>
+      );
+    }
+    if (chapterId === "peers" || chapterId === "overseas" || chapterId === "redflags") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="138" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="83" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "广义现金池（含拆出）" : "Total Cash Pool"}
+          </text>
+          <text x="83" y="56" textAnchor="middle" fill={green} fontSize="11.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "2,059.8 亿" : "RMB 206B"}
+          </text>
+          <rect x="168" y="18" width="138" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="237" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "9M26 海外占比" : "9M26 Overseas"}
+          </text>
+          <text x="237" y="56" textAnchor="middle" fill={copper} fontSize="11.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "1.25%（免费期权）" : "1.25% (Free Option)"}
+          </text>
+        </Frame>
+      );
+    }
+    return (
+      <Frame>
+        <rect x="14" y="20" width="144" height="48" rx="8" fill={green} />
+        <text x="86" y="40" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "2026 中期分红新高" : "2026 Interim Payout"}
+        </text>
+        <text x="86" y="57" textAnchor="middle" fill={paper} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "320.02 亿 · 75%+下限" : "RMB 32B · ≥75% Floor"}
+        </text>
+        <rect x="170" y="20" width="136" height="48" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+        <text x="238" y="40" textAnchor="middle" fill={copper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "左侧击球区" : "Target Entry Zone"}
+        </text>
+        <text x="238" y="57" textAnchor="middle" fill={ink} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "1,200–1,300 元" : "RMB 1,200–1,300"}
+        </text>
+      </Frame>
+    );
+  }
+
+  if (bookId === "hog") {
+    const zh = locale !== "en";
+    if (chapterId === "snapshot" || chapterId === "cycle" || chapterId === "cost") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="88" height="52" rx="8" fill={copper} />
+          <text x="58" y="38" textAnchor="middle" fill={paper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "26.10 均价" : "Oct 26 Spot"}
+          </text>
+          <text x="58" y="56" textAnchor="middle" fill={paper} fontSize="11.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            9.64/kg
+          </text>
+          <rect x="116" y="18" width="88" height="52" rx="8" fill={green} />
+          <text x="160" y="38" textAnchor="middle" fill={paper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "牧原完全成本" : "Muyuan Cost"}
+          </text>
+          <text x="160" y="56" textAnchor="middle" fill={paper} fontSize="11.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            11.4/kg
+          </text>
+          <rect x="218" y="18" width="88" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="262" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "全国能繁存栏" : "China Sows"}
+          </text>
+          <text x="262" y="56" textAnchor="middle" fill={green} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "3,602万(−10.7%)" : "36.0M (−10.7%)"}
+          </text>
+        </Frame>
+      );
+    }
+    if (chapterId === "bridge" || chapterId === "redflags" || chapterId === "policy") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="138" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="83" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "短债压测（499.5亿）" : "Short Debt Audit"}
+          </text>
+          <text x="83" y="56" textAnchor="middle" fill={copper} fontSize="11.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "现金短债比 0.46x" : "Cash/Short 0.46x"}
+          </text>
+          <rect x="168" y="18" width="138" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="237" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "Q3 现金流拐点" : "Q3 Cash Pivot"}
+          </text>
+          <text x="237" y="56" textAnchor="middle" fill={green} fontSize="11.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "单季 OCF >50 亿" : "Q3 OCF >RMB 5B"}
+          </text>
+        </Frame>
+      );
+    }
+    return (
+      <Frame>
+        <rect x="14" y="20" width="144" height="48" rx="8" fill={green} />
+        <text x="86" y="40" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "H 股 02714.HK 折价" : "H-Share Discount"}
+        </text>
+        <text x="86" y="57" textAnchor="middle" fill={paper} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "−17.7%（PB 2.63x）" : "−17.7% (2.63x P/B)"}
+        </text>
+        <rect x="170" y="20" width="136" height="48" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+        <text x="238" y="40" textAnchor="middle" fill={copper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "2027H2 盈利弹性" : "2H27 Torque"}
+        </text>
+        <text x="238" y="57" textAnchor="middle" fill={ink} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "每涨1元 ≈ +91亿" : "+1 RMB ≈ +9.1B"}
+        </text>
+      </Frame>
+    );
+  }
+
   return null;
 }
 
