@@ -1259,6 +1259,75 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
     );
   }
 
+  if (bookId === "pharma") {
+    const zh = locale !== "en";
+    if (chapterId === "lens" || chapterId === "value-chain" || chapterId === "pricing") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="88" height="52" rx="8" fill={green} />
+          <text x="58" y="38" textAnchor="middle" fill={paper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "美国利润池" : "US Profit Pool"}
+          </text>
+          <text x="58" y="56" textAnchor="middle" fill={paper} fontSize="11.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            10–30×
+          </text>
+          <rect x="116" y="18" width="88" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="160" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "26H1 BD 首付" : "H1 BD Upfront"}
+          </text>
+          <text x="160" y="56" textAnchor="middle" fill={copper} fontSize="11.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            5%–6%
+          </text>
+          <rect x="218" y="18" width="88" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="262" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "双目录新增" : "Nov Dual List"}
+          </text>
+          <text x="262" y="56" textAnchor="middle" fill={green} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "51类一 / 28商保" : "51 C1 / 28 Com"}
+          </text>
+        </Frame>
+      );
+    }
+    if (chapterId === "beone-bridge" || chapterId === "leaders" || chapterId === "cxo-stress") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="138" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="83" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "百济 Q3 美单季" : "BeOne Q3 US"}
+          </text>
+          <text x="83" y="56" textAnchor="middle" fill={green} fontSize="11.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "首破 $10亿" : ">$1B Brukinsa"}
+          </text>
+          <rect x="168" y="18" width="138" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="237" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "CXO 地缘窗口" : "OMB List Cutoff"}
+          </text>
+          <text x="237" y="56" textAnchor="middle" fill={copper} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "2026-12-18" : "Dec 18, 2026"}
+          </text>
+        </Frame>
+      );
+    }
+    return (
+      <Frame>
+        <rect x="14" y="20" width="144" height="48" rx="8" fill={green} />
+        <text x="86" y="40" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "超级牛股门槛" : "10× Gate"}
+        </text>
+        <text x="86" y="57" textAnchor="middle" fill={paper} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "峰值≥$50亿 · 自留≥50%" : "Peak≥$5B · Keep≥50%"}
+        </text>
+        <rect x="170" y="20" width="136" height="48" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+        <text x="238" y="40" textAnchor="middle" fill={copper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "基准估值标尺" : "Base Ruler"}
+        </text>
+        <text x="238" y="57" textAnchor="middle" fill={ink} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "恒生医疗 30–40×" : "HS Health 30–40×"}
+        </text>
+      </Frame>
+    );
+  }
+
   return null;
 }
 
