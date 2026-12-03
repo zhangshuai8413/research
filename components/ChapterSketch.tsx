@@ -985,6 +985,107 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
     }
   }
 
+  if (bookId === "semiconductor") {
+    const zh = locale === "zh";
+    if (chapterId === "shock" || chapterId === "policy") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="84" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="56" y="38" textAnchor="middle" fill={copper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "BIS 远程禁令" : "BIS Cloud Ban"}
+          </text>
+          <text x="56" y="56" textAnchor="middle" fill={ink} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            90d / 12M TPP
+          </text>
+          <path d="M101 44 H115" stroke={ink} strokeWidth="2" />
+          <rect x="118" y="18" width="84" height="52" rx="8" fill={green} />
+          <text x="160" y="38" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "大厂 + 国资硬指标" : "Onshore Shift"}
+          </text>
+          <text x="160" y="56" textAnchor="middle" fill={paper} fontSize="11.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            50%–70%
+          </text>
+          <path d="M205 44 H219" stroke={ink} strokeWidth="2" />
+          <rect x="222" y="18" width="84" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="264" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "央行+大基金" : "Policy Shield"}
+          </text>
+          <text x="264" y="56" textAnchor="middle" fill={green} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "1.4万亿+3440亿" : "1.4T + 344B"}
+          </text>
+        </Frame>
+      );
+    }
+    if (chapterId === "chain" || chapterId === "superpod") {
+      return (
+        <Frame>
+          <rect x="14" y="16" width="140" height="24" rx="6" fill={green} />
+          <text x="84" y="32" textAnchor="middle" fill={paper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "昇腾 950/960 超节点 + NPO" : "Ascend 950/960 SuperPoD"}
+          </text>
+          <rect x="14" y="48" width="140" height="24" rx="6" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="84" y="64" textAnchor="middle" fill={copper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "长鑫/长存 HBM3E + 键合" : "CXMT/YMTC HBM3E + W2W"}
+          </text>
+          <rect x="166" y="16" width="140" height="56" rx="8" fill={paper} stroke={line} strokeWidth="2" />
+          <text x="236" y="39" textAnchor="middle" fill={ink} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "双主线业绩共振" : "Dual-Track Delivery"}
+          </text>
+          <text x="236" y="57" textAnchor="middle" fill={green} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="650">
+            {zh ? "算力硬件 + 上游卖铲人" : "AI Compute + WFE Shovels"}
+          </text>
+        </Frame>
+      );
+    }
+    if (chapterId === "financials" || chapterId === "names") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="88" height="52" rx="8" fill={green} />
+          <text x="58" y="38" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "寒武纪 9M净利" : "Cambricon 9M"}
+          </text>
+          <text x="58" y="56" textAnchor="middle" fill={paper} fontSize="12" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            +131.5%
+          </text>
+          <rect x="116" y="18" width="88" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="160" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "中芯 Q3毛利" : "SMIC Q3 GM"}
+          </text>
+          <text x="160" y="56" textAnchor="middle" fill={green} fontSize="12" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            29.9%
+          </text>
+          <rect x="218" y="18" width="88" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="262" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "深南 9M净利" : "Shennan 9M"}
+          </text>
+          <text x="262" y="56" textAnchor="middle" fill={copper} fontSize="12" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            +77.5%
+          </text>
+        </Frame>
+      );
+    }
+    if (chapterId === "risks" || chapterId === "playbook") {
+      return (
+        <Frame>
+          <rect x="14" y="20" width="166" height="48" rx="8" fill={green} />
+          <text x="97" y="40" textAnchor="middle" fill={paper} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "核心底仓 70%" : "70% Core ETF"}
+          </text>
+          <text x="97" y="57" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="650">
+            588200 / 159995
+          </text>
+          <rect x="192" y="20" width="114" height="48" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="249" y="40" textAnchor="middle" fill={copper} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "设备卫星 30%" : "30% WFE ETF"}
+          </text>
+          <text x="249" y="57" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="650">
+            562590 + 5 Red Flags
+          </text>
+        </Frame>
+      );
+    }
+  }
+
   return null;
 }
 
