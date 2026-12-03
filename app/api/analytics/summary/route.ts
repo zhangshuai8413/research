@@ -1,3 +1,4 @@
+import { isAdminRequest } from "@/lib/admin-auth";
 import { allowedAppIds, isAllowedAppId, summarizeRange } from "@/lib/analytics/store";
 import { getBook } from "@/lib/content";
 
@@ -7,14 +8,8 @@ function unauthorized() {
   return Response.json({ error: "unauthorized" }, { status: 401 });
 }
 
-function checkAdmin(request: Request) {
-  const expected = process.env.ADMIN_PASSWORD || "1361217";
-  const header = request.headers.get("x-admin-password") ?? "";
-  return header === expected;
-}
-
 export async function GET(request: Request) {
-  if (!checkAdmin(request)) return unauthorized();
+  if (!isAdminRequest(request)) return unauthorized();
 
   const url = new URL(request.url);
   const appId = (url.searchParams.get("appId") ?? "research").trim() || "research";
