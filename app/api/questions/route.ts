@@ -1,3 +1,4 @@
+import { isAdminRequest } from "@/lib/admin-auth";
 import { createFeedback, listFeedback, updateFeedbackStatus } from "@/lib/analytics/feedback";
 import { formatLocation, maskIp } from "@/lib/analytics/geo";
 import { getBook, getReleasedChapter } from "@/lib/content";
@@ -9,12 +10,6 @@ import { isLocale } from "@/lib/ui";
 export const runtime = "nodejs";
 
 const VALID_STATUS: QuestionStatus[] = ["new", "accepted", "ignored", "shipped"];
-
-function checkAdmin(request: Request) {
-  const expected = process.env.ADMIN_PASSWORD || "1361217";
-  const header = request.headers.get("x-admin-password") ?? "";
-  return header === expected;
-}
 
 async function resolveGeo(request: Request) {
   const rawIp =
@@ -43,7 +38,7 @@ async function resolveGeo(request: Request) {
 }
 
 export async function GET(request: Request) {
-  if (!checkAdmin(request)) {
+  if (!isAdminRequest(request)) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
   const items = await listFeedback(120);
@@ -55,7 +50,7 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  if (!checkAdmin(request)) {
+  if (!isAdminRequest(request)) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
   const payload = await request.json().catch(() => null);

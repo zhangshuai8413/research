@@ -11,7 +11,8 @@ const TYPES: AnalyticsEventType[] = ["pageview", "heartbeat", "leave", "event"];
 
 function hashIp(raw: string): string | undefined {
   if (!raw) return undefined;
-  const salt = process.env.ANALYTICS_IP_SALT || "clear-ledger-v2";
+  const salt = process.env.ANALYTICS_IP_SALT;
+  if (!salt) return undefined;
   return createHash("sha256").update(`${salt}:${raw}`).digest("hex").slice(0, 16);
 }
 
