@@ -165,7 +165,7 @@
 | `moutai` | `kweichow_moutai_internationalization_research.md` |
 | `hog` | `muyuan_hog_industry_research_report.md` |
 | `meituan` | `meituan_3690_deep_research_report.md` |
-| `midea` | `欧洲高温与美的家电分析报告.md` |
+| `midea` | `midea_000333_deep_research_report.md` |
 | `anthropic` | `anthropic_claude_deep_research_report.md` |
 | `spacex-tesla` | `spacex_tesla_merger_deep_research_report.md` |
 | `google` | `alphabet_google_deep_research_report.md` |
