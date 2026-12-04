@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "./monitor.css";
 
 export const metadata: Metadata = {
   title: "访问监控",

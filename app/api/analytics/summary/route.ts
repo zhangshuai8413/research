@@ -1,15 +1,15 @@
 import { isAdminRequest } from "@/lib/admin-auth";
+import { resolveBookTitle } from "@/lib/analytics/labels";
 import { allowedAppIds, isAllowedAppId, summarizeRange } from "@/lib/analytics/store";
-import { getBook } from "@/lib/content";
 
 export const runtime = "nodejs";
 
 function unauthorized() {
-  return Response.json({ error: "unauthorized" }, { status: 401 });
+  return Response.json({ error: "unauthorized" }, { status: 401, headers: { "Cache-Control": "no-store" } });
 }
 
 export async function GET(request: Request) {
-  if (!isAdminRequest(request)) return unauthorized();
+  if (!(await isAdminRequest(request))) return unauthorized();
 
   const url = new URL(request.url);
   const appId = (url.searchParams.get("appId") ?? "research").trim() || "research";
@@ -25,15 +25,18 @@ export async function GET(request: Request) {
   const summary = await summarizeRange(appId, from, to);
   const books = summary.books.map((book) => ({
     ...book,
-    title: getBook(book.bookId)?.zh.title ?? book.bookId,
+    title: resolveBookTitle(book.bookId),
   }));
   const topChapters = summary.topChapters.map((chapter) => ({
     ...chapter,
-    bookTitle: getBook(chapter.bookId)?.zh.title ?? chapter.bookId,
+    bookTitle: resolveBookTitle(chapter.bookId),
   }));
 
-  return Response.json({
-    apps: allowedAppIds(),
-    summary: { ...summary, books, topChapters },
-  });
+  return Response.json(
+    {
+      apps: allowedAppIds(),
+      summary: { ...summary, books, topChapters },
+    },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }

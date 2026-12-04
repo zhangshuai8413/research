@@ -1,15 +1,11 @@
-import { isAdminRequest } from "@/lib/admin-auth";
-import { createFeedback, listFeedback, updateFeedbackStatus } from "@/lib/analytics/feedback";
+import { createFeedback } from "@/lib/analytics/feedback";
 import { formatLocation, maskIp } from "@/lib/analytics/geo";
-import { getBook, getReleasedChapter } from "@/lib/content";
+import { getReleasedChapter } from "@/lib/content";
 import { appEnv } from "@/lib/env";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
-import type { QuestionStatus } from "@/lib/types";
 import { isLocale } from "@/lib/ui";
 
 export const runtime = "nodejs";
-
-const VALID_STATUS: QuestionStatus[] = ["new", "accepted", "ignored", "shipped"];
 
 async function resolveGeo(request: Request) {
   const rawIp =
@@ -35,32 +31,6 @@ async function resolveGeo(request: Request) {
     ip: maskIp(rawIp) || undefined,
     location: formatLocation(cf, rawIp) || undefined,
   };
-}
-
-export async function GET(request: Request) {
-  if (!isAdminRequest(request)) {
-    return Response.json({ error: "unauthorized" }, { status: 401 });
-  }
-  const items = await listFeedback(120);
-  const enriched = items.map((item) => ({
-    ...item,
-    bookTitle: getBook(item.bookId)?.zh.title ?? item.bookId,
-  }));
-  return Response.json({ items: enriched });
-}
-
-export async function PATCH(request: Request) {
-  if (!isAdminRequest(request)) {
-    return Response.json({ error: "unauthorized" }, { status: 401 });
-  }
-  const payload = await request.json().catch(() => null);
-  const id = String(payload?.id ?? "").trim();
-  const status = String(payload?.status ?? "") as QuestionStatus;
-  if (!id || !VALID_STATUS.includes(status)) {
-    return Response.json({ error: "invalid" }, { status: 400 });
-  }
-  await updateFeedbackStatus(id, status);
-  return Response.json({ ok: true });
 }
 
 export async function POST(request: Request) {

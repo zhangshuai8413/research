@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { FeedbackModal } from "@/components/FeedbackModal";
 import type { Locale } from "@/lib/types";
 import {
   DEFAULT_THEME,
@@ -13,6 +14,7 @@ import {
 
 export function SettingsMenu({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME);
   const [largeText, setLargeText] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -224,8 +226,36 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
               </button>
             </div>
           </div>
+
+          <div className="settings-section is-divider">
+            <div className="settings-label">{isZh ? "反馈与建议" : "Feedback"}</div>
+            <button
+              type="button"
+              className="settings-feedback-btn"
+              onClick={() => {
+                setOpen(false);
+                setFeedbackOpen(true);
+              }}
+            >
+              <span className="settings-feedback-main">
+                <span className="settings-feedback-title">
+                  {isZh ? "提交用户反馈" : "Send User Feedback"}
+                </span>
+                <span className="settings-feedback-hint">
+                  {isZh ? "支持文字、截图与文件上传" : "Text, images & files supported"}
+                </span>
+              </span>
+              <span className="settings-feedback-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
       ) : null}
+
+      <FeedbackModal
+        open={feedbackOpen}
+        locale={locale}
+        onClose={() => setFeedbackOpen(false)}
+      />
     </div>
   );
 }

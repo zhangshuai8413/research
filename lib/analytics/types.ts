@@ -116,3 +116,37 @@ export type RangeSummary = {
   events: EventInsights;
   recentVisits: RecentVisit[];
 };
+
+export type FeedbackStatus = "new" | "accepted" | "ignored" | "shipped";
+export type FeedbackEnv = "development" | "test" | "production";
+export type FeedbackKind = "question" | "vote" | "feedback";
+
+export type FeedbackAttachmentMeta = {
+  id: string;
+  feedbackId: string;
+  filename: string;
+  mimeType: string;
+  sizeBytes: number;
+  kind: "image" | "file";
+  createdAt: string;
+};
+
+export type FeedbackItem = {
+  id: string;
+  appId?: string;
+  createdAt: string;
+  locale: string;
+  bookId: string;
+  chapterId: string;
+  kind?: FeedbackKind;
+  body: string;
+  pagePath?: string;
+  contact?: string;
+  status: FeedbackStatus;
+  env: FeedbackEnv;
+  ip?: string;
+  location?: string;
+  sessionId?: string;
+  visitorId?: string;
+  attachments?: FeedbackAttachmentMeta[];
+};

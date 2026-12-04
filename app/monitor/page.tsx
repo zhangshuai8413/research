@@ -81,6 +81,15 @@ type Summary = {
 };
 
 type FeedbackStatus = "new" | "accepted" | "shipped" | "ignored";
+type FeedbackAttachment = {
+  id: string;
+  feedbackId: string;
+  filename: string;
+  mimeType: string;
+  sizeBytes: number;
+  kind: "image" | "file";
+  createdAt: string;
+};
 type FeedbackItem = {
   id: string;
   createdAt: string;
@@ -88,11 +97,21 @@ type FeedbackItem = {
   bookId: string;
   bookTitle?: string;
   chapterId: string;
+  kind?: "question" | "vote" | "feedback";
   body: string;
+  pagePath?: string;
+  contact?: string;
   status: FeedbackStatus;
   ip?: string;
   location?: string;
+  attachments?: FeedbackAttachment[];
 };
+
+function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
 
 const APP_LABELS: Record<string, string> = {
   research: "明账",
@@ -164,14 +183,33 @@ function FunnelBars({ items, total }: { items: Array<[string, number]>; total: n
 }
 
 export default function AdminAnalyticsPage() {
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [authed, setAuthed] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [currentUser, setCurrentUser] = useState("");
+  const [maskedEmail, setMaskedEmail] = useState("");
+  const [isDefaultPassword, setIsDefaultPassword] = useState(false);
+
+  // Password change panel state
+  const [showPwdPanel, setShowPwdPanel] = useState(false);
+  const [currentPwd, setCurrentPwd] = useState("");
+  const [newPwd, setNewPwd] = useState("");
+  const [confirmPwd, setConfirmPwd] = useState("");
+  const [emailCode, setEmailCode] = useState("");
+  const [codeCooldown, setCodeCooldown] = useState(0);
+  const [codeSending, setCodeSending] = useState(false);
+  const [pwdSubmitting, setPwdSubmitting] = useState(false);
+  const [pwdMessage, setPwdMessage] = useState("");
+  const [pwdError, setPwdError] = useState("");
+
   const [apps, setApps] = useState<string[]>(["research", "logoDesign"]);
   const [appId, setAppId] = useState("research");
   const [from, setFrom] = useState(daysAgo(6));
   const [to, setTo] = useState(today());
   const [data, setData] = useState<Summary | null>(null);
   const [feedback, setFeedback] = useState<FeedbackItem[]>([]);
+  const [previewAttachment, setPreviewAttachment] = useState<FeedbackAttachment | null>(null);
   const [tab, setTab] = useState<"overview" | "visits" | "feedback">("overview");
   const [ignoreSelf, setIgnoreSelf] = useState(false);
   const [error, setError] = useState("");
@@ -179,18 +217,40 @@ export default function AdminAnalyticsPage() {
 
   useEffect(() => {
     setIgnoreSelf(isAnalyticsIgnored());
-    const saved = sessionStorage.getItem("analytics_admin_password");
-    if (saved) {
-      setPassword(saved);
-      setAuthed(true);
-    }
+    void (async () => {
+      try {
+        const res = await fetch("/api/auth/session", { credentials: "same-origin" });
+        if (res.ok) {
+          const json = (await res.json()) as {
+            ok: boolean;
+            username?: string;
+            maskedEmail?: string;
+            isDefaultPassword?: boolean;
+          };
+          if (json.ok && json.username) {
+            setAuthed(true);
+            setCurrentUser(json.username);
+            setMaskedEmail(json.maskedEmail ?? "");
+            setIsDefaultPassword(Boolean(json.isDefaultPassword));
+          }
+        }
+      } catch {
+        // ignore
+      } finally {
+        setAuthChecked(true);
+      }
+    })();
   }, []);
 
-  const loadFeedback = useCallback(async (pwd: string) => {
+  useEffect(() => {
+    if (codeCooldown <= 0) return;
+    const timer = window.setTimeout(() => setCodeCooldown((c) => Math.max(0, c - 1)), 1000);
+    return () => window.clearTimeout(timer);
+  }, [codeCooldown]);
+
+  const loadFeedback = useCallback(async () => {
     try {
-      const res = await fetch("/api/questions", {
-        headers: { "x-admin-password": pwd },
-      });
+      const res = await fetch("/api/analytics/feedback", { credentials: "same-origin" });
       if (!res.ok) return;
       const json = (await res.json()) as { items?: FeedbackItem[] };
       setFeedback(json.items ?? []);
@@ -200,18 +260,19 @@ export default function AdminAnalyticsPage() {
   }, []);
 
   const load = useCallback(
-    async (pwd: string, nextAppId?: string) => {
+    async (nextAppId?: string) => {
       setLoading(true);
       setError("");
       const params = new URLSearchParams({ from, to, appId: nextAppId || appId || "research" });
       const res = await fetch(`/api/analytics/summary?${params}`, {
-        headers: { "x-admin-password": pwd },
+        credentials: "same-origin",
       });
       setLoading(false);
       if (res.status === 401) {
         setAuthed(false);
-        setError("密码不对");
-        sessionStorage.removeItem("analytics_admin_password");
+        setCurrentUser("");
+        setData(null);
+        setError("登录状态已过期，请重新登录");
         return;
       }
       if (!res.ok) {
@@ -222,31 +283,154 @@ export default function AdminAnalyticsPage() {
       setApps(json.apps);
       setAppId(json.summary.appId);
       setData(json.summary);
-      setAuthed(true);
-      sessionStorage.setItem("analytics_admin_password", pwd);
-      void loadFeedback(pwd);
+      void loadFeedback();
     },
     [appId, from, to, loadFeedback],
   );
 
   useEffect(() => {
-    if (!authed || !password) return;
-    void load(password);
-  }, [authed, password, from, to, load]);
+    if (!authed) return;
+    void load();
+  }, [authed, from, to, load]);
 
-  function onLogin(event: FormEvent) {
+  async function onLogin(event: FormEvent) {
     event.preventDefault();
-    void load(password);
+    setError("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: username.trim(), password }),
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        username?: string;
+        maskedEmail?: string;
+        isDefaultPassword?: boolean;
+        error?: string;
+      };
+      if (!res.ok || !json.ok) {
+        setError(json.error || "账号或密码不对");
+        return;
+      }
+      setPassword("");
+      setCurrentUser(json.username ?? username.trim());
+      setMaskedEmail(json.maskedEmail ?? "");
+      setIsDefaultPassword(Boolean(json.isDefaultPassword));
+      setAuthed(true);
+    } catch {
+      setError("网络异常，请重试");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!previewAttachment) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setPreviewAttachment(null);
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [previewAttachment]);
+
+  async function onLogout() {
+    await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
+    setAuthed(false);
+    setCurrentUser("");
+    setMaskedEmail("");
+    setData(null);
+    setFeedback([]);
+    setPreviewAttachment(null);
+    setShowPwdPanel(false);
+  }
+
+  async function onSendPasswordCode() {
+    setPwdError("");
+    setPwdMessage("");
+    setCodeSending(true);
+    try {
+      const res = await fetch("/api/auth/password-code", {
+        method: "POST",
+        credentials: "same-origin",
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        maskedEmail?: string;
+        devCode?: string;
+        error?: string;
+      };
+      if (!res.ok || !json.ok) {
+        setPwdError(json.error || "验证码发送失败");
+        return;
+      }
+      setCodeCooldown(60);
+      setPwdMessage(
+        json.devCode
+          ? `开发模式验证码：${json.devCode}（线上将发送至 ${json.maskedEmail || maskedEmail}）`
+          : `6 位验证码已发送至 ${json.maskedEmail || maskedEmail}，10 分钟内有效。`,
+      );
+    } catch {
+      setPwdError("网络异常，请稍后重试");
+    } finally {
+      setCodeSending(false);
+    }
+  }
+
+  async function onChangePassword(event: FormEvent) {
+    event.preventDefault();
+    setPwdError("");
+    setPwdMessage("");
+    if (newPwd.length < 6) {
+      setPwdError("新密码至少需要 6 位");
+      return;
+    }
+    if (newPwd !== confirmPwd) {
+      setPwdError("两次输入的新密码不一致");
+      return;
+    }
+    if (!/^\d{6}$/.test(emailCode.trim())) {
+      setPwdError("请输入 6 位数字邮箱验证码");
+      return;
+    }
+    setPwdSubmitting(true);
+    try {
+      const res = await fetch("/api/auth/password", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          currentPassword: currentPwd,
+          newPassword: newPwd,
+          code: emailCode.trim(),
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !json.ok) {
+        setPwdError(json.error || "密码修改失败");
+        return;
+      }
+      setCurrentPwd("");
+      setNewPwd("");
+      setConfirmPwd("");
+      setEmailCode("");
+      setIsDefaultPassword(false);
+      setPwdMessage("密码已更新，admin 与 monitor 两端均已生效。");
+    } catch {
+      setPwdError("网络异常，请重试");
+    } finally {
+      setPwdSubmitting(false);
+    }
   }
 
   async function onStatusChange(id: string, status: FeedbackStatus) {
     setFeedback((prev) => prev.map((item) => (item.id === id ? { ...item, status } : item)));
-    await fetch("/api/questions", {
+    await fetch("/api/analytics/feedback", {
       method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-password": password,
-      },
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, status }),
     });
   }
@@ -268,21 +452,39 @@ export default function AdminAnalyticsPage() {
       ? "看首页、关于我们、作品详情的客源地域、来源与停留。"
       : "看人数、IP 地域、来源渠道、完读深度与读者反馈。";
 
+  if (!authChecked) {
+    return (
+      <main className="admin">
+        <h1>访问监控</h1>
+        <p className="muted">正在检查登录状态…</p>
+      </main>
+    );
+  }
+
   if (!authed) {
     return (
       <main className="admin">
         <h1>访问监控</h1>
-        <p className="muted">明账（Clear Ledger）与设计站共用后台，进门后按项目切换视图。</p>
-        <form className="admin-login" onSubmit={onLogin}>
+        <p className="muted">明账（Clear Ledger）与设计站共用管理员账号，进门后按项目切换视图。</p>
+        <form className="admin-login" onSubmit={onLogin} style={{ flexWrap: "wrap" }}>
+          <input
+            type="text"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+            placeholder="管理员账号（zhangshuai / zhangqingyan）"
+            autoComplete="username"
+            required
+          />
           <input
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="管理密码"
             autoComplete="current-password"
+            required
           />
-          <button className="text-button" type="submit">
-            进入
+          <button className="text-button" type="submit" disabled={loading}>
+            {loading ? "登录中…" : "进入"}
           </button>
         </form>
         {error ? <p className="error">{error}</p> : null}
@@ -298,6 +500,9 @@ export default function AdminAnalyticsPage() {
           <p className="muted">{lead}</p>
         </div>
         <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
+          <span className="muted" style={{ fontSize: "13px" }}>
+            当前账号：<strong>{currentUser}</strong>
+          </span>
           <label className="admin-ignore-toggle">
             <input
               type="checkbox"
@@ -314,15 +519,126 @@ export default function AdminAnalyticsPage() {
             className="text-button"
             type="button"
             onClick={() => {
-              sessionStorage.removeItem("analytics_admin_password");
-              setAuthed(false);
-              setData(null);
+              setShowPwdPanel((prev) => !prev);
+              setPwdError("");
+              setPwdMessage("");
             }}
           >
+            {showPwdPanel ? "收起改密" : "修改密码"}
+          </button>
+          <button className="text-button" type="button" onClick={() => void onLogout()}>
             退出
           </button>
         </div>
       </header>
+
+      {isDefaultPassword && !showPwdPanel ? (
+        <div
+          style={{
+            marginBottom: "16px",
+            padding: "10px 14px",
+            borderRadius: "8px",
+            border: "1px solid var(--border, #e2dfd7)",
+            background: "var(--surface, #f8f6f0)",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "12px",
+            flexWrap: "wrap",
+            fontSize: "14px",
+          }}
+        >
+          <span>当前仍在使用初始密码，建议通过绑定邮箱验证码修改为个人专属密码。</span>
+          <button className="text-button" type="button" onClick={() => setShowPwdPanel(true)}>
+            立即修改密码
+          </button>
+        </div>
+      ) : null}
+
+      {showPwdPanel ? (
+        <section
+          style={{
+            marginBottom: "20px",
+            padding: "16px",
+            borderRadius: "10px",
+            border: "1px solid var(--border, #e2dfd7)",
+            background: "var(--surface, #faf9f5)",
+          }}
+        >
+          <h2 style={{ marginTop: 0 }}>修改登录密码（{currentUser}）</h2>
+          <p className="muted" style={{ marginBottom: "12px", fontSize: "13px" }}>
+            修改后将同步生效于 design 后台与 monitor 监控台。验证码将发送至绑定邮箱：
+            <strong>{maskedEmail || "已绑定邮箱"}</strong>
+          </p>
+          <form onSubmit={onChangePassword} style={{ display: "grid", gap: "10px", maxWidth: "460px" }}>
+            <input
+              type="password"
+              value={currentPwd}
+              onChange={(e) => setCurrentPwd(e.target.value)}
+              placeholder="当前密码"
+              autoComplete="current-password"
+              required
+            />
+            <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+              <input
+                type="text"
+                inputMode="numeric"
+                maxLength={6}
+                value={emailCode}
+                onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                placeholder="6 位邮箱验证码"
+                style={{ flex: 1 }}
+                required
+              />
+              <button
+                type="button"
+                className="text-button"
+                disabled={codeSending || codeCooldown > 0}
+                onClick={() => void onSendPasswordCode()}
+                style={{ whiteSpace: "nowrap" }}
+              >
+                {codeSending ? "发送中…" : codeCooldown > 0 ? `${codeCooldown}s 后重发` : "发送验证码"}
+              </button>
+            </div>
+            <input
+              type="password"
+              value={newPwd}
+              onChange={(e) => setNewPwd(e.target.value)}
+              placeholder="新密码（至少 6 位）"
+              autoComplete="new-password"
+              minLength={6}
+              required
+            />
+            <input
+              type="password"
+              value={confirmPwd}
+              onChange={(e) => setConfirmPwd(e.target.value)}
+              placeholder="再次输入新密码"
+              autoComplete="new-password"
+              minLength={6}
+              required
+            />
+            <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              <button className="text-button" type="submit" disabled={pwdSubmitting}>
+                {pwdSubmitting ? "提交中…" : "确认修改密码"}
+              </button>
+              <button
+                className="text-button"
+                type="button"
+                onClick={() => {
+                  setShowPwdPanel(false);
+                  setPwdError("");
+                  setPwdMessage("");
+                }}
+              >
+                取消
+              </button>
+            </div>
+            {pwdError ? <p className="error" style={{ margin: 0 }}>{pwdError}</p> : null}
+            {pwdMessage ? <p style={{ margin: 0, color: "#1f6f43", fontSize: "13px" }}>{pwdMessage}</p> : null}
+          </form>
+        </section>
+      ) : null}
 
       <div className="admin-tabs">
         <button
@@ -358,7 +674,7 @@ export default function AdminAnalyticsPage() {
               onChange={(event) => {
                 const next = event.target.value;
                 setAppId(next);
-                void load(password, next);
+                void load(next);
               }}
             >
               {apps.map((id) => (
@@ -390,7 +706,7 @@ export default function AdminAnalyticsPage() {
             到
             <input type="date" value={to} onChange={(event) => setTo(event.target.value)} />
           </label>
-          <button className="text-button" type="button" disabled={loading} onClick={() => void load(password)}>
+          <button className="text-button" type="button" disabled={loading} onClick={() => void load()}>
             {loading ? "加载中…" : "刷新"}
           </button>
         </div>
@@ -400,61 +716,163 @@ export default function AdminAnalyticsPage() {
 
       {tab === "feedback" ? (
         <section>
-          <h2>读者提问与反馈收件箱</h2>
+          <h2>读者提问与用户反馈收件箱</h2>
           <p className="muted" style={{ marginBottom: "12px" }}>
-            数据已持久化至 Cloudflare D1（本地开发回退 JSON）；支持一键标记跟进状态。
+            数据与附件已持久化至 Cloudflare D1（本地开发回退本地文件）；支持图片预览、文件下载与一键标记跟进状态。
           </p>
           <div className="sheet-table-scroll">
             <table className="matrix">
               <thead>
                 <tr>
                   <th>时间</th>
-                  <th>书 / 章节</th>
+                  <th>来源 / 页面</th>
                   <th>归属地 · IP</th>
-                  <th>反馈内容</th>
+                  <th>反馈内容与附件</th>
                   <th>状态</th>
                 </tr>
               </thead>
               <tbody>
-                {feedback.map((item) => (
-                  <tr key={item.id}>
-                    <td style={{ whiteSpace: "nowrap" }}>{formatTime(item.createdAt)}</td>
-                    <td>
-                      <div style={{ fontWeight: 600 }}>{item.bookTitle || item.bookId}</div>
-                      <div className="muted" style={{ fontSize: "12px" }}>
-                        /{item.locale}/{item.bookId}/{item.chapterId}
-                      </div>
-                    </td>
-                    <td style={{ whiteSpace: "nowrap" }}>
-                      <div>{item.location || "未知地域"}</div>
-                      <div className="muted" style={{ fontSize: "12px" }}>
-                        {item.ip || "—"}
-                      </div>
-                    </td>
-                    <td style={{ maxWidth: "360px", lineHeight: 1.5 }}>{item.body}</td>
-                    <td>
-                      <select
-                        value={item.status}
-                        onChange={(event) => void onStatusChange(item.id, event.target.value as FeedbackStatus)}
-                        className="admin-status-select"
-                      >
-                        {(Object.keys(STATUS_LABELS) as FeedbackStatus[]).map((st) => (
-                          <option key={st} value={st}>
-                            {STATUS_LABELS[st]}
-                          </option>
-                        ))}
-                      </select>
-                    </td>
-                  </tr>
-                ))}
+                {feedback.map((item) => {
+                  const isGeneral = item.kind === "feedback";
+                  const images = (item.attachments ?? []).filter((a) => a.kind === "image");
+                  const files = (item.attachments ?? []).filter((a) => a.kind !== "image");
+                  return (
+                    <tr key={item.id}>
+                      <td style={{ whiteSpace: "nowrap" }}>{formatTime(item.createdAt)}</td>
+                      <td>
+                        <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+                          <span className={isGeneral ? "admin-kind-tag is-feedback" : "admin-kind-tag"}>
+                            {isGeneral ? "设置反馈" : "章末提问"}
+                          </span>
+                          <span style={{ fontWeight: 600 }}>
+                            {isGeneral ? item.pagePath || `/${item.locale}` : item.bookTitle || item.bookId}
+                          </span>
+                        </div>
+                        {!isGeneral ? (
+                          <div className="muted" style={{ fontSize: "12px", marginTop: "2px" }}>
+                            /{item.locale}/{item.bookId}/{item.chapterId}
+                          </div>
+                        ) : null}
+                        {item.contact ? (
+                          <div className="muted" style={{ fontSize: "12px", marginTop: "4px" }}>
+                            联系：{item.contact}
+                          </div>
+                        ) : null}
+                      </td>
+                      <td style={{ whiteSpace: "nowrap" }}>
+                        <div>{item.location || "未知地域"}</div>
+                        <div className="muted" style={{ fontSize: "12px" }}>
+                          {item.ip || "—"}
+                        </div>
+                      </td>
+                      <td style={{ maxWidth: "420px", lineHeight: 1.55 }}>
+                        {item.body ? (
+                          <div style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{item.body}</div>
+                        ) : (
+                          <div className="muted" style={{ fontSize: "12px" }}>（仅附件）</div>
+                        )}
+                        {images.length > 0 ? (
+                          <div className="admin-attach-images">
+                            {images.map((img) => (
+                              <button
+                                key={img.id}
+                                type="button"
+                                className="admin-attach-thumb-btn"
+                                title={`点击预览：${img.filename} (${formatFileSize(img.sizeBytes)})`}
+                                onClick={() => setPreviewAttachment(img)}
+                              >
+                                <img
+                                  src={`/api/analytics/feedback/attachment?id=${encodeURIComponent(img.id)}`}
+                                  alt={img.filename}
+                                  className="admin-attach-thumb"
+                                  loading="lazy"
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        ) : null}
+                        {files.length > 0 ? (
+                          <div className="admin-attach-files">
+                            {files.map((file) => (
+                              <a
+                                key={file.id}
+                                href={`/api/analytics/feedback/attachment?id=${encodeURIComponent(file.id)}&download=1`}
+                                className="admin-attach-file-chip"
+                                title={`下载 ${file.filename}`}
+                              >
+                                <span aria-hidden="true">📎</span>
+                                <span className="admin-attach-file-name">{file.filename}</span>
+                                <span className="muted">({formatFileSize(file.sizeBytes)})</span>
+                              </a>
+                            ))}
+                          </div>
+                        ) : null}
+                      </td>
+                      <td>
+                        <select
+                          value={item.status}
+                          onChange={(event) => void onStatusChange(item.id, event.target.value as FeedbackStatus)}
+                          className="admin-status-select"
+                        >
+                          {(Object.keys(STATUS_LABELS) as FeedbackStatus[]).map((st) => (
+                            <option key={st} value={st}>
+                              {STATUS_LABELS[st]}
+                            </option>
+                          ))}
+                        </select>
+                      </td>
+                    </tr>
+                  );
+                })}
                 {!feedback.length ? (
                   <tr>
-                    <td colSpan={5}>还没有读者留言</td>
+                    <td colSpan={5}>还没有读者留言或反馈</td>
                   </tr>
                 ) : null}
               </tbody>
             </table>
           </div>
+
+          {previewAttachment ? (
+            <div
+              className="admin-lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label={previewAttachment.filename}
+              onClick={(event) => {
+                if (event.target === event.currentTarget) setPreviewAttachment(null);
+              }}
+            >
+              <div className="admin-lightbox-card">
+                <div className="admin-lightbox-head">
+                  <span style={{ fontWeight: 600, fontSize: "13px" }}>
+                    {previewAttachment.filename} ({formatFileSize(previewAttachment.sizeBytes)})
+                  </span>
+                  <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                    <a
+                      href={`/api/analytics/feedback/attachment?id=${encodeURIComponent(previewAttachment.id)}&download=1`}
+                      className="admin-preset-btn"
+                      style={{ textDecoration: "none" }}
+                    >
+                      下载原图
+                    </a>
+                    <button
+                      type="button"
+                      className="admin-preset-btn"
+                      onClick={() => setPreviewAttachment(null)}
+                    >
+                      关闭
+                    </button>
+                  </div>
+                </div>
+                <img
+                  src={`/api/analytics/feedback/attachment?id=${encodeURIComponent(previewAttachment.id)}`}
+                  alt={previewAttachment.filename}
+                  className="admin-lightbox-img"
+                />
+              </div>
+            </div>
+          ) : null}
         </section>
       ) : null}
 

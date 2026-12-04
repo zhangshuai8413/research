@@ -4,6 +4,8 @@ node_modules
 out
 *.log
 data/analytics/
+data/admin-users.json
+data/feedback-attachments/
 .env
 .env.local
 tsconfig.tsbuildinfo

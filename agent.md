@@ -345,4 +345,15 @@
 
 ---
 
-*最后同步意图：这是研究站，也是科普站。调研先落 memo，再蒸馏成页面；单家公司财报与深度研报按第 12 节执行，先保口径勾稽与财务排雷，再做高可读的交互式呈现；中英先完工。*
+## 13. Admin 与 Monitor 解耦约束（便于后续拆仓）
+
+`admin` / `monitor` 目前与 `research` 同仓，但面向多站点（`research`、`logoDesign` 等），开发时必须保持相对解耦（完整规则见 `.agents/rules/admin-monitor-decoupling.md`）：
+
+- **目录隔离**：后台域集中在 `app/monitor/**`、`app/admin/**`、`app/api/auth/**`、`app/api/analytics/**`、`app/api/track/**`、`lib/admin-auth.ts`、`lib/analytics/**`、`migrations/**`，使用独立 `layout.tsx`、`monitor.css` 与组件，不复用内容站 UI/主题组件。
+- **零反向依赖**：后台域**严禁** import `lib/content.ts`、`lib/books/**`、`lib/themes.ts`、`lib/types.ts`、`lib/ui.ts` 或内容站 `components/**`；展示名称映射放 `lib/analytics/labels.ts`，反馈后台管理走 `/api/analytics/feedback`，`/api/questions` 仅保留内容站读者 `POST`。
+- **HTTP 边界通信**：内容站不 import `lib/admin-auth.ts` 或直连后台表，统一通过 `/api/track`、`/api/questions` 等 HTTP 接口交互，且上报地址可配置为独立域名。
+- **多站中立与配置隔离**：新表/新接口按 `appId` 通用设计；`middleware.ts` 的 `MONITOR_HOST` 分支与后台 Secrets（`RESEND_API_KEY`、`SESSION_SECRET`、`ADMIN_*` 等）保持独立，不与内容站混用。
+
+---
+
+*最后同步意图：这是研究站，也是科普站。调研先落 memo，再蒸馏成页面；单家公司财报与深度研报按第 12 节执行，先保口径勾稽与财务排雷，再做高可读的交互式呈现；中英先完工；admin/monitor 严守第 13 节解耦边界。*
