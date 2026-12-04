@@ -111,10 +111,66 @@ export function sanitizeFilename(raw: string): string {
   return cleaned || "attachment";
 }
 
+const IMAGE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif"]);
+
+const MIME_TO_IMAGE_EXT: Record<string, string> = {
+  "image/png": ".png",
+  "image/jpeg": ".jpg",
+  "image/webp": ".webp",
+  "image/gif": ".gif",
+};
+
+function detectSafeImageMime(bytes: Uint8Array): string | null {
+  if (bytes.byteLength < 12) return null;
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  ) {
+    return "image/png";
+  }
+  // JPEG: FF D8 FF
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return "image/jpeg";
+  }
+  // GIF: GIF87a / GIF89a
+  if (
+    bytes[0] === 0x47 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x38 &&
+    (bytes[4] === 0x37 || bytes[4] === 0x39) &&
+    bytes[5] === 0x61
+  ) {
+    return "image/gif";
+  }
+  // WebP: RIFF....WEBP
+  if (
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  ) {
+    return "image/webp";
+  }
+  return null;
+}
+
 export function validateAttachmentFile(
   filename: string,
   mimeType: string,
   sizeBytes: number,
+  bytes?: Uint8Array,
 ): { ok: true; kind: "image" | "file"; safeName: string; safeMime: string } | { ok: false; error: string } {
   if (sizeBytes <= 0) {
     return { ok: false, error: "附件内容为空" };
@@ -122,23 +178,34 @@ export function validateAttachmentFile(
   if (sizeBytes > MAX_FEEDBACK_FILE_BYTES) {
     return { ok: false, error: `单个附件不能超过 ${Math.round(MAX_FEEDBACK_FILE_BYTES / (1024 * 1024))} MB` };
   }
-  const safeName = sanitizeFilename(filename);
+  let safeName = sanitizeFilename(filename);
   const ext = path.extname(safeName).toLowerCase();
   const normalizedMime = (mimeType || "").split(";")[0].trim().toLowerCase();
 
-  if (SAFE_INLINE_IMAGE_MIMES.has(normalizedMime)) {
-    return { ok: true, kind: "image", safeName, safeMime: normalizedMime };
+  // Pasted clipboard image without an extension: only allow known safe image MIMEs and append matching ext
+  if (!ext) {
+    if (!SAFE_INLINE_IMAGE_MIMES.has(normalizedMime)) {
+      return {
+        ok: false,
+        error: `不支持的文件格式（${normalizedMime || "未知"}），支持常见图片、PDF、Office、TXT/MD/CSV/JSON/ZIP`,
+      };
+    }
+    const detected = bytes ? detectSafeImageMime(bytes) : normalizedMime;
+    if (!detected) {
+      return { ok: false, error: "图片文件格式无效或已损坏" };
+    }
+    safeName = `${safeName}${MIME_TO_IMAGE_EXT[detected] || ".png"}`;
+    return { ok: true, kind: "image", safeName, safeMime: detected };
   }
 
-  if (!ext || !ALLOWED_FILE_EXTENSIONS.has(ext)) {
+  if (!ALLOWED_FILE_EXTENSIONS.has(ext)) {
     return {
       ok: false,
-      error: `不支持的文件格式（${ext || normalizedMime || "未知"}），支持常见图片、PDF、Office、TXT/MD/CSV/JSON/ZIP`,
+      error: `不支持的文件格式（${ext}），支持常见图片、PDF、Office、TXT/MD/CSV/JSON/ZIP`,
     };
   }
 
-  const isImageExt = [".png", ".jpg", ".jpeg", ".webp", ".gif"].includes(ext);
-  if (isImageExt) {
+  if (IMAGE_EXTENSIONS.has(ext)) {
     const inferredMime =
       ext === ".png"
         ? "image/png"
@@ -147,12 +214,21 @@ export function validateAttachmentFile(
           : ext === ".gif"
             ? "image/gif"
             : "image/jpeg";
-    return { ok: true, kind: "image", safeName, safeMime: inferredMime };
+    const detected = bytes ? detectSafeImageMime(bytes) : inferredMime;
+    if (!detected) {
+      return { ok: false, error: "图片文件格式无效或已损坏" };
+    }
+    return { ok: true, kind: "image", safeName, safeMime: detected };
   }
 
-  const safeMime = normalizedMime && !normalizedMime.includes("html") && !normalizedMime.includes("javascript") && !normalizedMime.includes("svg")
-    ? normalizedMime
-    : "application/octet-stream";
+  const safeMime =
+    normalizedMime &&
+    !normalizedMime.includes("html") &&
+    !normalizedMime.includes("javascript") &&
+    !normalizedMime.includes("svg") &&
+    !SAFE_INLINE_IMAGE_MIMES.has(normalizedMime)
+      ? normalizedMime
+      : "application/octet-stream";
   return { ok: true, kind: "file", safeName, safeMime };
 }
 
@@ -273,8 +349,20 @@ function attachmentRowToMeta(row: AttachmentRow): FeedbackAttachmentMeta {
   };
 }
 
+async function getWebhookUrl(): Promise<string> {
+  try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    const { env } = await getCloudflareContext({ async: true });
+    const cfUrl = (env as Record<string, unknown> | undefined)?.FEEDBACK_WEBHOOK_URL;
+    if (typeof cfUrl === "string" && cfUrl.trim()) return cfUrl.trim();
+  } catch {
+    // non-Cloudflare runtime
+  }
+  return process.env.FEEDBACK_WEBHOOK_URL?.trim() || "";
+}
+
 async function notifyWebhook(item: FeedbackItem) {
-  const url = process.env.FEEDBACK_WEBHOOK_URL?.trim();
+  const url = await getWebhookUrl();
   if (!url) return;
   const tag = item.kind === "feedback" ? "用户反馈" : "明账新反馈";
   const where = item.pagePath || `${item.bookId}/${item.chapterId}`;
@@ -294,6 +382,21 @@ async function notifyWebhook(item: FeedbackItem) {
   } catch {
     // never block user submission on webhook failure
   }
+}
+
+async function scheduleWebhook(item: FeedbackItem): Promise<void> {
+  const promise = notifyWebhook(item);
+  try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    const { ctx } = await getCloudflareContext({ async: true });
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(promise);
+      return;
+    }
+  } catch {
+    // non-Cloudflare runtime
+  }
+  void promise;
 }
 
 export async function createFeedback(input: {
@@ -317,7 +420,7 @@ export async function createFeedback(input: {
 
   const preparedAttachments: Array<{ meta: FeedbackAttachmentMeta; bytes: Uint8Array }> = [];
   for (const file of input.attachments ?? []) {
-    const check = validateAttachmentFile(file.filename, file.mimeType, file.bytes.byteLength);
+    const check = validateAttachmentFile(file.filename, file.mimeType, file.bytes.byteLength, file.bytes);
     if (!check.ok) {
       throw new Error(check.error);
     }
@@ -415,7 +518,7 @@ export async function createFeedback(input: {
       }
     }
 
-    void notifyWebhook(item);
+    await scheduleWebhook(item);
     return item;
   }
 
@@ -442,7 +545,7 @@ export async function createFeedback(input: {
     await fs.mkdir(path.dirname(file), { recursive: true });
     await fs.writeFile(file, JSON.stringify(current, null, 2));
   });
-  void notifyWebhook(item);
+  await scheduleWebhook(item);
   return item;
 }
 

@@ -119,3 +119,33 @@ export function parseSource(referrer?: string | null, fullPath?: string | null, 
     return "外部链接";
   }
 }
+
+export async function resolveRequestGeo(request: Request): Promise<{ ip?: string; location?: string }> {
+  const rawIp =
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "";
+  let cf: { country?: string; region?: string; city?: string } | undefined = (
+    request as unknown as { cf?: { country?: string; region?: string; city?: string } }
+  ).cf;
+  if (!cf) {
+    try {
+      const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+      const ctx = await getCloudflareContext({ async: true });
+      cf = ctx?.cf as { country?: string; region?: string; city?: string } | undefined;
+    } catch {
+      // non-Cloudflare runtime
+    }
+  }
+  if (!cf) {
+    const country = request.headers.get("cf-ipcountry") || undefined;
+    const region = request.headers.get("cf-region") || undefined;
+    const city = request.headers.get("cf-ipcity") || request.headers.get("cf-city") || undefined;
+    if (country || region || city) cf = { country, region, city };
+  }
+  return {
+    ip: maskIp(rawIp) || undefined,
+    location: formatLocation(cf, rawIp) || undefined,
+  };
+}

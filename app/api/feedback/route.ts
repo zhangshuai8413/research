@@ -1,4 +1,3 @@
-import { isSameOriginRequest } from "@/lib/admin-auth";
 import {
   createFeedback,
   MAX_FEEDBACK_FILE_BYTES,
@@ -7,9 +6,10 @@ import {
   validateAttachmentFile,
   type FeedbackAttachmentInput,
 } from "@/lib/analytics/feedback";
-import { formatLocation, maskIp } from "@/lib/analytics/geo";
+import { resolveRequestGeo } from "@/lib/analytics/geo";
 import { isAllowedAppId } from "@/lib/analytics/store";
 import { analyticsCorsOrigins, appEnv } from "@/lib/env";
+import { isSameOriginRequest } from "@/lib/http";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
@@ -19,34 +19,6 @@ function isAllowedFeedbackOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   if (!origin) return true;
   return analyticsCorsOrigins().includes(origin.replace(/\/$/, ""));
-}
-
-async function resolveGeo(request: Request) {
-  const rawIp =
-    request.headers.get("cf-connecting-ip") ||
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
-    "";
-  let cf: { country?: string; region?: string; city?: string } | undefined = (
-    request as unknown as { cf?: { country?: string; region?: string; city?: string } }
-  ).cf;
-  if (!cf) {
-    try {
-      const { getCloudflareContext } = await import("@opennextjs/cloudflare");
-      const ctx = await getCloudflareContext({ async: true });
-      cf = ctx?.cf as { country?: string; region?: string; city?: string } | undefined;
-    } catch {}
-  }
-  if (!cf) {
-    const country = request.headers.get("cf-ipcountry") || undefined;
-    const region = request.headers.get("cf-region") || undefined;
-    const city = request.headers.get("cf-ipcity") || request.headers.get("cf-city") || undefined;
-    if (country || region || city) cf = { country, region, city };
-  }
-  return {
-    ip: maskIp(rawIp) || undefined,
-    location: formatLocation(cf, rawIp) || undefined,
-  };
 }
 
 export async function POST(request: Request) {
@@ -103,11 +75,15 @@ export async function POST(request: Request) {
           { status: 400 },
         );
       }
-      const check = validateAttachmentFile(file.name, file.type, file.size);
+      const preCheck = validateAttachmentFile(file.name, file.type, file.size);
+      if (!preCheck.ok) {
+        return Response.json({ error: preCheck.error }, { status: 400 });
+      }
+      const buf = new Uint8Array(await file.arrayBuffer());
+      const check = validateAttachmentFile(file.name, file.type, buf.byteLength, buf);
       if (!check.ok) {
         return Response.json({ error: check.error }, { status: 400 });
       }
-      const buf = new Uint8Array(await file.arrayBuffer());
       attachments.push({
         filename: check.safeName,
         mimeType: check.safeMime,
@@ -136,7 +112,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "请填写反馈内容（2000 字以内）或上传至少一个附件" }, { status: 400 });
   }
 
-  const geo = await resolveGeo(request);
+  const geo = await resolveRequestGeo(request);
   try {
     const item = await createFeedback({
       appId,
