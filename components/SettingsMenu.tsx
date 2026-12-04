@@ -107,16 +107,16 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
         aria-label={isZh ? "阅读设置" : "Reading settings"}
         onClick={() => setOpen((prev) => !prev)}
       >
-        <svg className="settings-icon" viewBox="0 0 20 20" aria-hidden="true">
+        <svg className="settings-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="1.8" />
           <path
-            d="M3.5 6h7M14.5 6h2M3.5 14h2M9.5 14h7"
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth="1.8"
             strokeLinecap="round"
+            strokeLinejoin="round"
           />
-          <circle cx="12.5" cy="6" r="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-          <circle cx="7.5" cy="14" r="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
         </svg>
         <span>{isZh ? "设置" : "Settings"}</span>
         <span className="settings-dot" aria-hidden="true" />
@@ -228,25 +228,61 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
           </div>
 
           <div className="settings-section is-divider">
-            <div className="settings-label">{isZh ? "反馈与建议" : "Feedback"}</div>
-            <button
-              type="button"
-              className="settings-feedback-btn"
-              onClick={() => {
-                setOpen(false);
-                setFeedbackOpen(true);
-              }}
-            >
-              <span className="settings-feedback-main">
-                <span className="settings-feedback-title">
-                  {isZh ? "提交用户反馈" : "Send User Feedback"}
+            <div className="settings-label">{isZh ? "关于与反馈" : "About & Feedback"}</div>
+            <div className="settings-action-list">
+              <button
+                type="button"
+                className="settings-feedback-btn"
+                onClick={() => {
+                  setOpen(false);
+                  setFeedbackOpen(true);
+                }}
+              >
+                <span className="settings-action-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </span>
-                <span className="settings-feedback-hint">
-                  {isZh ? "支持文字、截图与文件上传" : "Text, images & files supported"}
+                <span className="settings-feedback-main">
+                  <span className="settings-feedback-title">
+                    {isZh ? "提交用户反馈" : "Send User Feedback"}
+                  </span>
+                  <span className="settings-feedback-hint">
+                    {isZh ? "支持文字、截图与文件上传" : "Text, images & files supported"}
+                  </span>
                 </span>
-              </span>
-              <span className="settings-feedback-arrow" aria-hidden="true">→</span>
-            </button>
+                <span className="settings-feedback-arrow" aria-hidden="true">→</span>
+              </button>
+
+              <a
+                className="settings-feedback-btn"
+                href={`/${locale}/about`}
+                onClick={() => setOpen(false)}
+              >
+                <span className="settings-action-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                    <path d="M12 16v-4.5M12 8h.01" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  </svg>
+                </span>
+                <span className="settings-feedback-main">
+                  <span className="settings-feedback-title">
+                    {isZh ? "关于本站" : "About Clear Ledger"}
+                  </span>
+                  <span className="settings-feedback-hint">
+                    {isZh ? "投资分享初心与联系邮箱" : "Mission, sharing & contact email"}
+                  </span>
+                </span>
+                <span className="settings-feedback-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </div>
       ) : null}

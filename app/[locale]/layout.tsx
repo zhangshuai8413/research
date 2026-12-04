@@ -29,9 +29,6 @@ export default async function LocaleLayout({
             {copy.siteSub ? <span className="brand-sub">{copy.siteSub}</span> : null}
           </a>
           <div className="top-controls">
-            <a className="top-nav-link" href={`/${locale}/about`}>
-              {locale === "zh" ? "关于" : "About"}
-            </a>
             <SettingsMenu locale={locale} />
             <LanguageSwitch locale={locale} />
           </div>

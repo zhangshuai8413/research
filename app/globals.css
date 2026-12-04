@@ -689,9 +689,32 @@ header.top {
   }
 }
 
-.langs { display: flex; gap: 8px; }
+.langs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px 3px 9px;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
 
-.langs a, .text-button, .nav a {
+.langs-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  margin-right: 2px;
+}
+
+.langs-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.text-button, .nav a {
   text-decoration: none;
   border: 1px solid var(--line);
   background: var(--paper);
@@ -701,6 +724,27 @@ header.top {
   min-height: 40px;
   display: inline-flex;
   align-items: center;
+}
+
+.langs a {
+  text-decoration: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 5px 10px;
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.langs a:hover {
+  color: var(--ink);
+  background: var(--surface-hover);
 }
 
 .langs a[aria-current="page"] {
@@ -4385,20 +4429,44 @@ html[data-text-size="large"] .gauges-title {
 /* =========================================================
    Settings Feedback Entry & Modal
    ========================================================= */
+.settings-action-list {
+  display: grid;
+  gap: 8px;
+}
+
 .settings-feedback-btn {
   width: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 16px;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  padding: 9px 11px;
+  padding: 9px 10px;
   border-radius: 11px;
   border: 1px solid var(--line);
   background: var(--paper);
   color: var(--ink);
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.settings-action-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper-alt);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.settings-action-icon svg {
+  width: 16px;
+  height: 16px;
 }
 
 .settings-feedback-btn:hover {
@@ -4709,30 +4777,8 @@ html[data-text-size="large"] .gauges-title {
 }
 
 /* =========================================================
-   Top Nav Link & About Page
+   About Page
    ========================================================= */
-.top-nav-link {
-  display: inline-flex;
-  align-items: center;
-  height: 34px;
-  padding: 0 11px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink-soft);
-  font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 12.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-}
-
-.top-nav-link:hover {
-  border-color: var(--accent-border-strong);
-  color: var(--ink);
-  background: var(--surface-hover);
-}
-
 .about-main {
   display: grid;
   gap: 24px;

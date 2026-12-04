@@ -16,6 +16,13 @@ export function LanguageSwitch({ locale }: { locale: "zh" | "en" }) {
 
   return (
     <nav className="langs" aria-label="Language">
+      <span className="langs-icon-wrap" aria-hidden="true">
+        <svg className="langs-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <ellipse cx="12" cy="12" rx="4.2" ry="9.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M2.8 12h18.4M4.2 8.2h15.6M4.2 15.8h15.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      </span>
       <a
         aria-current={locale === "zh" ? "page" : undefined}
         href={zhHref}
