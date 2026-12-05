@@ -112,6 +112,42 @@ export function LayoutGlyph({
           <line x1="8" y1="8.5" x2="8" y2="16.5" stroke={line} strokeWidth="1.1" />
         </>
       ) : null}
+      {kind === "sankey" ? (
+        <>
+          <rect x="2.5" y="4" width="2.8" height="12" rx="0.7" fill={ink} />
+          <rect x="14.7" y="4" width="2.8" height="5.5" rx="0.7" fill={green} />
+          <rect x="14.7" y="11" width="2.8" height="5" rx="0.7" fill={copper} />
+          <path d="M5.3 6.5 C10 6.5, 10 6.8, 14.7 6.8" fill="none" stroke={green} strokeWidth="2.4" opacity="0.6" />
+          <path d="M5.3 13 C10 13, 10 13.5, 14.7 13.5" fill="none" stroke={copper} strokeWidth="2.2" opacity="0.6" />
+        </>
+      ) : null}
+      {kind === "combo" ? (
+        <>
+          <rect x="3" y="11" width="3.2" height="6" rx="0.7" fill={green} />
+          <rect x="8.4" y="8" width="3.2" height="9" rx="0.7" fill={green} opacity="0.75" />
+          <rect x="13.8" y="6" width="3.2" height="11" rx="0.7" fill={green} />
+          <path d="M4.6 9 L10 5.5 L15.4 4" fill="none" stroke={copper} strokeWidth="1.8" strokeLinecap="round" />
+        </>
+      ) : null}
+      {kind === "stacked" ? (
+        <>
+          <rect x="3" y="11" width="3.5" height="6" rx="0.6" fill={green} />
+          <rect x="3" y="7" width="3.5" height="3.5" rx="0.6" fill={copper} />
+          <rect x="8.5" y="9" width="3.5" height="8" rx="0.6" fill={green} />
+          <rect x="8.5" y="5" width="3.5" height="3.5" rx="0.6" fill={copper} />
+          <rect x="14" y="7" width="3.5" height="10" rx="0.6" fill={green} />
+          <rect x="14" y="3.5" width="3.5" height="3" rx="0.6" fill={copper} />
+        </>
+      ) : null}
+      {kind === "scatter" ? (
+        <>
+          <line x1="3" y1="10" x2="17" y2="10" stroke={line} strokeWidth="1.1" strokeDasharray="2 1.5" />
+          <line x1="10" y1="3" x2="10" y2="17" stroke={line} strokeWidth="1.1" strokeDasharray="2 1.5" />
+          <circle cx="6.5" cy="13.5" r="2" fill={copper} />
+          <circle cx="13.8" cy="6.5" r="2.6" fill={green} />
+          <circle cx="14.5" cy="13" r="1.8" fill={ink} />
+        </>
+      ) : null}
     </svg>
   );
 }

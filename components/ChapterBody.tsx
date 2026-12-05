@@ -1,9 +1,308 @@
-import { Chart } from "@/components/Chart";
+import { Chart, Sparkline } from "@/components/Chart";
 import { GlossaryText } from "@/components/GlossaryText";
 import { chartOf, layoutOf } from "@/lib/chapter";
-import type { Chapter, ChapterCopy, Locale } from "@/lib/types";
+import type {
+  Chapter,
+  ChapterAppendix,
+  ChapterCopy,
+  ChapterFootnote,
+  ChapterFormula,
+  Locale,
+  SankeyData,
+  SheetCellValue,
+} from "@/lib/types";
+
+function FormulaBlock({
+  formula,
+  locale,
+}: {
+  formula: ChapterFormula;
+  locale: Locale;
+}) {
+  return (
+    <aside className="chapter-formula" aria-label={formula.title ?? "Formula"}>
+      {formula.title ? <div className="chapter-formula-title">{formula.title}</div> : null}
+      <div className="chapter-formula-expr">{formula.expression}</div>
+      {formula.variables?.length ? (
+        <dl className="chapter-formula-vars">
+          {formula.variables.map((v) => (
+            <div key={v.symbol} className="chapter-formula-var">
+              <dt>{v.symbol}</dt>
+              <dd>
+                <GlossaryText text={v.meaning} locale={locale} />
+                {v.value ? <strong className="chapter-formula-val">{v.value}</strong> : null}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      {formula.note ? (
+        <p className="chapter-formula-note">
+          <GlossaryText text={formula.note} locale={locale} />
+        </p>
+      ) : null}
+    </aside>
+  );
+}
+
+function FootnotesBlock({
+  footnotes,
+  locale,
+}: {
+  footnotes: ChapterFootnote[];
+  locale: Locale;
+}) {
+  return (
+    <footer className="chapter-footnotes" aria-label={locale === "zh" ? "口径与脚注" : "Footnotes"}>
+      <ol className="chapter-footnotes-list">
+        {footnotes.map((fn) => (
+          <li key={fn.id}>
+            <span className="chapter-footnote-id">[{fn.id}]</span>
+            <span>
+              <GlossaryText text={fn.text} locale={locale} />
+            </span>
+          </li>
+        ))}
+      </ol>
+    </footer>
+  );
+}
+
+function AppendixDrawer({
+  appendix,
+  locale,
+}: {
+  appendix: ChapterAppendix;
+  locale: Locale;
+}) {
+  return (
+    <details className="chapter-appendix">
+      <summary className="chapter-appendix-summary">{appendix.title}</summary>
+      <div className="chapter-appendix-body">
+        {appendix.intro ? (
+          <p className="chapter-appendix-intro">
+            <GlossaryText text={appendix.intro} locale={locale} />
+          </p>
+        ) : null}
+        {appendix.items?.length ? (
+          <dl className="chapter-appendix-list">
+            {appendix.items.map((item) => (
+              <div key={item.label} className="chapter-appendix-item">
+                <dt>{item.label}</dt>
+                <dd>
+                  <strong>{item.value}</strong>
+                  {item.note ? (
+                    <span className="chapter-appendix-note">
+                      <GlossaryText text={item.note} locale={locale} />
+                    </span>
+                  ) : null}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        {appendix.body ? (
+          <p className="chapter-appendix-text">
+            <GlossaryText text={appendix.body} locale={locale} />
+          </p>
+        ) : null}
+      </div>
+    </details>
+  );
+}
+
+function renderSheetCell(cell: SheetCellValue, locale: Locale) {
+  if (typeof cell === "string") {
+    return <GlossaryText text={cell} locale={locale} />;
+  }
+  const pct =
+    typeof cell.progress === "number"
+      ? Math.min(Math.max(cell.progress, 0), 100)
+      : null;
+  return (
+    <div className={`sheet-cell-rich${cell.align ? ` is-align-${cell.align}` : ""}`}>
+      <div className="sheet-cell-main">
+        {cell.status ? (
+          <span className={`sheet-status-dot is-${cell.status}`} aria-hidden="true" />
+        ) : null}
+        <span className="sheet-cell-text">
+          <GlossaryText text={cell.text} locale={locale} />
+        </span>
+        {cell.delta ? (
+          <span className={`sheet-delta is-${cell.deltaTone ?? "neutral"}`}>
+            {cell.delta}
+          </span>
+        ) : null}
+      </div>
+      {pct !== null ? (
+        <div className="sheet-progress" aria-label={`${pct}%`}>
+          <div className="sheet-progress-track" aria-hidden="true">
+            <div className="sheet-progress-fill" style={{ width: `${pct}%` }} />
+          </div>
+          <span className="sheet-progress-pct">{pct}%</span>
+        </div>
+      ) : null}
+      {cell.sparkline?.length ? <Sparkline values={cell.sparkline} /> : null}
+    </div>
+  );
+}
+
+function SankeyDiagram({
+  data,
+  locale,
+  fallbackTitle,
+}: {
+  data: SankeyData;
+  locale: Locale;
+  fallbackTitle: string;
+}) {
+  const { caption, nodes, links, callout } = data;
+  const maxCol = Math.max(...nodes.map((n) => n.column), 1);
+  const colCount = maxCol + 1;
+  // Group nodes by column and compute proportional vertical positions
+  const cols = new Map<number, typeof nodes>();
+  for (const node of nodes) {
+    const arr = cols.get(node.column) ?? [];
+    arr.push(node);
+    cols.set(node.column, arr);
+  }
+
+  const maxNodesInCol = Math.max(...Array.from(cols.values()).map((a) => a.length), 1);
+  const width = Math.max(640, colCount * 205);
+  const height = Math.max(320, maxNodesInCol * 72);
+  const padX = 24;
+  const padY = 28;
+  const nodeW = 14;
+  const usableW = width - padX * 2 - nodeW;
+  const usableH = height - padY * 2;
+  const gap = 18;
+
+  let maxColSum = 1;
+  for (const arr of cols.values()) {
+    const s = arr.reduce((acc, n) => acc + Math.max(n.value, 0), 0);
+    if (s > maxColSum) maxColSum = s;
+  }
+
+  type PositionedNode = (typeof nodes)[number] & {
+    x: number;
+    y: number;
+    h: number;
+    outOffset: number;
+    inOffset: number;
+  };
+  const nodeMap = new Map<string, PositionedNode>();
+
+  for (const [col, arr] of cols.entries()) {
+    const colSum = arr.reduce((acc, n) => acc + Math.max(n.value, 0), 0) || 1;
+    const totalGaps = Math.max(arr.length - 1, 0) * gap;
+    const availH = Math.max(usableH - totalGaps, 60);
+    const scaleH = (colSum / maxColSum) * availH;
+    let cursorY = padY + (availH - scaleH) / 2;
+    const x = padX + (colCount <= 1 ? 0 : (col / (colCount - 1)) * usableW);
+
+    for (const n of arr) {
+      const h = Math.max((Math.max(n.value, 0) / colSum) * scaleH, 10);
+      nodeMap.set(n.id, { ...n, x, y: cursorY, h, outOffset: 0, inOffset: 0 });
+      cursorY += h + gap;
+    }
+  }
+
+  const toneFill = (tone?: string) => {
+    if (tone === "profit") return "var(--accent)";
+    if (tone === "cost") return "var(--copper)";
+    if (tone === "neutral") return "var(--muted)";
+    return "var(--ink)";
+  };
+
+  const ribbons = links
+    .map((link, idx) => {
+      const src = nodeMap.get(link.from);
+      const dst = nodeMap.get(link.to);
+      if (!src || !dst) return null;
+      const srcRatio = Math.min(Math.max(link.value, 0) / Math.max(src.value, 0.0001), 1);
+      const dstRatio = Math.min(Math.max(link.value, 0) / Math.max(dst.value, 0.0001), 1);
+      const h1 = Math.max(srcRatio * src.h, 2);
+      const h2 = Math.max(dstRatio * dst.h, 2);
+      const y1 = src.y + src.outOffset;
+      const y2 = dst.y + dst.inOffset;
+      src.outOffset += h1;
+      dst.inOffset += h2;
+
+      const x1 = src.x + nodeW;
+      const x2 = dst.x;
+      const mx = (x1 + x2) / 2;
+      const path = `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2} L ${x2} ${y2 + h2} C ${mx} ${y2 + h2}, ${mx} ${y1 + h1}, ${x1} ${y1 + h1} Z`;
+      return {
+        key: `${link.from}-${link.to}-${idx}`,
+        path,
+        fill: toneFill(link.tone ?? dst.tone),
+        title: `${src.label} → ${dst.label}: ${link.value}`,
+      };
+    })
+    .filter((r): r is NonNullable<typeof r> => r !== null);
+
+  return (
+    <section className="sankey-wrap" aria-label={caption ?? fallbackTitle}>
+      {caption ? <p className="sheet-caption">{caption}</p> : null}
+      <div className="sankey-scroll">
+        <svg viewBox={`0 0 ${width} ${height}`} className="sankey-svg" role="img">
+          {ribbons.map((r) => (
+            <path key={r.key} d={r.path} fill={r.fill} fillOpacity="0.24" className="sankey-ribbon">
+              <title>{r.title}</title>
+            </path>
+          ))}
+          {Array.from(nodeMap.values()).map((n) => {
+            const isLast = n.column === maxCol;
+            const labelX = isLast ? n.x - 8 : n.x + nodeW + 8;
+            const anchor = isLast ? "end" : "start";
+            const midY = n.y + n.h / 2;
+            return (
+              <g key={n.id}>
+                <rect x={n.x} y={n.y} width={nodeW} height={n.h} rx="3" fill={toneFill(n.tone)} />
+                <text x={labelX} y={midY - 2} textAnchor={anchor} className="sankey-node-label">
+                  {n.label}
+                </text>
+                <text x={labelX} y={midY + 12} textAnchor={anchor} className="sankey-node-val">
+                  {n.display}
+                  {n.sublabel ? ` · ${n.sublabel}` : ""}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+      {callout ? (
+        <aside className={`feishu-callout is-${callout.tone ?? "info"}`}>
+          <div className="feishu-callout-title">{callout.title}</div>
+          <p className="feishu-callout-body">
+            <GlossaryText text={callout.body} locale={locale} />
+          </p>
+        </aside>
+      ) : null}
+    </section>
+  );
+}
 
 export function ChapterBody({
+  chapter,
+  copy,
+  locale,
+}: {
+  chapter: Chapter;
+  copy: ChapterCopy;
+  locale: Locale;
+}) {
+  return (
+    <>
+      <ChapterBodyMain chapter={chapter} copy={copy} locale={locale} />
+      {copy.formula ? <FormulaBlock formula={copy.formula} locale={locale} /> : null}
+      {copy.appendix ? <AppendixDrawer appendix={copy.appendix} locale={locale} /> : null}
+      {copy.footnotes?.length ? <FootnotesBlock footnotes={copy.footnotes} locale={locale} /> : null}
+    </>
+  );
+}
+
+function ChapterBodyMain({
   chapter,
   copy,
   locale,
@@ -130,25 +429,30 @@ export function ChapterBody({
       let lo = 0;
       let hi = 0;
       if (step.kind === "base") {
-        lo = 0;
-        hi = Math.max(step.value, 0);
+        lo = Math.min(0, step.value);
+        hi = Math.max(0, step.value);
         running = step.value;
       } else if (step.kind === "add") {
-        lo = Math.max(running, 0);
-        running += step.value;
-        hi = Math.max(running, lo);
+        const next = running + step.value;
+        lo = Math.min(running, next);
+        hi = Math.max(running, next);
+        running = next;
       } else if (step.kind === "sub") {
         const next = running - Math.abs(step.value);
-        lo = Math.max(next, 0);
-        hi = Math.max(running, lo);
+        lo = Math.min(running, next);
+        hi = Math.max(running, next);
         running = next;
       } else {
-        lo = 0;
-        hi = Math.max(step.value, 0);
+        lo = Math.min(0, step.value);
+        hi = Math.max(0, step.value);
       }
       return { ...step, lo, hi };
     });
-    const scaleMax = Math.max(...computed.map((item) => item.hi), 1);
+    const scaleMin = Math.min(0, ...computed.map((item) => item.lo));
+    const scaleMax = Math.max(0, ...computed.map((item) => item.hi), 1);
+    const scaleSpan = Math.max(scaleMax - scaleMin, 1);
+    const hasNegative = scaleMin < 0;
+    const zeroPct = ((0 - scaleMin) / scaleSpan) * 100;
     const hasSub = computed.some((item) => item.kind === "sub");
     const zh = locale === "zh";
 
@@ -165,9 +469,9 @@ export function ChapterBody({
         </div>
         <ol className="bridge-rows">
           {computed.map((item) => {
-            const leftPct = Math.min((item.lo / scaleMax) * 100, 97);
-            const rawWidthPct = ((item.hi - item.lo) / scaleMax) * 100;
-            const widthPct = Math.min(Math.max(rawWidthPct, 3), 100 - leftPct);
+            const leftPct = Math.min(((item.lo - scaleMin) / scaleSpan) * 100, 97);
+            const rawWidthPct = ((item.hi - item.lo) / scaleSpan) * 100;
+            const widthPct = Math.min(Math.max(rawWidthPct, 2.5), 100 - leftPct);
             return (
               <li key={item.label} className={`bridge-row is-${item.kind}`}>
                 <div className="bridge-head">
@@ -175,8 +479,11 @@ export function ChapterBody({
                   <span className={`bridge-val is-${item.kind}`}>{item.display}</span>
                 </div>
                 <div className="bridge-track" aria-hidden="true">
+                  {hasNegative ? (
+                    <span className="bridge-zero-line" style={{ left: `${zeroPct}%` }} />
+                  ) : null}
                   <div
-                    className={`bridge-bar is-${item.kind}`}
+                    className={`bridge-bar is-${item.kind}${item.value < 0 && (item.kind === "base" || item.kind === "total") ? " is-neg" : ""}`}
                     style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
                   />
                 </div>
@@ -553,24 +860,38 @@ export function ChapterBody({
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => (
-                <tr key={`${row.label}-${row.sublabel ?? ""}`}>
-                  <th scope="row" className="sheet-row-head">
-                    <div className="sheet-row-title">
-                      <span>{row.label}</span>
-                      {row.badge ? (
-                        <span className={`sheet-pill is-${row.tone ?? "neutral"}`}>{row.badge}</span>
-                      ) : null}
-                    </div>
-                    {row.sublabel ? <div className="sheet-row-sub">{row.sublabel}</div> : null}
-                  </th>
-                  {row.cells.map((cell, index) => (
-                    <td key={`${row.label}-${index}`}>
-                      <GlossaryText text={cell} locale={locale} />
-                    </td>
-                  ))}
-                </tr>
-              ))}
+              {rows.map((row) => {
+                const rowClasses = [
+                  row.rowKind && row.rowKind !== "normal" ? `is-${row.rowKind}` : "",
+                  row.indent ? `is-indent-${row.indent}` : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ");
+                return (
+                  <tr key={`${row.label}-${row.sublabel ?? ""}`} className={rowClasses || undefined}>
+                    <th scope="row" className="sheet-row-head">
+                      <div className="sheet-row-title">
+                        <span>{row.label}</span>
+                        {row.badge ? (
+                          <span className={`sheet-pill is-${row.tone ?? "neutral"}`}>{row.badge}</span>
+                        ) : null}
+                      </div>
+                      {row.sublabel ? <div className="sheet-row-sub">{row.sublabel}</div> : null}
+                    </th>
+                    {row.cells.map((cell, index) => {
+                      const cellTone = typeof cell === "string" ? undefined : cell.tone;
+                      return (
+                        <td
+                          key={`${row.label}-${index}`}
+                          className={cellTone ? `sheet-cell is-tone-${cellTone}` : undefined}
+                        >
+                          {renderSheetCell(cell, locale)}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -587,6 +908,10 @@ export function ChapterBody({
     );
   }
 
+  if (layout === "sankey" && copy.sankey) {
+    return <SankeyDiagram data={copy.sankey} locale={locale} fallbackTitle={copy.title} />;
+  }
+
   return (
     <Chart
       kind={chartOf(chapter)}
@@ -594,6 +919,9 @@ export function ChapterBody({
       values={chapter.values ?? []}
       seriesName={copy.seriesName ?? copy.title}
       suffix={copy.suffix ?? ""}
+      comboChart={copy.comboChart}
+      stackedChart={copy.stackedChart}
+      scatterChart={copy.scatterChart}
     />
   );
 }

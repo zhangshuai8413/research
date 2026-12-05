@@ -294,6 +294,19 @@ export const intelBook: Book = {
             },
           ],
         },
+        appendix: {
+          title: "展开核对：2026 Q3 合并营收 $16,513M 零差额勾稽明细",
+          intro: "Intel 采用 IDM 2.0 内部代工结算模式，必须剔除 $6,291M 内部晶圆销售方可还原合并总营收：",
+          items: [
+            { label: "DCAI + CCPG + All Other", value: "$16,107M", note: "$7,318M + $8,097M + $692M" },
+            { label: "Intel Foundry 外部营收", value: "+$406M", note: "代工总营收 $6,697M − 内部销售抵消 $6,291M（外销占比 6.1%）" },
+            { label: "合并总营收（零差额）", value: "$16,513M", note: "$16,107M + $406M = $16,513M（差额 $0）" },
+          ],
+        },
+        footnotes: [
+          { id: "1", text: "All Other 同比 -30% 系 Altera 51% 股权于 2025 Q3 出表所致，非剩余业务恶化。" },
+          { id: "2", text: "总部未分配项 -$1,058M 中含集中列支的 SBC 约 $586M/季。" },
+        ],
       },
       en: {
         title: "Q3 2026 Zero-Diff Profit Bridge: $5.3B Core vs. -$1.85B Foundry",
@@ -354,6 +367,19 @@ export const intelBook: Book = {
             },
           ],
         },
+        appendix: {
+          title: "Reconciliation: Q3 2026 Consolidated Revenue ($16,513M) Zero-Diff Schedule",
+          intro: "Under Intel's IDM 2.0 internal foundry accounting, $6,291M of internal wafer sales must be eliminated:",
+          items: [
+            { label: "DCAI + CCPG + All Other", value: "$16,107M", note: "$7,318M + $8,097M + $692M" },
+            { label: "Intel Foundry External Rev.", value: "+$406M", note: "$6,697M total foundry rev minus $6,291M internal eliminations (6.1% external)" },
+            { label: "Consolidated Revenue", value: "$16,513M", note: "$16,107M + $406M = $16,513M ($0 residual)" },
+          ],
+        },
+        footnotes: [
+          { id: "1", text: "All Other −30% YoY reflects the Q3 2025 deconsolidation of 51% of Altera, not core erosion." },
+          { id: "2", text: "Corporate Unallocated (−$1,058M) includes ~$586M/qtr centralized SBC." },
+        ],
       },
     },
 
@@ -1151,9 +1177,10 @@ export const intelBook: Book = {
               sublabel: "出口管制 + 信创加速",
               badge: "EPS -$0.24",
               tone: "warn",
+              rowKind: "subtotal",
               cells: [
-                "年营收减少约 $45 亿（合并营收 -7%）",
-                "主业营业利润减少 $14–$16 亿",
+                { text: "年营收 −$45 亿", delta: "合并 −7%", deltaTone: "bad", status: "warn", tone: "warn" },
+                { text: "主业营业利润 −$14–$16 亿", tone: "warn" },
                 "拉低 2028E EPS 约 $0.22–$0.25，压制 CCPG 现金牛复苏斜率。",
               ],
             },
@@ -1162,9 +1189,10 @@ export const intelBook: Book = {
               sublabel: "美国政府持股政治反噬",
               badge: "EPS -$0.40",
               tone: "bad",
+              rowKind: "subtotal",
               cells: [
-                "年营收减少约 $75 亿（合并营收 -12%）",
-                "主业营业利润减少 $23–$26 亿",
+                { text: "年营收 −$75 亿", delta: "合并 −12%", deltaTone: "bad", status: "bad", tone: "bad" },
+                { text: "主业营业利润 −$23–$26 亿", tone: "bad" },
                 "拉低 2028E EPS ~$0.38–$0.42、削弱 SOTP ~$400 亿，直击熊市下沿。",
               ],
             },
@@ -1174,6 +1202,14 @@ export const intelBook: Book = {
             body: "2026E–2028E 现金流桥测算显示，即便 2027 年净 CapEx 冲至 $220–$260 亿导致 FCF 维持 -$40 至 -$60 亿，账面仍留守 $440–$480 亿现金 + $105 亿未动用信贷/商票，不会被迫低位流血增发；真正要防的是中国区需求失血与 14A 良率。",
             tone: "warn",
           },
+        },
+        formula: {
+          title: "中国区敞口 EPS 压力测试公式",
+          expression: "ΔEPS ≈ 中国区年营收 ($15B) × 降幅 × 主业营业利润率 (~33%) × (1 − 税率) ÷ 稀释股本 (5.31B)",
+          variables: [
+            { symbol: "$15B", meaning: "大中华区年化营收敞口（占合并营收 25%–29%）" },
+            { symbol: "5.31B", meaning: "2026 Q3 公开发行后的最新全稀释股本基数" },
+          ],
         },
       },
       en: {
@@ -1240,9 +1276,10 @@ export const intelBook: Book = {
               sublabel: "Export Controls + Xinchuang",
               badge: "EPS -$0.24",
               tone: "warn",
+              rowKind: "subtotal",
               cells: [
-                "-$4.5B annual revenue (-7% consolidated)",
-                "-$1.4B to -$1.6B core operating profit",
+                { text: "−$4.5B/yr revenue", delta: "−7% consol.", deltaTone: "bad", status: "warn", tone: "warn" },
+                { text: "−$1.4B to −$1.6B core EBIT", tone: "warn" },
                 "Cuts 2028E EPS by ~$0.22–$0.25, dragging CCPG cash cow recovery.",
               ],
             },
@@ -1251,9 +1288,10 @@ export const intelBook: Book = {
               sublabel: "US-Gov Stake Backlash",
               badge: "EPS -$0.40",
               tone: "bad",
+              rowKind: "subtotal",
               cells: [
-                "-$7.5B annual revenue (-12% consolidated)",
-                "-$2.3B to -$2.6B core operating profit",
+                { text: "−$7.5B/yr revenue", delta: "−12% consol.", deltaTone: "bad", status: "bad", tone: "bad" },
+                { text: "−$2.3B to −$2.6B core EBIT", tone: "bad" },
                 "Cuts 2028E EPS by ~$0.38–$0.42 and SOTP by ~$40B, testing Bear case.",
               ],
             },
@@ -1263,6 +1301,14 @@ export const intelBook: Book = {
             body: "Even with 2027E net CapEx peaking at $22B–$26B and FCF at -$4B to -$6B, Intel retains $44B–$48B cash plus $10.5B unused facilities. The real tail risks are China decoupling and 14A yields.",
             tone: "warn",
           },
+        },
+        formula: {
+          title: "Greater China EPS Stress-Test Formula",
+          expression: "ΔEPS ≈ China Rev ($15B) × Shock% × Core OPM (~33%) × (1 − Tax) ÷ Diluted Shares (5.31B)",
+          variables: [
+            { symbol: "$15B", meaning: "Annualized Greater China revenue exposure (25%–29% of total)" },
+            { symbol: "5.31B", meaning: "Post-Q3 2026 offering fully diluted share count" },
+          ],
         },
       },
     },

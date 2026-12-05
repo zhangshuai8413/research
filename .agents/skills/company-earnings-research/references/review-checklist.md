@@ -13,8 +13,10 @@
 
 ## 2. Markdown 排版规范门禁
 - [ ] **美元符号 `\$` 转义**：正文与表格中所有字面美元符号均已转义为 `\$`（防止同行两个 `$` 触发 KaTeX 数学公式错乱）；反引号代码片段内写裸 `$`。
-- [ ] **表格与提示块**：表格统一标明单位（亿 / M / B / % / x），核心指标加粗；GitHub 提示块（`[!NOTE]` / `[!IMPORTANT]` / `[!WARNING]` / `[!TIP]`）不连续堆叠、不嵌套。
-- [ ] **Mermaid 安全语法**：仅用 `flowchart LR/TD`、`sequenceDiagram`、`stateDiagram-v2`、`classDiagram`、`erDiagram`、`xychart-beta` 等受支持图型；含括号或特殊符号的节点标签一律加双引号且不含 HTML 标签。
+- [ ] **结构化财务表**：数值列右对齐（`---:`）、统一单位（亿 / M / B / % / x）与小数位、子项用 `├─`/`└─` 缩进、核心合计行加粗；负值规范标注。
+- [ ] **警示块与微缩视觉**：GitHub 提示块（`[!NOTE]` / `[!IMPORTANT]` / `[!WARNING]` / `[!TIP]`）不连续堆叠、不嵌套；宽表可按需搭配 Unicode 迷你折线（`▁▂▃▄▅▆▇█`）、进度条（`████░░ 65%`）与状态灯（`🟢`/`🟡`/`🔴`）。
+- [ ] **Mermaid 安全语法**：按场景选用 `flowchart LR/TD`、`xychart-beta`、`sankey-beta`、`quadrantChart`、`pie` 等图型；含括号或特殊符号的节点标签一律加双引号且不含 HTML 标签。
+- [ ] **公式、折叠附表与脚注**：估值/盈利核心公式用 `$$...$$` 独立成块并配套敏感性矩阵；冗长原始三表或 GAAP→Non-GAAP 调节明细用 `<details><summary>` 折叠；关键口径与引证使用 `[^1]` 编号脚注。
 
 ## 3. 交互式 HTML 网页版门禁（仅生成网页版时执行）
 - [ ] **结构与交互**：顶部仅紧凑 Tab 栏吸顶（`sticky top-0`）；提供「切换：完整长文模式」与 `@media print`；情景估值模拟器支持 Bear/Base/Bull 预设、滑块联动、自定义持仓成本价与像素对齐目标价游标尺；13F 支持多空筛选；KPI 清单支持 `try/catch` 包裹的 `localStorage` 本地保存。

@@ -12,6 +12,20 @@ export function chapterReady(chapter: Chapter, copy: ChapterCopy | undefined): b
   if (!copy?.summary) return false;
   const layout = layoutOf(chapter);
   if (layout === "chart") {
+    const kind = chartOf(chapter);
+    if (kind === "combo") {
+      return Boolean(
+        copy.comboChart?.categories?.length &&
+          copy.comboChart.barValues?.length &&
+          copy.comboChart.lineValues?.length,
+      );
+    }
+    if (kind === "stacked") {
+      return Boolean(copy.stackedChart?.categories?.length && copy.stackedChart.series?.length);
+    }
+    if (kind === "scatter") {
+      return Boolean(copy.scatterChart?.points?.length);
+    }
     return Boolean(chapter.values?.length && copy.categories?.length);
   }
   if (layout === "thesis") return Boolean(copy.points?.length);
@@ -29,6 +43,9 @@ export function chapterReady(chapter: Chapter, copy: ChapterCopy | undefined): b
   }
   if (layout === "sheet") {
     return Boolean(copy.sheet?.headers?.length && copy.sheet?.rows?.length);
+  }
+  if (layout === "sankey") {
+    return Boolean(copy.sankey?.nodes?.length && copy.sankey?.links?.length);
   }
   return false;
 }

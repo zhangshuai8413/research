@@ -13,7 +13,8 @@ export type ChapterLayout =
   | "scenarios"
   | "horizons"
   | "diagram"
-  | "sheet";
+  | "sheet"
+  | "sankey";
 
 export type CalloutBox = {
   title: string;
@@ -73,12 +74,37 @@ export type SheetKpi = {
   tone?: "good" | "warn" | "bad" | "neutral";
 };
 
+export type SheetCellTone = "good" | "warn" | "bad" | "neutral" | "highlight";
+
+export type SheetCellObject = {
+  text: string;
+  /** Optional cell-level heatmap or status highlight. */
+  tone?: SheetCellTone;
+  /** Optional status traffic-light dot (green / amber / red / neutral). */
+  status?: "good" | "warn" | "bad" | "neutral";
+  /** Optional Beat/Miss or YoY/QoQ delta pill rendered beneath or beside text. */
+  delta?: string;
+  deltaTone?: "good" | "bad" | "neutral";
+  /** Optional inline mini trend line (e.g. 6–12 quarters). */
+  sparkline?: number[];
+  /** Optional inline 0–100 progress bar (e.g. utilization, OBM share, completion). */
+  progress?: number;
+  /** Optional alignment override (numbers right-aligned). */
+  align?: "left" | "right" | "center";
+};
+
+export type SheetCellValue = string | SheetCellObject;
+
 export type SheetRow = {
   label: string;
   sublabel?: string;
   badge?: string;
   tone?: "good" | "warn" | "bad" | "neutral" | "info";
-  cells: string[];
+  /** Optional financial statement hierarchy indentation (0 = root, 1 = sub-item, 2 = leaf). */
+  indent?: 0 | 1 | 2;
+  /** Optional accounting row styling (subtotal line, double-underline total, or section divider). */
+  rowKind?: "normal" | "subtotal" | "total" | "section";
+  cells: SheetCellValue[];
 };
 
 export type SheetData = {
@@ -90,7 +116,102 @@ export type SheetData = {
 };
 
 /** Visual for chart layout — pick what fits the numbers. */
-export type ChartKind = "bar" | "pie" | "line";
+export type ChartKind = "bar" | "pie" | "line" | "combo" | "stacked" | "scatter";
+
+export type ComboChartData = {
+  caption?: string;
+  categories: string[];
+  barName: string;
+  barValues: number[];
+  barSuffix: string;
+  lineName: string;
+  lineValues: number[];
+  lineSuffix: string;
+};
+
+export type StackedSeries = {
+  name: string;
+  values: number[];
+};
+
+export type StackedChartData = {
+  caption?: string;
+  categories: string[];
+  series: StackedSeries[];
+  suffix: string;
+  /** Normalize each column to 100% share instead of raw totals. */
+  asPercent?: boolean;
+};
+
+export type ScatterPoint = {
+  label: string;
+  x: number;
+  y: number;
+  /** Optional relative weight (e.g. market cap) for bubble radius. */
+  size?: number;
+  /** Highlight the focus company. */
+  highlight?: boolean;
+  note?: string;
+};
+
+export type ScatterChartData = {
+  caption?: string;
+  xLabel: string;
+  xSuffix?: string;
+  yLabel: string;
+  ySuffix?: string;
+  /** Optional crosshair baselines (e.g. peer median or industry average). */
+  xMid?: number;
+  yMid?: number;
+  /** Optional quadrant labels: [topRight, topLeft, bottomLeft, bottomRight]. */
+  quadrants?: [string, string, string, string];
+  points: ScatterPoint[];
+};
+
+export type SankeyNode = {
+  id: string;
+  label: string;
+  value: number;
+  display: string;
+  /** Left-to-right column stage (0, 1, 2, ...). */
+  column: number;
+  tone?: "core" | "profit" | "cost" | "neutral";
+  sublabel?: string;
+};
+
+export type SankeyLink = {
+  from: string;
+  to: string;
+  value: number;
+  tone?: "core" | "profit" | "cost" | "neutral";
+};
+
+export type SankeyData = {
+  caption?: string;
+  nodes: SankeyNode[];
+  links: SankeyLink[];
+  callout?: CalloutBox;
+};
+
+export type ChapterAppendix = {
+  title: string;
+  intro?: string;
+  items?: Array<{ label: string; value: string; note?: string }>;
+  body?: string;
+};
+
+export type ChapterFormula = {
+  title?: string;
+  /** Readable mathematical/valuation expression (e.g. EV = Σ FCFₜ / (1 + WACC)ᵗ + TV). */
+  expression: string;
+  variables?: Array<{ symbol: string; meaning: string; value?: string }>;
+  note?: string;
+};
+
+export type ChapterFootnote = {
+  id: string;
+  text: string;
+};
 
 export type BridgeStep = {
   label: string;
@@ -195,6 +316,16 @@ export type ChapterCopy = {
   horizons?: { caption?: string; tiers: HorizonTier[] };
   diagram?: DiagramData;
   sheet?: SheetData;
+  comboChart?: ComboChartData;
+  stackedChart?: StackedChartData;
+  scatterChart?: ScatterChartData;
+  sankey?: SankeyData;
+  /** Optional valuation / financial formula card with variable definitions. */
+  formula?: ChapterFormula;
+  /** Optional collapsible accounting reconciliation / raw schedule drawer at bottom of chapter. */
+  appendix?: ChapterAppendix;
+  /** Optional numbered editorial footnotes (matching Markdown [^1] references). */
+  footnotes?: ChapterFootnote[];
 };
 
 export type Chapter = {

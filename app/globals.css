@@ -5116,3 +5116,582 @@ html[data-text-size="large"] .gauges-title {
     padding: 18px;
   }
 }
+
+
+/* ── Cross-zero Bridge Enhancements ── */
+.bridge-zero-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ink);
+  opacity: 0.45;
+  z-index: 2;
+}
+
+.bridge-bar.is-neg {
+  background: var(--copper);
+}
+
+/* ── Financial Sheet Hierarchy, Cell Heatmap, Deltas & Sparklines ── */
+.sheet-table tbody tr.is-indent-1 .sheet-row-head {
+  padding-left: 26px;
+}
+
+.sheet-table tbody tr.is-indent-2 .sheet-row-head {
+  padding-left: 42px;
+}
+
+.sheet-table tbody tr.is-indent-1 .sheet-row-title,
+.sheet-table tbody tr.is-indent-2 .sheet-row-title {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.sheet-table tbody tr.is-subtotal {
+  background: var(--paper-alt);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.sheet-table tbody tr.is-subtotal .sheet-row-title,
+.sheet-table tbody tr.is-subtotal td {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.sheet-table tbody tr.is-total {
+  background: var(--accent-soft-2);
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 3px double var(--ink);
+}
+
+.sheet-table tbody tr.is-total .sheet-row-title,
+.sheet-table tbody tr.is-total td {
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.sheet-table tbody tr.is-section {
+  background: var(--surface-soft);
+  border-top: 1px solid var(--line);
+}
+
+.sheet-table tbody tr.is-section .sheet-row-title {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sheet-table td.sheet-cell.is-tone-good {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.sheet-table td.sheet-cell.is-tone-bad {
+  background: var(--copper-soft);
+  color: var(--copper);
+}
+
+.sheet-table td.sheet-cell.is-tone-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.sheet-table td.sheet-cell.is-tone-highlight {
+  background: var(--accent-soft-2);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sheet-cell-rich {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sheet-cell-rich.is-align-right {
+  width: 100%;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.sheet-cell-rich.is-align-center {
+  width: 100%;
+  align-items: center;
+  text-align: center;
+}
+
+.sheet-cell-main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sheet-delta {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-delta.is-good {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.sheet-delta.is-bad {
+  background: var(--copper-soft);
+  color: var(--copper);
+  border: 1px solid var(--copper-border);
+}
+
+.sheet-delta.is-neutral {
+  background: var(--surface-muted);
+  color: var(--muted);
+}
+
+.sheet-sparkline {
+  width: 68px;
+  height: 20px;
+  display: block;
+}
+
+/* ── Combo, Stacked & Scatter Financial Charts ── */
+.chart-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+
+.chart-head-row .chart-caption {
+  margin-bottom: 0;
+}
+
+.chart-series-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chart-series-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-bar-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.legend-line-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--copper);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.chart-svg-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.combo-svg,
+.stacked-svg,
+.scatter-svg {
+  width: 100%;
+  min-width: 440px;
+  height: auto;
+  display: block;
+}
+
+.axis-tick {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 10.5px;
+  fill: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.axis-tick.is-right {
+  fill: var(--copper);
+}
+
+.axis-title {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink-soft);
+}
+
+.combo-line-val {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--copper);
+  font-variant-numeric: tabular-nums;
+}
+
+.quad-label {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 10.5px;
+  fill: var(--muted);
+  opacity: 0.85;
+}
+
+.scatter-label {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink-soft);
+}
+
+.scatter-label.is-focus {
+  font-weight: 750;
+  fill: var(--accent-deep);
+}
+
+.combo-summary-grid {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line-subtle);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px 14px;
+}
+
+.combo-summary-grid li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.combo-summary-grid li.is-focus .chart-name {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── Income Statement / Cash Flow Sankey ── */
+.sankey-wrap {
+  margin: 22px 0;
+  display: grid;
+  gap: 14px;
+}
+
+.sankey-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 12px;
+}
+
+.sankey-svg {
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+  display: block;
+}
+
+.sankey-ribbon {
+  transition: fill-opacity 0.15s ease;
+}
+
+.sankey-ribbon:hover {
+  fill-opacity: 0.42;
+}
+
+.sankey-node-label {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.sankey-node-val {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  fill: var(--muted);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* ── Collapsible Financial Appendix Drawer ── */
+.chapter-appendix {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.chapter-appendix-summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-soft);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chapter-appendix-summary::-webkit-details-marker {
+  display: none;
+}
+
+.chapter-appendix-summary::after {
+  content: "+";
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.chapter-appendix[open] .chapter-appendix-summary::after {
+  content: "−";
+}
+
+.chapter-appendix-body {
+  padding: 0 16px 14px;
+  border-top: 1px solid var(--line-subtle);
+  display: grid;
+  gap: 10px;
+}
+
+.chapter-appendix-intro,
+.chapter-appendix-text {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.chapter-appendix-list {
+  margin: 8px 0 0;
+  display: grid;
+  gap: 6px;
+}
+
+.chapter-appendix-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line-subtle);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-appendix-item:last-child {
+  border-bottom: none;
+}
+
+.chapter-appendix-item dt {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.chapter-appendix-item dd {
+  margin: 0;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.chapter-appendix-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+
+/* ── Sheet Status Dot & Inline Progress Bar ── */
+.sheet-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.sheet-status-dot.is-good { background: var(--accent); }
+.sheet-status-dot.is-warn { background: var(--warn); }
+.sheet-status-dot.is-bad { background: var(--copper); }
+.sheet-status-dot.is-neutral { background: var(--muted); }
+
+.sheet-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 92px;
+}
+
+.sheet-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+
+.sheet-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.sheet-progress-pct {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Valuation / Financial Formula Card ── */
+.chapter-formula {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  display: grid;
+  gap: 10px;
+}
+
+.chapter-formula-title {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.chapter-formula-expr {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--paper-alt);
+  border: 1px solid var(--line-subtle);
+  border-radius: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-formula-vars {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 6px 14px;
+  font-size: 12.5px;
+}
+
+.chapter-formula-var {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.chapter-formula-var dt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.chapter-formula-var dd {
+  margin: 0;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chapter-formula-val {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-formula-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ── Editorial Numbered Footnotes ── */
+.chapter-footnotes {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.chapter-footnotes-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.chapter-footnotes-list li {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.chapter-footnote-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}

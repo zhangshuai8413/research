@@ -13,25 +13,31 @@ description: >-
 
 本 Skill 沉淀了明账（Clear Ledger）项目将 `content/memos/*.md` 深度研报（由上游 `company-earnings-research` Skill 产出并已通过财务零差额核验）高效、零缺陷转换为中英双语 Next.js 交互书册（`lib/books/<id>.ts`），并按飞书文档风格扩展高信息密度视觉组件的标准流程与避坑门禁。
 
-## Step 1: 模块化拆书与 11 种排版选型
+## Step 1: 模块化拆书与 12 种排版选型
 
 严禁把 Markdown 源稿整篇粘贴上线，也不要直接往 9,000+ 行的 `lib/content.ts` 里硬塞大段文本：
 1. **独立书稿文件**：在 `lib/books/<bookId>.ts` 中导出 `export const <bookId>Book: Book = { ... }`，再在 `lib/content.ts` 顶部 `import` 并挂入对应书架（`industry` / `company` / `allocation`）。
 2. **中英同步、数字共用**：所有已发布章节必须 `released: true`、带 `source`，且 `zh` 与 `en` 完整对称。
-3. **同一本书内排版多样化**（优先用飞书风 `diagram` 与 `sheet` 替代纯文字/平淡表格）：
+3. **同一本书内排版多样化**（优先用飞书风 `diagram`、`sheet`、`sankey` 与组合图替代纯文字/平淡表格）：
 
 | 研报内容类型 | 推荐 `layout` | 核心视觉效果 |
 | :--- | :--- | :--- |
 | 商业飞轮、生态拓扑、资金传导 | `diagram` (`mode: "architecture"`) | 飞书风分组泳道卡片 + 指标徽章 + 底部带箭头关系链路 + Callout |
 | 技术路线分叉、工艺/产品多轨演进 | `diagram` (`mode: "flowchart"`) | 双轨/多轨横向步骤流程图（步骤标签 → 箭头推进）+ Callout |
-| 同行对标、客户管线、产能地图、13F、压力测试 | `sheet` | 飞书多维表：顶部 KPI 卡片条 + 彩色状态徽章行 + 横向滚动宽表 + Callout |
-| 分部营收/营业利润零差额勾稽 | `bridge` | 瀑布拆解桥（基数 / 加项 / 扣减 / 合计，严格零差额） |
+| 利润表全景拆解（营收→成本→费用→净利） | `sankey` | 财报桑基流向图（多阶段比例流带 + 利润/成本语义色 + Callout） |
+| 营收/CapEx 规模 + 毛利率/增速趋势 | `chart` (`chart: "combo"`) | 双轴柱线组合图（左轴柱体 + 右轴折线 + 底部汇总网格） |
+| 多季度/多年度分部结构演变 | `chart` (`chart: "stacked"`) | 堆叠柱状图（支持原始值或 100% 占比） |
+| 同行增速/ROE vs 估值对标 | `chart` (`chart: "scatter"`) | 二维估值象限散点图（均值十字准星 + 气泡权重 + 标的高亮） |
+| 同行对标、层级财报、Beat/Miss、敏感性热力矩阵 | `sheet` | 飞书多维表：顶部 KPI 条 + 层级缩进/小计合计 + 单元格热力着色/Delta 徽章/迷你 Sparkline + Callout |
+| 分部营收/营业利润零差额勾稽、亏损扭亏桥 | `bridge` | 瀑布拆解桥（支持正负跨零轴动态基准线，严格零差额） |
 | 暴跌复盘、扭亏传导链、整合拆墙 | `flow` | 三段因果流（触发卡点 → 现实传导 → 买方结论 + 核对锚点） |
 | 治理复盘、稀释账、核心判断与左右数字反差 | `thesis` | 编号结论卡（`judge` / `contrast` / `anchor` / `so`） |
 | 两条路线/存量 vs 增量深度对照 | `compare` | 左右双栏结构化对照 |
 | Bull/Base/Bear 估值标尺 + 季度 KPI 仪表盘 | `scenarios` | 锚定现价游标的区间标尺 + 底部编号 KPI 跟踪仪表盘 |
 | 3–5 年分阶段远景与终极期权推演 | `horizons` | 近/中/远三层演进卡片 + 解锁前提标签 |
 | 单维度增速/占比/时间序列 | `chart` (`bar`/`pie`/`line`) / `timeline` | 柱图、饼图、折线图或纯事件时间轴 |
+
+> 任意章节均可在 `ChapterCopy` 选配 `appendix`（可折叠 `<details>` 抽屉），用于收纳 GAAP→Non-GAAP 口径调节明细或原始附表。
 
 ## Step 2: 视觉配套（封面与章节示意图）
 

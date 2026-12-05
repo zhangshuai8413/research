@@ -66,16 +66,22 @@
 | `chart` + `bar` | 多类目对照 | 渗透率、增速、收入量级 |
 | `chart` + `line` | 时间序列 | 市占 27→41、价格轨迹 |
 | `chart` + `pie` | 结构占比 | 收入拆分、份额结构 |
+| `chart` + `combo` | 柱线双轴组合 | 营收/CapEx 柱图 + 毛利率/同比增速折线同框（`comboChart`） |
+| `chart` + `stacked` | 堆叠柱图 | 多季度/多年度分部营收构成演变，支持原始值或 100% 占比（`stackedChart`） |
+| `chart` + `scatter` | 估值象限散点 | 同行对标（增速/ROE vs Forward P/E），支持均值十字准星与气泡权重（`scatterChart`） |
 | `thesis` | 结论卡（判断 / 锚点 / 所以呢） | 机制、量级判断、风险、一页结论；可加 `contrast` 左右对照 |
 | `compare` | 双栏 | 存量 vs 边际、脉冲 vs 大盘含义 |
 | `timeline` | 时间线 | 政策/并购节点 |
 | `matrix` | 对照表 | 受益排序、厂商敞口 |
-| `bridge` | 瀑布拆解 | 利润桥接、现金流/非经营项拆水 |
+| `bridge` | 瀑布拆解 | 利润桥接、现金流/非经营项拆水（支持跨零轴正负扭亏桥） |
 | `flow` | 加速流 | 因果链（现状卡点 → 拆墙 → 提速结果 + 时间窗标签） |
 | `scenarios` | 情景标尺 | 换股比例切分条、基准锚定多情景市值区间（可选跟踪指针） |
 | `horizons` | 演进蓝图 | 分层时间轴远景（近中期兑现 → 远期愿景 + 实现前提） |
 | `diagram` | 关系/流程图 | 飞书风生态架构关系图（`architecture`）与多轨并行路线流程图（`flowchart`），支持底部高亮 Callout |
-| `sheet` | 多维表 | 飞书风结构化表格（顶部 KPI 卡片条 + 彩色状态徽章行 + 底部 Callout） |
+| `sheet` | 多维表 / 财报附表 / 敏感性热力矩阵 | 顶部 KPI 卡片条 + 彩色状态徽章行 + 层级缩进（`indent`）/小计合计（`rowKind`）+ 单元格热力着色（`tone`）/Beat-Miss `delta`/迷你趋势 `sparkline` + Callout |
+| `sankey` | 资金流向桑基图 | 利润表/现金流全景拆解（总营收 → 分部 → 毛利/成本 → 费用 → 净利），支持 Callout |
+
+任意 layout 均可在 `ChapterCopy` 底部选配 `appendix`（可折叠 `<details>` 抽屉），收纳 GAAP→Non-GAAP 口径调节明细或原始附表。
 
 **同一本书内 layout 要多样**，避免全书只剩柱图。  
 **一章一个主视觉**；不要堆第二张完整大图。次要数字进 summary / contrast / 表单元格。
