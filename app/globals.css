@@ -904,14 +904,14 @@ h2 {
 
 /* ── Editorial Hall Homepage ── */
 .hall-main {
-  padding-top: 20px;
+  padding-top: 14px;
 }
 
 .hall-hero {
   background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
   border: 1px solid var(--line);
   border-radius: 18px;
-  padding: 26px 28px 22px;
+  padding: 20px 24px 16px;
   box-shadow: 0 1px 2px var(--shadow-ink-xs), 0 14px 32px -22px var(--shadow-ink-sm);
 }
 
@@ -921,7 +921,7 @@ h2 {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 14px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .hero-kicker {
@@ -943,20 +943,21 @@ h2 {
 }
 
 .hero-title {
-  margin: 0 0 12px;
-  font-size: clamp(26px, 3.6vw, 35px);
+  margin: 0 0 8px;
+  font-size: clamp(25px, 3.4vw, 33px);
   line-height: 1.24;
   font-weight: 600;
   letter-spacing: -0.01em;
-  max-width: 760px;
+  max-width: 840px;
+  text-wrap: balance;
 }
 
 .hero-lead {
-  margin: 0 0 18px;
-  font-size: 16px;
-  line-height: 1.68;
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.62;
   color: var(--ink-soft);
-  max-width: 66ch;
+  max-width: 68ch;
 }
 
 .hero-actions {
@@ -964,7 +965,21 @@ h2 {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 12px;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
+}
+
+.hero-primary-cta {
+  max-width: 100%;
+  gap: 6px;
+}
+
+.hero-cta-text {
+  display: inline-block;
+  max-width: min(380px, 68vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
 }
 
 .hero-secondary {
@@ -991,51 +1006,137 @@ h2 {
 .hero-method {
   list-style: none;
   margin: 0;
-  padding: 16px 0 0;
+  padding: 12px 0 0;
   border-top: 1px solid var(--line);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 10px 16px;
 }
 
 .hero-step {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 9px;
+}
+
+.hero-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
 }
 
 .hero-step-num {
   flex: 0 0 auto;
   font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 750;
   color: var(--accent);
   background: var(--accent-soft-2);
   border: 1px solid var(--accent-border);
-  border-radius: 8px;
-  padding: 3px 7px;
+  border-radius: 7px;
+  padding: 2px 6px;
   font-variant-numeric: tabular-nums;
   margin-top: 1px;
 }
 
 .hero-step-title {
   font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 650;
   color: var(--ink);
-  margin-bottom: 2px;
 }
 
 .hero-step-desc {
   font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--muted);
+}
+
+/* ── Continue Reading Banner (returning readers) ── */
+.hall-resume {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 6px 10px 6px 14px;
+}
+
+.hall-resume-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13.5px;
+}
+
+.hall-resume-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 2px 8px;
+  flex: 0 0 auto;
+}
+
+.hall-resume-title {
+  font-weight: 650;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 340px;
+}
+
+.hall-resume-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hall-resume-cta {
+  margin-left: auto;
+  font-weight: 650;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.hall-resume-link:hover .hall-resume-title,
+.hall-resume-link:hover .hall-resume-cta {
+  text-decoration: underline;
+}
+
+.hall-resume-dismiss {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.hall-resume-dismiss:hover {
+  color: var(--ink);
+  background: var(--surface);
 }
 
 /* ── Featured Cover Story Spread ── */
 .hall-featured {
-  margin-top: 28px;
+  margin-top: 18px;
 }
 
 .featured-bar {
@@ -1410,6 +1511,47 @@ h2 {
   cursor: pointer;
 }
 
+.hall-hot-topics {
+  margin-top: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 7px;
+}
+
+.hall-hot-label {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 2px;
+}
+
+.hall-hot-chip {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--ink-soft);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.hall-hot-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.hall-hot-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
 .hall-empty {
   margin: 24px 0;
   padding: 28px 20px;
@@ -1525,12 +1667,15 @@ h2 {
 }
 
 .book-card-stance {
-  margin: 0 0 8px;
-  font-size: 14.5px;
+  margin: 0 0 10px;
+  font-size: 14px;
   line-height: 1.48;
+  font-weight: 500;
   color: var(--ink);
-  border-left: 2.5px solid var(--accent-border);
-  padding-left: 9px;
+  background: var(--surface-soft);
+  border-left: 3px solid var(--accent-border);
+  border-radius: 0 8px 8px 0;
+  padding: 6px 10px;
 }
 
 .book-card-summary {

@@ -5,16 +5,22 @@ export const ui = {
   zh: {
     site: "明账",
     siteSub: "Clear Ledger",
-    heroKicker: "AI 深度调研 · 替普通人算清每一笔商业明账",
-    heroTitle: "用 AI 把百页财报与行业研报，译成 8 分钟能读完的图解书。",
+    heroKicker: "公开财报与行业图解 · 替普通人算清商业明账",
+    heroTitle: "把百页财报与行业研报，拆成一本能读完的图解书。",
     heroLead:
-      "不堆研报套话，不讲晦涩行话。每本书先给大白话名片与鲜明判断，用图和生活例子拆清钱怎么赚、水分在哪、最怕什么——每个数字都标明公开财报与机构来源。",
+      "不堆研报套话，不讲晦涩行话。每本从公开财报与招股书出发，用图表和日常例子讲清钱怎么赚、水分在哪、最怕什么——每个数字均标明一手出处。",
     heroCta: "先读本期封面专题",
+    heroCtaPrefix: "先读封面：",
     heroSecondary: "浏览全部书架",
+    resumeKicker: "上次读到",
+    resumeCta: "继续阅读",
+    resumeDismiss: "隐藏继续阅读提示",
+    hotTopicsLabel: "热门速达",
+    hotTopics: ["谷歌", "SpaceX", "Claude", "巴菲特", "茅台", "半导体", "铜"],
     heroSteps: [
       { num: "01", title: "啃下百页原稿", desc: "SEC 招股书 · 季报 · 行业公开数据" },
-      { num: "02", title: "AI 核验拆水分", desc: "统一口径 · 剔除一次性收益 · 配生活例子" },
-      { num: "03", title: "8 分钟一图一结论", desc: "瀑布图 / 加速流 / 标尺卡 · 虚线词即点即懂" },
+      { num: "02", title: "口径核验拆水分", desc: "统一口径 · 剔除一次性收益 · 配日常例子" },
+      { num: "03", title: "一图一结论读透", desc: "瀑布图 / 加速流 / 标尺卡 · 虚线词即点即懂" },
     ],
     hallStats: (books: number, chapters: number) => `${books} 本专题 · ${chapters} 章图解 · 中英双语`,
     featuredKicker: "本期重磅",
@@ -35,7 +41,7 @@ export const ui = {
     cardRead: "翻开阅读",
     newBadge: "新上架",
     colophon:
-      "本站以 AI 深度调研公开财报、招股书与权威行业数据为基础，再经口径核对与大白话改写，让普通人也能轻松看懂商业世界。所有内容仅为研究整理，不是投资建议。",
+      "本站基于公开财报、招股书与权威行业数据整理核对，经统一口径与白话改写，让普通人也能轻松看懂商业世界。所有内容仅为研究整理，不是投资建议。",
     colophonTags: ["免费开放 · 无广告", "大字版友好", "财经词点选即懂", "数字标明来源"],
     introTitle: "一份行业研究，收成能读完的章节。",
     introPoints: [
@@ -109,16 +115,22 @@ export const ui = {
   en: {
     site: "Clear Ledger",
     siteSub: "",
-    heroKicker: "AI-Powered Research · Plain-Language Earnings & Industry Library",
-    heroTitle: "AI-distilled filings & industry research, turned into 8-minute illustrated books.",
+    heroKicker: "Primary Filings & Industry Charts · Plain-Language Business Ledger",
+    heroTitle: "100-page filings & industry reports, unpacked into illustrated books you can finish.",
     heroLead:
-      "No Wall Street jargon or filler. Every book opens with a 30-second plain card and a clear stance—using custom charts and everyday analogies to show how money is made and where the traps hide.",
+      "No Wall Street jargon or filler. Every book starts from primary filings and prospectuses—using custom charts and everyday analogies to show how money is made, where the noise hides, and what risks matter, with every figure sourced.",
     heroCta: "Read cover story",
+    heroCtaPrefix: "Read cover: ",
     heroSecondary: "Browse all shelves",
+    resumeKicker: "Pick up where you left off",
+    resumeCta: "Resume",
+    resumeDismiss: "Dismiss resume banner",
+    hotTopicsLabel: "Popular",
+    hotTopics: ["Alphabet", "SpaceX", "Claude", "Berkshire", "Moutai", "Semiconductor", "Copper"],
     heroSteps: [
       { num: "01", title: "Digest 100-page filings", desc: "SEC S-1s · 10-Qs · verified industry data" },
-      { num: "02", title: "AI fact-check & strip noise", desc: "Align metrics · flag non-op gains · add real analogies" },
-      { num: "03", title: "Finish in 8 minutes", desc: "Waterfalls, causal flows & tap-to-define glossary" },
+      { num: "02", title: "Reconcile metrics & strip noise", desc: "Align accounting · flag one-off gains · add analogies" },
+      { num: "03", title: "One chart, one takeaway", desc: "Waterfalls, causal flows & tap-to-define glossary" },
     ],
     hallStats: (books: number, chapters: number) => `${books} books · ${chapters} chapters · Bilingual`,
     featuredKicker: "Featured issues",
@@ -139,7 +151,7 @@ export const ui = {
     cardRead: "Read book",
     newBadge: "New",
     colophon:
-      "Built by combining AI-assisted deep research on public filings, prospectuses, and primary industry data with plain-language editing—making corporate finance approachable for everyday readers. Research notes only, not investment advice.",
+      "Built from primary public filings, prospectuses, and verified industry data—reconciled and rewritten in plain language so everyday readers can follow corporate finance with ease. Research notes only, not investment advice.",
     colophonTags: ["Open & ad-free", "Large-text mode", "Tap-to-explain jargon", "Sourced figures"],
     introTitle: "An industry memo, cut into chapters you can finish.",
     introPoints: [

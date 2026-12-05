@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = (await headers()).get("host");
   return {
     title: "明账 · Clear Ledger",
-    description: "用 AI 把百页财报与行业研报，译成 8 分钟能读完的图解书。",
+    description: "把百页财报与行业研报，拆成一本能读完的图解书。",
     robots: isPublicSite(host) ? undefined : { index: false, follow: false },
   };
 }

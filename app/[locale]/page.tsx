@@ -1,4 +1,5 @@
 import { BookCover } from "@/components/BookCover";
+import { ContinueReadingBar } from "@/components/ContinueReadingBar";
 import { HallLibrary, type HallBookCard, type HallShelfMeta } from "@/components/HallLibrary";
 import { books, visibleChapters } from "@/lib/content";
 import { plainCardOf } from "@/lib/plain-cards";
@@ -79,8 +80,12 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
         <p className="hero-lead">{copy.heroLead}</p>
         <div className="hero-actions">
           {leadBook ? (
-            <a className="primary-cta" href={`/${locale}/${leadBook.id}`}>
-              {copy.heroCta} →
+            <a className="primary-cta hero-primary-cta" href={`/${locale}/${leadBook.id}`}>
+              <span className="hero-cta-text">
+                {copy.heroCtaPrefix}
+                {leadBook.title}
+              </span>
+              <span aria-hidden="true">→</span>
             </a>
           ) : null}
           <a className="hero-secondary" href="#library-shelves">
@@ -93,14 +98,24 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
               <span className="hero-step-num" aria-hidden="true">
                 {step.num}
               </span>
-              <div>
-                <div className="hero-step-title">{step.title}</div>
-                <div className="hero-step-desc">{step.desc}</div>
+              <div className="hero-step-body">
+                <span className="hero-step-title">{step.title}</span>
+                <span className="hero-step-desc">{step.desc}</span>
               </div>
             </li>
           ))}
         </ol>
       </section>
+
+      <ContinueReadingBar
+        locale={locale}
+        books={orderedCards.map((c) => ({ id: c.id, title: c.title }))}
+        labels={{
+          kicker: copy.resumeKicker,
+          cta: copy.resumeCta,
+          dismiss: copy.resumeDismiss,
+        }}
+      />
 
       {leadBook ? (
         <section className="hall-featured" aria-label={copy.featuredTitle}>
@@ -158,6 +173,8 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
           searchClear: copy.searchClear,
           cardRead: copy.cardRead,
           updated: copy.updated,
+          hotTopicsLabel: copy.hotTopicsLabel,
+          hotTopics: copy.hotTopics,
         }}
       />
 

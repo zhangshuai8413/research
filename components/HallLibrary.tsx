@@ -38,6 +38,8 @@ export type HallLibraryLabels = {
   searchClear: string;
   cardRead: string;
   updated: string;
+  hotTopicsLabel: string;
+  hotTopics: readonly string[];
 };
 
 type FilterKey = "all" | Shelf | "beginner";
@@ -261,6 +263,32 @@ export function HallLibrary({
             </button>
           ) : null}
         </div>
+        {labels.hotTopics.length > 0 ? (
+          <div className="hall-hot-topics" role="group" aria-label={labels.hotTopicsLabel}>
+            <span className="hall-hot-label">{labels.hotTopicsLabel}</span>
+            {labels.hotTopics.map((topic) => {
+              const isSelected = normalizedQuery === topic.toLowerCase();
+              return (
+                <button
+                  key={topic}
+                  type="button"
+                  aria-pressed={isSelected}
+                  className={isSelected ? "hall-hot-chip is-active" : "hall-hot-chip"}
+                  onClick={() => {
+                    if (isSelected) {
+                      setQuery("");
+                    } else {
+                      setQuery(topic);
+                      setFilter("all");
+                    }
+                  }}
+                >
+                  {topic}
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
       </div>
 
       {visibleShelves.length === 0 ? (
