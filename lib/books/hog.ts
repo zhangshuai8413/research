@@ -222,80 +222,41 @@ export const hogBook: Book = {
     {
       id: "cycle",
       released: true,
-      layout: "diagram",
+      layout: "mermaid",
       source: "农业农村部 2026Q3 能繁母猪存栏数据 & 牧原 2026.10 销售简报",
       zh: {
         title: "周期出清拓扑：从 9.64 元深渊到 2027H2 反转",
         stance: "能繁跌破 3,750 万线 + 牧原现金成本护盾 = 典型底部出清剧本",
         summary:
           "生猪供给受制于 10 个月刚性生物生长周期。2026Q3–Q4 全行业深度失血迫使能繁存栏同比大降 10.7%，而牧原凭借 11.4 元完全成本与港股补血稳坐钓鱼台。",
-        diagram: {
-          mode: "architecture",
-          caption: "2026 底部出清 → 2027H2 供给收缩传导架构",
-          groups: [
-            {
-              title: "价格深渊触发出清",
-              subtitle: "全行业失血倒逼去产能",
-              tone: "risk",
-              nodes: [
-                {
-                  title: "2026.10 极端猪价",
-                  badge: "击穿成本",
-                  metric: "9.64 元/kg",
-                  note: "同比 -16.54%，全行业头均亏损 200–500 元。",
-                },
-                {
-                  title: "全国能繁加速去化",
-                  badge: "跌破调控线",
-                  metric: "3,602 万头",
-                  note: "同比 -10.7%（少 433 万头），降至 3,750 万目标的 96.0%。",
-                },
-              ],
-            },
-            {
-              title: "牧原底部防御底座",
-              subtitle: "折旧护体 + 港股输血",
-              tone: "core",
-              nodes: [
-                {
-                  title: "极致成本地板",
-                  badge: "行业最低",
-                  metric: "11.4 / 10.3 元",
-                  note: "完全成本 11.4 元、现金成本 ~10.3 元，优秀场线 <11 元。",
-                },
-                {
-                  title: "现金流反手转正",
-                  badge: "资金安全垫",
-                  metric: "Q3 OCF >50 亿",
-                  note: "港股募资 104.7 亿港元推高货币资金至 228.9 亿（+65%）。",
-                },
-              ],
-            },
-            {
-              title: "2027H2 反转兑现",
-              subtitle: "10 个月滞后供给收缩",
-              tone: "capital",
-              nodes: [
-                {
-                  title: "出栏弹性释放",
-                  badge: "盈利放大器",
-                  metric: "每涨 1 元≈+91 亿",
-                  note: "按 7,600 万头出栏测算，猪价回到 13.5 元即对应 ~190 亿净利。",
-                },
-                {
-                  title: "红利范式切换",
-                  badge: "CapEx <100 亿",
-                  metric: "40% 分红率",
-                  note: "停止养殖扩产后，高折旧转化为百亿级 FCF 回馈股东。",
-                },
-              ],
-            },
-          ],
-          relations: [
-            { from: "9.64 元深渊猪价", to: "能繁 3,602 万头", label: "高成本散户与高杠杆企出清", tone: "warn" },
-            { from: "能繁跌破 3,750 万", to: "2027H2 反转", label: "10 个月生物生长周期滞后", tone: "good" },
-            { from: "CapEx <100 亿", to: "40% 高分红", label: "重资产向现金牛蜕变", tone: "good" },
-          ],
+        mermaid: {
+          title: "2026 底部出清 → 2027H2 供给收缩传导拓扑",
+          caption: "极端低价倒逼高成本产能退出，叠加 10 个月刚性生物生长滞后，牧原以 11.4 元成本护盾跨越深渊并在反转期兑现高分红",
+          code: `flowchart LR
+  subgraph TROUGH["① 价格深渊触发出清"]
+    direction TB
+    P1["2026.10 极端猪价<br/>9.64 元/kg (-16.54%)<br/>全行业头均亏 200–500 元"]
+    P2["全国能繁加速去化<br/>3,602 万头 (-10.7% YoY)<br/>跌破 3,750 万调控线 (96.0%)"]
+    P1 -->|"高成本散户与高杠杆企出清"| P2
+  end
+
+  subgraph SHIELD["② 牧原底部防御底座"]
+    direction TB
+    M1["极致成本地板<br/>完全成本 11.4 元 / 现金 ~10.3 元<br/>优秀场线 <11 元"]
+    M2["现金流反手转正<br/>Q3 OCF >50 亿 · 港股募资 104.7 亿港元<br/>货币资金 228.9 亿 (+65%)"]
+    M1 --> M2
+  end
+
+  subgraph PAYOFF["③ 2027H2 反转与红利范式"]
+    direction TB
+    R1["出栏盈利放大器<br/>7,600 万头 · 每涨 1 元 ≈ +91 亿<br/>13.5 元对应 ~190 亿净利"]
+    R2["重资产 → 现金牛蜕变<br/>CapEx <100 亿低于折旧<br/>40% 高分红率回馈股东"]
+    R1 --> R2
+  end
+
+  P2 -->|"10 个月刚性生物滞后"| R1
+  P1 -.->|"行业失血期"| M1
+  M2 -->|"零出清压力穿越周期"| R1`,
           callout: {
             title: "注意 PSY 提升的效率折扣",
             body: "行业平均 PSY 已达 23+、头部达 30，意味着同等母猪能产更多肥猪，因此 3,602 万头对应猪价反转斜率会比 2019–2020 温和，更应赚“估值+温和复苏”而非幻想暴涨。",
@@ -308,73 +269,34 @@ export const hogBook: Book = {
         stance: "Sows below 37.5M + cash-cost shield = textbook trough setup",
         summary:
           "Hog supply obeys a rigid 10-month biological lag. Deep industry losses in 2H26 cut national sows −10.7% YoY, while Muyuan's RMB 11.4/kg cost and HK IPO cash let it outlast weaker rivals.",
-        diagram: {
-          mode: "architecture",
-          caption: "2026 trough capitulation → 2H27 supply contraction",
-          groups: [
-            {
-              title: "Price Abyss Forces Exit",
-              subtitle: "Industry-wide cash bleed",
-              tone: "risk",
-              nodes: [
-                {
-                  title: "Oct 2026 Spot Price",
-                  badge: "Below Cost",
-                  metric: "RMB 9.64/kg",
-                  note: "−16.54% YoY; industry loses RMB 200–500 per hog.",
-                },
-                {
-                  title: "Sow Liquidation",
-                  badge: "Below Target",
-                  metric: "36.02M Sows",
-                  note: "−10.7% YoY (−4.33M), now at 96.0% of the 37.5M target.",
-                },
-              ],
-            },
-            {
-              title: "Muyuan Trough Shield",
-              subtitle: "D&A buffer + HK IPO cash",
-              tone: "core",
-              nodes: [
-                {
-                  title: "Industry Cost Floor",
-                  badge: "Lowest Tier",
-                  metric: "RMB 11.4 / 10.3",
-                  note: "Full cost RMB 11.4/kg, cash cost ~10.3/kg; top farms <11.0.",
-                },
-                {
-                  title: "Positive Q3 Cash Flow",
-                  badge: "Liquidity",
-                  metric: "Q3 OCF >5.0B",
-                  note: "HK$10.47B IPO lifted cash +65% to RMB 22.89B.",
-                },
-              ],
-            },
-            {
-              title: "2H27 Inflection",
-              subtitle: "10-month lag payback",
-              tone: "capital",
-              nodes: [
-                {
-                  title: "Operating Leverage",
-                  badge: "Profit Torque",
-                  metric: "+1 RMB ≈ +9.1B",
-                  note: "On 76M hogs, RMB 13.5/kg implies ~RMB 19B annual profit.",
-                },
-                {
-                  title: "FCF & Payout Pivot",
-                  badge: "CapEx <10B",
-                  metric: "40% Payout",
-                  note: "With CapEx below D&A, recovery cash converts into dividends.",
-                },
-              ],
-            },
-          ],
-          relations: [
-            { from: "RMB 9.64 Spot", to: "36.02M Sows", label: "Forces high-cost exits", tone: "warn" },
-            { from: "Sows <37.5M", to: "2H27 Inflection", label: "10-month biological lag", tone: "good" },
-            { from: "CapEx <10B", to: "40% Payout", label: "Cycle-to-FCF transition", tone: "good" },
-          ],
+        mermaid: {
+          title: "2026 Trough Capitulation → 2H27 Supply Contraction Topology",
+          caption: "Deep spot losses force high-cost exits with a rigid 10-month biological lag, letting Muyuan's RMB 11.4/kg cost floor harvest recovery cash into dividends",
+          code: `flowchart LR
+  subgraph TROUGH["1. Price Abyss Forces Exit"]
+    direction TB
+    P1["Oct 2026 Spot Price<br/>RMB 9.64/kg (-16.54%)<br/>Industry loses RMB 200–500/hog"]
+    P2["Sow Liquidation<br/>36.02M Sows (-10.7% YoY)<br/>96.0% of 37.5M policy target"]
+    P1 -->|"High-cost & levered exits"| P2
+  end
+
+  subgraph SHIELD["2. Muyuan Trough Shield"]
+    direction TB
+    M1["Industry Cost Floor<br/>Full RMB 11.4 / Cash ~10.3/kg<br/>Top farms <11.0/kg"]
+    M2["Liquidity Buffer<br/>Q3 OCF >5.0B · HK$10.47B IPO<br/>Cash +65% to RMB 22.89B"]
+    M1 --> M2
+  end
+
+  subgraph PAYOFF["3. 2H27 Inflection & FCF Pivot"]
+    direction TB
+    R1["Operating Leverage<br/>76M hogs · +1 RMB ≈ +9.1B<br/>RMB 13.5/kg ≈ ~19B profit"]
+    R2["Cycle-to-FCF Transition<br/>CapEx <10B below D&A<br/>40% dividend payout"]
+    R1 --> R2
+  end
+
+  P2 -->|"10-month biological lag"| R1
+  P1 -.->|"Industry cash bleed"| M1
+  M2 -->|"Outlasts weaker rivals"| R1`,
           callout: {
             title: "Adjust for Higher PSY Efficiency",
             body: "Higher industry PSY (23+ avg, ~30 at top farms) means fewer sows supply more pork, capping extreme price spikes—underwrite moderate normalization rather than a 2019-style boom.",

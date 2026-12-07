@@ -47,5 +47,8 @@ export function chapterReady(chapter: Chapter, copy: ChapterCopy | undefined): b
   if (layout === "sankey") {
     return Boolean(copy.sankey?.nodes?.length && copy.sankey?.links?.length);
   }
+  if (layout === "mermaid") {
+    return Boolean(copy.mermaid?.code?.trim());
+  }
   return false;
 }

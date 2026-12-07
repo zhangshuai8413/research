@@ -121,6 +121,14 @@ export function LayoutGlyph({
           <path d="M5.3 13 C10 13, 10 13.5, 14.7 13.5" fill="none" stroke={copper} strokeWidth="2.2" opacity="0.6" />
         </>
       ) : null}
+      {kind === "mermaid" ? (
+        <>
+          <rect x="2" y="7.5" width="5" height="5" rx="1.2" fill={green} />
+          <rect x="13" y="3" width="5" height="4.5" rx="1.2" fill={copper} />
+          <rect x="13" y="12.5" width="5" height="4.5" rx="1.2" fill={ink} />
+          <path d="M7 10 L10 10 L10 5.2 L13 5.2 M10 10 L10 14.8 L13 14.8" fill="none" stroke={line} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      ) : null}
       {kind === "combo" ? (
         <>
           <rect x="3" y="11" width="3.2" height="6" rx="0.7" fill={green} />

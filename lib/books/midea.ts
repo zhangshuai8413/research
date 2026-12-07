@@ -225,99 +225,43 @@ export const mideaBook: Book = {
     {
       id: "flywheel",
       released: true,
-      layout: "diagram",
+      layout: "mermaid",
       source: "美的集团 2026 半年报、三季报；内部垄断模块评级",
       zh: {
         title: "商业飞轮与“最强垄断模块”拓扑",
         stance: "用全球 68 座工厂的 ToC 现金流，供养海外 OBM 与高毛利 ToB 第二曲线，再通过 6.4% 回报闭环",
         summary:
           "拆开看美的的垄断成色：楼宇科技与核心压缩机/电机集群是长期抗颠覆壁垒，智能家居是现金引擎，KUKA 是工业期权，工业技术是短期周期拖累项。",
-        diagram: {
-          mode: "architecture",
-          caption: "美的“全球制造极核 → ToC/ToB 双轮 → 现金回报”商业飞轮",
-          groups: [
-            {
-              title: "底座：全球供应链极核",
-              subtitle: "成本与交付不可替代",
-              tone: "core",
-              nodes: [
-                {
-                  title: "68 座制造基地",
-                  badge: "45 座海外",
-                  metric: "11 国 29 研发中心",
-                  note: "形成“区域供区域”抗关税产能网，叠加 T+3 产销快周转",
-                },
-                {
-                  title: "美芝 + 威灵上游垂直一体",
-                  badge: "全球份额第一",
-                  metric: "压缩机 / 电机极核",
-                  note: "掌控白电最重资产核心部件，锁定跨周期成本优势",
-                },
-              ],
-            },
-            {
-              title: "第一曲线：ToC 现金牛 + 海外 OBM",
-              subtitle: "毛利率 27.95% · 造血主力",
-              tone: "growth",
-              nodes: [
-                {
-                  title: "海外 OBM 突破 50%",
-                  badge: "结构提质",
-                  metric: "海外毛利 26.28%",
-                  note: "高于国内 24.46%，TEKA 2026 H1 增 20%+，线上爆品撬动 2.5 万线下店",
-                },
-                {
-                  title: "全品类抗周期矩阵",
-                  badge: "空冰洗厨小",
-                  metric: "国内基本盘 56.5%",
-                  note: "COLMO/东芝高端化对冲国内存量价格内卷",
-                },
-              ],
-            },
-            {
-              title: "第二曲线：ToB 估值抬升期权",
-              subtitle: "楼宇 + 机器人双位数增长",
-              tone: "capital",
-              nodes: [
-                {
-                  title: "楼宇科技（最强护城河）",
-                  badge: "9M +10%",
-                  metric: "毛利率 29.61%",
-                  note: "绑定欧洲热泵脱碳、商用 HVAC 与数据中心液冷，对标大金 21x 估值",
-                },
-                {
-                  title: "KUKA 机器人与自动化",
-                  badge: "9M +10%",
-                  metric: "中国重载 >50%",
-                  note: "2026 H1 中国出货超 1.8 万台升至行业第 2，但受制造业周期波动",
-                },
-              ],
-            },
-            {
-              title: "短期拖累 & 资本闭环",
-              subtitle: "盯防拖累项，兑现股东回报",
-              tone: "risk",
-              nodes: [
-                {
-                  title: "工业技术周期承压",
-                  badge: "9M -13%",
-                  metric: "毛利率 ~14.8%",
-                  note: "受新能源与核心部件价格周期拖累，待 2027 年盈利修复",
-                },
-                {
-                  title: "千亿现金牛回报闭环",
-                  badge: "9M FCF ¥351 亿",
-                  metric: "综合回报 ~6.4%",
-                  note: "4.65% 股息 + ¥121 亿全额注销回购，持续缩股增厚 EPS",
-                },
-              ],
-            },
-          ],
-          relations: [
-            { from: "上游极核与 45 海外基地", to: "海外 OBM 破 50%", label: "中国效率嫁接欧美品牌", tone: "good" },
-            { from: "ToC 千亿现金流", to: "楼宇科技 & KUKA", label: "低成本并购与研发输血", tone: "good" },
-            { from: "高毛利结构提质", to: "分红 + 缩股注销", label: "年均 350–500 亿 FCF 闭环", tone: "good" },
-          ],
+        mermaid: {
+          title: "美的“全球制造极核 → ToC/ToB 双轮 → 现金回报”商业飞轮",
+          caption: "68 座全球工厂与美芝/威灵上游极核提供成本护城河，ToC 造血供养楼宇科技与 KUKA，最终通过 6.4% 股息+注销回购完成闭环",
+          code: `flowchart LR
+  subgraph BASE["① 底座 · 全球供应链极核"]
+    direction TB
+    B1["68 座制造基地 (45 座海外)<br/>11 国 29 研发中心 · T+3 快周转<br/>区域供区域抗关税网络"]
+    B2["美芝 + 威灵上游垂直一体<br/>压缩机 / 电机全球份额第一<br/>锁定跨周期成本优势"]
+  end
+
+  subgraph TOC["② 第一曲线 · ToC 现金牛 (27.95% GM)"]
+    direction TB
+    C1["海外 OBM 突破 50%<br/>海外毛利 26.28% > 国内 24.46%<br/>TEKA +20%+ · 撬动 2.5 万线下店"]
+    C2["国内全品类基本盘 (56.5%)<br/>COLMO / 东芝高端化<br/>对冲存量价格内卷"]
+  end
+
+  subgraph TOB["③ 第二曲线 · ToB 估值抬升期权"]
+    direction TB
+    T1["楼宇科技 (最强护城河)<br/>9M +10% · 毛利率 29.61%<br/>欧洲热泵 + 数据中心液冷 · 对标大金 21x"]
+    T2["KUKA 机器人与自动化<br/>9M +10% · 中国重载 >50%<br/>H1 出货 1.8 万台升至第 2"]
+    T3["工业技术 (短期拖累)<br/>9M -13% · 毛利率 ~14.8%<br/>待 2027 周期修复"]
+  end
+
+  LOOP["④ 千亿现金牛回报闭环<br/>9M FCF ¥351 亿 · 综合回报 ~6.4%<br/>4.65% 股息 + ¥121 亿全额注销回购"]
+
+  B1 & B2 -->|"中国效率嫁接欧美品牌"| C1
+  B2 --> C2
+  C1 & C2 -->|"ToC 现金流低成本输血"| T1 & T2
+  C1 & T1 & T2 -->|"年均 350–500 亿 FCF"| LOOP
+  T3 -.->|"唯一拖累项"| LOOP`,
           callout: {
             title: "垄断质量四梯队结论",
             body: "最强长期壁垒是楼宇科技（29.61% 毛利）+ 压缩机极核；智能家居负责稳定产粮；KUKA 贡献稀缺工业期权；工业技术（-13%）是当前唯一拖累项。",
@@ -330,92 +274,36 @@ export const mideaBook: Book = {
         stance: "ToC cash flows from 68 global plants fund overseas OBM and high-margin B2B, closing the loop via a 6.4% cash yield",
         summary:
           "Ranking Midea’s moat tiers: Building Tech and upstream compressors hold the deepest barriers; Smart Home prints cash; KUKA offers industrial optionality; Industrial Tech is the near-term drag.",
-        diagram: {
-          mode: "architecture",
-          caption: "Midea’s flywheel: Global Manufacturing Core → ToC/ToB Dual Engines → Cash Return Loop",
-          groups: [
-            {
-              title: "Base: Global Manufacturing Core",
-              subtitle: "Irreplaceable scale & cost",
-              tone: "core",
-              nodes: [
-                {
-                  title: "68 Manufacturing Bases",
-                  badge: "45 Overseas",
-                  metric: "29 R&D Centers (11 countries)",
-                  note: "Local-for-local tariff shield paired with T+3 make-to-order velocity",
-                },
-                {
-                  title: "GMCC + Welling Vertical Core",
-                  badge: "#1 Global Share",
-                  metric: "Compressors & Motors",
-                  note: "Owns the hardest, most capital-intensive appliance components",
-                },
-              ],
-            },
-            {
-              title: "Act 1: ToC Cash Cow & OBM",
-              subtitle: "27.95% GM · Cash engine",
-              tone: "growth",
-              nodes: [
-                {
-                  title: "Overseas OBM >50%",
-                  badge: "Margin Upgrade",
-                  metric: "Overseas GM 26.28%",
-                  note: "Beats domestic 24.46%; TEKA +20%+ in H1; online hits unlock 25k+ stores",
-                },
-                {
-                  title: "Full-Category Resilience",
-                  badge: "AC / Fridge / Wash",
-                  metric: "56.5% Domestic Base",
-                  note: "COLMO and Toshiba premium tiers buffer domestic price competition",
-                },
-              ],
-            },
-            {
-              title: "Act 2: B2B Re-Rating Engine",
-              subtitle: "Double-digit growth in HVAC & Robotics",
-              tone: "capital",
-              nodes: [
-                {
-                  title: "Building Tech (Deepest Moat)",
-                  badge: "9M +10%",
-                  metric: "29.61% Gross Margin",
-                  note: "Tied to EU heat-pump decarbonization, commercial HVAC & DC liquid cooling",
-                },
-                {
-                  title: "KUKA Robotics & Automation",
-                  badge: "9M +10%",
-                  metric: ">50% China Heavy Share",
-                  note: "18k+ China shipments in H1 (#2 overall), though tied to industrial CapEx",
-                },
-              ],
-            },
-            {
-              title: "Drag & Shareholder Return Loop",
-              subtitle: "Monitor cyclical drag, bank cash returns",
-              tone: "risk",
-              nodes: [
-                {
-                  title: "Industrial Tech Cyclical Drag",
-                  badge: "9M -13%",
-                  metric: "~14.8% Gross Margin",
-                  note: "Pressured by new-energy and component pricing; watch 2027 recovery",
-                },
-                {
-                  title: "Cash Return Engine",
-                  badge: "9M FCF ¥35.1B",
-                  metric: "~6.4% Total Yield",
-                  note: "4.65% dividend + ¥12.1B cancelled buyback steadily lift EPS",
-                },
-              ],
-            },
-          ],
-          relations: [
-            { from: "Upstream Core & 45 Plants", to: "Overseas OBM >50%", label: "China cost + Western brand equity", tone: "good" },
-            { from: "ToC Cash Flows", to: "Building Tech & KUKA", label: "Self-funded M&A and R&D", tone: "good" },
-            { from: "Margin Mix Upgrade", to: "Dividends + Cancellations", label: "¥35–50B annual FCF loop", tone: "good" },
-          ],
+        mermaid: {
+          title: "Midea Flywheel: Global Manufacturing Core → ToC/ToB Dual Engines → Cash Return Loop",
+          caption: "68 plants and GMCC/Welling vertical integration power ToC cash flows, self-funding Building Tech and KUKA into a ~6.4% dividend + buyback loop",
+          code: `flowchart LR
+  subgraph BASE["1. Global Manufacturing Core"]
+    direction TB
+    B1["68 Plants (45 Overseas)<br/>29 R&D Centers · T+3 Velocity<br/>Local-for-local tariff shield"]
+    B2["GMCC + Welling Vertical Core<br/>#1 Global Compressors & Motors<br/>Cross-cycle cost floor"]
+  end
+
+  subgraph TOC["2. Act 1 · ToC Cash Cow (27.95% GM)"]
+    direction TB
+    C1["Overseas OBM >50%<br/>Overseas GM 26.28% > Domestic 24.46%<br/>TEKA +20%+ · 25k+ retail doors"]
+    C2["Domestic Base (56.5%)<br/>COLMO & Toshiba premium tiers<br/>Buffers domestic price wars"]
+  end
+
+  subgraph TOB["3. Act 2 · B2B Re-Rating Engine"]
+    direction TB
+    T1["Building Tech (Deepest Moat)<br/>9M +10% · 29.61% GM<br/>EU heat pumps & DC cooling (Daikin 21x)"]
+    T2["KUKA Robotics & Automation<br/>9M +10% · >50% China Heavy Share<br/>18k+ H1 shipments (#2 overall)"]
+    T3["Industrial Tech (Near-Term Drag)<br/>9M -13% · ~14.8% GM<br/>Watch 2027 cycle recovery"]
+  end
+
+  LOOP["4. Shareholder Return Loop<br/>9M FCF ¥35.1B · ~6.4% Total Yield<br/>4.65% dividend + ¥12.1B cancelled buyback"]
+
+  B1 & B2 -->|"China cost + Western brands"| C1
+  B2 --> C2
+  C1 & C2 -->|"Self-funded M&A & R&D"| T1 & T2
+  C1 & T1 & T2 -->|"¥35–50B annual FCF"| LOOP
+  T3 -.->|"Sole cyclical drag"| LOOP`,
           callout: {
             title: "Moat Tier Takeaway",
             body: "Building Tech (29.61% GM) plus upstream compressors form the widest moat; Smart Home funds the war chest; KUKA is an industrial call option; Industrial Tech (-13%) is the sole near-term drag.",

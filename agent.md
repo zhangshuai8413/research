@@ -80,8 +80,9 @@
 | `diagram` | 关系/流程图 | 飞书风生态架构关系图（`architecture`）与多轨并行路线流程图（`flowchart`），支持底部高亮 Callout |
 | `sheet` | 多维表 / 财报附表 / 敏感性热力矩阵 | 顶部 KPI 卡片条 + 彩色状态徽章行 + 层级缩进（`indent`）/小计合计（`rowKind`）+ 单元格热力着色（`tone`）/Beat-Miss `delta`/迷你趋势 `sparkline` + Callout |
 | `sankey` | 资金流向桑基图 | 利润表/现金流全景拆解（总营收 → 分部 → 毛利/成本 → 费用 → 净利），支持 Callout |
+| `mermaid` | 逻辑图解（Mermaid） | **凡涉及多分支因果传导、商业飞轮闭环、产业链路由、双轨演进分叉、状态流转或时序图，优先使用**；支持 5 套护眼主题自动联动、缩放与全屏 Lightbox（节点文案统一双引号 `["..."]`，多行用 `<br/>`） |
 
-任意 layout 均可在 `ChapterCopy` 底部选配 `appendix`（可折叠 `<details>` 抽屉），收纳 GAAP→Non-GAAP 口径调节明细或原始附表。
+任意 layout 均可在 `ChapterCopy` 底部选配 `mermaid`（作为主图之外的补充逻辑图解）与 `appendix`（可折叠 `<details>` 抽屉，收纳 GAAP→Non-GAAP 口径调节明细或原始附表）。
 
 **同一本书内 layout 要多样**，避免全书只剩柱图。  
 **一章一个主视觉**；不要堆第二张完整大图。次要数字进 summary / contrast / 表单元格。

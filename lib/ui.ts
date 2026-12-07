@@ -104,6 +104,7 @@ export const ui = {
       diagram: "关系/流程图",
       sheet: "多维表",
       sankey: "资金流向",
+      mermaid: "逻辑图解",
     } satisfies Record<ChapterLayout, string>,
     charts: {
       bar: "柱状图",
@@ -218,6 +219,7 @@ export const ui = {
       diagram: "Diagram",
       sheet: "Data sheet",
       sankey: "Sankey flow",
+      mermaid: "Mermaid diagram",
     } satisfies Record<ChapterLayout, string>,
     charts: {
       bar: "Bar",

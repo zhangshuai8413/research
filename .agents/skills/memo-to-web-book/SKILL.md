@@ -13,16 +13,17 @@ description: >-
 
 本 Skill 沉淀了明账（Clear Ledger）项目将 `content/memos/*.md` 深度研报（由上游 `company-earnings-research` Skill 产出并已通过财务零差额核验）高效、零缺陷转换为中英双语 Next.js 交互书册（`lib/books/<id>.ts`），并按飞书文档风格扩展高信息密度视觉组件的标准流程与避坑门禁。
 
-## Step 1: 模块化拆书与 12 种排版选型
+## Step 1: 模块化拆书与 13 种排版选型
 
 严禁把 Markdown 源稿整篇粘贴上线，也不要直接往 9,000+ 行的 `lib/content.ts` 里硬塞大段文本：
 1. **独立书稿文件**：在 `lib/books/<bookId>.ts` 中导出 `export const <bookId>Book: Book = { ... }`，再在 `lib/content.ts` 顶部 `import` 并挂入对应书架（`industry` / `company` / `allocation`）。
 2. **中英同步、数字共用**：所有已发布章节必须 `released: true`、带 `source`，且 `zh` 与 `en` 完整对称。
-3. **同一本书内排版多样化**（优先用飞书风 `diagram`、`sheet`、`sankey` 与组合图替代纯文字/平淡表格）：
+3. **同一本书内排版多样化**（优先用 `mermaid`、`diagram`、`sheet`、`sankey` 与组合图替代纯文字/平淡表格；**凡涉及多分支因果传导、价值链路由、商业飞轮闭环、双轨技术/产能分叉、状态流转或时序交互的章节，优先使用 `mermaid`**）：
 
 | 研报内容类型 | 推荐 `layout` | 核心视觉效果 |
 | :--- | :--- | :--- |
-| 商业飞轮、生态拓扑、资金传导 | `diagram` (`mode: "architecture"`) | 飞书风分组泳道卡片 + 指标徽章 + 底部带箭头关系链路 + Callout |
+| **因果拓扑、商业飞轮闭环、产业链传导、双轨分叉、状态机/时序图** | **`mermaid`**（或任意 layout 叠加 `copy.mermaid`） | 客户端按需渲染的交互式 Mermaid 矢量图（支持 5 套护眼主题联动、缩放、全屏 Lightbox、复制源码 + Callout）；节点文案一律双引号包裹 `["..."]`，多行换行统一用 `<br/>` |
+| 商业飞轮/生态卡片矩阵（偏静态分组指标卡） | `diagram` (`mode: "architecture"`) | 飞书风分组泳道卡片 + 指标徽章 + 底部带箭头关系链路 + Callout |
 | 技术路线分叉、工艺/产品多轨演进 | `diagram` (`mode: "flowchart"`) | 双轨/多轨横向步骤流程图（步骤标签 → 箭头推进）+ Callout |
 | 利润表全景拆解（营收→成本→费用→净利） | `sankey` | 财报桑基流向图（多阶段比例流带 + 利润/成本语义色 + Callout） |
 | 营收/CapEx 规模 + 毛利率/增速趋势 | `chart` (`chart: "combo"`) | 双轴柱线组合图（左轴柱体 + 右轴折线 + 底部汇总网格） |

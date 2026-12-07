@@ -108,106 +108,49 @@ export const semiconductorBook: Book = {
     {
       id: "chain",
       released: true,
-      layout: "diagram",
+      layout: "mermaid",
       source: "A 股半导体国产替代与国产算力深度调研（2026-12-03）§三、§四",
       zh: {
         title: "双主线全景：AI 算力超节点 + 上游卖铲人",
         stance: "2026年底不再是单一上游设备逻辑，而是下游算力/超节点与上游制造/HBM/设备的双主线共振",
         summary:
-          "大厂数百亿预算回流后，行业核心矛盾从“有没有需求”变成“能不能造出来、连得上”。看懂下面四层泳道，就能分清每家公司赚的是扩产的钱、算力订单的钱，还是单柜价值量跃升的钱。",
-        diagram: {
-          mode: "architecture",
-          caption: "中国半导体与国产算力四层架构图（2026-12-03）",
-          groups: [
-            {
-              title: "需求端与硬指标锚点",
-              subtitle: "预算搬家 + 政策刚需",
-              tone: "capital",
-              nodes: [
-                {
-                  title: "互联网大厂 2027 预算",
-                  badge: "刚性转单",
-                  metric: "腾讯 300 亿拟分流高达一半",
-                  note: "BIS 封堵东南亚租卡后，腾讯/字节/阿里把海外预算系统性切向国产卡与自研芯片。",
-                },
-                {
-                  title: "国资智算与运营商集采",
-                  badge: "硬指标",
-                  metric: "国产化率 50%–70%",
-                  note: "与立项审批、能耗 PUE 批复及财政补贴直接挂钩，锁定政企与运营商万卡大单。",
-                },
-              ],
-            },
-            {
-              title: "芯片主链条（谁设计 / 谁制造 / 谁封装）",
-              subtitle: "下游弹性 + 产能瓶颈",
-              tone: "core",
-              nodes: [
-                {
-                  title: "AI 算力芯片设计",
-                  badge: "弹性最大",
-                  metric: "国产 GPU 四小龙全上市",
-                  note: "华为昇腾 + 寒武纪 + 海光 + 燧原/摩尔线程/沐曦/壁仞，全面进入商业化复购淘汰赛。",
-                },
-                {
-                  title: "晶圆制造（Foundry）",
-                  badge: "绝对瓶颈",
-                  metric: "中芯 Q3 毛利率 29.9%",
-                  note: "中芯国际与华虹公司是产能基石，先进制程良率直接决定全行业国产 AI 芯片出货上限。",
-                },
-                {
-                  title: "先进封装与高端载板",
-                  badge: "迂回破局",
-                  metric: "2.5D/3D + W2W 混合键合",
-                  note: "长电/通富承接先进封装，深南电路/兴森科技提供高阶 PCB 与 IC 封装基板。",
-                },
-              ],
-            },
-            {
-              title: "上游“卖铲人”（高壁垒 / 低国产化率）",
-              subtitle: "不赌单一芯片赢家",
-              tone: "growth",
-              nodes: [
-                {
-                  title: "前道设备与精密零部件",
-                  badge: "确定性高",
-                  metric: "大基金三期 3,440 亿输血",
-                  note: "北方华创、中微、拓荆、华海清科、中科飞测及富创精密，吃全行业扩产与去美化红利。",
-                },
-                {
-                  title: "材料与 EDA/IP 工具",
-                  badge: "长坡厚雪",
-                  metric: "高端光刻胶/EDA 仍低位",
-                  note: "沪硅、立昂微、天岳先进、雅克、鼎龙持续耗材放量；华大九天（301269）领跑国产 EDA。",
-                },
-              ],
-            },
-            {
-              title: "2026 新增增量层：超节点配套 + 国产 HBM",
-              subtitle: "最容易出预期差",
-              tone: "risk",
-              nodes: [
-                {
-                  title: "昇腾超节点（SuperPoD）硬件",
-                  badge: "单柜价值量跃升",
-                  metric: "Hi-ONE NPO + 全液冷",
-                  note: "以集群互联换单卡差距，放大光模块/NPO、高速铜缆（华丰）、液冷（英维克）与高密电源需求。",
-                },
-                {
-                  title: "国产存储与 HBM 破局",
-                  badge: "攻克内存墙",
-                  metric: "长鑫 HBM3E 冲刺 2027 量产",
-                  note: "长鑫 DRAM 份额全球第四 + 长江存储 Xtacking 混合键合协同，拉动封测与键合设备。",
-                },
-              ],
-            },
-          ],
-          relations: [
-            { from: "需求端硬指标", to: "AI 算力芯片", label: "50%–70% 集采 + 大厂预算搬家", tone: "good" },
-            { from: "AI 算力芯片", to: "晶圆制造与封装", label: "订单回流考验先进制程与 HBM 供给", tone: "warn" },
-            { from: "晶圆制造与封装", to: "上游设备/材料", label: "扩产 CapEx 转化为持续设备与耗材订单", tone: "good" },
-            { from: "单卡制程受限", to: "超节点配套层", label: "以规模与光铜互联换算力密度", tone: "neutral" },
-          ],
+          "大厂数百亿预算回流后，行业核心矛盾从“有没有需求”变成“能不能造出来、连得上”。看懂下面四层传导图，就能分清每家公司赚的是扩产的钱、算力订单的钱，还是单柜价值量跃升的钱。",
+        mermaid: {
+          title: "中国半导体与国产算力四层价值传导图（2026-12）",
+          caption: "需求端预算搬家 + 国产化硬指标 → 下游算力芯片 & 超节点集群 → 先进晶圆/封装/HBM 瓶颈 → 上游设备材料卖铲人",
+          code: `flowchart LR
+  subgraph DEMAND["① 需求端与硬指标锚点"]
+    direction TB
+    D1["互联网大厂 2027 预算<br/>腾讯 300 亿拟分流高达 50%<br/>字节 / 阿里系统性切国产卡"]
+    D2["国资智算 & 运营商集采<br/>国产化率 50%–70% 硬指标<br/>挂钩审批 / PUE / 补贴"]
+  end
+
+  subgraph CORE["② 芯片主链条"]
+    direction TB
+    C1["AI 算力芯片设计<br/>昇腾 / 寒武纪 / 海光<br/>国产 GPU 四小龙全上市"]
+    C2["晶圆制造 Foundry (绝对瓶颈)<br/>中芯国际 Q3 毛利率 29.9%<br/>华虹 · 先进制程良率定上限"]
+    C3["先进封装 & 高端载板<br/>长电 / 通富 2.5D/3D + W2W<br/>深南电路 / 兴森科技"]
+    C1 --> C2
+    C2 --> C3
+  end
+
+  subgraph ALPHA["③ 2026 增量预期差层"]
+    direction TB
+    A1["昇腾 SuperPoD 超节点<br/>Hi-ONE NPO 光互连 + 全液冷<br/>华丰铜缆 / 英维克液冷"]
+    A2["国产存储 & HBM 破局<br/>长鑫 HBM3E 冲刺 2027 量产<br/>长存 Xtacking 混合键合"]
+  end
+
+  subgraph SHOVEL["④ 上游卖铲人"]
+    direction TB
+    S1["前道设备 & 精密零部件<br/>大基金三期 3,440 亿输血<br/>北方华创 / 中微 / 拓荆 / 华海清科"]
+    S2["材料 & EDA / IP<br/>沪硅 / 雅克 / 鼎龙<br/>华大九天 (301269) 领跑 EDA"]
+  end
+
+  D1 & D2 -->|"预算回流 + 刚性集采"| C1
+  C1 -.->|"以集群互联换单卡差距"| A1
+  C2 & C3 -->|"扩产 CapEx 转化订单"| S1
+  C2 -->|"耗材与工具放量"| S2
+  A2 -->|"攻克内存墙 + 拉动键合设备"| C3`,
           callout: {
             title: "买方核心结论",
             body: "过去只买上游设备就能赢；2026年底必须用“双主线视角”看半导体：下游看谁跨过大厂工程硬指标拿到万卡复购，上游看谁卡在先进制造、HBM 封装与高壁垒设备瓶颈上。",
@@ -219,100 +162,43 @@ export const semiconductorBook: Book = {
         title: "Dual-track map: AI SuperPoDs + upstream shovels",
         stance: "Late 2026 is no longer just an upstream-tools trade—AI compute/SuperPoDs and fabs/HBM/tools are resonating together",
         summary:
-          "As billions in Big Tech budgets shift onshore, the core question flips from 'is there demand?' to 'who can fab, package, and interconnect at scale?' These four swimlanes separate capex beneficiaries from compute-order winners.",
-        diagram: {
-          mode: "architecture",
-          caption: "China Semiconductor & Domestic Compute 4-Layer Architecture (2026-12-03)",
-          groups: [
-            {
-              title: "Demand & Hard Quotas",
-              subtitle: "Budget shift + policy floor",
-              tone: "capital",
-              nodes: [
-                {
-                  title: "Big Tech 2027 Budgets",
-                  badge: "Forced Shift",
-                  metric: "Tencent eyeing up to 50% of RMB 30B+",
-                  note: "After BIS cut off SE Asia GPU rental, Tencent, ByteDance, and Alibaba are reallocating budgets to domestic silicon.",
-                },
-                {
-                  title: "State AIDC & Telco Tenders",
-                  badge: "Hard Quota",
-                  metric: "50%–70% Localization",
-                  note: "Tied directly to PUE power permits, project approvals, and fiscal subsidies for 10k-GPU clusters.",
-                },
-              ],
-            },
-            {
-              title: "Core Silicon Chain (Design / Fab / OSAT)",
-              subtitle: "Downstream torque + supply ceiling",
-              tone: "core",
-              nodes: [
-                {
-                  title: "AI Compute Fabless",
-                  badge: "Highest Torque",
-                  metric: "All 4 GPU Dragons Listed",
-                  note: "Huawei Ascend, Cambricon, Hygon, Enflame, Moore Threads, MetaX, and Biren enter commercial scale-up.",
-                },
-                {
-                  title: "Wafer Foundry",
-                  badge: "True Bottleneck",
-                  metric: "SMIC Q3 GM 29.9%",
-                  note: "SMIC and Hua Hong anchor domestic capacity; leading-edge yield caps total domestic AI chip output.",
-                },
-                {
-                  title: "Advanced Packaging & Substrates",
-                  badge: "Detour Lever",
-                  metric: "2.5D/3D + W2W Bonding",
-                  note: "JCET and TFME scale advanced packaging; Shennan Circuits and Fastprint supply high-layer PCBs and IC substrates.",
-                },
-              ],
-            },
-            {
-              title: "Upstream Shovels (High Moat / Low Localization)",
-              subtitle: "No single-chip winner bet",
-              tone: "growth",
-              nodes: [
-                {
-                  title: "WFE & Precision Parts",
-                  badge: "High Certainty",
-                  metric: "Big Fund III RMB 344B",
-                  note: "NAURA, AMEC, Piotech, Hwatsing, Skyverse, and Fortune Precision ride industry-wide fab expansion.",
-                },
-                {
-                  title: "Materials & EDA/IP",
-                  badge: "Long Slope",
-                  metric: "ArF Resist / EDA Still Low",
-                  note: "NSIG, Lion, SICC, Yoke, and Dinglong enjoy recurring consumable demand; Empyrean (301269) leads domestic EDA.",
-                },
-              ],
-            },
-            {
-              title: "2026 New Alpha: SuperPoD Hardware + Domestic HBM",
-              subtitle: "Highest expectations gap",
-              tone: "risk",
-              nodes: [
-                {
-                  title: "Ascend SuperPoD Interconnect & Cooling",
-                  badge: "Rack Content Up",
-                  metric: "Hi-ONE NPO + Full Liquid",
-                  note: "System scale offsets single-die gaps, lifting optical/NPO, copper connectors (Huafeng), liquid cooling (Envicool), and high-density power.",
-                },
-                {
-                  title: "Domestic Memory & HBM",
-                  badge: "Memory Wall",
-                  metric: "CXMT HBM3E Targeting 2027",
-                  note: "CXMT (#4 global DRAM) plus YMTC Xtacking hybrid-bonding synergy drive packaging and bonding-tool demand.",
-                },
-              ],
-            },
-          ],
-          relations: [
-            { from: "Demand & Quotas", to: "AI Compute Fabless", label: "50%–70% tenders + Big Tech budget shift", tone: "good" },
-            { from: "AI Compute Fabless", to: "Foundry & OSAT", label: "Onshore orders test fab yield & HBM supply", tone: "warn" },
-            { from: "Foundry & OSAT", to: "Upstream Shovels", label: "Fab capex converts into tool & material orders", tone: "good" },
-            { from: "Single-Die Limits", to: "SuperPoD Hardware", label: "Cluster scale & interconnect offset process gap", tone: "neutral" },
-          ],
+          "As billions in Big Tech budgets shift onshore, the core question flips from 'is there demand?' to 'who can fab, package, and interconnect at scale?' This four-layer flow separates capex beneficiaries from compute-order winners.",
+        mermaid: {
+          title: "China Semiconductor & Domestic Compute 4-Layer Architecture (Dec 2026)",
+          caption: "Onshore Big Tech budgets & policy quotas → AI silicon & SuperPoD clusters → Fab/OSAT/HBM bottlenecks → Upstream WFE & materials",
+          code: `flowchart LR
+  subgraph DEMAND["1. Demand & Hard Quotas"]
+    direction TB
+    D1["Big Tech 2027 Budgets<br/>Tencent eyeing up to 50% of RMB 30B+<br/>ByteDance / Alibaba shifting onshore"]
+    D2["State AIDC & Telco Tenders<br/>50%–70% Localization Quota<br/>Tied to PUE & fiscal subsidies"]
+  end
+
+  subgraph CORE["2. Core Silicon Chain"]
+    direction TB
+    C1["AI Compute Fabless<br/>Ascend / Cambricon / Hygon<br/>All 4 GPU Dragons listed"]
+    C2["Wafer Foundry (True Ceiling)<br/>SMIC Q3 GM 29.9% + Hua Hong<br/>Leading-edge yield caps output"]
+    C3["Advanced Packaging & Substrates<br/>JCET / TFME 2.5D/3D + W2W<br/>Shennan / Fastprint substrates"]
+    C1 --> C2
+    C2 --> C3
+  end
+
+  subgraph ALPHA["3. 2026 New Alpha Layer"]
+    direction TB
+    A1["Ascend SuperPoD Hardware<br/>Hi-ONE NPO + Full Liquid Cooling<br/>Huafeng copper / Envicool cooling"]
+    A2["Domestic Memory & HBM<br/>CXMT HBM3E targeting 2027<br/>YMTC Xtacking hybrid bonding"]
+  end
+
+  subgraph SHOVEL["4. Upstream Shovels"]
+    direction TB
+    S1["WFE & Precision Parts<br/>Big Fund III RMB 344B<br/>NAURA / AMEC / Piotech / Hwatsing"]
+    S2["Materials & EDA / IP<br/>NSIG / Yoke / Dinglong<br/>Empyrean (301269) leads EDA"]
+  end
+
+  D1 & D2 -->|"Budget shift + hard tenders"| C1
+  C1 -.->|"Cluster scale offsets single-die gap"| A1
+  C2 & C3 -->|"Fab CapEx to tool orders"| S1
+  C2 -->|"Recurring consumables"| S2
+  A2 -->|"Memory wall + bonding demand"| C3`,
           callout: {
             title: "Buy-side takeaway",
             body: "Buying upstream tools alone worked in 2023–24; in late 2026 you need both lenses—downstream winners passing Big Tech engineering gates, and upstream bottlenecks in fabs, HBM packaging, and WFE.",

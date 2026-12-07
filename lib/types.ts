@@ -14,7 +14,8 @@ export type ChapterLayout =
   | "horizons"
   | "diagram"
   | "sheet"
-  | "sankey";
+  | "sankey"
+  | "mermaid";
 
 export type CalloutBox = {
   title: string;
@@ -64,6 +65,14 @@ export type DiagramData = {
   groups?: DiagramGroup[];
   relations?: DiagramRelation[];
   tracks?: DiagramTrack[];
+  callout?: CalloutBox;
+};
+
+export type MermaidData = {
+  /** Mermaid diagram definition (flowchart, sequenceDiagram, stateDiagram-v2, erDiagram, mindmap, etc.). */
+  code: string;
+  title?: string;
+  caption?: string;
   callout?: CalloutBox;
 };
 
@@ -320,6 +329,8 @@ export type ChapterCopy = {
   stackedChart?: StackedChartData;
   scatterChart?: ScatterChartData;
   sankey?: SankeyData;
+  /** Optional Mermaid diagram (used as primary visual when layout === "mermaid", or supplementary visual on any other layout). */
+  mermaid?: MermaidData;
   /** Optional valuation / financial formula card with variable definitions. */
   formula?: ChapterFormula;
   /** Optional collapsible accounting reconciliation / raw schedule drawer at bottom of chapter. */

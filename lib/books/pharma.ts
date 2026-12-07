@@ -170,105 +170,43 @@ export const pharmaBook: Book = {
     {
       id: "value-chain",
       released: true,
-      layout: "diagram",
+      layout: "mermaid",
       source: "全球医药产业深度调研（2026-12-03）第 1、2、11、13 章",
       zh: {
         title: "全球医药价值传导图：从美国利润池到中国四条路",
         stance: "同一块美国支付利润池，经由 MFN、BIOSECURE 与 COINS 过滤后，分化出截然不同的价值捕获率",
         summary:
-          "把全球医药拆成四层泳道：顶层是美国支付与政策重构，中层是中国药企的三条出海商业路径与 CXO 卖水人，底层则是 2026 年底正在落地的地缘合规双红线。",
-        diagram: {
-          mode: "architecture",
-          caption: "全球医药利润池 → 政策重构 → 中国药企四条路径价值传导架构（2026-12-03）",
-          groups: [
-            {
-              title: "顶层：美国支付利润池与定价重构",
-              subtitle: "全行业估值中枢的系统性锚点",
-              tone: "core",
-              nodes: [
-                {
-                  title: "美国商保 + Medicare",
-                  badge: "利润核心",
-                  metric: "4% 人口 ≈ 50% 品牌药利润",
-                  note: "卫生费用/GDP 约 17%，赋予全球头对头优效分子 10—30× 于中国的商业价值。",
-                },
-                {
-                  title: "MFN 与 IRA 谈判重构",
-                  badge: "2026 落地",
-                  metric: "17 家 MNC / 86% 市场",
-                  note: "2026-05 完成 MFN 签署、TrumpRx 上线、IRA 首次纳入 Part B，倒逼 MNC 降本增效。",
-                },
-              ],
-            },
-            {
-              title: "路径①②③：中国创新药三条出海商业模式",
-              subtitle: "决定“自己能拿走多少”的分水岭",
-              tone: "growth",
-              nodes: [
-                {
-                  title: "路径①：纯 License-out",
-                  badge: "COINS 豁免",
-                  metric: "首付 5%—6%",
-                  note: "交易最顺畅、现金流确定，但远期大头留给 MNC，易陷“BD 壳型 Biotech”脉冲行情。",
-                },
-                {
-                  title: "路径②：NewCo / Co-Co",
-                  badge: "恒瑞样本",
-                  metric: "首付 + 股权期权",
-                  note: "保留部分海外股权上行（如恒瑞 Kailera），但股权结构正面临美国 COINS 重点审查。",
-                },
-                {
-                  title: "路径③：自建美国商业化",
-                  badge: "百济唯一完整样本",
-                  metric: "Q3 美单季 >$10亿",
-                  note: "多年高投入换取美国处方集直销权，拿走产品利润大头，是超级牛股公式的必要条件。",
-                },
-              ],
-            },
-            {
-              title: "路径④：全球化 CXO / CDMO 卖水人",
-              subtitle: "不赌单一分子成败，赚全球研发与复杂分子外包的钱",
-              tone: "capital",
-              nodes: [
-                {
-                  title: "小分子/多肽 CRDMO",
-                  badge: "药明康德",
-                  metric: "Q1–Q3 扣非 +73.0%",
-                  note: "TIDES 复杂分子产能卡位全球 GLP-1 瓶颈，剥离股权处置后主业高增获硬核验证。",
-                },
-                {
-                  title: "生物药/ADC/TCE CDMO",
-                  badge: "药明生物",
-                  metric: "未完成订单 $251亿",
-                  note: "综合项目 1,064 个，MNC 因 MFN 压缩内部研发后外包率提升的直接受益方。",
-                },
-              ],
-            },
-            {
-              title: "底层约束：2026 年底地缘合规双红线",
-              subtitle: "从“叙事恐慌”进入“法定落地窗口”",
-              tone: "risk",
-              nodes: [
-                {
-                  title: "BIOSECURE 法案（NDAA）",
-                  badge: "已立法生效",
-                  metric: "OMB 清单 2026-12-18 截止",
-                  note: "2025-12-18 签署成法，OMB 挂钩 DOD 1260H 指定 BCCs，直接决定 CXO 北美订单折价。",
-                },
-                {
-                  title: "COINS 规则 + 中方技术出口登记",
-                  badge: "双向收紧",
-                  metric: "纯授权豁免 / 股权严审",
-                  note: "美方紧盯 NewCo 股权，中方收紧细胞基因治疗/siRNA 核心平台出海登记。",
-                },
-              ],
-            },
-          ],
-          relations: [
-            { from: "MFN 与 IRA 谈判重构", to: "全球化 CXO 卖水人", label: "MNC 削减自建产能 → 提升复杂分子外包率", tone: "good" },
-            { from: "美国商保 + Medicare", to: "路径③：自建美国商业化", label: "头对头代差数据 → 捕获 50%—65% 全球峰值", tone: "good" },
-            { from: "BIOSECURE / COINS", to: "CXO 与 NewCo", label: "北美敞口 58%—65% 须计提持续地缘折价与三档压测", tone: "warn" },
-          ],
+          "把全球医药拆成四层传导：顶层是美国支付与政策重构，中层是中国药企的三条出海商业路径与 CXO 卖水人，底层则是 2026 年底正在落地的地缘合规双红线。",
+        mermaid: {
+          title: "美国利润池 → 政策重构 → 中国药企四条路径传导图（2026-12）",
+          caption: "MFN 与 IRA 倒逼 MNC 提效外包；BIOSECURE 与 COINS 双向重塑中国药企出海估值与折价",
+          code: `flowchart TB
+  subgraph US["顶层 · 美国支付利润池与定价重构"]
+    direction LR
+    U1["美国商保 + Medicare<br/>4% 人口 ≈ 50% 品牌药利润<br/>头对头优效分子 10–30x 商业价值"]
+    U2["MFN & IRA 谈判重构 (2026 落地)<br/>17 家 MNC / 86% 市场<br/>TrumpRx + Part B 倒逼 MNC 降本"]
+    U1 --> U2
+  end
+
+  subgraph PATHS["中层 · 中国药企出海四条路径"]
+    direction LR
+    P1["路径① · 纯 License-out<br/>首付 5%–6% · COINS 豁免<br/>现金流快但远期大头归 MNC"]
+    P2["路径② · NewCo / Co-Co<br/>恒瑞 Kailera 样本<br/>首付 + 海外股权期权"]
+    P3["路径③ · 自建美国商业化<br/>百济唯一完整样本<br/>Q3 美单季 >$10亿 · 捕获 50–65% 峰值"]
+    P4["路径④ · 全球 CXO / CDMO<br/>药明康德 Q1–Q3 扣非 +73%<br/>药明生物未完成订单 $251亿"]
+  end
+
+  subgraph GUARD["底层 · 2026 年底地缘合规双红线"]
+    direction LR
+    G1["BIOSECURE 法案 (已立法生效)<br/>OMB 清单 2026-12-18 截止<br/>挂钩 DOD 1260H 决定北美订单折价"]
+    G2["COINS 规则 + 中方技术出口登记<br/>纯授权豁免 / NewCo 股权严审<br/>CGT / siRNA 核心平台出海登记"]
+  end
+
+  U1 -->|"头对头代差数据"| P3
+  U1 --> P1 & P2
+  U2 -->|"MNC 削减自建产能 → 提升复杂分子外包"| P4
+  G1 -.->|"北美敞口 58–65% 计提地缘折价"| P4
+  G2 -.->|"股权结构双向审查"| P2`,
           callout: {
             title: "买方框架一句话",
             body: "纯 License-out 赚的是“研发外包溢价”，只有自建美国商业化（百济）与全球高壁垒复杂分子卖水（CXO）能穿越单品周期；但两条路分别受制于 SBC/单品依赖 与 BIOSECURE 地缘红线。",
@@ -280,99 +218,37 @@ export const pharmaBook: Book = {
         title: "Global pharma value map: from US profit pool to China's four paths",
         stance: "Filtered through MFN, BIOSECURE, and COINS, the same US profit pool yields wildly different value capture",
         summary:
-          "Four swimlanes frame the industry: US payer & pricing reset on top, China's three outbound drug paths plus CXO shovel-sellers in the middle, and two statutory geopolitical guardrails at the bottom.",
-        diagram: {
-          mode: "architecture",
-          caption: "US Payer Pool → Policy Reset → China Pharma Four-Path Architecture (2026-12-03)",
-          groups: [
-            {
-              title: "Top: US Payer Pool & Pricing Reset",
-              subtitle: "The systemic anchor for global pharma multiples",
-              tone: "core",
-              nodes: [
-                {
-                  title: "US Commercial + Medicare",
-                  badge: "Profit Core",
-                  metric: "4% pop. ≈ 50% brand profit",
-                  note: "~17% health spend/GDP grants head-to-head superior drugs 10–30× China commercial value.",
-                },
-                {
-                  title: "MFN & IRA Reset",
-                  badge: "2026 Enacted",
-                  metric: "17 MNCs / 86% share",
-                  note: "MFN signed May 2026, TrumpRx live, IRA Part B added—pushing MNCs to cut internal overhead.",
-                },
-              ],
-            },
-            {
-              title: "Paths 1–3: China Innovative Drug Outbound Models",
-              subtitle: "The divide on how much value stays onshore",
-              tone: "growth",
-              nodes: [
-                {
-                  title: "Path 1: Pure License-out",
-                  badge: "COINS Exempt",
-                  metric: "5%–6% upfront",
-                  note: "Cleanest regulatory lane and fast cash, but MNCs keep the tail; breeds event-driven shells.",
-                },
-                {
-                  title: "Path 2: NewCo / Co-Co",
-                  badge: "Hengrui Model",
-                  metric: "Upfront + equity",
-                  note: "Retains overseas equity upside (e.g., Kailera), yet faces heightened US COINS outbound review.",
-                },
-                {
-                  title: "Path 3: Own US Commercial",
-                  badge: "BeOne Only",
-                  metric: ">$1B Q3 US sales",
-                  note: "Years of burn to own US formulary access and capture the bulk of product profit.",
-                },
-              ],
-            },
-            {
-              title: "Path 4: Global CXO / CDMO Shovel-Sellers",
-              subtitle: "Paid on global R&D spend rather than single-molecule bets",
-              tone: "capital",
-              nodes: [
-                {
-                  title: "Small-Mol / TIDES CRDMO",
-                  badge: "WuXi AppTec",
-                  metric: "9M26 core +73.0%",
-                  note: "Peptide/oligo capacity solves global GLP-1 bottlenecks; core profit surges even ex-equity gains.",
-                },
-                {
-                  title: "Biologics / ADC / TCE CDMO",
-                  badge: "WuXi Bio",
-                  metric: "$25.1B backlog",
-                  note: "1,064 integrated projects; direct beneficiary as MFN nudges MNCs to outsource complex manufacturing.",
-                },
-              ],
-            },
-            {
-              title: "Guardrails: Late-2026 Statutory Geopolitical Lines",
-              subtitle: "Shifting from headlines to hard statutory deadlines",
-              tone: "risk",
-              nodes: [
-                {
-                  title: "BIOSECURE Act (FY26 NDAA)",
-                  badge: "Signed Law",
-                  metric: "OMB list due Dec 18, 2026",
-                  note: "Enacted Dec 18, 2025; OMB/1260H BCC designations directly govern US CXO order retention.",
-                },
-                {
-                  title: "COINS Rule + China Export Filing",
-                  badge: "Two-Way Squeeze",
-                  metric: "Pure BD OK / Equity Reviewed",
-                  note: "US Treasury scrutinizes equity NewCos while China tightens CGT/siRNA core-platform filings.",
-                },
-              ],
-            },
-          ],
-          relations: [
-            { from: "MFN & IRA Reset", to: "Global CXO Shovel-Sellers", label: "MNC margin squeeze → higher complex-molecule outsourcing", tone: "good" },
-            { from: "US Commercial + Medicare", to: "Path 3: Own US Commercial", label: "Head-to-head win → capture 50–65% of global peak", tone: "good" },
-            { from: "BIOSECURE / COINS", to: "CXO & NewCo", label: "58–65% US exposure requires permanent discount & 3-tier stress test", tone: "warn" },
-          ],
+          "Four layers frame the industry: US payer & pricing reset on top, China's three outbound drug paths plus CXO shovel-sellers in the middle, and two statutory geopolitical guardrails at the bottom.",
+        mermaid: {
+          title: "US Payer Pool → Policy Reset → China Pharma Four-Path Map (Dec 2026)",
+          caption: "MFN & IRA push MNCs toward complex-molecule outsourcing while BIOSECURE and COINS redraw China outbound multiples",
+          code: `flowchart TB
+  subgraph US["Top · US Payer Pool & Pricing Reset"]
+    direction LR
+    U1["US Commercial + Medicare<br/>4% pop. ≈ 50% brand profit<br/>Head-to-head winners earn 10–30x China value"]
+    U2["MFN & IRA Reset (2026 Enacted)<br/>17 MNCs / 86% market share<br/>TrumpRx + Part B squeeze MNC overhead"]
+    U1 --> U2
+  end
+
+  subgraph PATHS["Middle · China Pharma Four Outbound Paths"]
+    direction LR
+    P1["Path 1 · Pure License-out<br/>5%–6% upfront · COINS Exempt<br/>Fast cash, MNCs keep tail"]
+    P2["Path 2 · NewCo / Co-Co<br/>Hengrui Kailera model<br/>Upfront + overseas equity"]
+    P3["Path 3 · Own US Commercial<br/>BeOne only full case<br/>>$1B Q3 US sales · 50–65% peak"]
+    P4["Path 4 · Global CXO / CDMO<br/>WuXi AppTec 9M core +73%<br/>WuXi Bio $25.1B backlog"]
+  end
+
+  subgraph GUARD["Bottom · Late-2026 Statutory Geopolitical Lines"]
+    direction LR
+    G1["BIOSECURE Act (FY26 NDAA)<br/>OMB list due Dec 18, 2026<br/>1260H BCCs govern US order discount"]
+    G2["COINS Rule + China Export Filing<br/>Pure BD exempt / Equity reviewed<br/>CGT & siRNA platform filings"]
+  end
+
+  U1 -->|"Head-to-head superiority"| P3
+  U1 --> P1 & P2
+  U2 -->|"Higher complex-molecule outsourcing"| P4
+  G1 -.->|"58–65% US exposure stress test"| P4
+  G2 -.->|"Two-way equity scrutiny"| P2`,
           callout: {
             title: "Buy-side takeaway",
             body: "Pure license-out earns R&D arbitrage; only owning US commercial (BeOne) or complex-molecule CXO shovels can compound across cycles—yet each carries distinct guardrails (SBC/concentration vs BIOSECURE).",

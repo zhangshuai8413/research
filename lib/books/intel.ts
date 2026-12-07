@@ -627,78 +627,42 @@ export const intelBook: Book = {
       },
     },
 
-    // 5. Flowchart Diagram (飞书双轨流程图): 18A/14A vs TSMC N2/A16/A14
+    // 5. Mermaid Flowchart: 18A/14A vs TSMC N2/A16/A14
     {
       id: "nodes",
       released: true,
-      layout: "diagram",
+      layout: "mermaid",
       source: "Intel Foundry 技术路线图；TSMC 公开制程披露；半导体行业基准研究（2026）",
       zh: {
         title: "埃米制程双轨流程图：Intel vs. TSMC 豪赌分叉",
         stance: "同样迈向 GAA 与背面供电，Intel 激进押注 High-NA EUV 弯道超车，台积电死守 Low-NA 经济性与良率",
         summary:
           "把光刻机想象成修路用的盾构机：台积电用成熟旧机型反复精雕（多重曝光），稳赚 50%+ 毛利；英特尔首日押注单台数亿美元的最新 High-NA EUV，试图用设备代差把 14A 综合 PPA 追平至台积电 A14 的 5% 误差带内。",
-        diagram: {
-          mode: "flowchart",
-          caption: "2nm 以下前道制程 + 先进封装双轨演进流程图（2025–2028）",
-          tracks: [
-            {
-              title: "Intel Foundry 路线（激进技术跃迁）",
-              subtitle: "抢先量产背面供电 + 14A 首日押注 High-NA EUV",
-              tone: "core",
-              steps: [
-                {
-                  step: "Step 1 · 2025–2026",
-                  title: "Intel 18A / 18A-P",
-                  badge: "良率 ~70%",
-                  metric: "RibbonFET + PowerVia",
-                  note: "抢先台积电约 1 年量产背面供电（nano-TSV）；18A-P 拿下首个 5 年期外部大客户。",
-                },
-                {
-                  step: "Step 2 · 2027 Q1",
-                  title: "14A PDK 1.0 交付",
-                  badge: "决胜窗口",
-                  metric: "外部 Design-in 考核",
-                  note: "苹果、高通、博通、Tesla、云巨头评估是否签下 2028 主力晶圆大单。",
-                },
-                {
-                  step: "Step 3 · 2028 量产",
-                  title: "Intel 14A（High-NA）",
-                  badge: "0.55 NA 豪赌",
-                  metric: "PPA 追平 A14（±5%）",
-                  note: "单次曝光大幅削减掩膜层数，同时叠加 EMIB-T（基板埋硅桥 + TSV 供电）套利 CoWoS 溢单。",
-                },
-              ],
-            },
-            {
-              title: "TSMC 台积电路线（稳健经济性优先）",
-              subtitle: "2030 前坚持 Low-NA 多重曝光，严控折旧与良率",
-              tone: "risk",
-              steps: [
-                {
-                  step: "Step 1 · 2025–2026",
-                  title: "TSMC N2",
-                  badge: "稳健量产",
-                  metric: "GAA + Low-NA EUV",
-                  note: "无背面供电，凭借极高初始良率与纯代工信任度锁死苹果与 AI 主力单。",
-                },
-                {
-                  step: "Step 2 · 2026 年底",
-                  title: "TSMC A16（SPR）",
-                  badge: "专攻 HPC/AI",
-                  metric: "Super Power Rail",
-                  note: "背面直接接触源漏极，零损耗保留正面标准单元密度与 EDA 生态兼容性。",
-                },
-                {
-                  step: "Step 3 · 2027–2028",
-                  title: "TSMC A14 + CoWoS-L",
-                  badge: "纯代工霸权",
-                  metric: "0.33 NA 精雕 + COUPE",
-                  note: "继续拒绝 High-NA 高折旧，但 CoWoS 产能长期被 NVIDIA 锁死，给 Intel 留下封装溢出红利。",
-                },
-              ],
-            },
-          ],
+        mermaid: {
+          title: "2nm 以下前道制程 + 先进封装双轨演进（2025–2028）",
+          caption: "Intel 激进押注 High-NA EUV 与背面供电抢跑；台积电死守 0.33 NA 良率与 50%+ 毛利，CoWoS 产能溢出给 Intel EMIB-T 留出切入缝隙",
+          code: `flowchart LR
+  subgraph INTEL["Intel Foundry · 激进跃迁路线"]
+    direction TB
+    I1["2025–2026 · Intel 18A / 18A-P<br/>RibbonFET + PowerVia 背面供电<br/>良率 ~70% · 首个 5 年期外部大客户"]
+    I2["2027 Q1 · 14A PDK 1.0 交付<br/>苹果/高通/博通/Tesla/云巨头<br/>外部 Design-in 决胜考核窗"]
+    I3["2028 量产 · Intel 14A<br/>首日押注 High-NA EUV (0.55 NA)<br/>单次曝光降掩膜 · PPA 追平 A14 (±5%)"]
+    I1 -->|"领先 1 年量产背面供电"| I2
+    I2 -->|"决定 2028 主力晶圆大单"| I3
+  end
+
+  subgraph TSMC["TSMC 台积电 · 稳健经济性路线"]
+    direction TB
+    T1["2025–2026 · TSMC N2<br/>GAA + Low-NA EUV (0.33 NA)<br/>极高初始良率 · 锁死苹果与 AI 主力单"]
+    T2["2026 年底 · TSMC A16<br/>Super Power Rail 背面供电<br/>专攻 HPC/AI · 零损耗保留 EDA 兼容"]
+    T3["2027–2028 · TSMC A14 + CoWoS-L<br/>继续拒绝 High-NA 高折旧<br/>CoWoS 产能被 NVIDIA 长期锁死"]
+    T1 -->|"稳守 50%+ 毛利"| T2
+    T2 -->|"纯代工霸权延续"| T3
+  end
+
+  WEDGE["第四战场 · 先进封装先行变现<br/>Intel EMIB-T (有机基板埋硅桥 + TSV)<br/>切入微软 / Google / AWS"]
+  T3 -.->|"CoWoS 产能瓶颈溢出"| WEDGE
+  I3 -->|"前道 + 封装打包交付"| WEDGE`,
           callout: {
             title: "隐藏的第四战场：EMIB-T 封装 + 硅光 CPO + 玻璃基板",
             body: "前道晶圆要等 2028 才见分晓，但后端封装现在就能变现：Intel EMIB-T 跳过昂贵整片硅中介层（CoWoS-S），把微型硅桥直接埋进有机基板，成本更低且缓解大尺寸翘曲，成为切入微软/Google/AWS 的最快敲门砖。",
@@ -711,67 +675,31 @@ export const intelBook: Book = {
         stance: "Both adopt GAA & backside power, but Intel bets aggressively on High-NA EUV while TSMC sticks to Low-NA economics",
         summary:
           "TSMC uses proven Low-NA multi-patterning to protect 50%+ margins; Intel bets on Day-1 High-NA EUV at 14A to close the PPA gap within ~5% of TSMC A14 while monetizing EMIB-T packaging first.",
-        diagram: {
-          mode: "flowchart",
-          caption: "Sub-2nm Logic & Advanced Packaging Dual-Track Flowchart (2025–2028)",
-          tracks: [
-            {
-              title: "Intel Foundry Track (Aggressive Leapfrog)",
-              subtitle: "First-to-market backside power + Day-1 High-NA EUV at 14A",
-              tone: "core",
-              steps: [
-                {
-                  step: "Step 1 · 2025–2026",
-                  title: "Intel 18A / 18A-P",
-                  badge: "Yield ~70%",
-                  metric: "RibbonFET + PowerVia",
-                  note: "1-year lead on backside power (nano-TSV); 18A-P lands first 5-year external commercial customer.",
-                },
-                {
-                  step: "Step 2 · Q1 2027",
-                  title: "14A PDK 1.0 Drop",
-                  badge: "Make-or-Break",
-                  metric: "External Design-in Gate",
-                  note: "Apple, Qualcomm, Broadcom, Tesla & hyperscalers decide on 2028 volume commitments.",
-                },
-                {
-                  step: "Step 3 · 2028 HVM",
-                  title: "Intel 14A (High-NA)",
-                  badge: "0.55 NA Bet",
-                  metric: "PPA within ~5% of A14",
-                  note: "Single-exposure cuts mask steps; paired with EMIB-T (embedded bridge + TSV power) for AI packaging.",
-                },
-              ],
-            },
-            {
-              title: "TSMC Track (Disciplined Economics)",
-              subtitle: "Zero High-NA before 2030 — defending yields and depreciation",
-              tone: "risk",
-              steps: [
-                {
-                  step: "Step 1 · 2025–2026",
-                  title: "TSMC N2",
-                  badge: "High-Yield HVM",
-                  metric: "GAA + Low-NA EUV",
-                  note: "No backside power; pure-play trust locks in Apple and flagship AI silicon.",
-                },
-                {
-                  step: "Step 2 · Late 2026",
-                  title: "TSMC A16 (SPR)",
-                  badge: "HPC / AI Focus",
-                  metric: "Super Power Rail",
-                  note: "Direct backside source/drain contact preserves front-side cell density and EDA flow.",
-                },
-                {
-                  step: "Step 3 · 2027–2028",
-                  title: "TSMC A14 + CoWoS-L",
-                  badge: "Pure-Play Moat",
-                  metric: "0.33 NA + COUPE CPO",
-                  note: "Avoids High-NA depreciation, but NVIDIA locks CoWoS supply — handing Intel packaging overflow.",
-                },
-              ],
-            },
-          ],
+        mermaid: {
+          title: "Sub-2nm Logic & Advanced Packaging Dual-Track Flowchart (2025–2028)",
+          caption: "Intel bets on first-to-market PowerVia and Day-1 High-NA EUV; TSMC defends Low-NA yields and 50%+ margins while CoWoS tightness creates an EMIB-T packaging wedge",
+          code: `flowchart LR
+  subgraph INTEL["Intel Foundry · Aggressive Leapfrog"]
+    direction TB
+    I1["2025–2026 · Intel 18A / 18A-P<br/>RibbonFET + PowerVia Backside Power<br/>~70% Yield · First 5-Year External Win"]
+    I2["Q1 2027 · 14A PDK 1.0 Drop<br/>Apple / Qualcomm / Broadcom / Tesla<br/>External Design-in Make-or-Break Gate"]
+    I3["2028 HVM · Intel 14A<br/>Day-1 High-NA EUV (0.55 NA)<br/>Single Exposure · PPA within ~5% of A14"]
+    I1 -->|"1-Year BSPDN Lead"| I2
+    I2 -->|"2028 Volume Commitments"| I3
+  end
+
+  subgraph TSMC["TSMC · Disciplined Economics"]
+    direction TB
+    T1["2025–2026 · TSMC N2<br/>GAA + Low-NA EUV (0.33 NA)<br/>High Yield · Locks Apple & AI Flagships"]
+    T2["Late 2026 · TSMC A16<br/>Super Power Rail (SPR)<br/>HPC/AI Focus · Preserves EDA Flow"]
+    T3["2027–2028 · TSMC A14 + CoWoS-L<br/>No High-NA Before 2030<br/>CoWoS Capacity Locked by NVIDIA"]
+    T1 -->|"Defends 50%+ Gross Margin"| T2
+    T2 -->|"Pure-Play Moat"| T3
+  end
+
+  WEDGE["Fastest Wedge · Advanced Packaging<br/>Intel EMIB-T (Embedded Bridge + TSV)<br/>Winning Microsoft / Google / AWS Now"]
+  T3 -.->|"CoWoS Supply Overflow"| WEDGE
+  I3 -->|"Wafer + Packaging Bundle"| WEDGE`,
           callout: {
             title: "Fastest Monetization Wedge: EMIB-T Packaging",
             body: "Leading-edge wafers take until 2028, but EMIB-T skips full-silicon interposers (CoWoS-S) by embedding tiny silicon bridges into organic substrates — cutting BOM cost and winning Microsoft Azure right now.",

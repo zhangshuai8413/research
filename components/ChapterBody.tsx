@@ -1,5 +1,6 @@
 import { Chart, Sparkline } from "@/components/Chart";
 import { GlossaryText } from "@/components/GlossaryText";
+import { MermaidDiagram } from "@/components/MermaidDiagram";
 import { chartOf, layoutOf } from "@/lib/chapter";
 import type {
   Chapter,
@@ -292,9 +293,13 @@ export function ChapterBody({
   copy: ChapterCopy;
   locale: Locale;
 }) {
+  const isPrimaryMermaid = layoutOf(chapter) === "mermaid";
   return (
     <>
       <ChapterBodyMain chapter={chapter} copy={copy} locale={locale} />
+      {!isPrimaryMermaid && copy.mermaid?.code ? (
+        <MermaidDiagram data={copy.mermaid} locale={locale} supplementary />
+      ) : null}
       {copy.formula ? <FormulaBlock formula={copy.formula} locale={locale} /> : null}
       {copy.appendix ? <AppendixDrawer appendix={copy.appendix} locale={locale} /> : null}
       {copy.footnotes?.length ? <FootnotesBlock footnotes={copy.footnotes} locale={locale} /> : null}
@@ -910,6 +915,10 @@ function ChapterBodyMain({
 
   if (layout === "sankey" && copy.sankey) {
     return <SankeyDiagram data={copy.sankey} locale={locale} fallbackTitle={copy.title} />;
+  }
+
+  if (layout === "mermaid" && copy.mermaid?.code) {
+    return <MermaidDiagram data={copy.mermaid} locale={locale} />;
   }
 
   return (
