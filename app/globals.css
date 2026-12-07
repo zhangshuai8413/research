@@ -5999,13 +5999,6 @@ html[data-text-size="large"] .gauges-title {
   font-family: ui-sans-serif, system-ui, sans-serif;
 }
 
-.mermaid-tools {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
-}
-
 .mermaid-tool-btn {
   border: 1px solid var(--line);
   background: var(--paper);
