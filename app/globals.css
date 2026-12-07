@@ -5965,7 +5965,16 @@ html[data-text-size="large"] .gauges-title {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: 1 1 220px;
   min-width: 0;
+}
+
+.mermaid-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .mermaid-badge {
@@ -6050,8 +6059,9 @@ html[data-text-size="large"] .gauges-title {
 }
 
 .mermaid-svg-wrap svg {
-  max-width: 100%;
-  height: auto;
+  width: 100%;
+  max-width: 100% !important;
+  height: auto !important;
   display: block;
 }
 

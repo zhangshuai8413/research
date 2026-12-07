@@ -642,7 +642,7 @@ export const intelBook: Book = {
           title: "2nm 以下前道制程 + 先进封装双轨演进（2025–2028）",
           caption: "Intel 激进押注 High-NA EUV 与背面供电抢跑；台积电死守 0.33 NA 良率与 50%+ 毛利，CoWoS 产能溢出给 Intel EMIB-T 留出切入缝隙",
           code: `flowchart LR
-  I1["<b>Intel 18A</b><br/>背面供电抢跑"] --> G{"<b>2027 Q1</b><br/>14A PDK 考核"}
+  I1["<b>Intel 18A</b><br/>背面供电抢跑"] --> G(["<b>2027 Q1</b><br/>14A PDK 考核"])
   G -->|"拿下外部大单"| I3["<b>2028 · 14A High-NA</b><br/>PPA 追平 A14 (±5%)"]
   G -->|"客户爽约"| RISK["<b>重资产折旧反噬</b><br/>缩减 Foundry 投入"]
   T1["<b>TSMC N2 → A16 → A14</b><br/>0.33 NA 稳守 50%+ 毛利"] -.->|"CoWoS 产能溢出"| PKG["<b>EMIB-T 封装</b><br/>切入微软/AWS"]
@@ -668,7 +668,7 @@ export const intelBook: Book = {
           title: "Sub-2nm Logic & Advanced Packaging Dual-Track Flowchart (2025–2028)",
           caption: "Intel bets on first-to-market PowerVia and Day-1 High-NA EUV; TSMC defends Low-NA yields and 50%+ margins while CoWoS tightness creates an EMIB-T packaging wedge",
           code: `flowchart LR
-  I1["<b>Intel 18A</b><br/>BSPDN Lead"] --> G{"<b>Q1 2027</b><br/>14A PDK Gate"}
+  I1["<b>Intel 18A</b><br/>BSPDN Lead"] --> G(["<b>Q1 2027</b><br/>14A PDK Gate"])
   G -->|"External Wins"| I3["<b>2028 · 14A High-NA</b><br/>PPA ~5% of A14"]
   G -->|"No Anchor Order"| RISK["<b>Depreciation Drag</b><br/>CapEx Retrench"]
   T1["<b>TSMC N2 → A16 → A14</b><br/>0.33 NA · 50%+ GM"] -.->|"CoWoS Overflow"| PKG["<b>EMIB-T Packaging</b><br/>Azure / AWS Wedge"]

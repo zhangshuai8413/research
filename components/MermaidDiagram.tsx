@@ -77,33 +77,40 @@ function buildMermaidThemeConfig(themeId: ThemeId) {
     }
     .edgeLabel {
       font-size: 11.5px !important;
-      font-weight: 500;
+      font-weight: 600;
       color: ${isDark ? "#cbd5e1" : "#44403c"} !important;
+      background-color: ${paper} !important;
+    }
+    .edgeLabel .labelBkg {
+      background-color: ${paper} !important;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid ${line};
     }
     .edgeLabel rect {
-      rx: 6px;
-      ry: 6px;
+      rx: 8px;
+      ry: 8px;
       fill: ${paper} !important;
       stroke: ${line};
       stroke-width: 1px;
-      opacity: 0.96;
+      opacity: 0.98;
     }
-    .node.core rect, .node.core polygon {
+    .node.core rect, .node.core polygon, .node.core .label-container, .node.core .basic path {
       fill: ${coreFill} !important;
       stroke: ${coreStroke} !important;
       stroke-width: 1.75px !important;
     }
-    .node.growth rect, .node.growth polygon {
+    .node.growth rect, .node.growth polygon, .node.growth .label-container, .node.growth .basic path {
       fill: ${growthFill} !important;
       stroke: ${growthStroke} !important;
       stroke-width: 1.75px !important;
     }
-    .node.risk rect, .node.risk polygon {
+    .node.risk rect, .node.risk polygon, .node.risk .label-container, .node.risk .basic path {
       fill: ${riskFill} !important;
       stroke: ${riskStroke} !important;
       stroke-width: 1.75px !important;
     }
-    .node.capital rect, .node.capital polygon {
+    .node.capital rect, .node.capital polygon, .node.capital .label-container, .node.capital .basic path {
       fill: ${capitalFill} !important;
       stroke: ${capitalStroke} !important;
       stroke-width: 1.6px !important;
@@ -190,7 +197,7 @@ export function MermaidDiagram({
   const [error, setError] = useState<string | null>(null);
   const [rendering, setRendering] = useState(true);
   const [zoom, setZoom] = useState(100);
-  const [look, setLook] = useState<"handDrawn" | "classic">("handDrawn");
+  const [look, setLook] = useState<"handDrawn" | "classic">("classic");
   const [expanded, setExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
   const renderCountRef = useRef(0);

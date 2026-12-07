@@ -232,17 +232,15 @@ export const hogBook: Book = {
         mermaid: {
           title: "2026 底部出清 → 2027H2 供给收缩传导拓扑",
           caption: "极端低价倒逼高成本产能退出，叠加 10 个月刚性生物生长滞后，牧原以 11.4 元成本护盾跨越深渊并在反转期兑现高分红",
-          code: `stateDiagram-v2
-  direction LR
-  S1: ① 9.64元深渊亏损
-  S2: ② 能繁去化至3,602万
-  S3: ③ 10个月供给收缩
-  S4: ④ 2027H2反转 · 40%分红
+          code: `flowchart LR
+  S1["<b>① 9.64元深渊</b><br/>头均亏 200–500元"] -->|"高成本退出"| S2["<b>② 能繁去化</b><br/>3,602万头 (-10.7%)"]
+  S2 -->|"10个月生物滞后"| S3["<b>③ 2027H2 反转</b><br/>牧原 +91亿/元弹性"]
+  S3 -->|"CapEx <100亿"| S4["<b>④ 现金牛分红</b><br/>40% 分红率"]
+  S4 -.->|"盈利后行业补栏"| S1
 
-  S1 --> S2 : 高成本产能出清
-  S2 --> S3 : 跌破3,750万线
-  S3 --> S4 : 牧原11.4元吃弹性 (+91亿/元)
-  S4 --> S1 : 盈利后行业补栏`,
+  class S1,S2 risk
+  class S3 core
+  class S4 growth`,
           callout: {
             title: "注意 PSY 提升的效率折扣",
             body: "行业平均 PSY 已达 23+、头部达 30，意味着同等母猪能产更多肥猪，因此 3,602 万头对应猪价反转斜率会比 2019–2020 温和，更应赚“估值+温和复苏”而非幻想暴涨。",
@@ -258,17 +256,15 @@ export const hogBook: Book = {
         mermaid: {
           title: "2026 Trough Capitulation → 2H27 Supply Contraction Topology",
           caption: "Deep spot losses force high-cost exits with a rigid 10-month biological lag, letting Muyuan's RMB 11.4/kg cost floor harvest recovery cash into dividends",
-          code: `stateDiagram-v2
-  direction LR
-  S1: 1. RMB 9.64 Trough
-  S2: 2. Sows Cut to 36.02M
-  S3: 3. 10-Month Supply Lag
-  S4: 4. 2H27 Inflection & 40% Payout
+          code: `flowchart LR
+  S1["<b>1. RMB 9.64 Trough</b><br/>Loses RMB 200–500/hog"] -->|"High-cost exits"| S2["<b>2. Sow Liquidation</b><br/>36.02M (-10.7% YoY)"]
+  S2 -->|"10-month lag"| S3["<b>3. 2H27 Inflection</b><br/>Muyuan +9.1B/RMB"]
+  S3 -->|"CapEx <10B"| S4["<b>4. Cash Cow Payout</b><br/>40% Dividend"]
+  S4 -.->|"Profits trigger restocking"| S1
 
-  S1 --> S2 : High-cost exits
-  S2 --> S3 : Below 37.5M target
-  S3 --> S4 : Muyuan 11.4 cost (+9.1B/RMB)
-  S4 --> S1 : Profits trigger restocking`,
+  class S1,S2 risk
+  class S3 core
+  class S4 growth`,
           callout: {
             title: "Adjust for Higher PSY Efficiency",
             body: "Higher industry PSY (23+ avg, ~30 at top farms) means fewer sows supply more pork, capping extreme price spikes—underwrite moderate normalization rather than a 2019-style boom.",
