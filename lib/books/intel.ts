@@ -642,27 +642,16 @@ export const intelBook: Book = {
           title: "2nm 以下前道制程 + 先进封装双轨演进（2025–2028）",
           caption: "Intel 激进押注 High-NA EUV 与背面供电抢跑；台积电死守 0.33 NA 良率与 50%+ 毛利，CoWoS 产能溢出给 Intel EMIB-T 留出切入缝隙",
           code: `flowchart LR
-  subgraph INTEL["Intel Foundry · 激进跃迁路线"]
-    direction TB
-    I1["2025–2026 · Intel 18A / 18A-P<br/>RibbonFET + PowerVia 背面供电<br/>良率 ~70% · 首个 5 年期外部大客户"]
-    I2["2027 Q1 · 14A PDK 1.0 交付<br/>苹果/高通/博通/Tesla/云巨头<br/>外部 Design-in 决胜考核窗"]
-    I3["2028 量产 · Intel 14A<br/>首日押注 High-NA EUV (0.55 NA)<br/>单次曝光降掩膜 · PPA 追平 A14 (±5%)"]
-    I1 -->|"领先 1 年量产背面供电"| I2
-    I2 -->|"决定 2028 主力晶圆大单"| I3
-  end
+  I1["<b>Intel 18A</b><br/>背面供电抢跑"] --> G{"<b>2027 Q1</b><br/>14A PDK 考核"}
+  G -->|"拿下外部大单"| I3["<b>2028 · 14A High-NA</b><br/>PPA 追平 A14 (±5%)"]
+  G -->|"客户爽约"| RISK["<b>重资产折旧反噬</b><br/>缩减 Foundry 投入"]
+  T1["<b>TSMC N2 → A16 → A14</b><br/>0.33 NA 稳守 50%+ 毛利"] -.->|"CoWoS 产能溢出"| PKG["<b>EMIB-T 封装</b><br/>切入微软/AWS"]
+  I3 --> PKG
 
-  subgraph TSMC["TSMC 台积电 · 稳健经济性路线"]
-    direction TB
-    T1["2025–2026 · TSMC N2<br/>GAA + Low-NA EUV (0.33 NA)<br/>极高初始良率 · 锁死苹果与 AI 主力单"]
-    T2["2026 年底 · TSMC A16<br/>Super Power Rail 背面供电<br/>专攻 HPC/AI · 零损耗保留 EDA 兼容"]
-    T3["2027–2028 · TSMC A14 + CoWoS-L<br/>继续拒绝 High-NA 高折旧<br/>CoWoS 产能被 NVIDIA 长期锁死"]
-    T1 -->|"稳守 50%+ 毛利"| T2
-    T2 -->|"纯代工霸权延续"| T3
-  end
-
-  WEDGE["第四战场 · 先进封装先行变现<br/>Intel EMIB-T (有机基板埋硅桥 + TSV)<br/>切入微软 / Google / AWS"]
-  T3 -.->|"CoWoS 产能瓶颈溢出"| WEDGE
-  I3 -->|"前道 + 封装打包交付"| WEDGE`,
+  class I1,I3 core
+  class G,PKG growth
+  class T1 capital
+  class RISK risk`,
           callout: {
             title: "隐藏的第四战场：EMIB-T 封装 + 硅光 CPO + 玻璃基板",
             body: "前道晶圆要等 2028 才见分晓，但后端封装现在就能变现：Intel EMIB-T 跳过昂贵整片硅中介层（CoWoS-S），把微型硅桥直接埋进有机基板，成本更低且缓解大尺寸翘曲，成为切入微软/Google/AWS 的最快敲门砖。",
@@ -679,27 +668,16 @@ export const intelBook: Book = {
           title: "Sub-2nm Logic & Advanced Packaging Dual-Track Flowchart (2025–2028)",
           caption: "Intel bets on first-to-market PowerVia and Day-1 High-NA EUV; TSMC defends Low-NA yields and 50%+ margins while CoWoS tightness creates an EMIB-T packaging wedge",
           code: `flowchart LR
-  subgraph INTEL["Intel Foundry · Aggressive Leapfrog"]
-    direction TB
-    I1["2025–2026 · Intel 18A / 18A-P<br/>RibbonFET + PowerVia Backside Power<br/>~70% Yield · First 5-Year External Win"]
-    I2["Q1 2027 · 14A PDK 1.0 Drop<br/>Apple / Qualcomm / Broadcom / Tesla<br/>External Design-in Make-or-Break Gate"]
-    I3["2028 HVM · Intel 14A<br/>Day-1 High-NA EUV (0.55 NA)<br/>Single Exposure · PPA within ~5% of A14"]
-    I1 -->|"1-Year BSPDN Lead"| I2
-    I2 -->|"2028 Volume Commitments"| I3
-  end
+  I1["<b>Intel 18A</b><br/>BSPDN Lead"] --> G{"<b>Q1 2027</b><br/>14A PDK Gate"}
+  G -->|"External Wins"| I3["<b>2028 · 14A High-NA</b><br/>PPA ~5% of A14"]
+  G -->|"No Anchor Order"| RISK["<b>Depreciation Drag</b><br/>CapEx Retrench"]
+  T1["<b>TSMC N2 → A16 → A14</b><br/>0.33 NA · 50%+ GM"] -.->|"CoWoS Overflow"| PKG["<b>EMIB-T Packaging</b><br/>Azure / AWS Wedge"]
+  I3 --> PKG
 
-  subgraph TSMC["TSMC · Disciplined Economics"]
-    direction TB
-    T1["2025–2026 · TSMC N2<br/>GAA + Low-NA EUV (0.33 NA)<br/>High Yield · Locks Apple & AI Flagships"]
-    T2["Late 2026 · TSMC A16<br/>Super Power Rail (SPR)<br/>HPC/AI Focus · Preserves EDA Flow"]
-    T3["2027–2028 · TSMC A14 + CoWoS-L<br/>No High-NA Before 2030<br/>CoWoS Capacity Locked by NVIDIA"]
-    T1 -->|"Defends 50%+ Gross Margin"| T2
-    T2 -->|"Pure-Play Moat"| T3
-  end
-
-  WEDGE["Fastest Wedge · Advanced Packaging<br/>Intel EMIB-T (Embedded Bridge + TSV)<br/>Winning Microsoft / Google / AWS Now"]
-  T3 -.->|"CoWoS Supply Overflow"| WEDGE
-  I3 -->|"Wafer + Packaging Bundle"| WEDGE`,
+  class I1,I3 core
+  class G,PKG growth
+  class T1 capital
+  class RISK risk`,
           callout: {
             title: "Fastest Monetization Wedge: EMIB-T Packaging",
             body: "Leading-edge wafers take until 2028, but EMIB-T skips full-silicon interposers (CoWoS-S) by embedding tiny silicon bridges into organic substrates — cutting BOM cost and winning Microsoft Azure right now.",

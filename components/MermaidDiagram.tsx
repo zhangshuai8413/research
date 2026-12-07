@@ -25,37 +25,148 @@ function buildMermaidThemeConfig(themeId: ThemeId) {
   const { bg, paper, ink, accent, copper, line } = option.swatch;
   const isDark = option.isDark;
 
+  const coreFill = isDark ? "#1e322a" : "#edf5f1";
+  const coreStroke = accent;
+  const growthFill = isDark ? "#33281f" : "#fdf3eb";
+  const growthStroke = copper;
+  const riskFill = isDark ? "#382224" : "#fdf0ef";
+  const riskStroke = isDark ? "#e07a7a" : "#b83b32";
+  const capitalFill = isDark ? "#232a33" : "#f2f0ea";
+  const capitalStroke = isDark ? "#7c93ad" : "#5c6670";
+  const edgeLine = isDark ? "#7d8b99" : "#6c675f";
+  const clusterFill = isDark ? "#1a2026" : bg;
+
+  const themeCSS = `
+    .node rect, .node polygon, .node circle, .node ellipse {
+      rx: 10px;
+      ry: 10px;
+      stroke-width: 1.5px;
+      filter: drop-shadow(0 2px 6px ${isDark ? "rgba(0,0,0,0.28)" : "rgba(28,25,23,0.06)"});
+    }
+    .node .label, .nodeLabel {
+      font-size: 13px;
+      line-height: 1.55;
+      color: ${ink};
+    }
+    .nodeLabel b, .nodeLabel strong {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: ${ink};
+    }
+    .cluster rect {
+      rx: 14px !important;
+      ry: 14px !important;
+      fill: ${clusterFill} !important;
+      stroke: ${line} !important;
+      stroke-width: 1.2px !important;
+      stroke-dasharray: 5 4;
+    }
+    .cluster-label .nodeLabel, .cluster-label span {
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.03em;
+      color: ${isDark ? "#b8c0c8" : "#57534e"} !important;
+    }
+    .edgePath .path, .flowchart-link {
+      stroke: ${edgeLine} !important;
+      stroke-width: 1.7px !important;
+    }
+    .arrowheadPath, .marker {
+      fill: ${edgeLine} !important;
+      stroke: ${edgeLine} !important;
+    }
+    .edgeLabel {
+      font-size: 11.5px !important;
+      font-weight: 500;
+      color: ${isDark ? "#cbd5e1" : "#44403c"} !important;
+    }
+    .edgeLabel rect {
+      rx: 6px;
+      ry: 6px;
+      fill: ${paper} !important;
+      stroke: ${line};
+      stroke-width: 1px;
+      opacity: 0.96;
+    }
+    .node.core rect, .node.core polygon {
+      fill: ${coreFill} !important;
+      stroke: ${coreStroke} !important;
+      stroke-width: 1.75px !important;
+    }
+    .node.growth rect, .node.growth polygon {
+      fill: ${growthFill} !important;
+      stroke: ${growthStroke} !important;
+      stroke-width: 1.75px !important;
+    }
+    .node.risk rect, .node.risk polygon {
+      fill: ${riskFill} !important;
+      stroke: ${riskStroke} !important;
+      stroke-width: 1.75px !important;
+    }
+    .node.capital rect, .node.capital polygon {
+      fill: ${capitalFill} !important;
+      stroke: ${capitalStroke} !important;
+      stroke-width: 1.6px !important;
+    }
+    .statediagram-state rect.basic {
+      rx: 12px !important;
+      ry: 12px !important;
+      fill: ${coreFill} !important;
+      stroke: ${coreStroke} !important;
+      stroke-width: 1.6px !important;
+    }
+    .actor {
+      rx: 8px !important;
+      ry: 8px !important;
+      fill: ${coreFill} !important;
+      stroke: ${coreStroke} !important;
+      stroke-width: 1.5px !important;
+    }
+    .messageText {
+      font-size: 12.5px !important;
+      font-weight: 500 !important;
+      fill: ${ink} !important;
+    }
+    .note {
+      rx: 8px !important;
+      ry: 8px !important;
+      fill: ${growthFill} !important;
+      stroke: ${growthStroke} !important;
+    }
+  `;
+
   return {
     theme: "base" as const,
     darkMode: isDark,
+    themeCSS,
     themeVariables: {
       fontFamily: "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif",
-      fontSize: "14px",
+      fontSize: "13px",
       background: paper,
-      primaryColor: isDark ? "#26313a" : bg,
+      primaryColor: paper,
       primaryTextColor: ink,
       primaryBorderColor: accent,
-      secondaryColor: isDark ? "#2b2a27" : paper,
+      secondaryColor: growthFill,
       secondaryTextColor: ink,
       secondaryBorderColor: copper,
-      tertiaryColor: isDark ? "#20272f" : bg,
+      tertiaryColor: clusterFill,
       tertiaryTextColor: ink,
       tertiaryBorderColor: line,
-      lineColor: isDark ? "#8b98a5" : "#5c574f",
+      lineColor: edgeLine,
       textColor: ink,
-      mainBkg: isDark ? "#252c34" : bg,
+      mainBkg: paper,
       nodeBorder: accent,
-      clusterBkg: isDark ? "#1a2026" : paper,
+      clusterBkg: clusterFill,
       clusterBorder: line,
       titleColor: ink,
       edgeLabelBackground: paper,
-      actorBkg: isDark ? "#252c34" : bg,
+      actorBkg: coreFill,
       actorBorder: accent,
       actorTextColor: ink,
       actorLineColor: line,
-      signalColor: isDark ? "#9aa6b2" : "#5c574f",
+      signalColor: edgeLine,
       signalTextColor: ink,
-      noteBkgColor: isDark ? "#2d2822" : bg,
+      noteBkgColor: growthFill,
       noteBorderColor: copper,
       noteTextColor: ink,
     },
@@ -79,6 +190,7 @@ export function MermaidDiagram({
   const [error, setError] = useState<string | null>(null);
   const [rendering, setRendering] = useState(true);
   const [zoom, setZoom] = useState(100);
+  const [look, setLook] = useState<"handDrawn" | "classic">("handDrawn");
   const [expanded, setExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
   const renderCountRef = useRef(0);
@@ -129,17 +241,24 @@ export function MermaidDiagram({
           mermaid.initialize({
             startOnLoad: false,
             securityLevel: "strict",
+            look,
             theme: themeCfg.theme,
             darkMode: themeCfg.darkMode,
             themeVariables: themeCfg.themeVariables,
+            themeCSS: themeCfg.themeCSS,
             flowchart: {
               htmlLabels: true,
-              curve: "basis",
-              padding: 14,
+              curve: "linear",
+              padding: 16,
+              nodeSpacing: 36,
+              rankSpacing: 52,
+              wrappingWidth: 220,
             },
             sequence: {
               useMaxWidth: true,
               wrap: true,
+              actorMargin: 44,
+              messageMargin: 36,
             },
           });
 
@@ -169,7 +288,7 @@ export function MermaidDiagram({
     return () => {
       cancelled = true;
     };
-  }, [data.code, themeId, baseId, isZh]);
+  }, [data.code, themeId, look, baseId, isZh]);
 
   async function handleCopySource() {
     try {
@@ -192,6 +311,13 @@ export function MermaidDiagram({
           {data.title ? <h3 className="mermaid-title">{data.title}</h3> : null}
         </div>
         <div className="mermaid-tools">
+          <button
+            type="button"
+            className="mermaid-tool-btn"
+            onClick={() => setLook((prev) => (prev === "handDrawn" ? "classic" : "handDrawn"))}
+          >
+            {look === "handDrawn" ? (isZh ? "手绘风" : "Sketch") : isZh ? "标准风" : "Classic"}
+          </button>
           <button
             type="button"
             className="mermaid-tool-btn"

@@ -232,31 +232,17 @@ export const hogBook: Book = {
         mermaid: {
           title: "2026 底部出清 → 2027H2 供给收缩传导拓扑",
           caption: "极端低价倒逼高成本产能退出，叠加 10 个月刚性生物生长滞后，牧原以 11.4 元成本护盾跨越深渊并在反转期兑现高分红",
-          code: `flowchart LR
-  subgraph TROUGH["① 价格深渊触发出清"]
-    direction TB
-    P1["2026.10 极端猪价<br/>9.64 元/kg (-16.54%)<br/>全行业头均亏 200–500 元"]
-    P2["全国能繁加速去化<br/>3,602 万头 (-10.7% YoY)<br/>跌破 3,750 万调控线 (96.0%)"]
-    P1 -->|"高成本散户与高杠杆企出清"| P2
-  end
+          code: `stateDiagram-v2
+  direction LR
+  S1: ① 9.64元深渊亏损
+  S2: ② 能繁去化至3,602万
+  S3: ③ 10个月供给收缩
+  S4: ④ 2027H2反转 · 40%分红
 
-  subgraph SHIELD["② 牧原底部防御底座"]
-    direction TB
-    M1["极致成本地板<br/>完全成本 11.4 元 / 现金 ~10.3 元<br/>优秀场线 <11 元"]
-    M2["现金流反手转正<br/>Q3 OCF >50 亿 · 港股募资 104.7 亿港元<br/>货币资金 228.9 亿 (+65%)"]
-    M1 --> M2
-  end
-
-  subgraph PAYOFF["③ 2027H2 反转与红利范式"]
-    direction TB
-    R1["出栏盈利放大器<br/>7,600 万头 · 每涨 1 元 ≈ +91 亿<br/>13.5 元对应 ~190 亿净利"]
-    R2["重资产 → 现金牛蜕变<br/>CapEx <100 亿低于折旧<br/>40% 高分红率回馈股东"]
-    R1 --> R2
-  end
-
-  P2 -->|"10 个月刚性生物滞后"| R1
-  P1 -.->|"行业失血期"| M1
-  M2 -->|"零出清压力穿越周期"| R1`,
+  S1 --> S2 : 高成本产能出清
+  S2 --> S3 : 跌破3,750万线
+  S3 --> S4 : 牧原11.4元吃弹性 (+91亿/元)
+  S4 --> S1 : 盈利后行业补栏`,
           callout: {
             title: "注意 PSY 提升的效率折扣",
             body: "行业平均 PSY 已达 23+、头部达 30，意味着同等母猪能产更多肥猪，因此 3,602 万头对应猪价反转斜率会比 2019–2020 温和，更应赚“估值+温和复苏”而非幻想暴涨。",
@@ -272,31 +258,17 @@ export const hogBook: Book = {
         mermaid: {
           title: "2026 Trough Capitulation → 2H27 Supply Contraction Topology",
           caption: "Deep spot losses force high-cost exits with a rigid 10-month biological lag, letting Muyuan's RMB 11.4/kg cost floor harvest recovery cash into dividends",
-          code: `flowchart LR
-  subgraph TROUGH["1. Price Abyss Forces Exit"]
-    direction TB
-    P1["Oct 2026 Spot Price<br/>RMB 9.64/kg (-16.54%)<br/>Industry loses RMB 200–500/hog"]
-    P2["Sow Liquidation<br/>36.02M Sows (-10.7% YoY)<br/>96.0% of 37.5M policy target"]
-    P1 -->|"High-cost & levered exits"| P2
-  end
+          code: `stateDiagram-v2
+  direction LR
+  S1: 1. RMB 9.64 Trough
+  S2: 2. Sows Cut to 36.02M
+  S3: 3. 10-Month Supply Lag
+  S4: 4. 2H27 Inflection & 40% Payout
 
-  subgraph SHIELD["2. Muyuan Trough Shield"]
-    direction TB
-    M1["Industry Cost Floor<br/>Full RMB 11.4 / Cash ~10.3/kg<br/>Top farms <11.0/kg"]
-    M2["Liquidity Buffer<br/>Q3 OCF >5.0B · HK$10.47B IPO<br/>Cash +65% to RMB 22.89B"]
-    M1 --> M2
-  end
-
-  subgraph PAYOFF["3. 2H27 Inflection & FCF Pivot"]
-    direction TB
-    R1["Operating Leverage<br/>76M hogs · +1 RMB ≈ +9.1B<br/>RMB 13.5/kg ≈ ~19B profit"]
-    R2["Cycle-to-FCF Transition<br/>CapEx <10B below D&A<br/>40% dividend payout"]
-    R1 --> R2
-  end
-
-  P2 -->|"10-month biological lag"| R1
-  P1 -.->|"Industry cash bleed"| M1
-  M2 -->|"Outlasts weaker rivals"| R1`,
+  S1 --> S2 : High-cost exits
+  S2 --> S3 : Below 37.5M target
+  S3 --> S4 : Muyuan 11.4 cost (+9.1B/RMB)
+  S4 --> S1 : Profits trigger restocking`,
           callout: {
             title: "Adjust for Higher PSY Efficiency",
             body: "Higher industry PSY (23+ avg, ~30 at top farms) means fewer sows supply more pork, capping extreme price spikes—underwrite moderate normalization rather than a 2019-style boom.",

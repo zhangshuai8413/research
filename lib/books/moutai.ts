@@ -232,33 +232,19 @@ export const moutaiBook: Book = {
         mermaid: {
           title: "茅台“产区稀缺 → 多轨直营 → 现金回报”商业飞轮",
           caption: "从 5 年基酒稀缺供给出发，借 2026 多轨市场化定价与 i茅台渠道收权，将单瓶 +270 元以上渠道利差直接转化为高分红现金流",
-          code: `flowchart LR
-  subgraph MOAT["① 物理供给壁垒"]
-    direction TB
-    M1["赤水河核心产区<br/>93.5% 毛利率 · 不可复制"]
-    M2["5 年陈酿基酒库<br/>613.91 亿存货 (成本计价)<br/>对应 6,000 亿+ 潜在成品酒收入"]
-    M1 --> M2
-  end
+          code: `sequenceDiagram
+  autonumber
+  participant F as 茅台酒厂 (成本<60元)
+  participant W as 传统批发 (1,369元)
+  participant D as i茅台/自营 (1,639–1,740元)
+  participant M as 终端消费者
 
-  subgraph PRICING["② 2026 多轨市场化定价"]
-    direction TB
-    P1["合同出厂价 · 1,369 元/瓶<br/>年内 1,169 → 1,269 → 1,369<br/>留出 ~24% 渠道顺价空间"]
-    P2["i茅台直营 · 1,639 元/瓶<br/>9M26 狂揽 585.62 亿 (+361%)"]
-    P3["自营门店 & 市场批价<br/>1,690–1,766 元动态锚定<br/>挤压黄牛套利空间"]
-    P1 -->|"配额迁入 · 单瓶多赚 +270 元"| P2
-    P2 --> P3
-  end
-
-  subgraph CASH["③ 利润回流与股东回报"]
-    direction TB
-    C1["直销占比过半 · 56.36%<br/>9M26 直销 737.74 亿 (+32.8%)<br/>对冲批发 571.20 亿 (-21.6%)"]
-    C2["极轻 CapEx + 高分红<br/>9M26 CapEx 仅 14.5 亿<br/>75%–79% 分红 + 注销式真缩股"]
-    C1 --> C2
-  end
-
-  M2 -->|"稀缺供给托底顺价"| P1
-  P2 & P3 -->|"几乎不增酿造成本 (<60 元)"| C1
-  C2 -.->|"年化 3.6%–3.9% 类债现金牛"| M1`,
+  F->>W: 旧轨配额 (9M26 批发 -21.6%)
+  W->>M: 顺价销售 (~1,700元 · 渠道赚差价)
+  F->>D: 新轨收权 (直销占比升至 56.36%)
+  D->>M: 贴近批价直售 (9M26 i茅台 +361%)
+  Note over F,D: 每迁 1 瓶至直营多赚 +270元，几乎零新增成本
+  D-->>F: 93.5% 毛利回流 → 75%–79% 高分红与缩股`,
           callout: {
             title: "核心算账：为何单季增速能逆势转正",
             body: "每将 1 瓶飞天从批发（1,369 元）迁至 i茅台（1,639 元）或自营店（~1,740 元），几乎不增加 60 元以内的酿造成本，边际净利率极高。这是 9M26 抵消传统批发 -21.6% 下滑的真正秘密。",
@@ -274,33 +260,19 @@ export const moutaiBook: Book = {
         mermaid: {
           title: "Moutai Flywheel: Scarcity → Multi-Track DTC → Shareholder Yield",
           caption: "Irreplaceable 5-year base liquor supports 2026 multi-track pricing, reclaiming +RMB 270/bottle of wholesale spread directly into 75%–79% dividend payouts",
-          code: `flowchart LR
-  subgraph MOAT["1. Physical Supply Moat"]
-    direction TB
-    M1["Chishui River Terroir<br/>93.5% GM · Irreplaceable"]
-    M2["5-Year Base Liquor Vault<br/>RMB 61.4B inventory at cost<br/>Implies RMB 600B+ future sales"]
-    M1 --> M2
-  end
+          code: `sequenceDiagram
+  autonumber
+  participant F as Distillery (Cost <¥60)
+  participant W as Wholesale (¥1,369)
+  participant D as iMoutai / DTC (¥1,639+)
+  participant M as End Consumer
 
-  subgraph PRICING["2. 2026 Multi-Track Pricing"]
-    direction TB
-    P1["Contract Wholesale · RMB 1,369<br/>Raised 1,169 → 1,269 → 1,369<br/>~24% distributor margin"]
-    P2["iMoutai Direct App · RMB 1,639<br/>9M26 sales RMB 58.6B (+361%)"]
-    P3["Self-Run & Spot · RMB 1,690–1,766<br/>Tracks spot closely<br/>Squeezes scalper spread"]
-    P1 -->|"Quota shift · +RMB 270/bottle"| P2
-    P2 --> P3
-  end
-
-  subgraph CASH["3. Margin Reclaim & Payouts"]
-    direction TB
-    C1["Direct Share >50% (56.36%)<br/>Direct RMB 73.8B (+32.8%)<br/>Offsets wholesale -21.6%"]
-    C2["Asset-Light Cash Engine<br/>9M26 CapEx just RMB 1.45B<br/>75%–79% payout + cancellations"]
-    C1 --> C2
-  end
-
-  M2 -->|"Scarcity floors spot price"| P1
-  P2 & P3 -->|"Zero extra brewing cost (<RMB 60)"| C1
-  C2 -.->|"3.6%–3.9% bond-like yield"| M1`,
+  F->>W: Legacy quota (9M26 wholesale -21.6%)
+  W->>M: Spot resale (~¥1,700 · middleman margin)
+  F->>D: Quota shift (direct share hits 56.36%)
+  D->>M: Market-aligned DTC (iMoutai +361%)
+  Note over F,D: +¥270/bottle reclaimed with zero extra brewing cost
+  D-->>F: 93.5% GM → 75%–79% dividend & buyback`,
           callout: {
             title: "Unit Economics Behind Q3's Positive Inflection",
             body: "Shifting one Feitian bottle from wholesale (RMB 1,369) to iMoutai (RMB 1,639) adds RMB 270+ in revenue with virtually zero extra brewing cost (<RMB 60/bottle), fully offsetting the −21.6% wholesale drop.",
