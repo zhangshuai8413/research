@@ -1,5 +1,6 @@
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { SettingsMenu } from "@/components/SettingsMenu";
+import { UserMenu } from "@/components/UserMenu";
 import { copyOf, isLocale } from "@/lib/ui";
 import { notFound } from "next/navigation";
 
@@ -29,6 +30,7 @@ export default async function LocaleLayout({
             {copy.siteSub ? <span className="brand-sub">{copy.siteSub}</span> : null}
           </a>
           <div className="top-controls">
+            <UserMenu locale={locale} />
             <SettingsMenu locale={locale} />
             <LanguageSwitch locale={locale} />
           </div>
