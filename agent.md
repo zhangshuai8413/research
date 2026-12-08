@@ -179,6 +179,10 @@
 | `google` | `alphabet_google_deep_research_report.md` |
 | `berkshire` | `berkshire_hathaway_buffett_deep_research_report.md` |
 | `intel` | `intel_deep_research_report.md` |
+| `baijiu` | `a_share_baijiu_fenjiu_deep_research_report.md` |
+| `catl` | `catl_300750_deep_research_report.md` |
+| `wuxi` | `wuxi_apptec_deep_research_report.md` |
+| `luxshare` | `luxshare_002475_deep_research_report.md` |
 
 两份矿业稿合成一本书 `mining`。旧地址 `/metals` 转到 `/mining`。
 

@@ -6,6 +6,10 @@ import { semiconductorBook } from "./books/semiconductor";
 import { moutaiBook } from "./books/moutai";
 import { hogBook } from "./books/hog";
 import { pharmaBook } from "./books/pharma";
+import { baijiuBook } from "./books/baijiu";
+import { catlBook } from "./books/catl";
+import { wuxiBook } from "./books/wuxi";
+import { luxshareBook } from "./books/luxshare";
 
 function draft(id: string, zh: string, en: string): Chapter {
   return { id, released: false, zh: { title: zh }, en: { title: en } };
@@ -2288,6 +2292,10 @@ export const books: Book[] = [
     ],
   },
   semiconductorBook,
+  baijiuBook,
+  catlBook,
+  wuxiBook,
+  luxshareBook,
   moutaiBook,
   hogBook,
   {

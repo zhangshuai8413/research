@@ -208,6 +208,53 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "catl") {
+    return (
+      <Frame>
+        <rect x="40" y="20" width="16" height="6" rx="2" fill={ink} />
+        <rect x="26" y="26" width="44" height="56" rx="6" fill="none" stroke={green} strokeWidth="3" />
+        <rect x="33" y="34" width="30" height="10" rx="2" fill={copper} />
+        <rect x="33" y="49" width="30" height="10" rx="2" fill={green} />
+        <rect x="33" y="64" width="30" height="10" rx="2" fill={green} opacity="0.65" />
+      </Frame>
+    );
+  }
+  if (id === "wuxi") {
+    return (
+      <Frame>
+        <polygon points="48,22 66,32 66,52 48,62 30,52 30,32" fill="none" stroke={green} strokeWidth="3" />
+        <circle cx="48" cy="42" r="7" fill={copper} />
+        <line x1="48" y1="62" x2="48" y2="76" stroke={ink} strokeWidth="2.5" />
+        <circle cx="34" cy="76" r="4.5" fill={green} />
+        <circle cx="48" cy="79" r="4.5" fill={ink} />
+        <circle cx="62" cy="76" r="4.5" fill={copper} />
+        <line x1="38" y1="76" x2="58" y2="76" stroke={line} strokeWidth="2" />
+      </Frame>
+    );
+  }
+  if (id === "luxshare") {
+    return (
+      <Frame>
+        <rect x="24" y="28" width="16" height="48" rx="4" fill={green} />
+        <rect x="56" y="28" width="16" height="48" rx="4" fill={copper} />
+        <line x1="40" y1="38" x2="56" y2="38" stroke={ink} strokeWidth="3" strokeLinecap="round" />
+        <line x1="40" y1="52" x2="56" y2="52" stroke={ink} strokeWidth="3" strokeLinecap="round" />
+        <line x1="40" y1="66" x2="56" y2="66" stroke={ink} strokeWidth="3" strokeLinecap="round" />
+        <circle cx="32" cy="52" r="3" fill={paper} />
+        <circle cx="64" cy="52" r="3" fill={paper} />
+      </Frame>
+    );
+  }
+  if (id === "baijiu") {
+    return (
+      <Frame>
+        <path d="M36 22 H60 L54 44 C54 52 42 52 42 44 Z" fill={copper} opacity="0.9" />
+        <line x1="48" y1="50" x2="48" y2="74" stroke={ink} strokeWidth="3" />
+        <rect x="34" y="74" width="28" height="5" rx="2" fill={green} />
+        <circle cx="48" cy="34" r="4" fill={paper} />
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>
