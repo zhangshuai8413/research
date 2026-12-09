@@ -1648,6 +1648,213 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
     );
   }
 
+  if (bookId === "amazon") {
+    const zh = locale !== "en";
+    if (chapterId === "verdict" || chapterId === "segments" || chapterId === "capex-valley") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="88" height="52" rx="8" fill={green} />
+          <text x="58" y="38" textAnchor="middle" fill={paper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "AWS Q3 增速" : "AWS Q3 YoY"}
+          </text>
+          <text x="58" y="56" textAnchor="middle" fill={paper} fontSize="11.2" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            +39.3% · 38.7%
+          </text>
+          <rect x="116" y="18" width="88" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="160" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "26 CapEx / RPO" : "26 CapEx / RPO"}
+          </text>
+          <text x="160" y="56" textAnchor="middle" fill={copper} fontSize="10.2" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            $220B / $578B
+          </text>
+          <rect x="218" y="18" width="88" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="262" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "Anthropic 净值" : "Anthropic Net"}
+          </text>
+          <text x="262" y="56" textAnchor="middle" fill={green} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            ~$230B
+          </text>
+        </Frame>
+      );
+    }
+    if (chapterId === "peers" || chapterId === "flywheel" || chapterId === "anthropic-shadow") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="138" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="83" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "零售+广告 vs 沃尔玛" : "Retail EBIT vs WMT"}
+          </text>
+          <text x="83" y="56" textAnchor="middle" fill={green} fontSize="10.2" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "$10.3B (+33%) · 10×" : "$10.3B (+33%) · 10×"}
+          </text>
+          <rect x="168" y="18" width="138" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="237" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "纯金融净债 / 覆盖" : "Net Debt / Cover"}
+          </text>
+          <text x="237" y="56" textAnchor="middle" fill={copper} fontSize="10.2" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "$71.9B · 影子盖3.2×" : "$71.9B · 3.2× Cover"}
+          </text>
+        </Frame>
+      );
+    }
+    return (
+      <Frame>
+        <rect x="14" y="20" width="144" height="48" rx="8" fill={green} />
+        <text x="86" y="40" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "去重 SOTP 基准目标" : "Base SOTP Target"}
+        </text>
+        <text x="86" y="57" textAnchor="middle" fill={paper} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          $312.26 (+22.3%)
+        </text>
+        <rect x="170" y="20" width="136" height="48" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+        <text x="238" y="40" textAnchor="middle" fill={copper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "可转债护盾 / FTC" : "Capped Call / FTC"}
+        </text>
+        <text x="238" y="57" textAnchor="middle" fill={ink} fontSize="10.2" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          $524.96 · 27-03-29
+        </text>
+      </Frame>
+    );
+  }
+
+  if (bookId === "amd") {
+    const zh = locale !== "en";
+    if (chapterId === "verdict" || chapterId === "pnl-sankey" || chapterId === "ramp-combo") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="88" height="52" rx="8" fill={green} />
+          <text x="58" y="38" textAnchor="middle" fill={paper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "Q4 营收指引" : "Q4 Rev Guide"}
+          </text>
+          <text x="58" y="56" textAnchor="middle" fill={paper} fontSize="10.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            $17.0B (+66%)
+          </text>
+          <rect x="116" y="18" width="88" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="160" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "绩效权证池" : "Warrant Pool"}
+          </text>
+          <text x="160" y="56" textAnchor="middle" fill={copper} fontSize="10.2" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            320M · 12 GW
+          </text>
+          <rect x="218" y="18" width="88" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="262" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "全稀释 P/E" : "Post-Warrant"}
+          </text>
+          <text x="262" y="56" textAnchor="middle" fill={green} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            29× / 33× SBC
+          </text>
+        </Frame>
+      );
+    }
+    if (chapterId === "peer-scatter" || chapterId === "helios-vs-rubin" || chapterId === "warrant-bridge") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="138" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="83" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "MI455X vs Rubin" : "MI455X vs Rubin"}
+          </text>
+          <text x="83" y="56" textAnchor="middle" fill={green} fontSize="10.2" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            432GB vs 288GB (+50%)
+          </text>
+          <rect x="168" y="18" width="138" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="237" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "股本扩张阶梯" : "Dilution Ladder"}
+          </text>
+          <text x="237" y="56" textAnchor="middle" fill={copper} fontSize="10.2" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "16.6 → 19.95亿 (+20%)" : "1.66B → 1.995B (+20%)"}
+          </text>
+        </Frame>
+      );
+    }
+    return (
+      <Frame>
+        <rect x="14" y="20" width="144" height="48" rx="8" fill={green} />
+        <text x="86" y="40" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "审慎底座 → 共识目标" : "Floor → Base Target"}
+        </text>
+        <text x="86" y="57" textAnchor="middle" fill={paper} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          $377 → $508.20
+        </text>
+        <rect x="170" y="20" width="136" height="48" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+        <text x="238" y="40" textAnchor="middle" fill={copper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "算力铁三角配比" : "AI Trio Allocation"}
+        </text>
+        <text x="238" y="57" textAnchor="middle" fill={ink} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          NVDA 50 / AVGO 25 / 25
+        </text>
+      </Frame>
+    );
+  }
+
+  if (bookId === "cnooc") {
+    const zh = locale !== "en";
+    if (chapterId === "verdict" || chapterId === "segments" || chapterId === "quarterly-combo") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="88" height="52" rx="8" fill={green} />
+          <text x="58" y="38" textAnchor="middle" fill={paper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "H 股 $75 常态" : "H-Sh $75 Norm"}
+          </text>
+          <text x="58" y="56" textAnchor="middle" fill={paper} fontSize="10.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            6.57× · 6.85%
+          </text>
+          <rect x="116" y="18" width="88" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="160" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "A/H 溢价率" : "A/H Premium"}
+          </text>
+          <text x="160" y="56" textAnchor="middle" fill={copper} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            +65.84%
+          </text>
+          <rect x="218" y="18" width="88" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="262" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "9M 自由现金流" : "9M Free Cash"}
+          </text>
+          <text x="262" y="56" textAnchor="middle" fill={green} fontSize="10.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "¥1,097 亿" : "¥109.7B"}
+          </text>
+        </Frame>
+      );
+    }
+    if (chapterId === "peer-scatter" || chapterId === "sensitivity-sheet" || chapterId === "aro-bridge") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="138" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="83" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "Post-ARO 真现金" : "Post-ARO Net Cash"}
+          </text>
+          <text x="83" y="56" textAnchor="middle" fill={green} fontSize="10.2" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "¥1,487亿 (扣1,210亿)" : "¥148.7B (ex ¥121B ARO)"}
+          </text>
+          <rect x="168" y="18" width="138" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="237" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "Q3 减值 1:1 穿透" : "Q3 Write-Down Match"}
+          </text>
+          <text x="237" y="56" textAnchor="middle" fill={copper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "72.43亿 vs 长投-72.54" : "¥7.24B vs Inv -7.25B"}
+          </text>
+        </Frame>
+      );
+    }
+    return (
+      <Frame>
+        <rect x="14" y="20" width="144" height="48" rx="8" fill={green} />
+        <text x="86" y="40" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "H 股基准公允价值" : "H-Share Base SOTP"}
+        </text>
+        <text x="86" y="57" textAnchor="middle" fill={paper} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          HK$28.55 (+34.0%)
+        </text>
+        <rect x="170" y="20" width="136" height="48" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+        <text x="238" y="40" textAnchor="middle" fill={copper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "南向锁仓 / 派息底线" : "Connect / Payout"}
+        </text>
+        <text x="238" y="57" textAnchor="middle" fill={ink} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "流通60%+ · ≥45%" : "60%+ Float · ≥45%"}
+        </text>
+      </Frame>
+    );
+  }
+
   return null;
 }
 

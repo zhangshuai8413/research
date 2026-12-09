@@ -1,0 +1,946 @@
+import type { Book } from "../types";
+
+export const amdBook: Book = {
+  id: "amd",
+  shelf: "company",
+  updated: "2026-12-09",
+  frame: {
+    zh: {
+      title: "读超威半导体（NASDAQ: AMD）先抓这三问",
+      points: [
+        "2026 Q3 营收跳至 $133.77 亿（数据中心 +97%）、Q4 指引冲向 $170 亿，为何股价却自高点 $658.52 重挫 -34.9% 至 $428.69？",
+        "向 OpenAI 与 Meta 各发 1.6 亿股（合计 3.2 亿股）$0.01 绩效认股权证，是“花钱买收入”的循环陷阱，还是苏姿丰击穿 CUDA 垄断的阳谋？穿透稀释与 SBC 后真实 P/E 到底是多少？",
+        "面对 15x 的 NVIDIA 与 19x 的 Broadcom，AMD 在 Helios 2nm 机架与 EPYC Venice 放量周期中，$377 审慎底座与 $508 共识基准该怎么定价、怎么配仓？",
+      ],
+    },
+    en: {
+      title: "Read AMD (NASDAQ: AMD) through three questions",
+      points: [
+        "Q3 2026 revenue surged to $13.38B (Data Center +97%) and Q4 guides to $17.0B—why did AMD stock drop -34.9% from $658.52 to $428.69?",
+        "Are the 320M $0.01 performance warrants granted to OpenAI and Meta a bad round-tripping gimmick, or Lisa Su's masterstroke to crack CUDA—and what is AMD's true P/E after full warrant dilution and SBC?",
+        "Against 15x NVIDIA and 19x Broadcom, how should investors frame AMD's $377 conservative floor vs. $508 consensus target during the Helios 2nm rack ramp?",
+      ],
+    },
+  },
+  zh: {
+    title: "超威半导体：3.2 亿股权证迷雾与 AI 算力第二极核",
+    stance: "以股换单不是骗局而是破壁 CUDA 的顶级阳谋，但估值必须强制按 19.95 亿全权证股本 + 扣 SBC 重算",
+    blurb:
+      "基于 2026 Q3 10-Q、12 GW OpenAI/Meta 权证协议与 World Labs 交割：零差额桑基图拆透 Q3 利润与递延税对冲，双轴呈现 Q1→Q4E 爆发与 FAD 四年杠杆，散点对标 AI 算力五巨头，硬刚 Helios vs. Vera Rubin，桥接 16.6→19.95 亿股本稀释，并给出价格击球区与三核配比。",
+  },
+  en: {
+    title: "AMD: 320M Warrants & the #2 AI Compute Pole",
+    stance: "Equity-for-scale is a bold CUDA-breaking masterstroke—but valuation must enforce 1.995B post-warrant shares and deduct SBC",
+    blurb:
+      "Built from Q3 2026 10-Q, 12 GW OpenAI/Meta warrants, and the World Labs closing: zero-diff Q3 P&L Sankey, Q1–Q4E ramp & 4-year FAD model, 5-giant scatter, Helios vs. Vera Rubin compare, 1.66B→1.995B share dilution bridge, supply/geo stress flow, ecosystem Mermaid, and strike-zone scenarios.",
+  },
+  chapters: [
+    // 1. Core Verdict (thesis)
+    {
+      id: "verdict",
+      released: true,
+      layout: "thesis",
+      source: "AMD Q3 2026 Form 10-Q（2026-11-03）、OpenAI/Meta 权证公告、World Labs 交割公告；收盘价截至 2026-12-07",
+      zh: {
+        title: "一页定调：破壁 CUDA 的阳谋，与必须重算的全权证估值账",
+        stance: "A- 类处于经营杠杆临界点的 AI 算力第二极核：35% 深度回调至 $428.69 后泡沫已大部挤干，但必须严守全稀释 + 扣 SBC 纪律",
+        summary:
+          "把 AMD 的 3.2 亿股绩效认股权证想象成“让两大顶级大厨（OpenAI/Meta）入股自家新开的重型厨房”——只有他们真买满 12 GW 算力且把股价干到 $600 才能全额拿股。截至 2026-12-07 收盘 $428.69，现实市值 $718.1B（16.75 亿股），穿透全部权证后隐含全稀释市值 $855.2B（19.95 亿股）。",
+        points: [
+          {
+            judge: "逆向分歧一：3.2 亿股权证不是“坏循环融资”，而是击穿 CUDA 的最顶级阳谋",
+            contrast: {
+              left: "12 GW + $600",
+              leftLabel: "OpenAI/Meta 全额归属的双重硬门槛",
+              right: "$10.97 亿亏损",
+              rightLabel: "Q3 营业外非现金重估（不损经营现金）",
+            },
+            anchor:
+              "面对 NVIDIA 20 年 CUDA 铜墙铁壁，单靠卖卡永远打不破生态锁死；苏姿丰把 OpenAI 与 Meta 绑成“准 8% 股东”，强迫两大模型厂派出千人工程师军团共建 ROCm 7 开源栈，换来千亿美元级 Helios 交付底座与永续软件护城河。",
+            so: "Q3 利润表 -$10.97 亿权证重估亏损纯属非现金会计噪音（且被 +$5.55 亿递延税收益对冲半数），切忌误判为主业恶化。",
+          },
+          {
+            judge: "逆向分歧二：拒绝 24.3x 幻觉，强制按 19.95 亿股 + 扣 SBC 重算真实 P/E",
+            contrast: {
+              left: "24.3x P/E",
+              leftLabel: "华尔街表观 2027E（16.6 亿未归属股本）",
+              right: "29.0x / ~33x",
+              rightLabel: "全权证 Non-GAAP / 再扣 $27 亿 SBC 真实 P/E",
+            },
+            anchor:
+              "截至 Q3 末 3.2 亿股权证尚无一股归属，完全未计入 16.60 亿 GAAP 稀释分母；加上 11 月全股收购 World Labs 新发 0.15 亿股与每年 $20 亿+ SBC，AMD 已从温和缩股逆转为激进股权扩张期。",
+            so: "正因穿透后估值并不算“白菜价”，股价才在财报超预期后从 $658 回调 35%；但回落到 $428.69 后泡沫已基本挤干。",
+          },
+          {
+            judge: "硬件与双底盘：MI455X 显存带宽首超 Rubin + EPYC 46.2% 营收霸权",
+            contrast: {
+              left: "432GB / 23.3 TB/s",
+              leftLabel: "MI455X 显存容量与带宽（2nm）",
+              right: "46.2% 份额",
+              rightLabel: "EPYC 服务器 CPU 营收市占（Venice 爆单）",
+            },
+            anchor:
+              "AI Agent 爆发把数据中心 CPU:GPU 配比从 1:8 拉回 1:1，2nm EPYC Venice 2027 出货直指 675 万颗（超 NVIDIA Vera）；叠加 Embedded 40.9% 营利率印钞机与 Q4 $170 亿（+66% YoY）强指引，S 曲线斜率已从 PPT 照进财报。",
+            so: "在 $360–$430 恐慌区具备极佳 18–24 个月非对称赔率，但严禁在 $600+ 权证解锁情绪高潮追高。",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "现实股本 16.75 亿股 = Q3 加权稀释 16.60 亿股 + 2026-11-13 全股收购 World Labs（~$8.2B）新发 ~0.15 亿股。" },
+          { id: "2", text: "管理层 FAD 3–5 年长期目标：数据中心营收破 $1,000 亿、Non-GAAP 毛利率 55%–58%、营利率 >35%、FCF 利润率 >25%、EPS >$20。" },
+        ],
+      },
+      en: {
+        title: "One-Page Verdict: CUDA-Breaking Masterstroke, Post-Warrant Pricing",
+        stance: "Class A- #2 AI compute challenger at peak operating leverage: the 35% drop to $428.69 wrung out froth, but price on 1.995B shares + post-SBC",
+        summary:
+          "Think of AMD's 320M penny warrants as giving the world's two top chefs (OpenAI & Meta) equity in your new kitchen—vesting only if they buy 12 GW of gear and push the stock to $600. At $428.69 (Dec 7 close), current cap is $718.1B (1.675B shares), rising to $855.2B on 1.995B post-warrant shares.",
+        points: [
+          {
+            judge: "Variant #1: 320M warrants aren't bad round-tripping—they crack CUDA's moat",
+            contrast: {
+              left: "12 GW + $600",
+              leftLabel: "Dual vesting gate for OpenAI & Meta",
+              right: "$1.10B Charge",
+              rightLabel: "Q3 non-cash mark-to-market (no cash drain)",
+            },
+            anchor:
+              "Selling standalone GPUs could never breach NVIDIA's 20-year CUDA wall. Turning OpenAI and Meta into quasi-8% owners compels both frontier labs to commit thousands of engineers to co-build ROCm 7, securing a $100B+ Helios backlog and durable software lock-in.",
+            so: "Q3's -$1,097M non-cash warrant remeasurement (half-hedged by a +$555M tax benefit) is accounting noise, not operational decay.",
+          },
+          {
+            judge: "Variant #2: Reject headline 24.3x P/E—enforce 1.995B shares + SBC deduction",
+            contrast: {
+              left: "24.3x P/E",
+              leftLabel: "Sell-side 2027E on 1.66B pre-warrant shares",
+              right: "29.0x / ~33x",
+              rightLabel: "Post-warrant Non-GAAP / Post-SBC true P/E",
+            },
+            anchor:
+              "Zero warrant shares had vested by Q3 end, leaving them completely outside the 1.66B GAAP denominator. Combined with 15M new shares for World Labs and $2B+ annual SBC, AMD has flipped from mild buybacks to aggressive equity-funded expansion.",
+            so: "That hidden dilution explains the -35% pullback from $658 after a beat-and-raise; at $428.69, valuation froth is largely cleared.",
+          },
+          {
+            judge: "Hardware & CPU floor: MI455X tops Rubin HBM4 + EPYC holds 46.2% share",
+            contrast: {
+              left: "432GB / 23.3 TB/s",
+              leftLabel: "MI455X HBM4 capacity & bandwidth (2nm)",
+              right: "46.2% Share",
+              rightLabel: "EPYC server CPU revenue share (Venice ramp)",
+            },
+            anchor:
+              "AI Agents are reversing CPU:GPU ratios from 1:8 back toward 1:1, driving 6.75M projected 2027 EPYC Venice shipments (ahead of NVIDIA Vera). Paired with 40.9% OPM Embedded and a $17.0B (+66% YoY) Q4 guide, the S-curve is now in reported numbers.",
+            so: "The $360–$430 panic zone offers compelling 18–24M asymmetry, while chasing above $600 invites warrant-unlock supply.",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "Current 1.675B shares = 1.660B Q3 diluted shares + ~15M shares issued Nov 13, 2026 for the ~$8.2B all-stock World Labs deal." },
+          { id: "2", text: "Management FAD 3–5Y targets: Data Center >$100B, Non-GAAP GM 55%–58%, OPM >35%, FCF margin >25%, Non-GAAP EPS >$20." },
+        ],
+      },
+    },
+
+    // 2. Zero-Diff 2026 Q3 P&L Flow (sankey)
+    {
+      id: "pnl-sankey",
+      released: true,
+      layout: "sankey",
+      source: "AMD Q3 2026 Form 10-Q（截至 2026-09-26，分部营收/分部营利/GAAP 净利润全线 0.00 差额轧平）",
+      zh: {
+        title: "零差额利润表：2026 Q3 $133.77 亿营收 → 权证与递延税全穿透",
+        stance: "实体经营强悍（数据中心营利率飙至 33.7%），但历史并购摊销、SBC 与 $10.97 亿权证重估撕裂了 GAAP 与 Non-GAAP",
+        summary:
+          "AMD 是美股半导体中 GAAP 与 Non-GAAP 剪刀差最剧烈的标的：2026 Q3 三大分部精确加总至 $13,377M 营收（+45% YoY，差额 0.00），毛利 $7,210M 扣除研发、管销与无形资产摊销后录得 $2,832M GAAP 营业利润（Non-GAAP 达 $3,923M；扣 SBC 真实主业营业利润 $3,400M）。",
+        sankey: {
+          caption: "2026 Q3 AMD 分部营收 → 毛利/成本 → 营业费用与 GAAP 营业利润零差额流向（单位：$百万）",
+          nodes: [
+            { id: "dc", label: "数据中心 DC", value: 8546, display: "$8,546M", sublabel: "63.9% · +97% YoY · 营利 $2,882M (33.7%)", column: 0, tone: "profit" },
+            { id: "cg", label: "客户端与游戏", value: 3722, display: "$3,722M", sublabel: "27.8% · 客户端 $2,949M + 游戏 $773M", column: 0, tone: "core" },
+            { id: "emb", label: "嵌入式 FPGA", value: 1109, display: "$1,109M", sublabel: "8.3% · +29% YoY · 营利率 40.85%", column: 0, tone: "profit" },
+            { id: "rev", label: "合并总营收", value: 13377, display: "$13,377M", sublabel: "+45% YoY · +16% QoQ · 差额 0.00", column: 1, tone: "core" },
+            { id: "cogs", label: "营业成本 COGS", value: 6167, display: "$6,167M", sublabel: "46.10%（含计入成本的摊销）", column: 2, tone: "cost" },
+            { id: "gp", label: "GAAP 毛利", value: 7210, display: "$7,210M", sublabel: "GAAP 毛利率 53.90% / Non-GAAP 56.0%", column: 2, tone: "profit" },
+            { id: "rd", label: "研发费用 R&D", value: 2803, display: "$2,803M", sublabel: "20.95% · 9M 同比 +34.1%", column: 3, tone: "cost" },
+            { id: "mga", label: "营销与管理 MG&A", value: 1298, display: "$1,298M", sublabel: "9.70%", column: 3, tone: "cost" },
+            { id: "amort", label: "费用端无形摊销", value: 277, display: "$277M", sublabel: "总并购摊销 $534M（历史非现金项）", column: 3, tone: "neutral" },
+            { id: "op", label: "GAAP 营业利润", value: 2832, display: "$2,832M", sublabel: "21.17% · 差额 0.00（真实主业 $3,400M）", column: 3, tone: "profit" },
+          ],
+          links: [
+            { from: "dc", to: "rev", value: 8546, tone: "profit" },
+            { from: "cg", to: "rev", value: 3722, tone: "core" },
+            { from: "emb", to: "rev", value: 1109, tone: "profit" },
+            { from: "rev", to: "cogs", value: 6167, tone: "cost" },
+            { from: "rev", to: "gp", value: 7210, tone: "profit" },
+            { from: "gp", to: "rd", value: 2803, tone: "cost" },
+            { from: "gp", to: "mga", value: 1298, tone: "cost" },
+            { from: "gp", to: "amort", value: 277, tone: "neutral" },
+            { from: "gp", to: "op", value: 2832, tone: "profit" },
+          ],
+          callout: {
+            title: "营业利润以下四步精确轧平 GAAP 净利润（$2,428M）",
+            body: "GAAP 营业利润 $2,832M − 利息费用 $62M − 其他收支净额 $902M（含 -$1,097M 认股权证重估亏损 + $195M 利息等收益）= 税前利润 $1,868M；加 +$555M 递延所得税收益（有效税率 -29.7%，对冲半数权证亏损！）+ $5M 联营收益 = $2,428M GAAP 净利润（EPS $1.46 vs. Non-GAAP $2.09 vs. 扣 SBC 真实 EPS ~$1.78）。",
+            tone: "tip",
+          },
+        },
+        appendix: {
+          title: "展开核对：2026 Q3 & 9M 精确分部营业利润与真实所有者盈利调节（$M）",
+          intro: "区分“可剔除的历史 Xilinx 摊销”与“绝不能剔除的真金白银 SBC”：",
+          items: [
+            { label: "Q3 分部营利 → GAAP OP", value: "$3,908M − $1,076M = $2,832M", note: "DC $2,882M + C&G $573M + Embedded $453M = $3,908M；减 All Other（摊销 $534M + SBC $523M + 并购 $19M）= $2,832M" },
+            { label: "9M 2026 精确分部营收", value: "$35,166M（已超 FY25 全年）", note: "DC $21,039M (59.83%) + C&G $11,168M (31.76%) + Embedded $2,959M (8.41%)，差额 0.00" },
+            { label: "9M 2026 精确分部营利", value: "$9,491M − $3,193M = $6,298M", note: "DC $6,584M + C&G $1,730M + Embedded $1,177M − All Other $3,193M = GAAP OP $6,298M，差额 0.00" },
+            { label: "买方真实所有者盈利（Q3）", value: "OP $3,400M / NI ~$2,950M", note: "Non-GAAP OP $3,923M − SBC $523M = $3,400M；Non-GAAP NI $3,471M 直接扣税前 SBC（未计税盾偏保守）≈ $2,950M（EPS ~$1.78）" },
+          ],
+        },
+      },
+      en: {
+        title: "Zero-Diff P&L: Q3 2026 $13.38B Revenue, Warrant Loss & Tax Hedge",
+        stance: "Core operations are surging (33.7% DC OPM), while Xilinx amortization, SBC, and a $1.10B warrant charge split GAAP from Non-GAAP",
+        summary:
+          "AMD carries one of the widest GAAP-to-Non-GAAP spreads in semiconductors: Q3 2026 segments sum cleanly to $13,377M (+45% YoY, 0.00 diff), flowing through $7,210M gross profit to $2,832M GAAP EBIT ($3,923M Non-GAAP; $3,400M true owner EBIT post-SBC).",
+        sankey: {
+          caption: "Q3 2026 AMD Segment Revenue → Gross Profit → Operating Expenses & GAAP Operating Income ($M)",
+          nodes: [
+            { id: "dc", label: "Data Center", value: 8546, display: "$8,546M", sublabel: "63.9% · +97% YoY · $2,882M OP (33.7%)", column: 0, tone: "profit" },
+            { id: "cg", label: "Client & Gaming", value: 3722, display: "$3,722M", sublabel: "27.8% · Client $2,949M + Gaming $773M", column: 0, tone: "core" },
+            { id: "emb", label: "Embedded FPGA", value: 1109, display: "$1,109M", sublabel: "8.3% · +29% YoY · 40.85% OPM", column: 0, tone: "profit" },
+            { id: "rev", label: "Total Net Revenue", value: 13377, display: "$13,377M", sublabel: "+45% YoY · +16% QoQ · 0.00 diff", column: 1, tone: "core" },
+            { id: "cogs", label: "Cost of Sales", value: 6167, display: "$6,167M", sublabel: "46.10% (incl. COGS intang. amort.)", column: 2, tone: "cost" },
+            { id: "gp", label: "GAAP Gross Profit", value: 7210, display: "$7,210M", sublabel: "53.90% GAAP GM / 56.0% Non-GAAP", column: 2, tone: "profit" },
+            { id: "rd", label: "R&D Expense", value: 2803, display: "$2,803M", sublabel: "20.95% · 9M +34.1% YoY", column: 3, tone: "cost" },
+            { id: "mga", label: "MG&A Expense", value: 1298, display: "$1,298M", sublabel: "9.70%", column: 3, tone: "cost" },
+            { id: "amort", label: "OpEx Intang. Amort.", value: 277, display: "$277M", sublabel: "Total M&A amort. $534M (non-cash)", column: 3, tone: "neutral" },
+            { id: "op", label: "GAAP Operating Inc.", value: 2832, display: "$2,832M", sublabel: "21.17% · 0.00 diff ($3,400M owner OP)", column: 3, tone: "profit" },
+          ],
+          links: [
+            { from: "dc", to: "rev", value: 8546, tone: "profit" },
+            { from: "cg", to: "rev", value: 3722, tone: "core" },
+            { from: "emb", to: "rev", value: 1109, tone: "profit" },
+            { from: "rev", to: "cogs", value: 6167, tone: "cost" },
+            { from: "rev", to: "gp", value: 7210, tone: "profit" },
+            { from: "gp", to: "rd", value: 2803, tone: "cost" },
+            { from: "gp", to: "mga", value: 1298, tone: "cost" },
+            { from: "gp", to: "amort", value: 277, tone: "neutral" },
+            { from: "gp", to: "op", value: 2832, tone: "profit" },
+          ],
+          callout: {
+            title: "Below Operating Income: Exact Zero-Diff Walk to $2,428M GAAP Net Income",
+            body: "GAAP EBIT $2,832M − Interest $62M − Other net $902M (incl. -$1,097M warrant remeasurement + $195M interest/other) = EBT $1,868M; plus +$555M deferred tax benefit (-29.7% effective rate, cushioning half the warrant hit) + $5M equity income = $2,428M GAAP NI ($1.46 EPS vs $2.09 Non-GAAP vs ~$1.78 post-SBC owner EPS).",
+            tone: "tip",
+          },
+        },
+        appendix: {
+          title: "Reconciliation: Q3 & 9M Exact Segment EBIT and Owner Earnings ($M)",
+          intro: "Separating historical Xilinx amortization (add back) from recurring SBC (deduct):",
+          items: [
+            { label: "Q3 Segment → GAAP OP", value: "$3,908M − $1,076M = $2,832M", note: "DC $2,882M + C&G $573M + Embedded $453M = $3,908M; less All Other ($534M amort + $523M SBC + $19M M&A) = $2,832M" },
+            { label: "9M 2026 Exact Revenue", value: "$35,166M (>FY25 full year)", note: "DC $21,039M (59.83%) + C&G $11,168M (31.76%) + Embedded $2,959M (8.41%); 0.00 diff" },
+            { label: "9M 2026 Exact EBIT", value: "$9,491M − $3,193M = $6,298M", note: "DC $6,584M + C&G $1,730M + Embedded $1,177M − All Other $3,193M = $6,298M; 0.00 diff" },
+            { label: "Q3 True Owner Earnings", value: "OP $3,400M / NI ~$2,950M", note: "Non-GAAP OP $3,923M − $523M SBC = $3,400M; Non-GAAP NI $3,471M less pre-tax SBC (conservative, ex-tax shield) ≈ $2,950M ($1.78/sh)" },
+          ],
+        },
+      },
+    },
+
+    // 3. Quarterly Inflection & 4-Year FAD Model (chart: combo)
+    {
+      id: "ramp-combo",
+      released: true,
+      layout: "chart",
+      chart: "combo",
+      source: "AMD 2026 Q1–Q3 10-Q、Q4 2026 官方指引（$17.0B ±3%）及 Financial Analyst Day（FAD）长期财务框架",
+      zh: {
+        title: "指数级放量拐点：Q1→Q4E 阶梯跳升与 2028 千亿数据中心推演",
+        stance: "Q4 单季营收跳向 $170 亿（+66% YoY）、数据中心环比暴增 ~50%，管理层 2027 展望 >80% 增速直奔 FAD 千亿大关",
+        summary:
+          "2026 年的 AMD 正跨过最暴力的经营杠杆临界点：前三季度营收已超 2025 全年，Q4 Helios 首批放量直接把数据中心单季拉到 ~$128 亿（年化破 $510 亿）；按基准模型推演，2027–2028 年总营收冲刺 $950 亿 → $1,280 亿，FCF 利润率将从 12.5% 井喷至 26.2%。",
+        comboChart: {
+          caption: "AMD 2026 Q1–Q4E 单季合并总营收（柱状，$B）vs. 数据中心营收（折线，$B）爆发斜率",
+          categories: ["2026 Q1", "2026 Q2", "2026 Q3", "2026 Q4E (指引)"],
+          barName: "合并总营收",
+          barValues: [10.25, 11.54, 13.38, 17.0],
+          barSuffix: " $B",
+          lineName: "数据中心营收",
+          lineValues: [5.8, 6.72, 8.55, 12.82],
+          lineSuffix: " $B",
+        },
+        appendix: {
+          title: "展开核对：2025A–2028E 四年动态经营杠杆模型 vs. 管理层 FAD 目标",
+          intro: "基准情景（Base Case）完整展示“2026 备货现金谷底 → 2027–2028 盈利与 FCF 双爆发”轨迹：",
+          items: [
+            { label: "合并总营收（25A→28E）", value: "$34.6 → $52.2 → $95.0 → $128.0B", note: "2027E 同比 +82%（吻合管理层 >80% 展望）；FAD 长期 CAGR >35%" },
+            { label: "数据中心营收与占比", value: "$16.6 → $33.9 → $72.5 → $102.0B", note: "占比从 48.0% 跃升至 79.7%，2028 跨越 FAD >$100B 千亿里程碑" },
+            { label: "Non-GAAP 营利率 / 净利", value: "22.2% → 28.6% → 35.5% → 37.0%", note: "Non-GAAP 净利 $6.84 → $13.5 → $29.5 → $41.0B；扣 SBC 真实净利达 $26.8B (27E) / $37.8B (28E)" },
+            { label: "自由现金流 FCF（利润率）", value: "$4.6 → $6.5 → $21.5 → $33.5B", note: "备货正常化后 FCF 利润率从 12.5% 飙至 22.6% (27E) / 26.2% (28E，达标 FAD >25%)" },
+            { label: "双轨 EPS（表观 / 全权证 / 扣 SBC）", value: "27E: $17.61 / $15.40 / $13.99", note: "2028E 全稀释 Non-GAAP EPS 达 $20.55（穿透权证仍破 $20！），扣 SBC 真实 EPS $18.95（现价 22.6x）" },
+          ],
+        },
+      },
+      en: {
+        title: "Inflection Slope: Q1–Q4E Ramp & the $100B Data Center Path",
+        stance: "Q4 revenue jumps to $17.0B (+66% YoY) as Data Center leaps ~50% QoQ, tracking management's >80% 2027 growth outlook",
+        summary:
+          "AMD is crossing its steepest operating-leverage inflection: 9M sales already topped FY25, and Q4's initial Helios ramp lifts Data Center to ~$12.8B ($51B+ run-rate). Our 4-year Base model scales revenue to $95B (27E) and $128B (28E) as FCF margin rebounds from 12.5% to 26.2%.",
+        comboChart: {
+          caption: "AMD Q1–Q4E 2026 Total Revenue (Bars, $B) vs. Data Center Revenue (Line, $B)",
+          categories: ["2026 Q1", "2026 Q2", "2026 Q3", "2026 Q4E (Guide)"],
+          barName: "Total Revenue",
+          barValues: [10.25, 11.54, 13.38, 17.0],
+          barSuffix: " $B",
+          lineName: "Data Center Revenue",
+          lineValues: [5.8, 6.72, 8.55, 12.82],
+          lineSuffix: " $B",
+        },
+        appendix: {
+          title: "4-Year Base Model (FY25A–FY28E) vs. Management FAD Long-Term Targets",
+          intro: "Mapping the transition from 2026 working-capital absorption to 2027–2028 FCF harvesting:",
+          items: [
+            { label: "Total Revenue (25A→28E)", value: "$34.6 → $52.2 → $95.0 → $128.0B", note: "+82% in 2027E (matching >80% management outlook); FAD target >35% CAGR" },
+            { label: "Data Center Rev & Mix", value: "$16.6 → $33.9 → $72.5 → $102.0B", note: "Mix climbs from 48.0% to 79.7%, crossing FAD's >$100B threshold in 2028E" },
+            { label: "Non-GAAP OPM / Net Inc.", value: "22.2% → 28.6% → 35.5% → 37.0%", note: "Non-GAAP NI $6.84 → $13.5 → $29.5 → $41.0B; post-SBC owner NI $26.8B (27E) / $37.8B (28E)" },
+            { label: "Free Cash Flow (% Margin)", value: "$4.6 → $6.5 → $21.5 → $33.5B", note: "FCF margin inflects from 12.5% to 22.6% (27E) and 26.2% (28E, beating FAD >25%)" },
+            { label: "Dual EPS (Headline / Warrant / Owner)", value: "27E: $17.61 / $15.40 / $13.99", note: "2028E post-warrant Non-GAAP EPS hits $20.55 (topping $20 even after dilution); owner EPS $18.95 (22.6x spot)" },
+          ],
+        },
+      },
+    },
+
+    // 4. AI Compute 5-Giant Valuation Scatter (chart: scatter)
+    {
+      id: "peer-scatter",
+      released: true,
+      layout: "chart",
+      chart: "scatter",
+      source: "NVIDIA Q3 FY27、Broadcom / Intel / Marvell / AMD 2026 Q3 财报及 2026 年 12 月初市场估值",
+      zh: {
+        title: "AI 算力五巨头估值象限：15x 英伟达 vs. 29x 全权证 AMD",
+        stance: "NVIDIA 凭 74% 垄断毛利只卖 15x，资金愿给 56% 毛利的 AMD 29x，赌的是“从 8% 抢到 20%”的市占率翻倍弹性",
+        summary:
+          "把五家 AI 算力龙头放进“毛利率定价权（横轴）× 2027E Forward P/E（纵轴）”二维象限，能一眼看清资金的真实算盘：NVIDIA 体量已达年化 $4,300 亿被给了见顶防线估值（15x），而 AMD 作为唯一通用 GPU 第二供应源，享有反“英伟达税”的战略买盘与基数翻倍弹性。",
+        scatterChart: {
+          caption: "2026 年 12 月 AI 算力五巨头：Non-GAAP 毛利率（横轴 %）vs. 2027E Forward P/E（纵轴 x；AMD 取全权证口径）",
+          xLabel: "Non-GAAP 毛利率（生态定价权）",
+          xSuffix: "%",
+          yLabel: "2027E Forward P/E",
+          ySuffix: "x",
+          xMid: 60,
+          yMid: 24,
+          quadrants: ["高壁垒高溢价区", "困境/高弹性重估区", "低估值周期区", "垄断估值压缩区（极高性价比）"],
+          points: [
+            { label: "NVIDIA (NVDA)", x: 74, y: 15, size: 100, note: "市值 ~$3.16T · DC 单季 $107.6B (+110%) · CUDA 垄断税" },
+            { label: "Broadcom (AVGO)", x: 77, y: 18.5, size: 68, note: "市值 ~$1.46T · AI ASIC 同比 +221% · TPU/MTIA 霸主" },
+            { label: "AMD (全权证)", x: 56, y: 29, size: 46, highlight: true, note: "全权证市值 $855B（现实 $718B）· 开放全栈第二极核 + EPYC 46%" },
+            { label: "Marvell (MRVL)", x: 61, y: 24, size: 22, note: "市值 ~$130B · AWS Trainium 定制 + 1.6T 光电 DSP" },
+            { label: "Intel (INTC)", x: 42.5, y: 35, size: 30, note: "市值 ~$321B · 代工亏损扭曲 P/E，服务器 CPU 持续失血" },
+          ],
+        },
+        appendix: {
+          title: "展开核对：为什么资金愿给 AMD 高于 NVIDIA 的倍数？五维拆解",
+          intro: "客观认清 AMD 的进攻弹性与 55%–56% 开放硬件毛利率上限：",
+          items: [
+            { label: "1. 市占率翻倍弹性", value: "8%–10% → 18%–22%", note: "NVIDIA 占 85%+ 份额基数高达 $4,300B/年；AMD 刚破 $50B/年，抢下第二供应源即自带 2x–3x 份额红利" },
+            { label: "2. 反“英伟达税”刚需", value: "云巨头绝不容单一 90% 垄断", note: "自研 ASIC 周期长达 2–3 年难追新算子，AMD 是唯一可编程通用 GPU 机架级制衡者" },
+            { label: "3. AI Agent 逆转 CPU 地位", value: "EPYC 46.2% 营收市占", note: "Agent 沙箱把 CPU:GPU 拉回 1:1；2nm Venice 2027 出货预计 675 万颗反超 NVIDIA Vera（575 万颗）" },
+            { label: "4. 毛利率天花板清醒认知", value: "55%–56% vs. 74%–77%", note: "开放机架硬件难拿 CUDA 垄断税，盈利弹性靠费用率摊薄（DC 营利率已从 21.7% 飙至 33.7%）" },
+            { label: "5. ZT Systems 留脑去壳", value: "$44B 买进 / $30B 卖厂", note: "保留千名超大规模机架设计工程师、剥离低毛利制造给 Sanmina，保全 55% 毛利且提速 Helios 12–18 个月" },
+          ],
+        },
+      },
+      en: {
+        title: "AI Compute 5-Giant Scatter: 15x NVIDIA vs. 29x Post-Warrant AMD",
+        stance: "NVIDIA trades at 15x on 74% monopoly margins; investors pay 29x for 56%-GM AMD to capture share doubling from 8% to 20%",
+        summary:
+          "Plotting Non-GAAP Gross Margin (x-axis) against 2027E Forward P/E (y-axis) exposes the market's calculus: NVIDIA's $430B+ run-rate earns a peak-cycle 15x multiple, while AMD commands a strategic second-source premium and small-base share torque.",
+        scatterChart: {
+          caption: "Dec 2026 AI Silicon Leaders: Non-GAAP Gross Margin (x, %) vs. 2027E Forward P/E (y, x; AMD post-warrant)",
+          xLabel: "Non-GAAP Gross Margin (Pricing Power)",
+          xSuffix: "%",
+          yLabel: "2027E Forward P/E",
+          ySuffix: "x",
+          xMid: 60,
+          yMid: 24,
+          quadrants: ["High Moat / High Multiple", "Turnaround / Share-Torque Zone", "Cyclical Value", "Monopoly Compression (Deep Value)"],
+          points: [
+            { label: "NVIDIA (NVDA)", x: 74, y: 15, size: 100, note: "~$3.16T cap · $107.6B Q3 DC (+110%) · CUDA full-stack tax" },
+            { label: "Broadcom (AVGO)", x: 77, y: 18.5, size: 68, note: "~$1.46T cap · AI ASIC +221% YoY · TPU/MTIA powerhouse" },
+            { label: "AMD (Post-Warrant)", x: 56, y: 29, size: 46, highlight: true, note: "$855B post-warrant cap ($718B current) · #2 open full-stack + 46% EPYC" },
+            { label: "Marvell (MRVL)", x: 61, y: 24, size: 22, note: "~$130B cap · AWS Trainium ASIC + 1.6T optical DSP" },
+            { label: "Intel (INTC)", x: 42.5, y: 35, size: 30, note: "~$321B cap · Foundry losses distort P/E; server CPU share eroding" },
+          ],
+        },
+        appendix: {
+          title: "Five-Dimension Deep Dive: Why Capital Pays More for AMD Than NVIDIA",
+          intro: "Weighing AMD's share-gain torque against its 55%–56% open-hardware margin ceiling:",
+          items: [
+            { label: "1. Small-Base Share Torque", value: "8%–10% → 18%–22%", note: "NVIDIA's 85%+ share ($430B/yr) caps incremental multiple; AMD doubling share off $50B/yr drives 2x–3x independent upside" },
+            { label: "2. Anti-'NVIDIA Tax' Mandate", value: "Hyperscalers need #2 GPU", note: "Custom ASICs take 2–3 years and lag new operators; AMD is the sole programmable GPU rack counterweight" },
+            { label: "3. AI Agent CPU Reversal", value: "46.2% EPYC Rev Share", note: "Agent sandboxes push CPU:GPU back to 1:1; 2nm Venice projected at 6.75M units in 2027 vs NVIDIA Vera's 5.75M" },
+            { label: "4. Honest Margin Ceiling", value: "55%–56% vs. 74%–77%", note: "Open racks cannot charge CUDA's 74% tax; profit expansion comes from OpEx leverage (DC OPM 21.7% → 33.7%)" },
+            { label: "5. ZT Systems Asset-Light Split", value: "$4.4B Buy / $3.0B Fab Sale", note: "Kept 1,000+ rack engineers while selling low-margin factories to Sanmina—defending 55% GM and cutting Helios TTM 12–18m" },
+          ],
+        },
+      },
+    },
+
+    // 5. Helios vs Vera Rubin Head-to-Head (compare)
+    {
+      id: "helios-vs-rubin",
+      released: true,
+      layout: "compare",
+      source: "AMD Helios / MI455X 架构披露、Mercury Research 2026 末数据、NVIDIA Vera Rubin NVL72 公开规格",
+      zh: {
+        title: "72 卡液冷整机架硬刚：AMD Helios vs. NVIDIA Vera Rubin",
+        stance: "AMD 首次在 2nm 制程、432GB HBM4 容量（+50%）与 23.3 TB/s 带宽正面反超，但 UALink 与万卡训练软件栈仍需大考",
+        summary:
+          "AI 算力之争已从单卡决斗升级为 72 卡液冷整机架的系统战争。打个比方：Helios 像一辆货箱大了 50%、且零件全部开放标准的重卡，特别适合超大参数推理与长上下文；而 Vera Rubin 则是全套自研封闭变速箱的 F1 赛车，软件调优和万卡互联成熟度仍领先 1–2 年。",
+        compare: {
+          left: {
+            name: "AMD Helios 整机架（72 × MI455X · 优势与短板）",
+            lines: [
+              "制程与架构领先：率先采用 TSMC N2（2nm）+ CDNA 5 架构，能效比抢占先发位",
+              "显存参数正面反超：单卡 432 GB HBM4（整机架 31 TB，+50% 容量优势）+ 23.3 TB/s 带宽，超大 MoE 与超长上下文推理优势极大",
+              "主机 CPU 零迁移成本：搭载 2nm 256 核 EPYC Venice（x86 生态无缝兼容），通用算力与 Agent 吞吐反超 Arm",
+              "开放标准深受云大厂喜爱：OCP 开放模块化液冷机架 + Pensando Vulcano 网卡 + ROCm 7（PyTorch/vLLM/Triton 推理日零支持）",
+              "核心待考短板：首代 UALink 开放互联的大规模良率与万卡级复杂预训练容错工具，仍落后 NVIDIA 1–2 年",
+            ],
+          },
+          right: {
+            name: "NVIDIA Vera Rubin（NVL72 · 霸主壁垒与软肋）",
+            lines: [
+              "成熟制程与暴力出货：TSMC 3nm/定制节点 Rubin 架构，Q3 FY27 首季即狂卖近 $200 亿，交付确定性与良率碾压",
+              "显存参数略逊半筹：单卡 288 GB HBM4 / ~22.0 TB/s 带宽，首次在核心内存硬指标上被 AMD 压过一头",
+              "封闭全栈互联霸权：NVLink 6 专有互联（3.6 TB/s/卡）历经多代打磨，万卡以上超大规模预训练效率仍是行业金标准",
+              "20 年 CUDA + NCCL 护城河：开发者心智与软件工具链锁死，支撑高达 73%–75% 的惊人全栈毛利率",
+              "战略软肋：专有封闭液冷机柜 + 高昂“英伟达税”倒逼所有云巨头主动扶持 AMD 与定制 ASIC 第二供应源",
+            ],
+          },
+        },
+      },
+      en: {
+        title: "72-GPU Liquid-Cooled Rack Showdown: Helios vs. Vera Rubin",
+        stance: "AMD leaps ahead on 2nm, 432GB HBM4 (+50%), and 23.3 TB/s bandwidth—but UALink and mega-cluster training software still face proof tests",
+        summary:
+          "AI silicon has moved from single cards to 72-GPU liquid-cooled racks. Think of Helios as an open-standard heavy hauler with a 50% larger memory bay built for giant MoE inference, while Vera Rubin is a closed-drivetrain F1 car still 1–2 years ahead in 10k-GPU training software.",
+        compare: {
+          left: {
+            name: "AMD Helios Rack (72 × MI455X)",
+            lines: [
+              "Leading-edge silicon: first to TSMC N2 (2nm) with CDNA 5 architecture for superior power efficiency",
+              "Memory specs leapfrog Rubin: 432 GB HBM4/GPU (31 TB per rack, +50% capacity) and 23.3 TB/s bandwidth—huge edge in giant MoE & long-context inference",
+              "Zero-friction host CPU: 6th Gen 2nm 256-core EPYC Venice keeps enterprise x86 stacks intact while beating Arm on Agent throughput",
+              "Open rack standard: OCP modular liquid cooling + Pensando Vulcano NICs + ROCm 7 (day-zero PyTorch/vLLM/Triton inference parity)",
+              "Key proof gap: first-generation UALink scale-up yields and 10k-GPU pre-training fault tolerance still trail CUDA by 1–2 years",
+            ],
+          },
+          right: {
+            name: "NVIDIA Vera Rubin (NVL72)",
+            lines: [
+              "Unmatched ramp execution: TSMC 3nm/custom node Rubin shipped ~$20B in its very first quarter (Q3 FY27) with ironclad supply priority",
+              "Memory specs trailed for the first time: 288 GB HBM4 and ~22.0 TB/s per GPU cede top memory capacity and bandwidth to MI455X",
+              "Proprietary interconnect dominance: battle-tested NVLink 6 (3.6 TB/s/GPU) remains the gold standard for frontier multi-cluster training",
+              "20-year CUDA + NCCL fortress: deep developer lock-in sustains an extraordinary 73%–75% full-stack gross margin",
+              "Strategic vulnerability: proprietary rack lock-in and the steep 'NVIDIA tax' unite every hyperscaler in funding AMD as a counterweight",
+            ],
+          },
+        },
+      },
+    },
+
+    // 6. Share Dilution Bridge (bridge)
+    {
+      id: "warrant-bridge",
+      released: true,
+      layout: "bridge",
+      source: "AMD Q3 2026 Form 10-Q 权证附注、2026-11-13 World Labs 交割公告、FY2025 Form 10-K 承诺附注",
+      zh: {
+        title: "股本稀释桥：16.60 亿 → 19.95 亿全权证阶梯与五大财报地雷",
+        stance: "从 Q3 账面 16.60 亿股到满载 19.95 亿股存在 +20.2% 潜在扩张——估值分母不对齐，必中“假低估值”陷阱",
+        summary:
+          "很多投资者直接拿卖方 16.60 亿股算 24.3x P/E，却漏掉了刚刚全股交割的 World Labs（+0.15 亿股）和 OpenAI/Meta 合计 3.20 亿股 $0.01 认股权证。下桥将四级股本阶梯精确相加至 19.95 亿股（0.00 差额），并在附注亮清商誉、权证负债与回购真相。",
+        bridge: {
+          caption: "AMD 终局全权证稀释股本零差额阶梯桥（单位：百万股，exact 1,660 + 15 + 160 + 160 = 1,995）",
+          steps: [
+            {
+              label: "1. Q3 2026 GAAP 稀释股本",
+              value: 1660,
+              kind: "base",
+              display: "16.60 亿股",
+              note: "卖方默认分母（基础流通股 ~16.40 亿股），尚不含 World Labs 与任何未归属权证；对应现价市值 $711.6B。",
+            },
+            {
+              label: "2. + World Labs 全股交割",
+              value: 15,
+              kind: "add",
+              display: "+0.15 亿股",
+              note: "2026-11-13 完成 ~$82 亿全股收购李飞飞 World Labs，已交割必须 100% 计入现时股本（16.75 亿股 / $718.1B）。",
+            },
+            {
+              label: "3. + OpenAI 6 GW 权证",
+              value: 160,
+              kind: "add",
+              display: "+1.60 亿股",
+              note: "2025-10 授予，行权价 $0.01，与 1–6 GW 采购及最高 $600 股价挂钩（Base 按 75% 概率折算 +1.20 亿股）。",
+            },
+            {
+              label: "4. + Meta 6 GW 权证",
+              value: 160,
+              kind: "add",
+              display: "+1.60 亿股",
+              note: "2026-02 授予，同样 1–6 GW + $600 股价门槛；若全额归属，OpenAI 与 Meta 将各持 ~8% 成为超级战略股东。",
+            },
+            {
+              label: "= 终局全权证稀释股本",
+              value: 1995,
+              kind: "total",
+              display: "19.95 亿股",
+              note: "精确轧平：1,660 + 15 + 160 + 160 = 1,995（+20.2% 扩张），对应 $428.69 全稀释市值 $855.2B（Bull 必用分母）。",
+            },
+          ],
+        },
+        appendix: {
+          title: "展开核对：认股权证双轨会计边界、商誉跃升与回购萎缩账本",
+          intro: "逐项拆解 3.2 亿股权证会计分类、SBC 吞噬、商誉风险与 DEF 14A 治理核查：",
+          items: [
+            { label: "权证负债与会计分类边界", value: "$1,197M 负债 / ~$4.5B 待确认", note: "负债分类工具的公允价值重估（Q3 -$1,097M）入 Other income/expense（不扣表观营收），且触发 +$555M 递延税收益；剩余 ~$4.5B 授予日公允价值随 12 GW 达标按 ASC 606 客户激励摊销" },
+            { label: "净缩股 → 净稀释全面逆转", value: "9M 回购仅 $2.21 亿 vs. $19.9 亿 SBC", note: "虽有 $92 亿剩余回购授权，但现金优先保备货；每年 $20 亿+ SBC 令真实所有者 EPS 比 Non-GAAP 低 14%–15%" },
+            { label: "商誉跃升与 World Labs 赌注", value: "$254.7 亿 → ~$330 亿+", note: "李飞飞任 EVP 兼首席科学家卡位 Physical AI，但短期无规模营收，属 100% 股权换 3–5 年期权（9M 研发已增 +34% 至 $77.28 亿）" },
+            { label: "治理与 13F 筹码锚点", value: "无双层投票权 / 贝莱德 ~9.3%", note: "苏姿丰 FY25 总薪酬 ~$5,520 万（2026 DEF 14A），按 10b5-1 常规减持但仍重仓数百万股；警惕 S-3 货架注册下权证达标后的套现抛压" },
+          ],
+        },
+      },
+      en: {
+        title: "Share Dilution Bridge: 1.66B → 1.995B Post-Warrant Ladder",
+        stance: "Full warrant vesting expands AMD's share count by +20.2%—failing to align the denominator creates a 'cheap P/E' mirage",
+        summary:
+          "Sell-side consensus still divides by 1.66B pre-warrant shares for a 24.3x P/E, omitting 15M new World Labs shares and 320M penny warrants for OpenAI and Meta. This bridge reconciles all four dilution tiers cleanly to 1.995B shares (0.00 diff).",
+        bridge: {
+          caption: "AMD Full Post-Warrant Diluted Share Count Zero-Diff Bridge (M shares; exact 1,660 + 15 + 160 + 160 = 1,995)",
+          steps: [
+            {
+              label: "1. Q3 2026 GAAP Diluted",
+              value: 1660,
+              kind: "base",
+              display: "1.660B sh",
+              note: "Consensus default (~1.64B basic), excluding World Labs and all unvested warrants ($711.6B cap at $428.69).",
+            },
+            {
+              label: "2. + World Labs All-Stock",
+              value: 15,
+              kind: "add",
+              display: "+15M sh",
+              note: "~$8.2B all-stock acquisition closed Nov 13, 2026; must be 100% included in current shares (1.675B / $718.1B cap).",
+            },
+            {
+              label: "3. + OpenAI 6 GW Warrants",
+              value: 160,
+              kind: "add",
+              display: "+160M sh",
+              note: "Oct 2025 grant at $0.01 strike tied to 1–6 GW milestones & up to $600 share price (75% weighted = +120M in Base).",
+            },
+            {
+              label: "4. + Meta 6 GW Warrants",
+              value: 160,
+              kind: "add",
+              display: "+160M sh",
+              note: "Feb 2026 grant with matching 1–6 GW & $600 hurdles; full vesting makes OpenAI & Meta ~8% strategic owners each.",
+            },
+            {
+              label: "= Post-Warrant Full Diluted",
+              value: 1995,
+              kind: "total",
+              display: "1.995B sh",
+              note: "Exact zero-diff: 1,660 + 15 + 160 + 160 = 1,995 (+20.2%), implying $855.2B full cap at $428.69 (mandatory Bull denominator).",
+            },
+          ],
+        },
+        appendix: {
+          title: "Forensic Ledger: Warrant Accounting Boundary, Goodwill & Governance",
+          intro: "Clarifying liability remeasurement vs. ASC 606 revenue incentives, SBC drag, and 13F ownership:",
+          items: [
+            { label: "Warrant Accounting Boundary", value: "$1,197M Liab. / ~$4.5B Unrecog.", note: "Liability mark-to-market (Q3 -$1,097M) hits Other income/expense (leaving revenue intact) with +$555M tax offset; ~$4.5B grant-date FV amortizes via ASC 606 customer-incentive rules as GW tranches vest" },
+            { label: "Buyback Reversal & SBC", value: "$221M 9M Buyback vs $1.99B SBC", note: "$9.2B authorization remains unused to preserve ramp liquidity; recurring SBC trims true owner EPS 14%–15% below Non-GAAP" },
+            { label: "Goodwill & World Labs Bet", value: "$25.47B → ~$33B+", note: "Dr. Fei-Fei Li joins as EVP & Chief Scientist for Physical AI, but near-zero revenue today makes it a 3–5Y equity-funded option (9M R&D +34% to $7.73B)" },
+            { label: "Governance & 13F Anchors", value: "One-Share-One-Vote / BLK ~9.3%", note: "Lisa Su FY25 total pay ~$55.2M (2026 DEF 14A) with regular 10b5-1 sales yet multi-million share stake; monitor S-3 shelf resale risk once warrants vest" },
+          ],
+        },
+      },
+    },
+
+    // 7. Physical Bottlenecks, Inventory Surge & China Stress Test (flow)
+    {
+      id: "supply-geo",
+      released: true,
+      layout: "flow",
+      source: "AMD FY2025 Form 10-K（中国敞口与 $122 亿保底采购附注）、Q3 2026 10-Q 资产负债表与现金流",
+      zh: {
+        title: "三道现实考题：台积电/HBM4 卡脖子、百亿存货谷底与地缘压测",
+        stance: "中国区即便极端腰斩也仅损 FY2027E EPS 5%–6%；真正的生死线在于 TSMC N2/CoWoS 配额与 $114.6 亿高价存货周转",
+        summary:
+          "作为纯 Fabless 设计巨头，AMD 就像没有自家厨房的顶级餐厅——菜谱再惊艳，也得在台积电 2nm 与 HBM4 巨头门口排在 NVIDIA 和苹果后面。本页串起上游采购锁单、Q3 超级备货现金谷底与中国区三档地缘压测三条传导链。",
+        flow: {
+          caption: "从上游晶圆/内存物理瓶颈 → 超级备货期 FCF 吸收 → 中美地缘三档压测的三段因果链",
+          kickers: ["瓶颈与卡点", "现实传导与对冲", "买方核心结论"],
+          stages: [
+            {
+              title: "阶段一：TSMC N2/CoWoS 与 HBM4 上游税",
+              badge: "物理硬约束",
+              tone: "warn",
+              bottleneck: "MI455X BOM 中 HBM4 占 45%–50%、TSMC N2+CoWoS 占 30%–35%，排队顺位紧随体量 12 倍的 NVIDIA 与苹果；FY25 末账外已签 $122 亿不可撤销采购承诺（2026 履约 $85 亿），正扩容至数百亿。",
+              catalyst: "若 2027 晶圆与 HBM4 综合涨价 +10%，即便仅向大客户传导一半，也仅压低综合毛利率 ~1.3–1.6 pct（EPS -$0.55~-$0.70 / ~3.5%）。",
+              result: "涨价只是皮外伤，真正致命的是封装/HBM4 物理配额短缺导致 12 GW 交付延期与权证爬坡推迟。",
+              metric: "$122 亿保底单 · +10% 涨价仅损 3.5% EPS",
+            },
+            {
+              title: "阶段二：Q3 存货狂增 $30 亿砸出 FCF 谷底",
+              badge: "超级备货期",
+              tone: "mid",
+              bottleneck: "Q3 单季 FCF 骤降至 $5.54 亿（OCF $12.02 亿 − CapEx $6.48 亿），8 月发债 $47.5 亿补流（总债升至 $70.8 亿，净现金仍达 $87.0 亿）。",
+              catalyst: "穿透资产负债表可见：Q3 单季存货飙升 $30 亿至 $114.6 亿（较年底 +44.7%），专为兑现 Q4 $170 亿营收（单季跳增 $36 亿）与 Helios 发货；9M 累计 FCF 仍大增 +36.1% 至 $46.78 亿。",
+              result: "眼下属健康备货，但 $115 亿高价 HBM4 存货放大了尾部风险——必须用 Q4/27Q1 交付与 DIO 周转严密验证非良率积压。",
+              metric: "存货 $11.46B (+44.7%) · 9M FCF $4.68B",
+            },
+            {
+              title: "阶段三：22.4% 中国敞口三档地缘压力测试",
+              badge: "风险已大幅稀释",
+              tone: "fast",
+              bottleneck: "FY25 中国（含港）营收 $77.51 亿（占 22.4%），2025 年因 MI308 出口管制计提 $4.40 亿净存货跌价。",
+              catalyst: "2026–2027 北美五大云巨头爆发将中国占比自然稀释至 ~13%–15%（基准 $12B）。按边际净利率 28% 压测：-15% / -30% / -50% 分别拖累 2027E 全稀释 EPS -$0.26 / -$0.53 / -$0.88。",
+              result: "即便中国区极端腰斩（-50%），对 2027E EPS 冲击仅 5%–6%，不动摇 Helios 主逻辑；真正尾部核弹是台海晶圆中断（全行业系统风险）。",
+              metric: "中国 -50% 仅损 EPS $0.88 (~5–6%)",
+            },
+          ],
+        },
+      },
+      en: {
+        title: "Three Real-World Tests: TSMC/HBM4 Supply, $11.5B Inventory & China",
+        stance: "Even a -50% China shock trims 2027E EPS by only 5%–6%; the real make-or-break sits in TSMC N2/HBM4 quotas and $11.46B inventory burn-off",
+        summary:
+          "As a pure Fabless designer, AMD is a world-class chef without its own kitchen—queuing behind NVIDIA and Apple at TSMC 2nm and HBM4 foundries. This flow connects off-BS wafer commitments, Q3's FCF trough, and 3-tier China decoupling stress tests.",
+        flow: {
+          caption: "Supply-Chain Physics → Hyper-Ramp Working Capital → Geopolitical Stress Transmission",
+          kickers: ["Bottleneck", "Real-World Mechanics", "Buy-Side Verdict"],
+          stages: [
+            {
+              title: "Stage 1: TSMC N2/CoWoS & HBM4 Upstream Tax",
+              badge: "Physical Wall",
+              tone: "warn",
+              bottleneck: "HBM4 makes up 45%–50% of MI455X BOM and TSMC N2/CoWoS 30%–35%. YE25 off-BS unconditional purchase obligations already hit $12.2B ($8.5B due FY26) and are scaling into tens of billions.",
+              catalyst: "A +10% wafer/HBM4 price hike (assuming 50% pass-through) shaves just ~1.3–1.6pct off FY27E GM (~$0.55–$0.70 or ~3.5% EPS impact).",
+              result: "Pricing is manageable; the existential threat is physical CoWoS/HBM4 quota shortages delaying 12 GW rack deliveries.",
+              metric: "$12.2B Take-or-Pay · +10% Cost = -3.5% EPS",
+            },
+            {
+              title: "Stage 2: $3B Q3 Inventory Surge Creates FCF Valley",
+              badge: "Hyper-Ramp",
+              tone: "mid",
+              bottleneck: "Q3 FCF fell to $554M ($1.20B OCF − $648M CapEx), prompting a $4.75B Aug senior-note issuance (total debt $7.08B; net cash still $8.70B).",
+              catalyst: "Balance-sheet check shows Q3 inventories jumped +$3.0B QoQ to $11.46B (+44.7% YTD) to fulfill Q4's $17.0B guide (+$3.6B QoQ); 9M FCF still climbed +36.1% YoY to $4.68B.",
+              result: "Healthy pre-staging today, but $11.5B of pricey HBM4 inventory raises write-down risk if yields stumble—verify via Q4/27Q1 DIO turnover.",
+              metric: "$11.46B Inventory (+44.7%) · 9M FCF $4.68B",
+            },
+            {
+              title: "Stage 3: 22.4% China Exposure 3-Tier Stress Test",
+              badge: "Diluted Risk",
+              tone: "fast",
+              bottleneck: "China/HK accounted for 22.4% ($7.75B) of FY25 revenue, with $440M net FY25 MI308 export-control inventory charges.",
+              catalyst: "North American Helios hyperscaler scale naturally dilutes China to ~13%–15% (~$12B base in 27E). At 28% incremental net margin, -15% / -30% / -50% cuts reduce post-warrant EPS by -$0.26 / -$0.53 / -$0.88.",
+              result: "Even an extreme -50% China shock trims 2027E EPS by only 5%–6%; the true tail risk is Taiwan Strait wafer disruption (sector-wide).",
+              metric: "-50% China Shock = -$0.88 EPS (~5–6%)",
+            },
+          ],
+        },
+      },
+    },
+
+    // 8. Multi-Act S-Curve & CUDA-Breaking Flywheel (mermaid)
+    {
+      id: "ecosystem-mermaid",
+      released: true,
+      layout: "mermaid",
+      source: "AMD Helios 路线图、OpenAI/Meta 12 GW 合作、World Labs（李飞飞）物理 AI 整合披露",
+      zh: {
+        title: "破壁飞轮：从 EPYC 现金牛到 Helios + World Labs 物理 AI",
+        stance: "教科书级三幕 S 曲线跃迁：PC/主机（百亿）→ EPYC 服务器 CPU（千亿）→ Helios 算力机架 + 物理 AI（万亿终局）",
+        summary:
+          "2009 年断臂剥离晶圆厂绑定台积电，让 AMD 完成了对 Intel 的百年逆袭；2025–2026 年苏姿丰再用“ZT 留脑去壳 + 3.2 亿股权证绑大厂 + 李飞飞空间智能”三连击，把单点芯片升级为能自我强化的开源全栈生态。",
+        mermaid: {
+          title: "AMD 2nm 开放机架破壁 CUDA 与物理 AI 飞轮",
+          caption: "以 TSMC 2nm/Chiplet 与 EPYC 现金牛为底座，借 12 GW 绩效权证倒逼 ROCm 7 生态成熟，再向 World Labs 物理 AI 破圈",
+          code: `flowchart LR
+  FAB["<b>TSMC 2nm + Chiplet</b><br/>轻资产极核分工"] --> HW["<b>Venice + MI455X</b><br/>46% CPU + 432GB HBM4"]
+  HW --> RACK["<b>Helios 72卡机架</b><br/>ZT 设计 + Sanmina 制造"]
+  RACK -->|"3.2亿股权证绑定"| LABS["<b>OpenAI + Meta</b><br/>12 GW 订单 + 千人共建"]
+  LABS --> ROCM["<b>ROCm 7 开源破壁</b><br/>吸引 Oracle / Azure 跟进"]
+  RACK --> WL["<b>World Labs ($8.2B)</b><br/>李飞飞 物理 AI 入口"]
+  WL --> ROCM
+
+  class FAB,HW core
+  class RACK,ROCM growth
+  class LABS capital
+  class WL risk`,
+          callout: {
+            title: "为什么说“留脑卖壳 ZT Systems”是教科书级并购？",
+            body: "2025 年 3 月 $44 亿收购 ZT Systems 后，AMD 迅速将重资产、低毛利的制造工厂以 ~$30 亿卖给 Sanmina 并签为首选代工，仅留下千余名超大规模机架系统工程师——既没稀释 55% 毛利率，又把 Helios 上市提速 12–18 个月。",
+            tone: "tip",
+          },
+        },
+      },
+      en: {
+        title: "CUDA-Breaking Flywheel: EPYC Cash Cow → Helios → Physical AI",
+        stance: "Textbook multi-act TAM expansion: PC/Consoles ($10B+) → EPYC CPUs ($100B+) → Helios AI Racks + World Labs Physical AI ($1T+)",
+        summary:
+          "Shedding its fabs in 2009 to partner with TSMC let AMD topple Intel; in 2025–2026, Lisa Su combined the asset-light ZT Systems split, 320M customer warrants, and Fei-Fei Li's World Labs to turn discrete chips into a self-reinforcing open stack.",
+        mermaid: {
+          title: "AMD 2nm Open-Rack CUDA-Breaking & Physical AI Flywheel",
+          caption: "Anchored by TSMC 2nm/Chiplet and EPYC cash flow, 12 GW warrants catalyze ROCm 7 adoption and extend into Physical AI",
+          code: `flowchart LR
+  FAB["<b>TSMC 2nm + Chiplet</b><br/>Asset-Light Core"] --> HW["<b>Venice + MI455X</b><br/>46% CPU + 432GB HBM4"]
+  HW --> RACK["<b>Helios 72-GPU Rack</b><br/>ZT Design + Sanmina EMS"]
+  RACK -->|"320M Warrant Lock"| LABS["<b>OpenAI + Meta</b><br/>12 GW + Co-Engineering"]
+  LABS --> ROCM["<b>ROCm 7 Open Stack</b><br/>Oracle / Azure Follow-On"]
+  RACK --> WL["<b>World Labs ($8.2B)</b><br/>Fei-Fei Li Physical AI"]
+  WL --> ROCM
+
+  class FAB,HW core
+  class RACK,ROCM growth
+  class LABS capital
+  class WL risk`,
+          callout: {
+            title: "Why the ZT Systems 'Keep the Brains, Sell the Factory' Split Shines",
+            body: "After buying ZT Systems for $4.4B in March 2025, AMD divested low-margin manufacturing to Sanmina for ~$3.0B while retaining 1,000+ hyperscale rack engineers—defending its 55% gross margin and accelerating Helios time-to-market by 12–18 months.",
+            tone: "tip",
+          },
+        },
+      },
+    },
+
+    // 9. Dual-Track Valuation, Strike Zone & 6 KPIs (scenarios)
+    {
+      id: "valuation",
+      released: true,
+      layout: "scenarios",
+      source: "AMD 2027E 审慎 SOTP 底座（$376.6）与三情景标尺（$264/$508/$684）、价格击球区与 Kill Switch（基准价 $428.69）",
+      zh: {
+        title: "双轨估值阶梯、价格击球区与每季必看 6 大 KPI",
+        stance: "审慎去泡沫底座在 $377（已触现价安全垫），共识交付基准看 $508.20（+18.5%），满载乐观 $684；实操配 50/25/25 算力铁三角",
+        summary:
+          "将 6.1 共识模型（$95B 营收 / $29.5B Non-GAAP 净利 / $26.8B 扣 SBC 真实净利）与 6.2 审慎 SOTP 底座（$86B 营收 / 19.15 亿动态股本 → $376.6）无缝串联：现价 $428.69 已落入 $360–$430 分批左侧建仓区，对应 2028E 全稀释 P/E 仅 20.9x。",
+        formula: {
+          title: "审慎压力底座 SOTP（$86B 营收 / 19.15 亿股）vs. 共识基准桥接公式",
+          expression: "审慎底座 = (EPYC $6.5B×26x + AI GPU $12.1B×38x + C&G $2.25B×16x + Emb $1.75B×24x + World Labs $5.7B + 净现金 $8.7B) ÷ 19.15亿 = $376.6/股",
+          variables: [
+            { symbol: "$721.2B", meaning: "审慎去泡沫底座（总营收 $86B，比共识低 10%，扣 $2.8B SBC 后真净利 $22.6B）；按现时 16.75 亿股合 $430.6，按 19.15 亿股合 $376.6" },
+            { symbol: "$508.20", meaning: "共识基准 Base（兑现 6.1 模型 $95B 营收 / $29.5B Non-GAAP 净利 / 扣 SBC $26.8B ÷ 19.15 亿股 × 33x Non-GAAP 或 36.3x 真实 P/E）" },
+            { symbol: "50 / 25 / 25", meaning: "AI 算力铁三角配比：NVIDIA 50%（15x 压舱）+ Broadcom 25%（19x ASIC）+ AMD 25%（博取 8%→20% 份额最大 Beta）" },
+          ],
+          note: "击球区纪律：<$350 黄金重仓区；$360–$430 分批左侧建仓；$480–$550 持有观察；>$620 触发权证最高档归属与 S-3 抛压，强制分批止盈。",
+        },
+        scenarios: {
+          caption: "12–18 个月全稀释目标价标尺（锚定 2026-12-07 收盘价 $428.69，已强制扣入动态权证股本）",
+          cards: [
+            {
+              tag: "乐观情景 Bull",
+              title: "12 GW 加速拉货 + Oracle/Azure 扩单，营收破 $112B",
+              headline: "$684.00 / 股",
+              tone: "bull",
+              range: {
+                min: 594,
+                max: 700,
+                scaleMax: 720,
+                baseline: 428.69,
+                baselineLabel: "现价 $428.69",
+                unit: "$",
+              },
+              metrics: [
+                { label: "27E Non-GAAP / 真净利", value: "$36.0B / $33.1B" },
+                { label: "动态全权证股本", value: "20.00 亿股" },
+                { label: "目标全稀释 P/E", value: "38.0x (真 41.3x)" },
+                { label: "股价上行空间", value: "+59.6%" },
+              ],
+              premise: "OpenAI+Meta 加速提货叠加非权证云大厂跟进，ROCm 7 获广泛生态背书，3.2 亿股权证全额归属。",
+              verdict: "兑现 2028 千亿数据中心愿景，5–10 年冲刺 $2T–$3T 俱乐部。",
+            },
+            {
+              tag: "共识基准 Base",
+              title: "Helios 如期放量 + Venice 满产，营收对齐 $95B",
+              headline: "$508.20 / 股",
+              tone: "base",
+              range: {
+                min: 462,
+                max: 550,
+                scaleMax: 720,
+                baseline: 428.69,
+                baselineLabel: "现价 $428.69",
+                unit: "$",
+              },
+              metrics: [
+                { label: "27E Non-GAAP / 真净利", value: "$29.5B / $26.8B" },
+                { label: "动态股本（75% 权证）", value: "19.15 亿股" },
+                { label: "目标全稀释 P/E", value: "33.0x (真 36.3x)" },
+                { label: "股价上行空间", value: "+18.5%" },
+              ],
+              premise: "MI455X/Helios 良率零延误交付，EPYC Venice 满产；若仅做到 $86B 保守底座则回归 $376.6 支撑位。",
+              verdict: "A- 类高弹性进攻仓，当前 $428.69 已处于 3 批金字塔左侧布局甜点区。",
+            },
+            {
+              tag: "悲观情景 Bear",
+              title: "HBM4/CoWoS 卡脖子或 UALink 延期，杀回硬件周期",
+              headline: "$264.00 / 股",
+              tone: "bear",
+              range: {
+                min: 230,
+                max: 300,
+                scaleMax: 720,
+                baseline: 428.69,
+                baselineLabel: "现价 $428.69",
+                unit: "$",
+              },
+              metrics: [
+                { label: "27E Non-GAAP / 真净利", value: "$21.0B / $18.6B" },
+                { label: "动态股本（少量归属）", value: "17.50 亿股" },
+                { label: "目标全稀释 P/E", value: "22.0x (真 24.8x)" },
+                { label: "潜在回撤空间", value: "-38.4%" },
+              ],
+              premise: "2027 数据中心仅 ~$50B、Helios 良率跳票致权证难达标，市场剥离 AI 第二极核溢价。",
+              verdict: "单票波动极大，必须严格控仓并通过 NVIDIA+Broadcom 三核组合分散风险。",
+            },
+          ],
+          gauges: {
+            title: "买方每季必盯 6 项核心 KPI 清单",
+            items: [
+              { index: "01", label: "数据中心营收与营利率", signal: "验证向 $13B→$18B/季 与 35%–40% 营利率冲刺（Q4 指引 ~$12.8B）" },
+              { index: "02", label: "GW 发货与已归属权证", signal: "追踪 OpenAI/Meta 1 GW 验收节点，动态更新稀释分母与权证损益" },
+              { index: "03", label: "存货与周转天数 DIO", signal: "盯紧 $114.6 亿高价 HBM4 存货能否顺利转化为 Q4/27Q1 营收与现金" },
+              { index: "04", label: "单季 FCF 与现金转换", signal: "验证走出 Q3 $5.54 亿超级备货谷底，迈向 2027E 22%+ FCF 利润率" },
+              { index: "05", label: "毛利率 vs. 扣 SBC 营利", signal: "死守 Non-GAAP 毛利率 55% 中枢，防止机架放量+折让失血" },
+              { index: "06", label: "EPYC 份额与嵌入式", signal: "守住 EPYC 46%+ 服务器 CPU 霸权与 Embedded 40%+ 现金牛安全垫" },
+            ],
+          },
+        },
+        appendix: {
+          title: "展开核对：伟大公司 6 大基因（25.5/30）、五大 Kill Switch、催化剂与 10x 雷达",
+          intro: "A- 类进攻型成长核心仓的退出红线与 Helios 产业链上下游高弹性线索：",
+          items: [
+            { label: "伟大公司 6 大基因", value: "25.5 / 30（A- 级）", note: "成本悬崖 4.0｜生态锁死 3.5｜多幕 S 曲线 4.8｜硬核 CEO 4.8｜经营杠杆临界点 4.8｜5–10 年赔率 3.6（起点市值偏大）" },
+            { label: "Kill Switch 1：交付跳票", value: "Q4 DC <$11.5B / 1GW 延 2Q", note: "Q4 大幅 Miss +50% 环比指引，或 27H1 OpenAI/Meta 首批 1 GW 延期超 2 季" },
+            { label: "Kill Switch 2：毛利失守", value: "GM <52% / DC OPM <28%", note: "Non-GAAP 毛利率连 2 季跌破 52% 或数据中心营利率跌破 28%" },
+            { label: "Kill Switch 3：存货与 FCF", value: "存货 >$15B 且 FCF 转负", note: "出现 MI455X 良率缺陷或客户退单引发的实质性存货减值" },
+            { label: "Kill Switch 4 & 5：CPU & 稀释", value: "EPYC <42% / 再发 >5% 权证", note: "服务器 CPU 份额连 2 季跌破 42%，或再次向第三方大举派发零成本权证" },
+            { label: "未来 12 个月催化剂", value: "2027.02 – 2027 H2", note: "2 月初 Q4 财报验 $17B 指引 → Q1–Q2 首批 1 GW 验收 → 年中 MI500/ROCm 8/World Labs 演示 → H2 Oracle 5 万卡上线" },
+            { label: "产业链 10x 候选雷达", value: "ALAB · COHR/CRDO · SANM", note: "① Astera Labs（UALink/PCIe 6.0 互连卖水人）；② Coherent/Credo（1.6T 光模块与 AEC 通吃三巨头）；③ Sanmina（接手 ZT 工厂的 Helios 整机架代工重估）" },
+          ],
+        },
+      },
+      en: {
+        title: "Dual-Track Valuation Ladder, Strike Zones & 6 Quarterly KPIs",
+        stance: "Conservative SOTP floor sits at $377, consensus Base targets $508.20 (+18.5%), Bull reaches $684; pair inside a 50/25/25 AI Trio",
+        summary:
+          "Bridging the 6.1 Base model ($95B rev / $29.5B Non-GAAP NI / $26.8B post-SBC owner NI) with the 6.2 Conservative SOTP floor ($86B rev / 1.915B shares → $376.6): at $428.69, AMD sits squarely in the $360–$430 phased accumulation zone at just 20.9x 2028E post-warrant P/E.",
+        formula: {
+          title: "Conservative Floor SOTP ($86B Rev / 1.915B Shares) vs. Consensus Base Bridge",
+          expression: "Floor = (EPYC $6.5B×26x + GPU $12.1B×38x + C&G $2.25B×16x + Emb $1.75B×24x + World Labs $5.7B + Cash $8.7B) ÷ 1.915B = $376.6/sh",
+          variables: [
+            { symbol: "$721.2B", meaning: "Conservative floor ($86B rev, 10% below consensus; $22.6B post-SBC owner NI): $430.6 on 1.675B current shares, $376.6 on 1.915B dynamic shares" },
+            { symbol: "$508.20", meaning: "Consensus Base (delivering 6.1 $95B rev / $29.5B Non-GAAP NI / $26.8B owner NI ÷ 1.915B sh × 33x Non-GAAP or 36.3x owner P/E)" },
+            { symbol: "50 / 25 / 25", meaning: "AI Trio portfolio allocation: 50% NVIDIA (15x anchor) + 25% Broadcom (19x ASIC) + 25% AMD (highest share-gain beta)" },
+          ],
+          note: "Strike-zone discipline: <$350 heavy buy; $360–$430 3-tranche phased buy; $480–$550 hold/trim; >$620 trim hard ahead of $600 warrant unlocks & S-3 resale supply.",
+        },
+        scenarios: {
+          caption: "12–18 Month Post-Warrant Target Price Ruler (anchored to Dec 7, 2026 close $428.69)",
+          cards: [
+            {
+              tag: "Bull Case",
+              title: "12 GW pulls forward + Oracle/Azure upside past $112B rev",
+              headline: "$684.00 / sh",
+              tone: "bull",
+              range: {
+                min: 594,
+                max: 700,
+                scaleMax: 720,
+                baseline: 428.69,
+                baselineLabel: "Spot $428.69",
+                unit: "$",
+              },
+              metrics: [
+                { label: "27E Non-GAAP / Owner NI", value: "$36.0B / $33.1B" },
+                { label: "Full-Warrant Shares", value: "2.000B sh" },
+                { label: "Target Diluted P/E", value: "38.0x (41.3x own)" },
+                { label: "Price Upside", value: "+59.6%" },
+              ],
+              premise: "Accelerated OpenAI+Meta pull-ins plus non-warrant hyperscaler expansion validate ROCm 7; all 320M warrants vest.",
+              verdict: "Locks in $100B+ Data Center trajectory toward a $2T–$3T 5–10Y club.",
+            },
+            {
+              tag: "Consensus Base",
+              title: "On-time Helios ramp + full Venice utilization at $95B rev",
+              headline: "$508.20 / sh",
+              tone: "base",
+              range: {
+                min: 462,
+                max: 550,
+                scaleMax: 720,
+                baseline: 428.69,
+                baselineLabel: "Spot $428.69",
+                unit: "$",
+              },
+              metrics: [
+                { label: "27E Non-GAAP / Owner NI", value: "$29.5B / $26.8B" },
+                { label: "Dynamic Shares (75% W.)", value: "1.915B sh" },
+                { label: "Target Diluted P/E", value: "33.0x (36.3x own)" },
+                { label: "Price Upside", value: "+18.5%" },
+              ],
+              premise: "Zero yield delays on MI455X/Helios and full EPYC Venice ramp; slower $86B delivery finds support near $376.6.",
+              verdict: "Class A- offensive core; $428.69 sits inside the 3-tranche accumulation window.",
+            },
+            {
+              tag: "Bear Case",
+              title: "HBM4/CoWoS pinch or UALink slip resets multiple to hardware",
+              headline: "$264.00 / sh",
+              tone: "bear",
+              range: {
+                min: 230,
+                max: 300,
+                scaleMax: 720,
+                baseline: 428.69,
+                baselineLabel: "Spot $428.69",
+                unit: "$",
+              },
+              metrics: [
+                { label: "27E Non-GAAP / Owner NI", value: "$21.0B / $18.6B" },
+                { label: "Dynamic Shares (Low W.)", value: "1.750B sh" },
+                { label: "Target Diluted P/E", value: "22.0x (24.8x own)" },
+                { label: "Downside Risk", value: "-38.4%" },
+              ],
+              premise: "2027 DC misses near ~$50B as Helios yields slip and warrant tranches stall, stripping the #2 AI premium.",
+              verdict: "High single-name volatility demands sizing discipline inside the NVIDIA/Broadcom/AMD trio.",
+            },
+          ],
+          gauges: {
+            title: "6 Mandatory Quarterly KPI Gauges",
+            items: [
+              { index: "01", label: "Data Center Rev & OPM", signal: "Track ramp from $13B→$18B/q and 35%–40% OPM (Q4 guide ~$12.8B)" },
+              { index: "02", label: "GW Deliveries & Vesting", signal: "Monitor OpenAI/Meta 1 GW acceptance, updating diluted share count" },
+              { index: "03", label: "Inventory & DIO Turns", signal: "Verify $11.46B HBM4 build converts cleanly into Q4/27Q1 sales & cash" },
+              { index: "04", label: "Quarterly FCF Recovery", signal: "Confirm exit from Q3's $554M trough toward 22%+ 2027E FCF margin" },
+              { index: "05", label: "GM vs. Post-SBC OPM", signal: "Defend 55% Non-GAAP GM while tracking real SBC-deducted margins" },
+              { index: "06", label: "EPYC Share & Embedded", signal: "Hold 46%+ server CPU revenue share and 40%+ Embedded cash cushion" },
+            ],
+          },
+        },
+        appendix: {
+          title: "6-Gene Scorecard (25.5/30), 5 Hard Kill Switches, Catalysts & 10x Radar",
+          intro: "Class A- growth-core exit rules and Helios ecosystem bottleneck leads:",
+          items: [
+            { label: "Great Company 6 Genes", value: "25.5 / 30 (Class A-)", note: "Cost Cliff 4.0 | Ecosystem 3.5 | Multi-Act TAM 4.8 | CEO Execution 4.8 | Op Leverage 4.8 | 5–10Y Payoff 3.6 (large base)" },
+            { label: "Kill Switch 1: Delivery Slip", value: "Q4 DC <$11.5B / 1GW +2Q", note: "Major Q4 miss vs +50% QoQ guide, or 27H1 initial 1 GW Helios slips >2 quarters" },
+            { label: "Kill Switch 2: Margin Break", value: "GM <52% / DC OPM <28%", note: "Non-GAAP GM <52% for 2 consecutive quarters or DC OPM drops below 28%" },
+            { label: "Kill Switch 3: Inventory Shock", value: "Inv >$15B & Neg. FCF", note: "Material MI455X write-down driven by yield defects or customer cancellations" },
+            { label: "Kill Switch 4 & 5: CPU & Warrants", value: "EPYC <42% / >5% New W.", note: "EPYC revenue share slips <42% for 2Q, or management grants another >5% zero-cost warrant deal" },
+            { label: "Next 12M Catalysts", value: "Feb 2027 – 2027 H2", note: "Early Feb Q4 print ($17B) → Q1–Q2 1 GW lighting → Mid-27 MI500/ROCm 8/World Labs demo → H2 Oracle 50k-GPU go-live" },
+            { label: "Adjacent 10x Radar", value: "ALAB · COHR/CRDO · SANM", note: "1) Astera Labs (UALink/PCIe 6.0 retimers); 2) Coherent/Credo (1.6T optics & AEC across NVDA/AMD/ASIC); 3) Sanmina (Helios rack EMS re-rating)" },
+          ],
+        },
+      },
+    },
+  ],
+};

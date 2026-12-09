@@ -20,6 +20,13 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   moutai: "贵州茅台：渠道收权与类债复利",
   pharma: "全球医药：支付天花板、出海算术与 10x 基因",
   semiconductor: "中国半导体：国产替代与国产算力",
+  baijiu: "A 股白酒严选与山西汾酒：红利压舱石指南",
+  catl: "宁德时代：11 倍市盈率下的全球能源极核",
+  wuxi: "药明康德：不可替代极核与 12/18 终极算账",
+  luxshare: "立讯精密：果链之王的 AI 互联与汽车跃迁",
+  amazon: "亚马逊：穿透 $2,200 亿基建迷雾与影子账本",
+  amd: "超威半导体：3.2 亿股权证迷雾与 AI 算力第二极核",
+  cnooc: "中国海油：6.6 倍常态市盈率下的深海印钞机",
 };
 
 export function resolveBookTitle(bookId: string): string {

@@ -255,6 +255,41 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "amazon") {
+    return (
+      <Frame>
+        <rect x="24" y="24" width="14" height="24" rx="3" fill={green} />
+        <rect x="41" y="18" width="14" height="30" rx="3" fill={copper} />
+        <rect x="58" y="28" width="14" height="20" rx="3" fill={ink} />
+        <path d="M24 62 Q48 78 72 60" fill="none" stroke={copper} strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M66 57 L73 60 L69 67" fill="none" stroke={copper} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1="26" y1="80" x2="70" y2="80" stroke={line} strokeWidth="2" strokeDasharray="3 3" />
+      </Frame>
+    );
+  }
+  if (id === "amd") {
+    return (
+      <Frame>
+        <polygon points="24,24 72,24 58,38 38,38" fill={green} />
+        <polygon points="72,24 72,72 58,58 58,38" fill={copper} />
+        <rect x="24" y="54" width="18" height="18" rx="2" fill={ink} />
+        <rect x="38" y="38" width="16" height="16" rx="2" fill="none" stroke={green} strokeWidth="2.2" />
+        <line x1="24" y1="80" x2="72" y2="80" stroke={line} strokeWidth="2" />
+      </Frame>
+    );
+  }
+  if (id === "cnooc") {
+    return (
+      <Frame>
+        <polygon points="48,18 38,44 58,44" fill="none" stroke={copper} strokeWidth="2.5" strokeLinejoin="round" />
+        <rect x="26" y="44" width="44" height="8" rx="2" fill={ink} />
+        <line x1="34" y1="52" x2="34" y2="70" stroke={green} strokeWidth="3" />
+        <line x1="62" y1="52" x2="62" y2="70" stroke={green} strokeWidth="3" />
+        <path d="M20 72 Q34 66 48 72 T76 72" fill="none" stroke={green} strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M22 81 Q35 76 48 81 T74 81" fill="none" stroke={copper} strokeWidth="2" strokeLinecap="round" />
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>

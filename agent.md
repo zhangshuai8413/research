@@ -183,6 +183,9 @@
 | `catl` | `catl_300750_deep_research_report.md` |
 | `wuxi` | `wuxi_apptec_deep_research_report.md` |
 | `luxshare` | `luxshare_002475_deep_research_report.md` |
+| `amazon` | `amazon_amzn_deep_research_report.md` |
+| `amd` | `amd_deep_research_report.md` |
+| `cnooc` | `cnooc_00883_600938_deep_research_report.md` |
 
 两份矿业稿合成一本书 `mining`。旧地址 `/metals` 转到 `/mining`。
 
