@@ -443,6 +443,15 @@ export function StackedBarChart({
   );
 }
 
+/** Estimate SVG label pixel width (accounting for wider CJK glyphs). */
+function estimateLabelWidth(text: string, fontSize = 11): number {
+  let w = 0;
+  for (const ch of text) {
+    w += ch.charCodeAt(0) > 255 ? fontSize * 1.02 : fontSize * 0.62;
+  }
+  return w;
+}
+
 /** Peer Valuation Quadrant / Scatter plot (e.g. Growth vs Forward P/E). */
 export function ScatterChart({
   data,
@@ -454,10 +463,10 @@ export function ScatterChart({
   const { xLabel, xSuffix = "", yLabel, ySuffix = "", xMid, yMid, quadrants, points } = data;
   const caption = data.caption ?? fallbackTitle;
   const width = 560;
-  const height = 290;
-  const padLeft = 52;
+  const height = 318;
+  const padLeft = 54;
   const padRight = 28;
-  const padTop = 26;
+  const padTop = 24;
   const padBottom = 42;
   const plotW = width - padLeft - padRight;
   const plotH = height - padTop - padBottom;
@@ -470,17 +479,149 @@ export function ScatterChart({
   const xMaxRaw = Math.max(...xs);
   const yMinRaw = Math.min(...ys);
   const yMaxRaw = Math.max(...ys);
-  const xPad = (xMaxRaw - xMinRaw || Math.abs(xMaxRaw) || 10) * 0.18;
-  const yPad = (yMaxRaw - yMinRaw || Math.abs(yMaxRaw) || 10) * 0.18;
+  const xSpan = xMaxRaw - xMinRaw || Math.abs(xMaxRaw) || 10;
+  const ySpan = yMaxRaw - yMinRaw || Math.abs(yMaxRaw) || 10;
+  const xPad = xSpan * 0.2;
+  const yPadTop = ySpan * 0.28;
+  const yPadBottom = ySpan * 0.24;
   const xMin = xMinRaw - xPad;
   const xMax = xMaxRaw + xPad;
-  const yMin = yMinRaw - yPad;
-  const yMax = yMaxRaw + yPad;
+  const yMin = yMinRaw - yPadBottom;
+  const yMax = yMaxRaw + yPadTop;
 
   const toX = (v: number) => padLeft + ((v - xMin) / (xMax - xMin || 1)) * plotW;
   const toY = (v: number) => padTop + (1 - (v - yMin) / (yMax - yMin || 1)) * plotH;
 
   const maxSize = Math.max(...points.map((p) => p.size ?? 1), 1);
+
+  const circles = points.map((pt) => {
+    const cx = toX(pt.x);
+    const cy = toY(pt.y);
+    const r = pt.size ? 5.5 + Math.sqrt(pt.size / maxSize) * 7 : pt.highlight ? 7.5 : 5.5;
+    return { pt, cx, cy, r };
+  });
+
+  // Protected bounding boxes for the 4 quadrant corner labels
+  type Rect = { x1: number; y1: number; x2: number; y2: number };
+  const quadBoxes: Rect[] = quadrants
+    ? [
+        { x1: padLeft + plotW - estimateLabelWidth(quadrants[0], 10.5) - 12, y1: padTop + 4, x2: padLeft + plotW - 4, y2: padTop + 22 },
+        { x1: padLeft + 4, y1: padTop + 4, x2: padLeft + estimateLabelWidth(quadrants[1], 10.5) + 12, y2: padTop + 22 },
+        { x1: padLeft + 4, y1: padTop + plotH - 22, x2: padLeft + estimateLabelWidth(quadrants[2], 10.5) + 12, y2: padTop + plotH - 4 },
+        { x1: padLeft + plotW - estimateLabelWidth(quadrants[3], 10.5) - 12, y1: padTop + plotH - 22, x2: padLeft + plotW - 4, y2: padTop + plotH - 4 },
+      ]
+    : [];
+
+  const rectOverlapArea = (a: Rect, b: Rect) => {
+    const ox = Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1));
+    const oy = Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+    return ox * oy;
+  };
+
+  // Collision-aware label placement (evaluates top / bottom / left / right)
+  const placedBoxes: Rect[] = [];
+  const labelLayouts = circles.map(({ pt, cx, cy, r }, idx) => {
+    const w = estimateLabelWidth(pt.label, 11) + 6;
+    const h = 14;
+    const gap = 6;
+    type Candidate = { x: number; y: number; anchor: "middle" | "start" | "end"; box: Rect; bias: number };
+    const candidates: Candidate[] = [
+      {
+        x: cx,
+        y: cy - r - gap,
+        anchor: "middle",
+        box: { x1: cx - w / 2, y1: cy - r - gap - h + 2, x2: cx + w / 2, y2: cy - r - gap + 2 },
+        bias: 0,
+      },
+      {
+        x: cx,
+        y: cy + r + gap + 10,
+        anchor: "middle",
+        box: { x1: cx - w / 2, y1: cy + r + gap - 1, x2: cx + w / 2, y2: cy + r + gap + h - 1 },
+        bias: 1.5,
+      },
+      {
+        x: cx - r - gap,
+        y: cy + 4,
+        anchor: "end",
+        box: { x1: cx - r - gap - w, y1: cy - h / 2, x2: cx - r - gap, y2: cy + h / 2 },
+        bias: 2.5,
+      },
+      {
+        x: cx + r + gap,
+        y: cy + 4,
+        anchor: "start",
+        box: { x1: cx + r + gap, y1: cy - h / 2, x2: cx + r + gap + w, y2: cy + h / 2 },
+        bias: 2.5,
+      },
+      {
+        x: cx + r + 3,
+        y: cy - r - 3,
+        anchor: "start",
+        box: { x1: cx + r + 3, y1: cy - r - 3 - h + 2, x2: cx + r + 3 + w, y2: cy - r - 1 },
+        bias: 3.5,
+      },
+      {
+        x: cx - r - 3,
+        y: cy - r - 3,
+        anchor: "end",
+        box: { x1: cx - r - 3 - w, y1: cy - r - 3 - h + 2, x2: cx - r - 3, y2: cy - r - 1 },
+        bias: 3.5,
+      },
+      {
+        x: cx + r + 3,
+        y: cy + r + 11,
+        anchor: "start",
+        box: { x1: cx + r + 3, y1: cy + r + 1, x2: cx + r + 3 + w, y2: cy + r + 1 + h },
+        bias: 3.5,
+      },
+      {
+        x: cx - r - 3,
+        y: cy + r + 11,
+        anchor: "end",
+        box: { x1: cx - r - 3 - w, y1: cy + r + 1, x2: cx - r - 3, y2: cy + r + 1 + h },
+        bias: 3.5,
+      },
+    ];
+
+    let best = candidates[0];
+    let bestScore = Infinity;
+
+    for (const cand of candidates) {
+      let score = cand.bias;
+      // Penalize leaving plot interior
+      if (cand.box.x1 < padLeft + 4) score += (padLeft + 4 - cand.box.x1) * 40;
+      if (cand.box.x2 > padLeft + plotW - 4) score += (cand.box.x2 - (padLeft + plotW - 4)) * 40;
+      if (cand.box.y1 < padTop + 4) score += (padTop + 4 - cand.box.y1) * 50;
+      if (cand.box.y2 > padTop + plotH - 4) score += (cand.box.y2 - (padTop + plotH - 4)) * 50;
+
+      // Penalize overlapping quadrant corner labels
+      for (const qb of quadBoxes) {
+        score += rectOverlapArea(cand.box, qb) * 18;
+      }
+
+      // Penalize overlapping any circle (with margin)
+      for (let j = 0; j < circles.length; j++) {
+        if (j === idx) continue;
+        const c = circles[j];
+        const cb: Rect = { x1: c.cx - c.r - 4, y1: c.cy - c.r - 4, x2: c.cx + c.r + 4, y2: c.cy + c.r + 4 };
+        score += rectOverlapArea(cand.box, cb) * 35;
+      }
+
+      // Penalize overlapping already-placed point labels
+      for (const pb of placedBoxes) {
+        score += rectOverlapArea(cand.box, pb) * 30;
+      }
+
+      if (score < bestScore) {
+        bestScore = score;
+        best = cand;
+      }
+    }
+
+    placedBoxes.push(best.box);
+    return best;
+  });
 
   return (
     <figure className="chart scatter-chart" aria-label={caption}>
@@ -555,44 +696,51 @@ export function ScatterChart({
             {yLabel} →
           </text>
 
-          {/* Points */}
-          {points.map((pt) => {
-            const cx = toX(pt.x);
-            const cy = toY(pt.y);
-            const r = pt.size ? 5.5 + (Math.sqrt(pt.size / maxSize) * 7) : pt.highlight ? 7.5 : 5.5;
+          {/* Circles */}
+          {circles.map(({ pt, cx, cy, r }) => (
+            <circle
+              key={`c-${pt.label}`}
+              cx={cx}
+              cy={cy}
+              r={r}
+              fill={pt.highlight ? "var(--accent)" : "var(--copper)"}
+              fillOpacity={pt.highlight ? "0.92" : "0.72"}
+              stroke={pt.highlight ? "var(--ink)" : "var(--surface)"}
+              strokeWidth={pt.highlight ? "2" : "1.5"}
+            />
+          ))}
+
+          {/* Collision-aware labels rendered on top */}
+          {circles.map(({ pt }, i) => {
+            const pos = labelLayouts[i];
             return (
-              <g key={pt.label}>
-                <circle
-                  cx={cx}
-                  cy={cy}
-                  r={r}
-                  fill={pt.highlight ? "var(--accent)" : "var(--copper)"}
-                  fillOpacity={pt.highlight ? "0.92" : "0.72"}
-                  stroke={pt.highlight ? "var(--ink)" : "var(--surface)"}
-                  strokeWidth={pt.highlight ? "2" : "1.5"}
-                />
-                <text
-                  x={cx}
-                  y={cy - r - 5}
-                  textAnchor="middle"
-                  className={pt.highlight ? "scatter-label is-focus" : "scatter-label"}
-                >
-                  {pt.label}
-                </text>
-              </g>
+              <text
+                key={`t-${pt.label}`}
+                x={pos.x}
+                y={pos.y}
+                textAnchor={pos.anchor}
+                className={pt.highlight ? "scatter-label is-focus" : "scatter-label"}
+              >
+                {pt.label}
+              </text>
             );
           })}
         </svg>
       </div>
 
-      <ul className="combo-summary-grid">
+      <ul className="scatter-summary-list">
         {points.map((pt) => (
           <li key={pt.label} className={pt.highlight ? "is-focus" : undefined}>
-            <span className="chart-name">{pt.label}</span>
-            <span className="chart-value">
-              {formatValue(pt.x, xSuffix)} / {formatValue(pt.y, ySuffix)}
-              {pt.note ? <span className="muted-inline"> · {pt.note}</span> : null}
-            </span>
+            <div className="scatter-summary-head">
+              <span className="scatter-item-name">
+                <span className={pt.highlight ? "scatter-dot is-focus" : "scatter-dot"} aria-hidden="true" />
+                {pt.label}
+              </span>
+              <span className="scatter-item-metric">
+                {formatValue(pt.x, xSuffix)} / {formatValue(pt.y, ySuffix)}
+              </span>
+            </div>
+            {pt.note ? <p className="scatter-item-note">{pt.note}</p> : null}
           </li>
         ))}
       </ul>

@@ -26,13 +26,13 @@ export const amdBook: Book = {
     title: "超威半导体：3.2 亿股权证迷雾与 AI 算力第二极核",
     stance: "以股换单不是骗局而是破壁 CUDA 的顶级阳谋，但估值必须强制按 19.95 亿全权证股本 + 扣 SBC 重算",
     blurb:
-      "基于 2026 Q3 10-Q、12 GW OpenAI/Meta 权证协议与 World Labs 交割：零差额桑基图拆透 Q3 利润与递延税对冲，双轴呈现 Q1→Q4E 爆发与 FAD 四年杠杆，散点对标 AI 算力五巨头，硬刚 Helios vs. Vera Rubin，桥接 16.6→19.95 亿股本稀释，并给出价格击球区与三核配比。",
+      "基于 2026 Q3 10-Q、12 GW OpenAI/Meta 权证协议与 World Labs 交割：零差额多维利润表拆透 Q3 利润与递延税对冲，双轴呈现 Q1→Q4E 爆发与 FAD 四年杠杆，散点对标 AI 算力五巨头，硬刚 Helios vs. Vera Rubin，桥接 16.6→19.95 亿股本稀释，并给出价格击球区与三核配比。",
   },
   en: {
     title: "AMD: 320M Warrants & the #2 AI Compute Pole",
     stance: "Equity-for-scale is a bold CUDA-breaking masterstroke—but valuation must enforce 1.995B post-warrant shares and deduct SBC",
     blurb:
-      "Built from Q3 2026 10-Q, 12 GW OpenAI/Meta warrants, and the World Labs closing: zero-diff Q3 P&L Sankey, Q1–Q4E ramp & 4-year FAD model, 5-giant scatter, Helios vs. Vera Rubin compare, 1.66B→1.995B share dilution bridge, supply/geo stress flow, ecosystem Mermaid, and strike-zone scenarios.",
+      "Built from Q3 2026 10-Q, 12 GW OpenAI/Meta warrants, and the World Labs closing: zero-diff Q3 P&L sheet, Q1–Q4E ramp & 4-year FAD model, 5-giant scatter, Helios vs. Vera Rubin compare, 1.66B→1.995B share dilution bridge, supply/geo stress flow, ecosystem Mermaid, and strike-zone scenarios.",
   },
   chapters: [
     // 1. Core Verdict (thesis)
@@ -139,45 +139,133 @@ export const amdBook: Book = {
       },
     },
 
-    // 2. Zero-Diff 2026 Q3 P&L Flow (sankey)
+    // 2. Zero-Diff 2026 Q3 P&L Breakdown (sheet)
     {
       id: "pnl-sankey",
       released: true,
-      layout: "sankey",
+      layout: "sheet",
       source: "AMD Q3 2026 Form 10-Q（截至 2026-09-26，分部营收/分部营利/GAAP 净利润全线 0.00 差额轧平）",
       zh: {
         title: "零差额利润表：2026 Q3 $133.77 亿营收 → 权证与递延税全穿透",
         stance: "实体经营强悍（数据中心营利率飙至 33.7%），但历史并购摊销、SBC 与 $10.97 亿权证重估撕裂了 GAAP 与 Non-GAAP",
         summary:
           "AMD 是美股半导体中 GAAP 与 Non-GAAP 剪刀差最剧烈的标的：2026 Q3 三大分部精确加总至 $13,377M 营收（+45% YoY，差额 0.00），毛利 $7,210M 扣除研发、管销与无形资产摊销后录得 $2,832M GAAP 营业利润（Non-GAAP 达 $3,923M；扣 SBC 真实主业营业利润 $3,400M）。",
-        sankey: {
-          caption: "2026 Q3 AMD 分部营收 → 毛利/成本 → 营业费用与 GAAP 营业利润零差额流向（单位：$百万）",
-          nodes: [
-            { id: "dc", label: "数据中心 DC", value: 8546, display: "$8,546M", sublabel: "63.9% · +97% YoY · 营利 $2,882M (33.7%)", column: 0, tone: "profit" },
-            { id: "cg", label: "客户端与游戏", value: 3722, display: "$3,722M", sublabel: "27.8% · 客户端 $2,949M + 游戏 $773M", column: 0, tone: "core" },
-            { id: "emb", label: "嵌入式 FPGA", value: 1109, display: "$1,109M", sublabel: "8.3% · +29% YoY · 营利率 40.85%", column: 0, tone: "profit" },
-            { id: "rev", label: "合并总营收", value: 13377, display: "$13,377M", sublabel: "+45% YoY · +16% QoQ · 差额 0.00", column: 1, tone: "core" },
-            { id: "cogs", label: "营业成本 COGS", value: 6167, display: "$6,167M", sublabel: "46.10%（含计入成本的摊销）", column: 2, tone: "cost" },
-            { id: "gp", label: "GAAP 毛利", value: 7210, display: "$7,210M", sublabel: "GAAP 毛利率 53.90% / Non-GAAP 56.0%", column: 2, tone: "profit" },
-            { id: "rd", label: "研发费用 R&D", value: 2803, display: "$2,803M", sublabel: "20.95% · 9M 同比 +34.1%", column: 3, tone: "cost" },
-            { id: "mga", label: "营销与管理 MG&A", value: 1298, display: "$1,298M", sublabel: "9.70%", column: 3, tone: "cost" },
-            { id: "amort", label: "费用端无形摊销", value: 277, display: "$277M", sublabel: "总并购摊销 $534M（历史非现金项）", column: 3, tone: "neutral" },
-            { id: "op", label: "GAAP 营业利润", value: 2832, display: "$2,832M", sublabel: "21.17% · 差额 0.00（真实主业 $3,400M）", column: 3, tone: "profit" },
+        sheet: {
+          caption: "2026 Q3 AMD 利润表十行速览（从分部营收至 GAAP 净利润，0.00 差额）",
+          kpis: [
+            { label: "Q3 合并营收", value: "$13,377M", note: "+45% YoY · DC 占 63.9%", tone: "good" },
+            { label: "GAAP 营业利润", value: "$2,832M", note: "扣 SBC 真主业 $3,400M", tone: "good" },
+            { label: "权证重估亏损", value: "-$1,097M", note: "非现金 · 计入营业外", tone: "bad" },
+            { label: "GAAP 净利润", value: "$2,428M", note: "+$555M 税益缓冲半数亏损", tone: "warn" },
           ],
-          links: [
-            { from: "dc", to: "rev", value: 8546, tone: "profit" },
-            { from: "cg", to: "rev", value: 3722, tone: "core" },
-            { from: "emb", to: "rev", value: 1109, tone: "profit" },
-            { from: "rev", to: "cogs", value: 6167, tone: "cost" },
-            { from: "rev", to: "gp", value: 7210, tone: "profit" },
-            { from: "gp", to: "rd", value: 2803, tone: "cost" },
-            { from: "gp", to: "mga", value: 1298, tone: "cost" },
-            { from: "gp", to: "amort", value: 277, tone: "neutral" },
-            { from: "gp", to: "op", value: 2832, tone: "profit" },
+          headers: ["Q3 金额", "占营收比", "一句话看懂"],
+          rows: [
+            {
+              label: "数据中心 DC",
+              badge: "主引擎",
+              tone: "good",
+              indent: 1,
+              cells: [
+                { text: "$8,546M", delta: "+97%", deltaTone: "good", tone: "good", align: "right" },
+                { text: "63.9%", progress: 64, align: "right" },
+                "营利 $2,882M（营利率 33.7%），绝对增长主力",
+              ],
+            },
+            {
+              label: "客户端与游戏",
+              indent: 1,
+              cells: [
+                { text: "$3,722M", delta: "-8%", deltaTone: "bad", align: "right" },
+                { text: "27.8%", progress: 28, align: "right" },
+                "PC +7%（$2,949M）稳健，游戏主机（$773M）进入末期",
+              ],
+            },
+            {
+              label: "嵌入式 FPGA",
+              badge: "现金牛",
+              tone: "good",
+              indent: 1,
+              cells: [
+                { text: "$1,109M", delta: "+29%", deltaTone: "good", align: "right" },
+                { text: "8.3%", progress: 8, align: "right" },
+                "营利率高达 40.9%（$453M），走出库存周期",
+              ],
+            },
+            {
+              label: "= 合并总营收",
+              rowKind: "subtotal",
+              cells: [
+                { text: "$13,377M", delta: "+45%", deltaTone: "good", tone: "highlight", align: "right" },
+                { text: "100.0%", align: "right" },
+                "三大分部精确轧平（差额 0.00）",
+              ],
+            },
+            {
+              label: "− 营业成本 COGS",
+              indent: 1,
+              cells: [
+                { text: "-$6,167M", tone: "warn", align: "right" },
+                { text: "46.1%", progress: 46, align: "right" },
+                "余下 GAAP 毛利 $7,210M（53.9% / Non-GAAP 56.0%）",
+              ],
+            },
+            {
+              label: "− 研发、管销与摊销",
+              indent: 1,
+              cells: [
+                { text: "-$4,378M", align: "right" },
+                { text: "32.7%", progress: 33, align: "right" },
+                "研发 $2,803M + 管销 $1,298M + 历史并购摊销 $277M",
+              ],
+            },
+            {
+              label: "= GAAP 营业利润",
+              badge: "真主业 $3,400M",
+              tone: "good",
+              rowKind: "subtotal",
+              cells: [
+                { text: "$2,832M", delta: "+123%", deltaTone: "good", tone: "good", align: "right" },
+                { text: "21.2%", progress: 21, align: "right" },
+                "Non-GAAP $3,923M；扣 $523M SBC 后真营利 $3,400M",
+              ],
+            },
+            {
+              label: "− 利息与权证重估",
+              badge: "非现金亏损",
+              tone: "bad",
+              indent: 1,
+              cells: [
+                { text: "-$964M", tone: "bad", status: "bad", align: "right" },
+                { text: "-7.2%", align: "right" },
+                "含 -$1,097M 权证亏损 + 利息 -$62M + 其他 +$195M",
+              ],
+            },
+            {
+              label: "+ 递延税益与联营",
+              badge: "税益对冲",
+              tone: "good",
+              indent: 1,
+              cells: [
+                { text: "+$560M", tone: "good", status: "good", align: "right" },
+                { text: "+4.2%", align: "right" },
+                "递延所得税收益 +$555M（-29.7% 税率）缓冲半数权证损",
+              ],
+            },
+            {
+              label: "= GAAP 归母净利润",
+              badge: "0.00 差额",
+              tone: "good",
+              rowKind: "total",
+              cells: [
+                { text: "$2,428M", delta: "+95%", deltaTone: "good", tone: "highlight", align: "right" },
+                { text: "18.2%", align: "right" },
+                "EPS $1.46 · Non-GAAP $2.09 · 扣 SBC 真实 ~$1.78",
+              ],
+            },
           ],
           callout: {
-            title: "营业利润以下四步精确轧平 GAAP 净利润（$2,428M）",
-            body: "GAAP 营业利润 $2,832M − 利息费用 $62M − 其他收支净额 $902M（含 -$1,097M 认股权证重估亏损 + $195M 利息等收益）= 税前利润 $1,868M；加 +$555M 递延所得税收益（有效税率 -29.7%，对冲半数权证亏损！）+ $5M 联营收益 = $2,428M GAAP 净利润（EPS $1.46 vs. Non-GAAP $2.09 vs. 扣 SBC 真实 EPS ~$1.78）。",
+            title: "一句话看懂三轨 EPS：$1.46 太低，$2.09 偏高，真实看 ~$1.78",
+            body: "GAAP $1.46 被营业外非现金权证重估压低；卖方 Non-GAAP $2.09 又忽略了每年 $20 亿的 SBC 稀释。加回历史摊销与权证噪音、保留 SBC 后的真实所有者盈利约 $2,950M（EPS ~$1.78），是最公允的估值尺子。",
             tone: "tip",
           },
         },
@@ -197,34 +285,122 @@ export const amdBook: Book = {
         stance: "Core operations are surging (33.7% DC OPM), while Xilinx amortization, SBC, and a $1.10B warrant charge split GAAP from Non-GAAP",
         summary:
           "AMD carries one of the widest GAAP-to-Non-GAAP spreads in semiconductors: Q3 2026 segments sum cleanly to $13,377M (+45% YoY, 0.00 diff), flowing through $7,210M gross profit to $2,832M GAAP EBIT ($3,923M Non-GAAP; $3,400M true owner EBIT post-SBC).",
-        sankey: {
-          caption: "Q3 2026 AMD Segment Revenue → Gross Profit → Operating Expenses & GAAP Operating Income ($M)",
-          nodes: [
-            { id: "dc", label: "Data Center", value: 8546, display: "$8,546M", sublabel: "63.9% · +97% YoY · $2,882M OP (33.7%)", column: 0, tone: "profit" },
-            { id: "cg", label: "Client & Gaming", value: 3722, display: "$3,722M", sublabel: "27.8% · Client $2,949M + Gaming $773M", column: 0, tone: "core" },
-            { id: "emb", label: "Embedded FPGA", value: 1109, display: "$1,109M", sublabel: "8.3% · +29% YoY · 40.85% OPM", column: 0, tone: "profit" },
-            { id: "rev", label: "Total Net Revenue", value: 13377, display: "$13,377M", sublabel: "+45% YoY · +16% QoQ · 0.00 diff", column: 1, tone: "core" },
-            { id: "cogs", label: "Cost of Sales", value: 6167, display: "$6,167M", sublabel: "46.10% (incl. COGS intang. amort.)", column: 2, tone: "cost" },
-            { id: "gp", label: "GAAP Gross Profit", value: 7210, display: "$7,210M", sublabel: "53.90% GAAP GM / 56.0% Non-GAAP", column: 2, tone: "profit" },
-            { id: "rd", label: "R&D Expense", value: 2803, display: "$2,803M", sublabel: "20.95% · 9M +34.1% YoY", column: 3, tone: "cost" },
-            { id: "mga", label: "MG&A Expense", value: 1298, display: "$1,298M", sublabel: "9.70%", column: 3, tone: "cost" },
-            { id: "amort", label: "OpEx Intang. Amort.", value: 277, display: "$277M", sublabel: "Total M&A amort. $534M (non-cash)", column: 3, tone: "neutral" },
-            { id: "op", label: "GAAP Operating Inc.", value: 2832, display: "$2,832M", sublabel: "21.17% · 0.00 diff ($3,400M owner OP)", column: 3, tone: "profit" },
+        sheet: {
+          caption: "Q3 2026 AMD 10-Row Zero-Diff P&L Walkthrough ($M)",
+          kpis: [
+            { label: "Q3 Total Revenue", value: "$13,377M", note: "+45% YoY · DC 63.9%", tone: "good" },
+            { label: "GAAP Operating Inc.", value: "$2,832M", note: "Post-SBC Owner $3,400M", tone: "good" },
+            { label: "Warrant Charge", value: "-$1,097M", note: "Non-cash · below EBIT", tone: "bad" },
+            { label: "GAAP Net Income", value: "$2,428M", note: "+$555M tax hedge cushions 50%", tone: "warn" },
           ],
-          links: [
-            { from: "dc", to: "rev", value: 8546, tone: "profit" },
-            { from: "cg", to: "rev", value: 3722, tone: "core" },
-            { from: "emb", to: "rev", value: 1109, tone: "profit" },
-            { from: "rev", to: "cogs", value: 6167, tone: "cost" },
-            { from: "rev", to: "gp", value: 7210, tone: "profit" },
-            { from: "gp", to: "rd", value: 2803, tone: "cost" },
-            { from: "gp", to: "mga", value: 1298, tone: "cost" },
-            { from: "gp", to: "amort", value: 277, tone: "neutral" },
-            { from: "gp", to: "op", value: 2832, tone: "profit" },
+          headers: ["Q3 ($M)", "% of Rev", "Plain-English Takeaway"],
+          rows: [
+            {
+              label: "Data Center",
+              badge: "Engine",
+              tone: "good",
+              indent: 1,
+              cells: [
+                { text: "$8,546M", delta: "+97%", deltaTone: "good", tone: "good", align: "right" },
+                { text: "63.9%", progress: 64, align: "right" },
+                "$2,882M EBIT (33.7% OPM); primary growth engine",
+              ],
+            },
+            {
+              label: "Client & Gaming",
+              indent: 1,
+              cells: [
+                { text: "$3,722M", delta: "-8%", deltaTone: "bad", align: "right" },
+                { text: "27.8%", progress: 28, align: "right" },
+                "Client +7% ($2,949M); Gaming ($773M) late-cycle",
+              ],
+            },
+            {
+              label: "Embedded FPGA",
+              badge: "Cash Cow",
+              tone: "good",
+              indent: 1,
+              cells: [
+                { text: "$1,109M", delta: "+29%", deltaTone: "good", align: "right" },
+                { text: "8.3%", progress: 8, align: "right" },
+                "40.9% OPM ($453M); inventory digestion complete",
+              ],
+            },
+            {
+              label: "= Total Net Revenue",
+              rowKind: "subtotal",
+              cells: [
+                { text: "$13,377M", delta: "+45%", deltaTone: "good", tone: "highlight", align: "right" },
+                { text: "100.0%", align: "right" },
+                "All 3 segments reconcile cleanly (0.00 diff)",
+              ],
+            },
+            {
+              label: "− Cost of Sales (COGS)",
+              indent: 1,
+              cells: [
+                { text: "-$6,167M", tone: "warn", align: "right" },
+                { text: "46.1%", progress: 46, align: "right" },
+                "Leaves $7,210M GAAP Gross Profit (53.9% / 56.0% NG)",
+              ],
+            },
+            {
+              label: "− R&D, MG&A & Amort.",
+              indent: 1,
+              cells: [
+                { text: "-$4,378M", align: "right" },
+                { text: "32.7%", progress: 33, align: "right" },
+                "R&D $2,803M + MG&A $1,298M + M&A amort. $277M",
+              ],
+            },
+            {
+              label: "= GAAP Operating Inc.",
+              badge: "Owner $3,400M",
+              tone: "good",
+              rowKind: "subtotal",
+              cells: [
+                { text: "$2,832M", delta: "+123%", deltaTone: "good", tone: "good", align: "right" },
+                { text: "21.2%", progress: 21, align: "right" },
+                "Non-GAAP $3,923M; less $523M SBC = $3,400M owner EBIT",
+              ],
+            },
+            {
+              label: "− Interest & Warrants",
+              badge: "Non-Cash Hit",
+              tone: "bad",
+              indent: 1,
+              cells: [
+                { text: "-$964M", tone: "bad", status: "bad", align: "right" },
+                { text: "-7.2%", align: "right" },
+                "-$1,097M warrant charge + -$62M interest + $195M other",
+              ],
+            },
+            {
+              label: "+ Tax Benefit & Equity",
+              badge: "Tax Hedge",
+              tone: "good",
+              indent: 1,
+              cells: [
+                { text: "+$560M", tone: "good", status: "good", align: "right" },
+                { text: "+4.2%", align: "right" },
+                "+$555M deferred tax benefit (-29.7% rate) offsets half the hit",
+              ],
+            },
+            {
+              label: "= GAAP Net Income",
+              badge: "0.00 Diff",
+              tone: "good",
+              rowKind: "total",
+              cells: [
+                { text: "$2,428M", delta: "+95%", deltaTone: "good", tone: "highlight", align: "right" },
+                { text: "18.2%", align: "right" },
+                "EPS $1.46 · Non-GAAP $2.09 · Post-SBC Owner ~$1.78",
+              ],
+            },
           ],
           callout: {
-            title: "Below Operating Income: Exact Zero-Diff Walk to $2,428M GAAP Net Income",
-            body: "GAAP EBIT $2,832M − Interest $62M − Other net $902M (incl. -$1,097M warrant remeasurement + $195M interest/other) = EBT $1,868M; plus +$555M deferred tax benefit (-29.7% effective rate, cushioning half the warrant hit) + $5M equity income = $2,428M GAAP NI ($1.46 EPS vs $2.09 Non-GAAP vs ~$1.78 post-SBC owner EPS).",
+            title: "Three-Track EPS in One Line: $1.46 Too Low, $2.09 Too High, ~$1.78 True",
+            body: "GAAP $1.46 is dragged by non-cash warrant mark-to-market; Non-GAAP $2.09 ignores ~$2B/yr of real SBC dilution. Adding back legacy amortization and warrant noise while keeping SBC yields ~$2,950M owner earnings (~$1.78/sh).",
             tone: "tip",
           },
         },
@@ -254,14 +430,14 @@ export const amdBook: Book = {
         summary:
           "2026 年的 AMD 正跨过最暴力的经营杠杆临界点：前三季度营收已超 2025 全年，Q4 Helios 首批放量直接把数据中心单季拉到 ~$128 亿（年化破 $510 亿）；按基准模型推演，2027–2028 年总营收冲刺 $950 亿 → $1,280 亿，FCF 利润率将从 12.5% 井喷至 26.2%。",
         comboChart: {
-          caption: "AMD 2026 Q1–Q4E 单季合并总营收（柱状，$B）vs. 数据中心营收（折线，$B）爆发斜率",
-          categories: ["2026 Q1", "2026 Q2", "2026 Q3", "2026 Q4E (指引)"],
+          caption: "2026 Q1–Q4E 单季总营收（左轴柱状，$B）vs. 数据中心占比（右轴折线，%）",
+          categories: ["26 Q1", "26 Q2", "26 Q3", "26 Q4E 指引"],
           barName: "合并总营收",
           barValues: [10.25, 11.54, 13.38, 17.0],
-          barSuffix: " $B",
-          lineName: "数据中心营收",
-          lineValues: [5.8, 6.72, 8.55, 12.82],
-          lineSuffix: " $B",
+          barSuffix: "B",
+          lineName: "数据中心占比",
+          lineValues: [56.6, 58.2, 63.9, 75.4],
+          lineSuffix: "%",
         },
         appendix: {
           title: "展开核对：2025A–2028E 四年动态经营杠杆模型 vs. 管理层 FAD 目标",
@@ -281,14 +457,14 @@ export const amdBook: Book = {
         summary:
           "AMD is crossing its steepest operating-leverage inflection: 9M sales already topped FY25, and Q4's initial Helios ramp lifts Data Center to ~$12.8B ($51B+ run-rate). Our 4-year Base model scales revenue to $95B (27E) and $128B (28E) as FCF margin rebounds from 12.5% to 26.2%.",
         comboChart: {
-          caption: "AMD Q1–Q4E 2026 Total Revenue (Bars, $B) vs. Data Center Revenue (Line, $B)",
-          categories: ["2026 Q1", "2026 Q2", "2026 Q3", "2026 Q4E (Guide)"],
+          caption: "Q1–Q4E 2026 Total Revenue (Left Bars, $B) vs. Data Center Mix (Right Line, %)",
+          categories: ["26 Q1", "26 Q2", "26 Q3", "26 Q4E Guide"],
           barName: "Total Revenue",
           barValues: [10.25, 11.54, 13.38, 17.0],
-          barSuffix: " $B",
-          lineName: "Data Center Revenue",
-          lineValues: [5.8, 6.72, 8.55, 12.82],
-          lineSuffix: " $B",
+          barSuffix: "B",
+          lineName: "Data Center Mix",
+          lineValues: [56.6, 58.2, 63.9, 75.4],
+          lineSuffix: "%",
         },
         appendix: {
           title: "4-Year Base Model (FY25A–FY28E) vs. Management FAD Long-Term Targets",
@@ -324,7 +500,7 @@ export const amdBook: Book = {
           ySuffix: "x",
           xMid: 60,
           yMid: 24,
-          quadrants: ["高壁垒高溢价区", "困境/高弹性重估区", "低估值周期区", "垄断估值压缩区（极高性价比）"],
+          quadrants: ["高壁垒高溢价", "高弹性重估区", "低估值周期区", "垄断低估区"],
           points: [
             { label: "NVIDIA (NVDA)", x: 74, y: 15, size: 100, note: "市值 ~$3.16T · DC 单季 $107.6B (+110%) · CUDA 垄断税" },
             { label: "Broadcom (AVGO)", x: 77, y: 18.5, size: 68, note: "市值 ~$1.46T · AI ASIC 同比 +221% · TPU/MTIA 霸主" },
@@ -358,7 +534,7 @@ export const amdBook: Book = {
           ySuffix: "x",
           xMid: 60,
           yMid: 24,
-          quadrants: ["High Moat / High Multiple", "Turnaround / Share-Torque Zone", "Cyclical Value", "Monopoly Compression (Deep Value)"],
+          quadrants: ["High Moat / High P/E", "Share-Torque Zone", "Cyclical Value", "Monopoly Value"],
           points: [
             { label: "NVIDIA (NVDA)", x: 74, y: 15, size: 100, note: "~$3.16T cap · $107.6B Q3 DC (+110%) · CUDA full-stack tax" },
             { label: "Broadcom (AVGO)", x: 77, y: 18.5, size: 68, note: "~$1.46T cap · AI ASIC +221% YoY · TPU/MTIA powerhouse" },
@@ -394,23 +570,23 @@ export const amdBook: Book = {
           "AI 算力之争已从单卡决斗升级为 72 卡液冷整机架的系统战争。打个比方：Helios 像一辆货箱大了 50%、且零件全部开放标准的重卡，特别适合超大参数推理与长上下文；而 Vera Rubin 则是全套自研封闭变速箱的 F1 赛车，软件调优和万卡互联成熟度仍领先 1–2 年。",
         compare: {
           left: {
-            name: "AMD Helios 整机架（72 × MI455X · 优势与短板）",
+            name: "AMD Helios（72 × MI455X）",
             lines: [
-              "制程与架构领先：率先采用 TSMC N2（2nm）+ CDNA 5 架构，能效比抢占先发位",
-              "显存参数正面反超：单卡 432 GB HBM4（整机架 31 TB，+50% 容量优势）+ 23.3 TB/s 带宽，超大 MoE 与超长上下文推理优势极大",
-              "主机 CPU 零迁移成本：搭载 2nm 256 核 EPYC Venice（x86 生态无缝兼容），通用算力与 Agent 吞吐反超 Arm",
-              "开放标准深受云大厂喜爱：OCP 开放模块化液冷机架 + Pensando Vulcano 网卡 + ROCm 7（PyTorch/vLLM/Triton 推理日零支持）",
-              "核心待考短板：首代 UALink 开放互联的大规模良率与万卡级复杂预训练容错工具，仍落后 NVIDIA 1–2 年",
+              "制程先发：率先落地 TSMC 2nm + CDNA 5 架构",
+              "显存反超：单卡 432 GB HBM4（+50%）/ 23.3 TB/s 带宽",
+              "CPU 无缝兼容：2nm 256 核 EPYC Venice，零迁移成本",
+              "开放生态：OCP 液冷机架 + ROCm 7（推理日零兼容）",
+              "核心短板：首代 UALink 与万卡预训练软件落后 1–2 年",
             ],
           },
           right: {
-            name: "NVIDIA Vera Rubin（NVL72 · 霸主壁垒与软肋）",
+            name: "NVIDIA Vera Rubin（NVL72）",
             lines: [
-              "成熟制程与暴力出货：TSMC 3nm/定制节点 Rubin 架构，Q3 FY27 首季即狂卖近 $200 亿，交付确定性与良率碾压",
-              "显存参数略逊半筹：单卡 288 GB HBM4 / ~22.0 TB/s 带宽，首次在核心内存硬指标上被 AMD 压过一头",
-              "封闭全栈互联霸权：NVLink 6 专有互联（3.6 TB/s/卡）历经多代打磨，万卡以上超大规模预训练效率仍是行业金标准",
-              "20 年 CUDA + NCCL 护城河：开发者心智与软件工具链锁死，支撑高达 73%–75% 的惊人全栈毛利率",
-              "战略软肋：专有封闭液冷机柜 + 高昂“英伟达税”倒逼所有云巨头主动扶持 AMD 与定制 ASIC 第二供应源",
+              "交付碾压：TSMC 3nm/定制节点，首季狂卖近 $200 亿",
+              "显存略逊：单卡 288 GB HBM4 / ~22.0 TB/s 带宽",
+              "互联金标准：NVLink 6（3.6 TB/s/卡）万卡训练最稳",
+              "软件霸权：20 年 CUDA 锁死生态，撑起 74% 高毛利",
+              "战略软肋：封闭机柜 + 高昂“英伟达税”倒逼客户扶二供",
             ],
           },
         },
@@ -422,23 +598,23 @@ export const amdBook: Book = {
           "AI silicon has moved from single cards to 72-GPU liquid-cooled racks. Think of Helios as an open-standard heavy hauler with a 50% larger memory bay built for giant MoE inference, while Vera Rubin is a closed-drivetrain F1 car still 1–2 years ahead in 10k-GPU training software.",
         compare: {
           left: {
-            name: "AMD Helios Rack (72 × MI455X)",
+            name: "AMD Helios (72 × MI455X)",
             lines: [
-              "Leading-edge silicon: first to TSMC N2 (2nm) with CDNA 5 architecture for superior power efficiency",
-              "Memory specs leapfrog Rubin: 432 GB HBM4/GPU (31 TB per rack, +50% capacity) and 23.3 TB/s bandwidth—huge edge in giant MoE & long-context inference",
-              "Zero-friction host CPU: 6th Gen 2nm 256-core EPYC Venice keeps enterprise x86 stacks intact while beating Arm on Agent throughput",
-              "Open rack standard: OCP modular liquid cooling + Pensando Vulcano NICs + ROCm 7 (day-zero PyTorch/vLLM/Triton inference parity)",
-              "Key proof gap: first-generation UALink scale-up yields and 10k-GPU pre-training fault tolerance still trail CUDA by 1–2 years",
+              "Leading node: first to TSMC 2nm + CDNA 5 architecture",
+              "Memory lead: 432 GB HBM4 (+50%) & 23.3 TB/s bandwidth",
+              "x86 host CPU: 2nm 256-core EPYC Venice, zero migration",
+              "Open stack: OCP modular rack + ROCm 7 inference parity",
+              "Key gap: gen-1 UALink & 10k-GPU training trail by 1–2 yrs",
             ],
           },
           right: {
             name: "NVIDIA Vera Rubin (NVL72)",
             lines: [
-              "Unmatched ramp execution: TSMC 3nm/custom node Rubin shipped ~$20B in its very first quarter (Q3 FY27) with ironclad supply priority",
-              "Memory specs trailed for the first time: 288 GB HBM4 and ~22.0 TB/s per GPU cede top memory capacity and bandwidth to MI455X",
-              "Proprietary interconnect dominance: battle-tested NVLink 6 (3.6 TB/s/GPU) remains the gold standard for frontier multi-cluster training",
-              "20-year CUDA + NCCL fortress: deep developer lock-in sustains an extraordinary 73%–75% full-stack gross margin",
-              "Strategic vulnerability: proprietary rack lock-in and the steep 'NVIDIA tax' unite every hyperscaler in funding AMD as a counterweight",
+              "Ramp power: TSMC 3nm/custom, ~$20B shipped in Q1 ramp",
+              "Memory trailed: 288 GB HBM4 & ~22.0 TB/s per GPU",
+              "Interconnect gold: NVLink 6 (3.6 TB/s) rules mega-clusters",
+              "CUDA fortress: 20-year lock-in sustains 74% gross margin",
+              "Soft spot: closed rack & 'NVIDIA tax' drive #2-source demand",
             ],
           },
         },
@@ -666,11 +842,11 @@ export const amdBook: Book = {
           title: "AMD 2nm 开放机架破壁 CUDA 与物理 AI 飞轮",
           caption: "以 TSMC 2nm/Chiplet 与 EPYC 现金牛为底座，借 12 GW 绩效权证倒逼 ROCm 7 生态成熟，再向 World Labs 物理 AI 破圈",
           code: `flowchart LR
-  FAB["<b>TSMC 2nm + Chiplet</b><br/>轻资产极核分工"] --> HW["<b>Venice + MI455X</b><br/>46% CPU + 432GB HBM4"]
-  HW --> RACK["<b>Helios 72卡机架</b><br/>ZT 设计 + Sanmina 制造"]
-  RACK -->|"3.2亿股权证绑定"| LABS["<b>OpenAI + Meta</b><br/>12 GW 订单 + 千人共建"]
-  LABS --> ROCM["<b>ROCm 7 开源破壁</b><br/>吸引 Oracle / Azure 跟进"]
-  RACK --> WL["<b>World Labs ($8.2B)</b><br/>李飞飞 物理 AI 入口"]
+  FAB["TSMC 2nm<br/>轻资产极核"] --> HW["Venice + MI455X<br/>432GB HBM4"]
+  HW --> RACK["Helios 72卡机架<br/>ZT设计 · Sanmina代工"]
+  RACK -->|"3.2亿权证"| LABS["OpenAI + Meta<br/>12 GW 订单"]
+  LABS --> ROCM["ROCm 7 破壁<br/>吸引云厂跟进"]
+  RACK --> WL["World Labs $8.2B<br/>物理 AI 入口"]
   WL --> ROCM
 
   class FAB,HW core
@@ -693,11 +869,11 @@ export const amdBook: Book = {
           title: "AMD 2nm Open-Rack CUDA-Breaking & Physical AI Flywheel",
           caption: "Anchored by TSMC 2nm/Chiplet and EPYC cash flow, 12 GW warrants catalyze ROCm 7 adoption and extend into Physical AI",
           code: `flowchart LR
-  FAB["<b>TSMC 2nm + Chiplet</b><br/>Asset-Light Core"] --> HW["<b>Venice + MI455X</b><br/>46% CPU + 432GB HBM4"]
-  HW --> RACK["<b>Helios 72-GPU Rack</b><br/>ZT Design + Sanmina EMS"]
-  RACK -->|"320M Warrant Lock"| LABS["<b>OpenAI + Meta</b><br/>12 GW + Co-Engineering"]
-  LABS --> ROCM["<b>ROCm 7 Open Stack</b><br/>Oracle / Azure Follow-On"]
-  RACK --> WL["<b>World Labs ($8.2B)</b><br/>Fei-Fei Li Physical AI"]
+  FAB["TSMC 2nm<br/>Asset-Light"] --> HW["Venice + MI455X<br/>432GB HBM4"]
+  HW --> RACK["Helios 72-GPU<br/>ZT + Sanmina"]
+  RACK -->|"320M Warrants"| LABS["OpenAI + Meta<br/>12 GW Lock-In"]
+  LABS --> ROCM["ROCm 7 Open<br/>Oracle / Azure"]
+  RACK --> WL["World Labs $8.2B<br/>Physical AI"]
   WL --> ROCM
 
   class FAB,HW core
@@ -725,14 +901,14 @@ export const amdBook: Book = {
         summary:
           "将 6.1 共识模型（$95B 营收 / $29.5B Non-GAAP 净利 / $26.8B 扣 SBC 真实净利）与 6.2 审慎 SOTP 底座（$86B 营收 / 19.15 亿动态股本 → $376.6）无缝串联：现价 $428.69 已落入 $360–$430 分批左侧建仓区，对应 2028E 全稀释 P/E 仅 20.9x。",
         formula: {
-          title: "审慎压力底座 SOTP（$86B 营收 / 19.15 亿股）vs. 共识基准桥接公式",
-          expression: "审慎底座 = (EPYC $6.5B×26x + AI GPU $12.1B×38x + C&G $2.25B×16x + Emb $1.75B×24x + World Labs $5.7B + 净现金 $8.7B) ÷ 19.15亿 = $376.6/股",
+          title: "审慎去泡沫底座（$86B 营收）vs. 共识基准（$95B 营收）双轨公式",
+          expression: "审慎底座 = (四大主业 $706.8B + World Labs $5.7B + 净现金 $8.7B) ÷ 19.15 亿股 = $376.6 / 股",
           variables: [
-            { symbol: "$721.2B", meaning: "审慎去泡沫底座（总营收 $86B，比共识低 10%，扣 $2.8B SBC 后真净利 $22.6B）；按现时 16.75 亿股合 $430.6，按 19.15 亿股合 $376.6" },
-            { symbol: "$508.20", meaning: "共识基准 Base（兑现 6.1 模型 $95B 营收 / $29.5B Non-GAAP 净利 / 扣 SBC $26.8B ÷ 19.15 亿股 × 33x Non-GAAP 或 36.3x 真实 P/E）" },
-            { symbol: "50 / 25 / 25", meaning: "AI 算力铁三角配比：NVIDIA 50%（15x 压舱）+ Broadcom 25%（19x ASIC）+ AMD 25%（博取 8%→20% 份额最大 Beta）" },
+            { symbol: "$706.8B", meaning: "四大主业分部合计：AI GPU $459.8B（38x）+ EPYC $169.0B（26x）+ 嵌入式 $42.0B（24x）+ 客户端/游戏 $36.0B（16x）" },
+            { symbol: "$508.20", meaning: "共识基准 Base：兑现 $95B 营收 / $29.5B Non-GAAP 净利 ÷ 19.15 亿股 × 33x（扣 SBC 真实净利 $26.8B）" },
+            { symbol: "50 / 25 / 25", meaning: "AI 算力铁三角配比：NVIDIA 50%（15x 压舱）+ Broadcom 25%（19x ASIC）+ AMD 25%（份额翻倍弹性）" },
           ],
-          note: "击球区纪律：<$350 黄金重仓区；$360–$430 分批左侧建仓；$480–$550 持有观察；>$620 触发权证最高档归属与 S-3 抛压，强制分批止盈。",
+          note: "击球区纪律：<$350 黄金重仓；$360–$430 分批建仓；$480–$550 持有观察；>$620 逢高止盈（防范 $600 权证解锁抛压）。",
         },
         scenarios: {
           caption: "12–18 个月全稀释目标价标尺（锚定 2026-12-07 收盘价 $428.69，已强制扣入动态权证股本）",
@@ -836,14 +1012,14 @@ export const amdBook: Book = {
         summary:
           "Bridging the 6.1 Base model ($95B rev / $29.5B Non-GAAP NI / $26.8B post-SBC owner NI) with the 6.2 Conservative SOTP floor ($86B rev / 1.915B shares → $376.6): at $428.69, AMD sits squarely in the $360–$430 phased accumulation zone at just 20.9x 2028E post-warrant P/E.",
         formula: {
-          title: "Conservative Floor SOTP ($86B Rev / 1.915B Shares) vs. Consensus Base Bridge",
-          expression: "Floor = (EPYC $6.5B×26x + GPU $12.1B×38x + C&G $2.25B×16x + Emb $1.75B×24x + World Labs $5.7B + Cash $8.7B) ÷ 1.915B = $376.6/sh",
+          title: "Conservative Floor ($86B Rev) vs. Consensus Base ($95B Rev) Formula",
+          expression: "Floor = (4 Core Units $706.8B + World Labs $5.7B + Net Cash $8.7B) ÷ 1.915B sh = $376.6 / sh",
           variables: [
-            { symbol: "$721.2B", meaning: "Conservative floor ($86B rev, 10% below consensus; $22.6B post-SBC owner NI): $430.6 on 1.675B current shares, $376.6 on 1.915B dynamic shares" },
-            { symbol: "$508.20", meaning: "Consensus Base (delivering 6.1 $95B rev / $29.5B Non-GAAP NI / $26.8B owner NI ÷ 1.915B sh × 33x Non-GAAP or 36.3x owner P/E)" },
-            { symbol: "50 / 25 / 25", meaning: "AI Trio portfolio allocation: 50% NVIDIA (15x anchor) + 25% Broadcom (19x ASIC) + 25% AMD (highest share-gain beta)" },
+            { symbol: "$706.8B", meaning: "Core SOTP: AI GPU $459.8B (38x) + EPYC $169.0B (26x) + Embedded $42.0B (24x) + Client/Gaming $36.0B (16x)" },
+            { symbol: "$508.20", meaning: "Consensus Base: $95B rev / $29.5B Non-GAAP NI ÷ 1.915B sh × 33x (post-SBC owner NI $26.8B)" },
+            { symbol: "50 / 25 / 25", meaning: "AI Trio portfolio: 50% NVIDIA (15x anchor) + 25% Broadcom (19x ASIC) + 25% AMD (share-gain beta)" },
           ],
-          note: "Strike-zone discipline: <$350 heavy buy; $360–$430 3-tranche phased buy; $480–$550 hold/trim; >$620 trim hard ahead of $600 warrant unlocks & S-3 resale supply.",
+          note: "Strike zones: <$350 heavy buy; $360–$430 phased buy; $480–$550 hold/trim; >$620 trim ahead of $600 warrant unlock supply.",
         },
         scenarios: {
           caption: "12–18 Month Post-Warrant Target Price Ruler (anchored to Dec 7, 2026 close $428.69)",
