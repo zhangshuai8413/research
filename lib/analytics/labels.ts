@@ -27,6 +27,10 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   amazon: "亚马逊：穿透 $2,200 亿基建迷雾与影子账本",
   amd: "超威半导体：3.2 亿股权证迷雾与 AI 算力第二极核",
   cnooc: "中国海油：6.6 倍常态市盈率下的深海印钞机",
+  nvda: "英伟达：穿透 10-Q 内控风暴与 $636B 表外风险网",
+  tsmc: "台积电：66% 毛利率的“硅基算力央行”为何只卖 14.6x？",
+  tencent: "腾讯控股：穿透 ¥1,662 亿 AI 资本开支休克与 8.5x 错杀",
+  zijin: "紫金矿业：穿透 21.75% 少数股东分流与分拆折价",
 };
 
 export function resolveBookTitle(bookId: string): string {

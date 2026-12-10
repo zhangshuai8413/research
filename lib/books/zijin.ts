@@ -1,0 +1,1140 @@
+import type { Book } from "../types";
+
+export const zijinBook: Book = {
+  id: "zijin",
+  shelf: "company",
+  updated: "2026-12-10",
+  frame: {
+    zh: {
+      title: "读紫金矿业（601899.SH / 02899.HK）先抓这三问",
+      points: [
+        "2026 前三季度归母净利暴增 +51.93% 至 ¥575.26 亿（9 个月超 2025 全年）、有机 FCF 冲至 +¥608.50 亿，为何股价自高点 ¥44.94 深调 -44.8% 至 A 股 ¥24.80 / H 股 HK$25.36？",
+        "少数股东损益暴增 +103.96% 至 ¥159.85 亿（占 21.75% / Q3 22.54%），但紫金持有的 02259.HK 85% 权益就值 ¥2,257 亿（占 H 股市值 39.1%）——扣全额 ARO ¥89.39 亿与永续债并按 274.0 亿全稀释股本去重后，紫金到底值多少钱？",
+        "同股同权下 A 股（¥24.80）较 H 股（HK$25.36 / ¥21.72）溢价 +14.18%：为什么“买 H 弃 A”在 2027E 保守常态下坐拥 Bear -7.4% vs. Base +32.8%（4.4:1 赔率）与 ~5% 税前股息率？",
+      ],
+    },
+    en: {
+      title: "Read Zijin Mining (601899.SH / 02899.HK) through three questions",
+      points: [
+        "9M 2026 attributable profit jumped +51.93% to ¥57.53B (beating full-year FY25 in 9 months) and organic FCF surged to +¥60.85B—why did shares tumble -44.8% from ¥44.94 to A ¥24.80 / H HK$25.36?",
+        "Minority interest spiked +103.96% to ¥15.99B (21.75% of profit; Q3 22.54%), yet Zijin's 85% stake in 02259.HK alone equals ¥225.7B (39.1% of H-cap)—what is fair value after deducting ¥8.94B ARO + perpetuals on 27.40B diluted shares?",
+        "With A-shares (¥24.80) at a +14.18% premium over identical H-shares (HK$25.36 / ¥21.72), why does 'Buy H / Avoid A' offer a 4.4:1 payoff (Bear -7.4% vs Base +32.8%) plus ~5% pre-tax yield?",
+      ],
+    },
+  },
+  zh: {
+    title: "紫金矿业：穿透少数股东与分拆折价的铜金印钞机",
+    stance: "峰值回撤 45% 后买 H 弃 A：扣光 ARO 与 22% 少数股东分流，2027E 保守常态仍具 +32.8% 修复与 4.4:1 赔率",
+    blurb:
+      "基于 2025 年报与 2026 三季报：桑基图拆穿冶炼贸易营收幻觉，双轴追踪 OCF 冲破 ¥843 亿与有机 FCF +¥608.5 亿拐点，散点定位全球七大矿企错配，三层漏损桥零差额还原 21.75% 少数股东分流，热力矩阵量化铜×金双熊底线，并给出买 H 弃 A 去重 SOTP 标尺。",
+  },
+  en: {
+    title: "Zijin Mining: Copper-Gold Cash Machine Past NCI & Spin-Off Fog",
+    stance: "After a 45% pullback, Buy H / Avoid A: even after 22% NCI leakage & full ARO deduction, conservative 2027E yields +32.8% upside and 4.4:1 asymmetry",
+    blurb:
+      "Built from FY25 annual and Q3 2026 reports: zero-diff profit Sankey, ¥84.3B OCF & +¥60.9B organic FCF inflection combo, 7-peer ROE/P/E scatter, 3-layer leakage bridge, A/H & 02259.HK arbitrage compare, Cu×Au sensitivity heat sheet, geo-flywheel Mermaid, and deduplicated SOTP scenarios.",
+  },
+  chapters: [
+    // 1. One-Page Verdict (thesis)
+    {
+      id: "verdict",
+      released: true,
+      layout: "thesis",
+      source: "紫金矿业 2026 三季报、2025 年报、02259.HK 市值及上交所/港交所 2026-12-09 收盘数据（全稀释 274.0 亿股）",
+      zh: {
+        title: "一页定调：穿透 21.75% 少数股东分流与分拆折价，买 H 弃 A 的 4.4:1 赔率",
+        stance: "不是盈利崩塌的周期顶，而是把 2027E 价格压回保守常态、全额扣减 ARO 与控股折价后，H 股仍具 +32.8% 空间与 5% 股息的 B+ 级复利巨头",
+        summary:
+          "把紫金矿业看作一台“高毛利矿山印钞机 + 独立上市海外黄金平台”：截至 2026-12-09，H 股收盘 HK$25.36（折合 ¥21.72，总市值 ¥5,775.8 亿 / $861.0 亿），2026E 仅 7.31x P/E、保守 2027E 常态（铜 $10,500 / 金 $3,500，归母净利 ¥820 亿）仅 7.04x P/E，按 ≥35% 派息底线对应 4.97% 税前股息率。",
+        points: [
+          {
+            judge: "逆向分歧一：基本面创历史新高却深调 -44.8%，但必须正视 22% 少数股东隐形水蛭",
+            contrast: {
+              left: "¥575.26 亿 (+51.9%)",
+              leftLabel: "9M 2026 归母净利（9 个月超 2025 全年）",
+              right: "¥159.85 亿 (+104.0%)",
+              rightLabel: "9M 少数股东损益（占 21.75% / Q3 22.54%）",
+            },
+            anchor:
+              "分拆紫金黄金国际（02259.HK）让渡 15% 境外金矿权益、25% 控股并表藏格矿业叠加巨龙/博尔合资分流，使少数股东占比由 17.15% 跳升至 21.75%（Q3 达 22.54%）；叠加下半年金价回落至 $3,760/oz、美联储 12 月鹰派加息 25bps 与卡莫阿震灾排水，A 股自 ¥44.94 峰值腰斩回撤 -44.8%。",
+            so: "卖方简单按矿山总产量外推会系统性高估归母净利，但二级市场把增速换挡误判为盈利崩塌，错杀幅度远超基本面。",
+          },
+          {
+            judge: "逆向分歧二：单 02259.HK 85% 权益就占 H 股市值 39.1%，铜锂主业被按 <6x 贱卖",
+            contrast: {
+              left: "¥2,257 亿 (39.1%)",
+              leftLabel: "02259.HK 85% 归母市值（占 H 股市值近四成）",
+              right: "¥3,518 亿 (<6x 27E)",
+              rightLabel: "市场隐含为 115→160 万吨铜 + 锂 + 国内金定价",
+            },
+            anchor:
+              "紫金 9M 2026 已正式跨过重 CapEx 拐点：OCF 飙至 ¥842.76 亿（+61.7%），CapEx 仅 ¥234.26 亿同比持平，有机 FCF 爆发至 +¥608.50 亿，净有息债务骤降 ¥193.40 亿、资产负债率历史性跌破 50%（49.90%）。",
+            so: "即便在去重 SOTP 中对 02259.HK 施以 -15% 控股折价、全额扣减 ¥89.39 亿矿山复垦 ARO 与 ¥16.06 亿永续债，全稀释公允值仍达 HK$33.68 / ¥28.84。",
+          },
+          {
+            judge: "实操铁律：同股同权 A 股溢价 +14.18%，买 H 股坐享 4.4:1 非对称赔率",
+            contrast: {
+              left: "HK$25.36 (¥21.72)",
+              leftLabel: "H 股 02899.HK（Base +32.8% / Bear -7.4%）",
+              right: "¥24.80 (+14.2%)",
+              rightLabel: "A 股 601899.SH（Base +16.3% / Bear -18.9%）",
+            },
+            anchor:
+              "相同盈利与分红权下，H 股 Base 修复空间（+32.8%）恰为 A 股（+16.3%）的两倍，而 Bear 下行仅 -7.4%（叠加一年分红近乎保本）；且 2026 年 11 月 H 股每手由 2,000 股拆细为 500 股，进一步激活港股通流动性。",
+            so: "有港股通/海外账户的买方资金坚决优先配置 H 股（02899.HK），仅当 A/H 溢价收敛至 5% 以内时再均衡配置 A 股。",
+          },
+        ],
+        footnotes: [
+          {
+            id: "1",
+            text: "估值与汇率基准（2026-12-09）：A 股 ¥24.80 / H 股 HK$25.36；USD/CNY = 6.7081，HKD/CNY = 0.8565；基础股本 265.91 亿股，计入 2024 年 $20 亿实值 H 股 CB（+8.1 亿股）后全稀释 274.0 亿股；H 股口径总市值 HK$6,743.5 亿（¥5,775.8 亿 / $861.0 亿），A+H 加权总市值 ¥6,410.1 亿（$955.6 亿）。",
+          },
+          {
+            id: "2",
+            text: "组合定性：B+ 类（全球铜金双核低成本复利巨头 + 锂矿期权，兼具 C 类强周期深度回撤波段非对称赔率）。",
+          },
+        ],
+      },
+      en: {
+        title: "One-Page Verdict: Past 21.75% NCI Leakage & Spin-Off Fog—4.4:1 H-Share Payoff",
+        stance: "Not an earnings cliff—even normalizing 2027E prices and deducting full ARO + holdco discount leaves H-shares worth HK$33.68 (+32.8%) with ~5% yield",
+        summary:
+          "View Zijin as a high-margin mining cash machine paired with a listed overseas gold platform: at HK$25.36 (¥21.72; Dec 9 close; ¥577.6B / $86.1B H-cap), H-shares trade at 7.31x 2026E and 7.04x conservative 2027E P/E ($10,500 Cu / $3,500 Au, ¥82.0B NI) with a 4.97% pre-tax yield at the ≥35% payout floor.",
+        points: [
+          {
+            judge: "Variant #1: Record earnings met a -44.8% drawdown—yet 22% NCI leakage is real",
+            contrast: {
+              left: "¥57.53B (+51.9%)",
+              leftLabel: "9M 2026 attributable NI (> full-year FY25)",
+              right: "¥15.99B (+104.0%)",
+              rightLabel: "9M minority interest (21.75% share; Q3 22.54%)",
+            },
+            anchor:
+              "Spinning off 15% of Zijin Gold Intl (02259.HK), consolidating 25%-owned Zangge Mining, and JV splits at Julong/Bor lifted NCI from 17.15% to 21.75% (22.54% in Q3). Combined with gold cooling to $3,760/oz, a hawkish Dec Fed hike (+25bps), and Kamoa dewatering, A-shares fell -44.8% from ¥44.94.",
+            so: "Sell-side models linearly extrapolating gross output overestimate attributable profit, yet equities over-punished a normal deceleration as a collapse.",
+          },
+          {
+            judge: "Variant #2: 02259.HK's 85% stake is 39.1% of H-cap—core Cu & Li priced <6x",
+            contrast: {
+              left: "¥225.7B (39.1%)",
+              leftLabel: "Zijin's 85% stake in 02259.HK vs ¥577.6B H-cap",
+              right: "¥351.8B (<6x 27E)",
+              rightLabel: "Implied stub for 1.15→1.60Mt Cu + Li + Dom. Au",
+            },
+            anchor:
+              "Zijin crossed its heavy-CapEx inflection in 9M 2026: OCF jumped +61.7% to ¥84.28B while CapEx stayed flat at ¥23.43B, unleashing +¥60.85B organic FCF, cutting net debt by ¥19.34B, and pushing debt-to-assets below 50% (49.90%).",
+            so: "Even applying a -15% holdco discount to 02259.HK and deducting 100% of ¥8.94B mine ARO + ¥1.61B perpetuals on 27.40B diluted shares yields HK$33.68 / ¥28.84.",
+          },
+          {
+            judge: "Execution rule: A-shares carry a +14.18% premium—Buy H for 4.4:1 asymmetry",
+            contrast: {
+              left: "HK$25.36 (¥21.72)",
+              leftLabel: "H-share 02899.HK (Base +32.8% / Bear -7.4%)",
+              right: "¥24.80 (+14.2%)",
+              rightLabel: "A-share 601899.SH (Base +16.3% / Bear -18.9%)",
+            },
+            anchor:
+              "With identical voting and dividend rights, H-shares offer double A-shares' Base upside (+32.8% vs +16.3%) and less than half the Bear downside (-7.4% vs -18.9%, near breakeven with dividends). November's lot split (2,000 → 500 shares) further boosts HK liquidity.",
+            so: "Investors with Stock Connect or offshore access should strongly favor H-shares (02899.HK) until the A/H spread compresses inside 5%.",
+          },
+        ],
+        footnotes: [
+          {
+            id: "1",
+            text: "Dec 9, 2026 close: A ¥24.80 / H HK$25.36; FX USD/CNY 6.7081, HKD/CNY 0.8565; 26.591B basic + 0.81B ITM 2024 $2B CB = 27.40B diluted shares; H-cap HK$674.4B (¥577.6B / $86.1B), blended A+H cap ¥641.0B ($95.6B).",
+          },
+          {
+            id: "2",
+            text: "Portfolio role: Class B+ global low-cost Cu-Au compounder + lithium call option, offering Class-C post-drawdown asymmetry.",
+          },
+        ],
+      },
+    },
+
+    // 2. FY25 Segment Profit Zero-Diff Flow (sankey)
+    {
+      id: "segments-sankey",
+      released: true,
+      layout: "sankey",
+      source: "紫金矿业《2025 年年度报告》分部附注（精确抵销内部销售 ¥2,349.70 亿）及《2026 年第三季度报告》合并利润表",
+      zh: {
+        title: "拆穿“冶炼贸易占 56% 营收”幻觉：FY25 ¥823.3 亿分部利润零差额流向",
+        stance: "冶炼与贸易占对外营收 55.9% 只是转移定价走量——矿产品分部以 31.5% 对外营收贡献 74.6% 核心利润，9M 2026 矿山毛利率再飙至 68.38%",
+        summary:
+          "分析紫金财报的第一铁律，是把高毛利上游矿山采选与极低毛利的冶炼加工、大宗贸易彻底切开：2025 年分部间内部销售抵销高达 ¥2,349.70 亿，穿透后矿产品独揽 ¥614.22 亿营业利润（74.60%），最终在扣除 20.97% 税负与 ¥120.45 亿少数股东分流后，沉淀为 ¥517.77 亿归母净利润。",
+        sankey: {
+          caption: "FY2025 紫金矿业分部营业利润 → 利润总额 → 所得税、少数股东与归母净利润流量守恒图（单位：人民币亿元）",
+          nodes: [
+            { id: "mine", label: "矿产品分部（核心引擎）", value: 614.22, display: "¥614.22 亿", sublabel: "74.60% · 仅占对外营收 31.5% · 毛利率 61.6%", column: 0, tone: "profit" },
+            { id: "smelt", label: "冶炼产品分部（协同）", value: 197.84, display: "¥197.84 亿", sublabel: "24.03% · 对外营收 ¥1,658.6 亿（含内供加工）", column: 0, tone: "core" },
+            { id: "oth", label: "贸易与龙净等其他分部", value: 11.26, display: "¥11.26 亿", sublabel: "1.37% · 贸易 ¥3.71 亿（营利率仅 1.27%）+ 其他 ¥7.55 亿", column: 0, tone: "neutral" },
+            { id: "seg", label: "分部营业利润合计", value: 823.32, display: "¥823.32 亿", sublabel: "合并营收 ¥3,490.79 亿 · 抵销内部 ¥2,349.70 亿", column: 1, tone: "core" },
+            { id: "ebt", label: "合并利润总额", value: 807.53, display: "¥807.53 亿", sublabel: "同比 +68% · 精确值 ¥807.53 亿", column: 2, tone: "profit" },
+            { id: "unalloc", label: "总部未分配与营业外", value: 15.79, display: "¥15.79 亿", sublabel: "占分部利润 1.92%", column: 2, tone: "cost" },
+            { id: "tax", label: "企业所得税", value: 169.31, display: "¥169.30 亿*", sublabel: "有效税率 20.97%（含 0.01 尾差）", column: 3, tone: "cost" },
+            { id: "nci", label: "少数股东损益", value: 120.45, display: "¥120.45 亿", sublabel: "占合并净利 18.87%（26 9M 升至 21.75%）", column: 3, tone: "cost" },
+            { id: "ni", label: "归母净利润", value: 517.77, display: "¥517.77 亿", sublabel: "同比 +61.55% · 扣非 ¥507.24 亿（占 98.0%）", column: 3, tone: "profit" },
+          ],
+          links: [
+            { from: "mine", to: "seg", value: 614.22, tone: "profit" },
+            { from: "smelt", to: "seg", value: 197.84, tone: "core" },
+            { from: "oth", to: "seg", value: 11.26, tone: "neutral" },
+            { from: "seg", to: "ebt", value: 807.53, tone: "profit" },
+            { from: "seg", to: "unalloc", value: 15.79, tone: "cost" },
+            { from: "ebt", to: "tax", value: 169.31, tone: "cost" },
+            { from: "ebt", to: "nci", value: 120.45, tone: "cost" },
+            { from: "ebt", to: "ni", value: 517.77, tone: "profit" },
+          ],
+          callout: {
+            title: "2026 年主动控量去水分：矿山综合毛利率飙升至 68.38%",
+            body: "2026 前三季度紫金主动压缩零加工费（TC/RC 跌至 $0）的外部冶炼与低毛利贸易走量，营业成本同比下降 -8.55%，推动集团综合毛利率暴涨 +13.51pct 至 38.44%，其中矿山企业毛利率高达 68.38%（Q3 铜精矿 70.29%、金精矿 72.14%）。",
+            tone: "tip",
+          },
+        },
+        appendix: {
+          title: "展开核对：2026 9M 合并利润表零差额全穿透 & FY25 对外营收结构（亿元）",
+          intro: "2026 前三季度合并利润表与 Q1–Q3 单季加总均严格按原报精确轧平（差额 0.00）：",
+          items: [
+            { label: "2026 9M 营收与毛利", value: "营收 2,834.53 (+11.5%) / 成本 1,745.06", note: "H1 1,941.78 + Q3 892.74 = 2,834.53（差额 0.00）；毛利 ¥1,089.47 亿，综合毛利率 38.44%" },
+            { label: "2026 9M 营业利润", value: "2,834.53 − 1,952.17 + 59.86 = 942.22", note: "总成本含税金 90.88 + 三费 107.11（仅占 3.78%）+ 财务费 9.12；净其他含投资收益 +32.79（联营 +36.90）" },
+            { label: "2026 9M 归母与单季轧平", value: "936.08 − 税 200.97 − 少数 159.85 = 575.26", note: "Q1 200.80 + Q2 190.90 + Q3 183.56 = 575.26（+51.93%）；扣非归母 ¥558.42 亿（+63.63%，占 97.07%）" },
+            { label: "FY25 对外营收与抵销", value: "矿产 1,099.8 / 冶炼 1,658.6 / 贸易 292.1 / 其他 440.3", note: "合计合并营收 ¥3,490.79 亿（抵销分部间内部销售 ¥2,349.70 亿）；铁精矿仅 233 万吨≈零拖累" },
+          ],
+        },
+      },
+      en: {
+        title: "Debunking the 56% Smelting/Trade Mix: FY25 ¥82.3B Zero-Diff Profit Flow",
+        stance: "Smelting & trading make up 55.9% of sales via pass-through volume—upstream mining drives 74.6% of profit on 31.5% of sales (9M26 mine GM 68.38%)",
+        summary:
+          "Rule #1 in reading Zijin is stripping low-margin smelting and commodity trading from high-margin mining: after eliminating ¥234.97B of inter-segment sales in FY25, upstream mining generated ¥61.42B (74.60%) of segment EBIT, flowing cleanly through 20.97% tax and ¥12.05B minority leakage to ¥51.78B attributable profit.",
+        sankey: {
+          caption: "FY2025 Zijin Segment Operating Profit → Pretax Profit → Tax, NCI & Attributable Net Profit Flow (RMB 100M)",
+          nodes: [
+            { id: "mine", label: "Mining Segment (Core)", value: 614.22, display: "¥61.42B", sublabel: "74.60% · Just 31.5% of ext. sales · 61.6% GM", column: 0, tone: "profit" },
+            { id: "smelt", label: "Smelting Segment", value: 197.84, display: "¥19.78B", sublabel: "24.03% · ¥165.9B ext. sales (captive upgrade)", column: 0, tone: "core" },
+            { id: "oth", label: "Trading & Longking/Other", value: 11.26, display: "¥1.13B", sublabel: "1.37% · Trading ¥0.37B (1.27% OPM) + Other ¥0.76B", column: 0, tone: "neutral" },
+            { id: "seg", label: "Total Segment EBIT", value: 823.32, display: "¥82.33B", sublabel: "Consol. Rev ¥349.08B · Inter-seg elim ¥234.97B", column: 1, tone: "core" },
+            { id: "ebt", label: "Consolidated EBT", value: 807.53, display: "¥80.75B", sublabel: "+68% YoY · Exact ¥80,753M", column: 2, tone: "profit" },
+            { id: "unalloc", label: "Unallocated & Non-Op", value: 15.79, display: "¥1.58B", sublabel: "1.92% of segment EBIT", column: 2, tone: "cost" },
+            { id: "tax", label: "Income Tax", value: 169.31, display: "¥16.93B*", sublabel: "20.97% effective rate (0.01 rounding)", column: 3, tone: "cost" },
+            { id: "nci", label: "Minority Interest (NCI)", value: 120.45, display: "¥12.05B", sublabel: "18.87% of NI (rose to 21.75% in 9M26)", column: 3, tone: "cost" },
+            { id: "ni", label: "Attributable Net Profit", value: 517.77, display: "¥51.78B", sublabel: "+61.55% YoY · Recurring ¥50.72B (98.0%)", column: 3, tone: "profit" },
+          ],
+          links: [
+            { from: "mine", to: "seg", value: 614.22, tone: "profit" },
+            { from: "smelt", to: "seg", value: 197.84, tone: "core" },
+            { from: "oth", to: "seg", value: 11.26, tone: "neutral" },
+            { from: "seg", to: "ebt", value: 807.53, tone: "profit" },
+            { from: "seg", to: "unalloc", value: 15.79, tone: "cost" },
+            { from: "ebt", to: "tax", value: 169.31, tone: "cost" },
+            { from: "ebt", to: "nci", value: 120.45, tone: "cost" },
+            { from: "ebt", to: "ni", value: 517.77, tone: "profit" },
+          ],
+          callout: {
+            title: "Trimming Low-Margin Fat in 2026: Mine Gross Margin Hits 68.38%",
+            body: "With copper smelter TC/RCs falling to $0/t in 2026, Zijin deliberately pared external smelting and pass-through trading. COGS fell -8.55% YoY, lifting blended GM +13.51pct to 38.44% and mine GM to 68.38% (Q3 Cu concentrate 70.29%, Au concentrate 72.14%).",
+            tone: "tip",
+          },
+        },
+        appendix: {
+          title: "Reconciliation: 9M 2026 Zero-Diff Consolidated P&L & FY25 Revenue Mix",
+          intro: "Both 9M 2026 consolidated statements and Q1–Q3 quarterly sums reconcile with 0.00 residual:",
+          items: [
+            { label: "9M 2026 Sales & GM", value: "Rev ¥283.45B (+11.5%) / COGS ¥174.51B", note: "H1 ¥194.18B + Q3 ¥89.27B = ¥283.45B (0.00 diff); gross profit ¥108.95B (38.44% GM)" },
+            { label: "9M 2026 Operating Profit", value: "¥283.45B − ¥195.22B + ¥5.99B = ¥94.22B", note: "Opex includes ¥9.09B resource tax + ¥10.71B SG&A/R&D (3.78%) + ¥0.91B net finance; inv. income +¥3.28B (JV +¥3.69B)" },
+            { label: "9M 2026 Attributable NI", value: "¥93.61B − Tax ¥20.10B − NCI ¥15.99B = ¥57.53B", note: "Q1 ¥20.08B + Q2 ¥19.09B + Q3 ¥18.36B = ¥57.53B (+51.93%); recurring NI ¥55.84B (+63.63%, 97.07% core)" },
+            { label: "FY25 External Mix", value: "Mine ¥110.0B / Smelt ¥165.9B / Trade ¥29.2B / Oth ¥44.0B", note: "Total ¥349.08B after -¥234.97B inter-segment elimination; iron ore is just 2.33Mt (~zero drag)" },
+          ],
+        },
+      },
+    },
+
+    // 3. Heavy-CapEx Inflection & FCF Combo (chart: combo)
+    {
+      id: "fcf-combo",
+      released: true,
+      layout: "chart",
+      chart: "combo",
+      source: "紫金矿业 2025 年报、2026 Q1–Q3 季报合并现金流量表与资产负债表（净现比连续保持 1.46x）",
+      zh: {
+        title: "重 CapEx 拐点兑现：OCF 飙至 ¥843 亿、有机 FCF 冲破 +¥608.5 亿",
+        stance: "9M 2026 仅用 9 个月便全面超越 2025 全年净利与现金流，CapEx 零增长推动负债率历史性跌破 50% 红线（49.90%）",
+        summary:
+          "市场对紫金最深的空头偏见是“高频并购上瘾 + 高债失血”。2026 前三季度给出铁证反转：虽然 Q1→Q3 单季归母净利因金价回调与卡莫阿排水微降至 ¥200.8→¥190.9→¥183.6 亿，但 9M OCF 暴增 +61.7% 至 ¥842.76 亿而 CapEx 持平于 ¥234.26 亿，有机 FCF 爆发至 +¥608.50 亿（年化破 ¥800 亿），筹资现金流正式翻负进入净还债 + 高分红阶段。",
+        comboChart: {
+          caption: "紫金矿业 9M 2025 → FY25 全年 → 9M 2026 → 26E 全年：经营现金流 OCF（柱状，亿元）vs. 归母净利润（折线，亿元）",
+          categories: ["9M 2025", "FY25 全年 (12M)", "9M 2026 (仅9个月)", "26E 全年推算*"],
+          barName: "经营性现金流 OCF",
+          barValues: [521.1, 754.3, 842.8, 1123.7],
+          barSuffix: " 亿元",
+          lineName: "归母净利润",
+          lineValues: [378.6, 517.8, 575.3, 790.0],
+          lineSuffix: " 亿元",
+        },
+        appendix: {
+          title: "展开核对：Q1→Q3 归母净利微降真相、FCF 井喷与负债率破 50% 体检表",
+          intro: "注：*26E OCF 按 9M 实际 ¥842.76 亿线性年化（¥1,123.7 亿），26E 归母净利取买方保守基准 ¥790 亿；资产负债表 0.00 差额核对如下：",
+          items: [
+            { label: "Q1→Q3 单季归母净利", value: "200.80 → 190.90 → 183.56 亿", note: "合计 575.26 亿（差额 0.00）；Q3 环比微降源自金价回调、卡莫阿淹井致投资收益腰斩至 ¥32.79 亿及少数股东升至 22.54%" },
+            { label: "有机 FCF & 并购后 FCF", value: "+608.50 亿 / +471.29 亿 (9M)", note: "9M OCF 842.76 − CapEx 234.26（上年同期 229.23 几乎零增）= +608.50 亿；扣全部投资流出 371.47 后仍净余 +471.29 亿" },
+            { label: "去杠杆与负债率破 50%", value: "资产负债率 49.90% / 净债降 193.4 亿", note: "货币资金增至 ¥903.92 亿（现金短债比 1.43x），账面净有息债由 ¥986.4 亿骤降至 ¥793.0 亿，筹资现金流转负 -¥297.2 亿" },
+            { label: "广义调整后净债务（含 ARO）", value: "¥898.41 亿（~0.69x EBITDA）", note: "账面净债 792.96 + 矿山复垦预计负债 ARO 89.39 + 永续债 16.06 = 898.41 亿；0% 美元 CB 把 9M 财务费压至仅 ¥9.12 亿" },
+          ],
+        },
+      },
+      en: {
+        title: "Heavy-CapEx Inflection: ¥84.3B OCF & +¥60.85B Organic FCF Surge",
+        stance: "9M 2026 already surpassed full-year FY25 profit and cash flow while flat CapEx drove debt-to-assets below 50% (49.90%)",
+        summary:
+          "Bears long labeled Zijin a serial M&A cash burner. 9M 2026 refutes that narrative: although quarterly net profit eased from ¥20.08B → ¥19.09B → ¥18.36B on lower Q3 gold and Kamoa dewatering, 9M OCF surged +61.7% to ¥84.28B against flat CapEx (¥23.43B), generating +¥60.85B organic FCF (>¥80B annualized) and flipping financing cash flow negative to repay debt and fund higher dividends.",
+        comboChart: {
+          caption: "Zijin Mining 9M25 → FY25 → 9M26 → 26E: Operating Cash Flow OCF (Bars, ¥100M) vs. Attributable Net Profit (Line, ¥100M)",
+          categories: ["9M 2025", "FY25 Full Year", "9M 2026 (9M Only)", "2026E Run-Rate*"],
+          barName: "Operating Cash Flow (OCF)",
+          barValues: [521.1, 754.3, 842.8, 1123.7],
+          barSuffix: " (¥100M)",
+          lineName: "Attributable Net Profit",
+          lineValues: [378.6, 517.8, 575.3, 790.0],
+          lineSuffix: " (¥100M)",
+        },
+        appendix: {
+          title: "Reconciliation: Q1–Q3 Profit Arc, FCF Explosion & Sub-50% Leverage Check",
+          intro: "*26E OCF reflects annualized 9M actuals (¥112.4B) against buy-side conservative 26E NI (¥79.0B); Q3 BS ties with 0.00 diff:",
+          items: [
+            { label: "Q1→Q3 Attributable NI", value: "¥20.08B → ¥19.09B → ¥18.36B", note: "Sums to ¥57.53B (0.00 diff); Q3 dip reflects softer gold, Kamoa flood cutting inv. income to ¥3.28B, and 22.54% NCI" },
+            { label: "Organic & Post-M&A FCF", value: "+¥60.85B / +¥47.13B (9M26)", note: "¥84.28B OCF − ¥23.43B CapEx (flat vs ¥22.92B in 9M25) = +¥60.85B; even post ¥37.15B total investing outflow, +¥47.13B remains" },
+            { label: "Deleveraging Below 50%", value: "Debt/Assets 49.90% / Net Debt -¥19.3B", note: "Cash jumped to ¥90.39B (1.43x short debt); net debt fell from ¥98.64B to ¥79.30B as financing CF flipped to -¥29.72B" },
+            { label: "Adjusted Net Debt (incl. ARO)", value: "¥89.84B (~0.69x 26E EBITDA)", note: "Net debt ¥79.30B + mine ARO ¥8.94B + perpetuals ¥1.61B = ¥89.84B; 0% USD CB crushed 9M net finance cost to just ¥0.91B" },
+          ],
+        },
+      },
+    },
+
+    // 4. Global Copper & Gold Majors Valuation Scatter (chart: scatter)
+    {
+      id: "peer-scatter",
+      released: true,
+      layout: "chart",
+      chart: "scatter",
+      source: "FCX / SCCO / BHP / NEM / 洛阳钼业 2026-12 公开行情与 FY26/Q3 财报（与全库《全球矿业调研》口径严格对齐）",
+      zh: {
+        title: "全球铜金矿业估值象限：33% ROE + 15% 铜增速，却只要欧美 1/3 估值",
+        stance: "手握 115→155 万吨铜增量且零铁矿拖累，紫金 H 股（7.3x P/E / 33% ROE）直插“高质低价”黄金击球区",
+        summary:
+          "把全球最具代表性的铜金矿业巨头按“2026E P/E（横轴）× ROE/ROCE（纵轴）”同框摊开，错配一目了然：紫金以欧美同行 40%–55% 的单吨建矿资本强度跑出 33% ROE 与 +15% 铜产量 CAGR，H 股估值（7.3x）却仅为自由港（21.0x）和南方铜业（19.5x）的 35%。",
+        scatterChart: {
+          caption: "2026 年 12 月全球矿业巨头估值象限：2026E / TTM P/E（横轴 x）vs. ROE / ROCE（纵轴 %）",
+          xLabel: "2026E / TTM 市盈率 (P/E)",
+          xSuffix: "x",
+          yLabel: "净资产 / 资本回报率 (ROE/ROCE)",
+          ySuffix: "%",
+          xMid: 12,
+          yMid: 25,
+          quadrants: ["高质高价（北美稀缺溢价区）", "高质低价（核心击球甜点区）", "低质低价（周期价值警示区）", "低质高价（估值透支区）"],
+          points: [
+            { label: "紫金 H", x: 7.3, y: 33.0, size: 62, highlight: true, note: "H 市值 $86.1B · 27E 7.0x · 铜 CAGR +15% · 金铜锂零铁矿 · 性价比之王" },
+            { label: "紫金 A", x: 8.3, y: 33.0, size: 70, note: "A 市值 $98.3B · 27E 8.0x · 较 H 股溢价 +14.2%" },
+            { label: "洛阳钼业", x: 8.5, y: 26.5, size: 36, note: "市值 ~$40B · 铜+钴+钼 · 铜 CAGR +8%–10% · 高度集中刚果金" },
+            { label: "BHP", x: 11.7, y: 26.1, size: 100, note: "市值 ~$155B · 铜 54% + 铁矿 43% 拖累 · FY27 铜指引品位下滑" },
+            { label: "NEM", x: 12.3, y: 15.0, size: 78, note: "市值 ~$113.5B · 全球纯金龙头（180–190 吨）· 剥离阿基姆给紫金" },
+            { label: "SCCO", x: 19.5, y: 37.5, size: 86, note: "市值 ~$127.5B · 秘鲁/墨西哥纯铜极核 · 铜 CAGR 仅 +3%–5% 但享 19.5x" },
+            { label: "FCX", x: 21.0, y: 16.5, size: 56, note: "市值 ~$77B · 铜 185 万吨 + 金 55 吨 · 铜 CAGR +2%–4% · 股息 <2%" },
+          ],
+        },
+        appendix: {
+          title: "展开核对：深水区四维解剖——紫金为何能做到全球矿企最高 ROE 却折价 65%？",
+          intro: "穿透表观倍数的底层优势与三大折价硬约束：",
+          items: [
+            { label: "1. 工程人效与资本强度悬崖", value: "建矿 3–5 年 / 资本强度仅欧美 40%–55%", note: "欧美百万吨铜矿耗时 10–15 年、CapEx $2.5–3.5 万/吨；紫金自营设计院在 5,000 米西藏高原不到两年打通巨龙二期" },
+            { label: "2. 零铁矿拖拽的高纯度组合", value: "铁精矿仅 233 万吨 vs BHP 265 Mt", note: "规避中国粗钢见顶与几内亚 Simandou 铁矿放量压制，成全球最纯“AI 电气化铜 + 央行黄金 + 底部锂”三合一载体" },
+            { label: "3. 逆周期并购纪律", value: "藏格 19 个月浮盈 +75% / 叫停 Allied", note: "专收大厂周期剥离资产（纽蒙特 $10 亿卖阿基姆）与底部锂矿；2026-07 理性放弃 Allied Gold 高溢价全购" },
+            { label: "4. 65% 折价的三大硬约束", value: "国别风险 + 22% 少数分流 + 资金低配", note: "折价并非因盈利差，而是刚果金/南美/西非国别风险、少数股东分流与历史 CB 记忆叠加中国资源股整体低配" },
+          ],
+        },
+      },
+      en: {
+        title: "Global Copper-Gold Scatter: 33% ROE & +15% Copper CAGR at 1/3 US Multiples",
+        stance: "Growing copper from 1.15→1.55Mt with near-zero iron ore drag, Zijin H (7.3x P/E, 33% ROE) sits deep in the high-quality value sweet spot",
+        summary:
+          "Mapping 2026E P/E (x-axis) against ROE/ROCE (y-axis) across global mining giants highlights a stark mispricing: building mines at 40%–55% of Western capital intensity lets Zijin deliver 33% ROE and +15% copper CAGR, yet H-shares trade at just 35% of FCX (21.0x) and SCCO (19.5x).",
+        scatterChart: {
+          caption: "Dec 2026 Global Mining Majors: 2026E / TTM P/E (x) vs. ROE / ROCE (%)",
+          xLabel: "2026E / TTM P/E",
+          xSuffix: "x",
+          yLabel: "ROE / ROCE",
+          ySuffix: "%",
+          xMid: 12,
+          yMid: 25,
+          quadrants: ["High Quality / High Price (US Premium)", "High Quality / Deep Value (Sweet Spot)", "Cyclical Value Trap", "Low Quality / Expensive"],
+          points: [
+            { label: "Zijin H", x: 7.3, y: 33.0, size: 62, highlight: true, note: "$86.1B H-cap · 7.0x 27E · +15% Cu CAGR · Cu+Au+Li, zero iron drag" },
+            { label: "Zijin A", x: 8.3, y: 33.0, size: 70, note: "$98.3B A-cap · 8.0x 27E · +14.2% premium over H-shares" },
+            { label: "CMOC", x: 8.5, y: 26.5, size: 36, note: "~$40B cap · Cu+Co+Mo · +8%–10% Cu CAGR · DRC-concentrated" },
+            { label: "BHP", x: 11.7, y: 26.1, size: 100, note: "~$155B cap · 54% Cu + 43% iron ore drag · FY27 Cu grade decline" },
+            { label: "NEM", x: 12.3, y: 15.0, size: 78, note: "~$113.5B cap · #1 pure gold (180–190t) · sold Akyem to Zijin" },
+            { label: "SCCO", x: 19.5, y: 37.5, size: 86, note: "~$127.5B cap · Peru/Mexico pure Cu · +3%–5% CAGR at 19.5x" },
+            { label: "FCX", x: 21.0, y: 16.5, size: 56, note: "~$77B cap · 1.85Mt Cu + 55t Au · +2%–4% CAGR · <2% yield" },
+          ],
+        },
+        appendix: {
+          title: "Deep Dive: Why Zijin Tops Global Mining ROE Yet Trades at a 65% Discount",
+          intro: "Structural engineering edges vs. the three hard discount constraints:",
+          items: [
+            { label: "1. CapEx & Build-Time Cliff", value: "3–5 Yr Build / 40%–55% CapEx Intensity", note: "Western mega-mines take 10–15 yrs at $25k–35k/t CapEx; Zijin's captive engineers built Julong Phase 2 at 5,000m altitude in <2 years" },
+            { label: "2. Pure Anti-Iron-Ore Mix", value: "2.3Mt Iron Ore vs BHP's 265Mt", note: "Avoids China peak-steel and Simandou iron-ore headwinds—purest AI-copper + central-bank-gold + bottom-lithium vehicle" },
+            { label: "3. Counter-Cyclical M&A", value: "Zangge +75% in 19M / Halted Allied", note: "Acquires Western carve-outs ($1B Akyem from Newmont) & trough lithium; walked away from C$5.5B Allied Gold buyout in Jul 2026" },
+            { label: "4. Three Hard Discount Drivers", value: "Geo Risk + 22% NCI + China Underweight", note: "Discount stems from DRC/LatAm/West Africa exposure, 22% NCI leakage, CB memories, and global under-allocation to China resources" },
+          ],
+        },
+      },
+    },
+
+    // 5. Three-Layer Profit Leakage Bridge (bridge)
+    {
+      id: "leakage-bridge",
+      released: true,
+      layout: "bridge",
+      source: "紫金矿业《2026 年第三季度报告》合并利润表原表（精确值：营业利润 942.22 → 合并净利 735.11 → 归母 575.26 亿元）",
+      zh: {
+        title: "盈利三层漏损桥：穿透 ¥159.85 亿少数股东分流与归母真相",
+        stance: "从 ¥942 亿合并营业利润到 ¥575 亿归母净利，近四成利润被税负与飙升至 21.75% 的少数股东损益截流——建模必须永久锁死 22% 分流率",
+        summary:
+          "9M 2026 合并净利润同比暴增 +60.85%（¥735.11 亿），但归母净利增速降挡至 +51.93%（¥575.26 亿），剪刀差全部来自暴增 +103.96% 的少数股东损益（¥159.85 亿，Q3 单季占比达 22.54%）。这不是利益输送，而是分拆 02259.HK（15%）与 25% 控股并表藏格矿业（75% 归少数）换取低成本资本与绝对控制权的结构性代价。",
+        bridge: {
+          caption: "2026 9M 紫金矿业合并营业利润 → 归母净利润零差额漏损桥（整数亿元：942 − 6 − 201 − 160 = 575）",
+          steps: [
+            {
+              label: "1. 9M 合并营业利润",
+              value: 942,
+              kind: "base",
+              display: "¥942 亿",
+              note: "精确 ¥942.22 亿（同比 +66.87%，营利率 33.24%）；已先扣除 ¥90.88 亿税金及附加（含价格联动资源税/权益金）与 ¥107.11 亿三费。",
+            },
+            {
+              label: "2. 减：营业外收支净额",
+              value: -6,
+              kind: "sub",
+              display: "-¥6 亿",
+              note: "精确 -¥6.14 亿（公益捐赠、非流动资产报废等），对应合并利润总额 ¥936.08 亿（+68.22%）。",
+            },
+            {
+              label: "3. 减：所得税（21.47%）",
+              value: -201,
+              kind: "sub",
+              display: "-¥201 亿",
+              note: "精确 -¥200.97 亿，有效税率较 2025（20.97%）微升 0.50pct，对应合并净利润 ¥735.11 亿（+60.85%）。",
+            },
+            {
+              label: "4. 减：少数股东损益（21.75%）",
+              value: -160,
+              kind: "sub",
+              display: "-¥160 亿",
+              note: "精确 -¥159.85 亿（+103.96%！Q3 达 22.54%）：源自 02259.HK 15% 少数权益、藏格 75% 少数权益及巨龙/博尔合资矿分流。",
+            },
+            {
+              label: "= 9M 归母净利润",
+              value: 575,
+              kind: "total",
+              display: "¥575 亿*",
+              note: "精确轧平：942 − 6 − 201 − 160 = 575（精确 ¥575.26 亿，+51.93%；扣非 ¥558.42 亿占 97.07%，盈利含金量极高）。",
+            },
+          ],
+        },
+        appendix: {
+          title: "展开核对：矿业专属会计排雷（为何商誉仅 ¥6.77 亿？）& 去重 SOTP 价值桥",
+          intro: "穿透“低商誉幻觉”与资产负债表零差额，严防 SOTP 重复计价：",
+          items: [
+            { label: "为何频繁并购商誉仅 ¥6.77 亿", value: "仅占总资产 0.12%", note: "矿企并购对价按准则公允计入采矿权/无形资产与矿山构筑物；真正减值雷达是 ¥555.40 亿长投与海外矿权（9M 减值仅 ¥1.11 亿）" },
+            { label: "SOTP 去重四大铁律", value: "单列市价必剔对应盈利", note: "单列 02259.HK（¥2,257 亿）必剔 ¥215 亿归母；单列藏格/龙净（¥298 亿）必剔 ¥18 亿；卡莫阿收益已入主业，严禁重加 ¥555.4 亿长投" },
+            { label: "2026 Q3 资产负债表零差额", value: "总资产 ¥5,593.36 亿", note: "负债 2,791.32（49.90%）+ 归母权益 2,124.74 + 少数权益 677.31 = 5,593.36 亿（差额 0.00）" },
+            { label: "Base 去重 SOTP 精确加总", value: "¥7,903 亿 → HK$33.68", note: "02259 折价 1,919 + 核心铜金 6,215 + 锂 280 + 藏格/龙净 253 − 广义净债含 ARO 898 + 实值 CB 消债 134 = 7,903 亿" },
+          ],
+        },
+        footnotes: [
+          { id: "1", text: "瀑布桥按整数亿元四舍五入展示（942.22 − 6.14 − 200.97 − 159.85 = 575.26 亿元，小数位同样严格零差额）。" },
+        ],
+      },
+      en: {
+        title: "Three-Layer Leakage Bridge: Dissecting ¥15.99B Minority Interest",
+        stance: "Nearly 40% of ¥94.2B operating profit leaks to taxes and 21.75% NCI—buy-side models must lock in a permanent 22%–23% minority drag",
+        summary:
+          "Consolidated net profit jumped +60.85% (¥73.51B) in 9M 2026 while attributable profit grew +51.93% (¥57.53B)—entirely because minority interest doubled (+103.96%) to ¥15.99B (22.54% in Q3). Rather than governance leakage, this is the structural price of spinning off 15% of 02259.HK for HK$28.7B cash and consolidating Zangge Mining with just 25% equity.",
+        bridge: {
+          caption: "9M 2026 Zijin Consolidated EBIT → Attributable Net Profit Zero-Diff Bridge (¥100M integers: 942 − 6 − 201 − 160 = 575)",
+          steps: [
+            {
+              label: "1. 9M Operating Profit",
+              value: 942,
+              kind: "base",
+              display: "¥94.2B",
+              note: "Exact ¥94.22B (+66.87% YoY, 33.24% OPM), already net of ¥9.09B price-linked royalties/resource taxes and ¥10.71B SG&A/R&D.",
+            },
+            {
+              label: "2. Less: Net Non-Op Exp.",
+              value: -6,
+              kind: "sub",
+              display: "-¥0.6B",
+              note: "Exact -¥0.61B (donations & asset disposals), leaving ¥93.61B consolidated pretax profit (+68.22% YoY).",
+            },
+            {
+              label: "3. Less: Income Tax (21.5%)",
+              value: -201,
+              kind: "sub",
+              display: "-¥20.1B",
+              note: "Exact -¥20.10B (effective rate +0.50pct vs FY25's 20.97%), leaving ¥73.51B consolidated net profit (+60.85%).",
+            },
+            {
+              label: "4. Less: Minority Interest (21.8%)",
+              value: -160,
+              kind: "sub",
+              display: "-¥16.0B",
+              note: "Exact -¥15.99B (+103.96% YoY; 22.54% in Q3) from 15% NCI in 02259.HK, 75% in Zangge Mining, and Julong/Bor JVs.",
+            },
+            {
+              label: "= 9M Attributable NI",
+              value: 575,
+              kind: "total",
+              display: "¥57.5B*",
+              note: "Exact zero-diff: 942 − 6 − 201 − 160 = 575 (exact ¥57.53B, +51.93%; recurring ¥55.84B is 97.07% of profit).",
+            },
+          ],
+        },
+        appendix: {
+          title: "Accounting Audit: Why Goodwill Is Only ¥0.68B & Deduplicated SOTP Check",
+          intro: "Spotting mining-specific impairment radar and preventing double-counting in SOTP:",
+          items: [
+            { label: "Why Goodwill Is Only ¥0.68B", value: "0.12% of Total Assets", note: "Mining M&A allocates purchase price to mining rights/intangibles, not goodwill; watch ¥55.54B LT equity investments & rights (9M impair just ¥0.11B)" },
+            { label: "SOTP Zero-Overlap Rules", value: "Strip Profit When Marking Cap", note: "Valuing 02259.HK (¥225.7B) strips ¥21.5B NI; Zangge/Longking (¥29.8B) strips ¥1.8B NI; Kamoa is in core EBIT—never re-add ¥55.5B LT inv" },
+            { label: "Q3 2026 Balance-Sheet Tie", value: "Total Assets ¥559.34B", note: "Liabilities ¥279.13B (49.90%) + Parent Equity ¥212.47B + NCI ¥67.73B = ¥559.34B (0.00 diff)" },
+            { label: "Base SOTP Exact Build", value: "¥790.3B → HK$33.68 / sh", note: "02259 ¥191.9B + Core Cu/Au ¥621.5B + Li ¥28.0B + Zangge/Longking ¥25.3B − Adj. Net Debt/ARO ¥89.8B + ITM CB ¥13.4B = ¥790.3B" },
+          ],
+        },
+        footnotes: [
+          { id: "1", text: "Integer rounding in ¥100M matches exact decimals: 942.22 − 6.14 − 200.97 − 159.85 = 575.26 (0.00 diff)." },
+        ],
+      },
+    },
+
+    // 6. A vs H & Parent vs 02259.HK Arbitrage Compare (compare)
+    {
+      id: "ah-compare",
+      released: true,
+      layout: "compare",
+      source: "紫金矿业 2026 Q3 前十大股东、2026-11 回购公告、2024/2026 可转债条款及 2026-12-09 A/H 与 02259.HK 收盘行情",
+      zh: {
+        title: "买 H 弃 A 与母子折价套利：筹码结构、可转债稀释与后陈景河治理对照",
+        stance: "同股同权下 H 股（HK$25.36）坐享 4.4:1 赔率与 02259.HK 39.1% 市值托底；A 股回购属员工激励非注销缩股",
+        summary:
+          "虽然紫金 A/H 溢价（+14.18%）不像中海油（+65.8%）那般极端，但在去重 SOTP 框架下，这 14% 的价差把 H 股与 A 股的风险收益比撕裂为 4.4:1 vs. 0.9:1；叠加紫金黄金国际（02259.HK）上市后形成的母子公司深度折价，买 H 股等于折价买入全球前四铜企与 30 万吨锂期权。",
+        compare: {
+          left: {
+            name: "H 股（02899.HK · HK$25.36 / ¥21.72 · 优先配置）& 母子套利",
+            lines: [
+              "4.4:1 非对称赔率：较 A 股折价 -12.42%，Base 公允值 HK$33.68（+32.8% 空间，近 A 股两倍），Bear 仅 -7.4%（叠加 ~5.0% 税前 / 3.98% 港股通税后分红近乎保本）",
+              "母子公司极端折价：紫金持有 85% 股权的紫金黄金国际（02259.HK，总市值 HK$3,101 亿 / ¥2,656 亿）归母市值即达 ¥2,257 亿，占 H 股总市值（¥5,776 亿）的 39.1%！剩余铜锂主业隐含仅 ¥3,518 亿（<6x 27E）",
+              "流动性与双轨可转债穿透：2026-11 H 股每手由 2,000 股拆细为 500 股降低门槛；2024 年 $20 亿实值 CB（转股价 ~HK$19.17）已全额计入 274.0 亿稀释分母，而 2026-01 $15 亿零息 CB（转股价 HK$63.30）深度虚值零稀释，实质沦为 5 年免费美元贷",
+              "长钱筹码锚定：香港中央结算托管 22.48%，叠加上市分拆平台显性化黄金重估，进可攻铜金双击、退可守 7.0x 常态 P/E 与高分红",
+            ],
+          },
+          right: {
+            name: "A 股（601899.SH · ¥24.80 · 溢价偏贵）& 回购/接班体检",
+            lines: [
+              "溢价吞噬安全边际：虽自 ¥44.94 峰值深调 -44.8%，但较 H 股仍溢价 +14.18%（2027E 8.0x P/E）；相对去重公允值 ¥28.84 上行仅 +16.3%、Bear 下行达 -18.9%（赔率仅 0.9:1），待溢价收敛至 5% 内再均衡配置",
+              "回购性质冷静甄别：2026-04 完成 ¥25 亿回购后，11/19 迅速再推 ¥20–30 亿 A 股回购（上限 ¥35/股，11 天即闪电回购 ¥7.26 亿），但全部用于员工持股/激励（非直接注销缩股），本质是底部稳价与对冲期权稀释",
+              "国资 + 主权基金黄金筹码：闽西兴杭国资持股 22.88%（稳定无减持，2.08 亿股历史冻结仅占总股本 0.78%），北向沪股通 6.10%、中国人寿 1.15%、阿布扎比投资局（ADIA）0.56%、社保一零六 0.32%、高毅晓峰 0.29%",
+              "后陈景河时代平稳交接：2025-12-31 陈景河转任终身荣誉董事长，一线工程元老邹来昌（董事长）+ 林泓富（总裁）接棒，战略升级“提质、上产、控本、增效”，落地 ≥35% 派息并理性叫停 Allied Gold 全资收购",
+            ],
+          },
+        },
+        appendix: {
+          title: "展开核对：2024–2026 紫金矿业六大资本运作与可转债/回购全景台账",
+          intro: "穿透每一笔股权、可转债与并购分拆对真实股本与股东价值的净影响：",
+          items: [
+            { label: "2024-06 H 股配售 + $20 亿 CB", value: "2.52 亿股 + 1% CB (~HK$19.17)", note: "当前实值 +32.3%，本报告强制计入 +8.1 亿潜在新股（总分母 274.0 亿股）并同步加回 ¥134 亿转股消债" },
+            { label: "2025-04 控股收购藏格矿业", value: "¥137.29 亿获 25% 控股权", note: "额外锁定巨龙铜矿 30.78% 股权；藏格市值升至 ¥962 亿（持股市值 ¥240.5 亿，19 个月浮盈 +75%）" },
+            { label: "2025-09 分拆 02259.HK 上市", value: "募资 HK$287.3 亿 · 紫金持 85%", note: "以 4–5x 一级市场买矿→12–15x 港股分拆重估，当前总市值 HK$3,101 亿，代价是新增 15% 少数股东分流" },
+            { label: "2026-01 $15 亿零息 H 股 CB", value: "发行价 102.5% · 转股价 HK$63.30", note: "负票息高位择时神作！需 H 股大涨 +150% 方转股，短期零稀释且将 9M 合并财务费压至 ¥9.12 亿" },
+            { label: "2026-07 叫停 Allied 全资收购", value: "放弃 C$55 亿→转投 $2.95 亿 (9.2%)", note: "后陈景河新班子果断规避跨境地缘与高金价溢价陷阱，资本纪律显著进化" },
+            { label: "2026-11 新一轮 A 股回购", value: "¥20–30 亿（11 天已买 ¥7.26 亿）", note: "用于员工持股/激励（3 年未用方注销），在 ¥22.56 低位出手构成强底部托市信号" },
+          ],
+        },
+      },
+      en: {
+        title: "Buy H / Avoid A & Holdco Discount: Float, CB Dilution & Post-Chen Governance",
+        stance: "Identical H-shares (HK$25.36) deliver 4.4:1 asymmetry backed by 02259.HK (39.1% of H-cap); A-share buybacks fund ESOP, not cancellation",
+        summary:
+          "While Zijin's +14.18% A/H premium looks milder than CNOOC's (+65.8%), in deduplicated SOTP terms it splits risk-reward into 4.4:1 (H) vs 0.9:1 (A). Paired with the steep holdco discount to listed subsidiary 02259.HK, buying H-shares acquires a top-4 global copper titan plus a 300kt lithium option at a deep discount.",
+        compare: {
+          left: {
+            name: "H-Share (02899.HK · HK$25.36 / ¥21.72 · Preferred) & Holdco Arb",
+            lines: [
+              "4.4:1 asymmetry: trading at a -12.42% discount to A-shares, H offers +32.8% Base upside (2x A-shares' +16.3%) vs just -7.4% Bear downside (~flat with 4.97% gross / 3.98% net Connect yield)",
+              "Parent-subsidiary dislocation: Zijin's 85% stake in 02259.HK (total cap HK$310.1B / ¥265.6B) is worth ¥225.7B—39.1% of Zijin's entire H-cap (¥577.6B)—pricing the core Cu/Li stub at just ¥351.8B (<6x 27E)",
+              "Liquidity & dual-CB audit: Nov 2026 lot split (2,000 → 500 shares) lowered entry barriers; 2024's ITM $2B CB (~HK$19.17) is fully diluted (+0.81B shares to 27.40B), while Jan 2026's $1.5B 0% CB (HK$63.30 strike) is deep OTM free 5-year USD funding",
+              "Institutional backing: HKEX nominee holds 22.48%, letting offshore and Connect funds capture gold spin-off value at 7.0x normal P/E",
+            ],
+          },
+          right: {
+            name: "A-Share (601899.SH · ¥24.80 · Pricier) & Buyback / Succession",
+            lines: [
+              "Premium erodes margin of safety: despite a -44.8% drop from ¥44.94, A-shares still carry a +14.18% spread (8.0x 27E P/E), compressing Base upside to +16.3% against -18.9% Bear risk (0.9:1); wait until A/H spread <5%",
+              "ESOP vs cancellation buybacks: after ¥2.5B in Apr 2026, Zijin launched a ¥2–3B A-share buyback on Nov 19 (cap ¥35; ¥0.73B bought in 11 days)—earmarked for employee incentives rather than share cancellation, acting as floor support",
+              "Blue-chip register: Minxi Xinghang SOE holds 22.88% (zero selling), Northbound Connect 6.10%, China Life 1.15%, Abu Dhabi Investment Authority (ADIA) 0.56%, National Social Security 0.32%, Perseverance (GaoYi) 0.29%",
+              "Smooth post-Chen Jinghe transition: founder stepped into Honorary Chairman on Dec 31, 2025; veteran operators Zou Laichang (Chair) & Lin Hongfu (CEO) upgraded strategy to 'Output Growth', enacted ≥35% payout, and halted the pricey Allied Gold buyout",
+            ],
+          },
+        },
+        appendix: {
+          title: "Capital Markets Ledger: 2024–2026 Convertible Bonds, M&A & Buybacks",
+          intro: "Tracing net equity dilution and capital-allocation evolution across six landmark deals:",
+          items: [
+            { label: "Jun 2024 Placement + $2B CB", value: "252M H-sh + 1% CB (~HK$19.17)", note: "ITM by +32.3%; fully modeled as +0.81B diluted shares (27.40B total) with ¥13.4B debt extinguishment added back" },
+            { label: "Apr 2025 Zangge Mining Control", value: "¥13.73B for 25% Control", note: "Locked in extra 30.78% Julong Cu stake; Zangge cap jumped to ¥96.2B (Zijin stake ¥24.05B, +75% gain in 19 months)" },
+            { label: "Sep 2025 02259.HK Spin-Off", value: "HK$28.73B IPO · 85% Owned", note: "Classic 4–5x private M&A → 12–15x public re-rating (now HK$310.1B cap), traded for 15% overseas gold NCI" },
+            { label: "Jan 2026 $1.5B 0% H-Share CB", value: "102.5% Issue · HK$63.30 Strike", note: "Negative-yield peak timing! Needs +150% rally to convert—zero near-term dilution, slashing 9M finance cost to ¥0.91B" },
+            { label: "Jul 2026 Allied Gold Pivot", value: "Halted C$5.5B → $295M (9.2%)", note: "New management avoided cross-border regulatory & peak-gold overpayment, signaling stronger capital discipline" },
+            { label: "Nov 2026 New A-Share Buyback", value: "¥2–3B (¥0.73B in 11 Days)", note: "Allocated to ESOP/incentives (canceled only if unused in 3 yrs); swift buying near ¥22.56 signals floor conviction" },
+          ],
+        },
+      },
+    },
+
+    // 7. Copper × Gold Sensitivity Heat Sheet & Mine Pipeline (sheet)
+    {
+      id: "sensitivity-sheet",
+      released: true,
+      layout: "sheet",
+      source: "紫金矿业三年产量规划（2026–2028）、2026 9M 运营进度及 2027E 盈利动态敏感性校准模型（全扣三层漏损）",
+      zh: {
+        title: "铜价 × 金价二维盈利热力矩阵：极端双熊下 H 股隐含 P/E 仍仅 9.7x",
+        stance: "全额扣除权益金、21.5% 税负与 22% 少数股东分流后，即便铜跌至 $8,500 且金跌至 $2,500，2027E 仍稳赚 ¥598 亿；按现价插值隐含 6.2x",
+        summary:
+          "以 2027E 买方保守产量（矿产铜 132 万吨 + 矿产金 112 吨 + 碳酸锂 18 万吨 @ ¥8.5 万/吨、FX 6.71）为底盘，用铜每动 $1,000/吨 ≈ ±¥48 亿、金每动 $500/盎司 ≈ ±¥63 亿的真实穿透弹性构建 5×5 矩阵：市场当前定价实质已提前计入“铜破 $9,500 + 金破 $3,000”的双重衰退预期。",
+        sheet: {
+          caption: "2027E 紫金矿业归母净利润（人民币亿元）与对应当前 H 股市值（¥5,776 亿）隐含 Forward P/E 二维热力矩阵",
+          kpis: [
+            { label: "基准常态净利 (27E)", value: "¥820 亿", note: "铜 $10,500 · 金 $3,500 · H 7.0x", tone: "good" },
+            { label: "当前现货隐含净利", value: "~¥930 亿", note: "铜 $12,150 · 金 $3,760 · H 6.2x", tone: "good" },
+            { label: "极端双熊安全底", value: "¥598 亿", note: "铜 -30% / 金 -34% · H 仍仅 9.7x", tone: "warn" },
+            { label: "三层漏损后真弹性", value: "铜±48 / 金±63 亿", note: "已扣权益金 / 21.5% 税 / 22% 少数", tone: "neutral" },
+          ],
+          headers: ["金 $2,500 (深熊)", "金 $3,000 (偏空)", "金 $3,500 (基准)", "金 $4,000 (偏多)", "金 $4,500 (大牛)"],
+          rows: [
+            {
+              label: "铜 $8,500 / 吨",
+              sublabel: "深熊（较现货 -30%）",
+              badge: "底线",
+              tone: "bad",
+              cells: [
+                { text: "598 亿 (9.7x)", tone: "bad", status: "warn", align: "right" },
+                { text: "661 亿 (8.7x)", tone: "warn", align: "right" },
+                { text: "724 亿 (8.0x)", align: "right" },
+                { text: "787 亿 (7.3x)", align: "right" },
+                { text: "850 亿 (6.8x)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "铜 $9,500 / 吨",
+              sublabel: "偏空衰退情景",
+              tone: "warn",
+              cells: [
+                { text: "646 亿 (8.9x)", tone: "warn", align: "right" },
+                { text: "709 亿 (8.1x)", align: "right" },
+                { text: "772 亿 (7.5x)", align: "right" },
+                { text: "835 亿 (6.9x)", tone: "good", align: "right" },
+                { text: "898 亿 (6.4x)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "铜 $10,500 / 吨",
+              sublabel: "去泡沫基准常态",
+              badge: "Base 基准",
+              tone: "info",
+              rowKind: "subtotal",
+              cells: [
+                { text: "694 亿 (8.3x)", align: "right" },
+                { text: "757 亿 (7.6x)", align: "right" },
+                { text: "820 亿 (7.0x)", tone: "highlight", status: "good", align: "right" },
+                { text: "883 亿 (6.5x)", tone: "good", align: "right" },
+                { text: "946 亿 (6.1x)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "铜 $11,500 / 吨",
+              sublabel: "偏多电气化延续",
+              tone: "good",
+              cells: [
+                { text: "742 亿 (7.8x)", align: "right" },
+                { text: "805 亿 (7.2x)", tone: "good", align: "right" },
+                { text: "868 亿 (6.7x)", tone: "good", align: "right" },
+                { text: "931 亿 (6.2x)", tone: "good", align: "right" },
+                { text: "994 亿 (5.8x)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "铜 $12,000 / 吨",
+              sublabel: "当前现货附近（$12,150）",
+              badge: "现价锚",
+              tone: "good",
+              cells: [
+                { text: "766 亿 (7.5x)", align: "right" },
+                { text: "829 亿 (7.0x)", tone: "good", align: "right" },
+                { text: "892 亿 (6.5x)", tone: "good", align: "right" },
+                { text: "955 亿 (6.0x)", tone: "good", status: "good", align: "right" },
+                { text: "1,018 亿 (5.7x)", tone: "good", status: "good", align: "right" },
+              ],
+            },
+          ],
+          callout: {
+            title: "成本排雷：为何 Q3 金锭成本升至 ¥377.0/克、铜精矿升至 ¥2.62 万/吨？",
+            body: "绝非运营失控，而是三大结构性变量：① 高金属价推升从价资源税/权益金（9M 税金达 ¥90.88 亿）；② 并表西澳诺顿（AISC $2,146/oz）与加纳阿基姆等海外矿天然拉高均值，但 $3,750 金价下仍狂赚高毛利；③ 人民币升值至 6.71 及卡莫阿排水摊销。Q3 铜精矿毛利率反而逆势扩至 70.29%！",
+            tone: "tip",
+          },
+        },
+        formula: {
+          title: "2027E 扣除三层漏损后的归母净利润穿透弹性方程",
+          expression: "Δ归母净利(27E) ≈ 1.32 Mt × ΔP铜 × 6.71 × 0.54 (±¥48亿/$1k) + 3.60 Moz × ΔP金 × 6.71 × 0.52 (±¥63亿/$500)",
+          variables: [
+            { symbol: "0.54 / 0.52 穿透率", meaning: "强制扣除三层漏损：① 价格联动资源税/权益金（~10%–12%）→ ② 21.5% 所得税 → ③ 22% 少数股东分流" },
+            { symbol: "2027E 买方产量", meaning: "矿产铜 132 万吨（+15.8%）、矿产金 112 吨（+15.5%）、碳酸锂 18 万吨（+56.5%，按 ¥8.5 万/吨中性定价）" },
+          ],
+        },
+        appendix: {
+          title: "展开核对：2025–2028E 铜金锂放量节奏 & 旗舰矿山执行里程碑",
+          intro: "严格区分“官方愿景指引”与“买方保守兑现预测”（2026 9M 铜 81.57 万吨 / 金 70.13 吨，全年预计小幅欠产 5%–8%）：",
+          items: [
+            { label: "西藏巨龙铜矿（穿透 57.8%）", value: "26-01 二期投产 → 30–35 万吨/年", note: "品位仅 ~0.35% 却创 60%+ 毛利；三期远期规划 60 万吨/年，系国内“零跨境税费”利润压舱石" },
+            { label: "卡莫阿-卡库拉（权益 39.6%）", value: "26E 29–33 → 27E 38–42 万吨", note: "2025-05 震灾排水 26Q3 迎拐点，中期冲 50–55 万吨；50 万吨直吹冶炼厂投产年省运费 $3 亿+" },
+            { label: "塞尔维亚佩吉(100%)+博尔(63%)", value: "29.6 → 冲刺 45 万吨/年", note: "15% 欧洲低税洼地，联合扩建剑指欧洲第一大矿产铜基地" },
+            { label: "海外金矿双核（02259.HK 85%）", value: "26E 97 吨 → 27E 112 → 28E 135 吨", note: "加纳阿基姆 + 哈国瑞果多满产 + 哥伦比亚武里蒂卡（>7g/t）+ 西澳诺顿（>8 吨）+ 巴新波格拉（24.5%）复产" },
+            { label: "锂板块“两湖两矿”期权", value: "9M 7.91 → 27E 18 → 28E 27–32 万吨", note: "拉果措（<¥5 万/吨，二期 27 底）、马诺诺（26-05/07 投产，满产 13 万吨，成本 ¥5–6 万）、湘源（~¥6 万）、3Q（~¥7.5 万）" },
+          ],
+        },
+      },
+      en: {
+        title: "Copper × Gold Earnings Heat Matrix: Even Double-Bear Yields 9.7x H-Share P/E",
+        stance: "Net of royalties, 21.5% tax, and 22% NCI, a crash to $8,500 Cu & $2,500 Au still yields ¥59.8B NI (9.7x H P/E); spot implies ~6.2x",
+        summary:
+          "Anchored to conservative 2027E output (1.32Mt Cu, 112t Au, 180kt LCE at ¥85k/t, FX 6.71) with true net sensitivities of ±¥4.8B per $1,000/t Cu and ±¥6.3B per $500/oz Au, this 5×5 matrix shows H-shares already price in a dual commodity recession below $9,500 Cu and $3,000 Au.",
+        sheet: {
+          caption: "2027E Attributable Net Profit (RMB B) & Implied Forward P/E at Current H-Share Cap (¥577.6B)",
+          kpis: [
+            { label: "Base Norm NI (27E)", value: "¥82.0B", note: "$10.5k Cu · $3.5k Au · 7.0x H", tone: "good" },
+            { label: "Spot-Implied NI", value: "~¥93.0B", note: "$12.15k Cu · $3.76k Au · 6.2x H", tone: "good" },
+            { label: "Double-Bear Floor", value: "¥59.8B", note: "Cu -30% / Au -34% · Still 9.7x H", tone: "warn" },
+            { label: "Net Leakage Elasticity", value: "Cu±4.8 / Au±6.3B", note: "Net of royalty, 21.5% tax & 22% NCI", tone: "neutral" },
+          ],
+          headers: ["Au $2,500 (Bear)", "Au $3,000 (Soft)", "Au $3,500 (Base)", "Au $4,000 (Firm)", "Au $4,500 (Bull)"],
+          rows: [
+            {
+              label: "Cu $8,500 / t",
+              sublabel: "Deep bear (-30% vs spot)",
+              badge: "Floor",
+              tone: "bad",
+              cells: [
+                { text: "¥59.8B (9.7x)", tone: "bad", status: "warn", align: "right" },
+                { text: "¥66.1B (8.7x)", tone: "warn", align: "right" },
+                { text: "¥72.4B (8.0x)", align: "right" },
+                { text: "¥78.7B (7.3x)", align: "right" },
+                { text: "¥85.0B (6.8x)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "Cu $9,500 / t",
+              sublabel: "Recessionary soft",
+              tone: "warn",
+              cells: [
+                { text: "¥64.6B (8.9x)", tone: "warn", align: "right" },
+                { text: "¥70.9B (8.1x)", align: "right" },
+                { text: "¥77.2B (7.5x)", align: "right" },
+                { text: "¥83.5B (6.9x)", tone: "good", align: "right" },
+                { text: "¥89.8B (6.4x)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "Cu $10,500 / t",
+              sublabel: "Normalized base case",
+              badge: "Base",
+              tone: "info",
+              rowKind: "subtotal",
+              cells: [
+                { text: "¥69.4B (8.3x)", align: "right" },
+                { text: "¥75.7B (7.6x)", align: "right" },
+                { text: "¥82.0B (7.0x)", tone: "highlight", status: "good", align: "right" },
+                { text: "¥88.3B (6.5x)", tone: "good", align: "right" },
+                { text: "¥94.6B (6.1x)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "Cu $11,500 / t",
+              sublabel: "AI electrification firm",
+              tone: "good",
+              cells: [
+                { text: "¥74.2B (7.8x)", align: "right" },
+                { text: "¥80.5B (7.2x)", tone: "good", align: "right" },
+                { text: "¥86.8B (6.7x)", tone: "good", align: "right" },
+                { text: "¥93.1B (6.2x)", tone: "good", align: "right" },
+                { text: "¥99.4B (5.8x)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "Cu $12,000 / t",
+              sublabel: "Near Dec spot ($12,150)",
+              badge: "Spot",
+              tone: "good",
+              cells: [
+                { text: "¥76.6B (7.5x)", align: "right" },
+                { text: "¥82.9B (7.0x)", tone: "good", align: "right" },
+                { text: "¥89.2B (6.5x)", tone: "good", align: "right" },
+                { text: "¥95.5B (6.0x)", tone: "good", status: "good", align: "right" },
+                { text: "¥101.8B (5.7x)", tone: "good", status: "good", align: "right" },
+              ],
+            },
+          ],
+          callout: {
+            title: "Cost Check: Why Q3 Gold Ingot Cost Hit ¥377/g & Copper Hit ¥26.2k/t",
+            body: "Not operational slippage—three structural forces drove it: (1) ad valorem royalties rose with metal prices (9M taxes ¥9.09B); (2) consolidating Norton WA ($2,146/oz AISC) and Akyem lifted average unit cost while earning rich margins at $3,750/oz; and (3) stronger RMB (6.71) + Kamoa dewatering. Q3 copper concentrate GM actually expanded to 70.29%!",
+            tone: "tip",
+          },
+        },
+        formula: {
+          title: "2027E Net-of-Leakage Attributable Earnings Sensitivity Equation",
+          expression: "ΔNI(27E) ≈ 1.32Mt × ΔCu × 6.71 × 0.54 (±¥4.8B/$1k) + 3.60Moz × ΔAu × 6.71 × 0.52 (±¥6.3B/$500)",
+          variables: [
+            { symbol: "0.54 / 0.52 Flow-Through", meaning: "Deducts all 3 leakages: (1) ~10%–12% ad valorem royalty → (2) 21.5% CIT → (3) 22% minority interest" },
+            { symbol: "2027E Buy-Side Output", meaning: "1.32Mt Cu (+15.8%), 112t Au (+15.5%), 180kt LCE (+56.5% at neutral ¥85k/t)" },
+          ],
+        },
+        appendix: {
+          title: "Flagship Mine Ramp Schedule (2025–2028E) & Buy-Side Haircuts",
+          intro: "Separating management stretch targets from conservative buy-side delivery (9M26 Cu 815.7kt / Au 70.13t track 5%–8% below FY26 guidance):",
+          items: [
+            { label: "Julong Copper, Tibet (57.8% eff.)", value: "Phase 2 Jan 26 → 300–350kt/yr", note: "Delivers 60%+ GM on ~0.35% grade; Phase 3 targets 600kt/yr—zero-cross-border-tax domestic cash anchor" },
+            { label: "Kamoa-Kakula, DRC (39.6% eq.)", value: "26E 290–330 → 27E 380–420kt", note: "May 2025 seismic flood dewatering turned in Q3 26; 500kt blister smelter saves $300M+/yr in freight" },
+            { label: "Serbia Cukaru Peki + Bor", value: "296kt → 450kt/yr Expansion", note: "15% European CIT haven scaling toward Europe's #1 mined copper hub (Peki 100% / Bor 63%)" },
+            { label: "Overseas Gold Core (02259.HK)", value: "26E 97t → 27E 112t → 28E 135t", note: "Full-year Akyem (Ghana) + Raygorodok (Kazakhstan) + Buriticá (>7g/t) + Norton (>8t) + Porgera (24.5%) restart" },
+            { label: "Lithium '2 Lakes + 2 Mines'", value: "9M 79kt → 27E 180 → 28E 270–320kt", note: "Lakkor Tso (<¥50k/t, Ph2 end-27), Manono (May/Jul 26 start, 130kt @ ¥50–60k/t), Xiangyuan (~¥60k), 3Q (~¥75k)" },
+          ],
+        },
+      },
+    },
+
+    // 8. Geopolitical Stress & Engineering Flywheel (mermaid)
+    {
+      id: "geo-mermaid",
+      released: true,
+      layout: "mermaid",
+      source: "紫金矿业/02259.HK 港交所公告、Ivanhoe 2026 Q3 卡莫阿更新、大陆黄金 ICSID 仲裁披露及资源国矿业法规",
+      zh: {
+        title: "工程极核飞轮 vs. 海外资源国地缘压测：分散底座抗 -30% 冲击",
+        stance: "全球唯一能把 0.35% 低品位高原矿做成 65% 毛利的工程极核，但刚果金/哥伦比亚/西非高敏区占 ~40% 利润——必须逐国穿透税费与干股",
+        summary:
+          "随着西方矿业巨头面临高品位枯竭与审批僵化而收缩，紫金凭“逆周期扫货 + 自营地质工程 + 分拆低息融资”接盘并放大资产价值；硬币另一面是海外利润过半带来的国别税费、无偿干股与安保尾险，必须用三档压力测试验证安全底座。",
+        mermaid: {
+          title: "紫金“地质 + 自营工程 + 分拆平台”复利飞轮与海外地缘阻力",
+          caption: "以自主五环工程压低资本强度与单位成本，借 02259.HK 分拆与零息发债反哺铜金锂扩产，同时对冲海外税费干股阻力",
+          code: `flowchart LR
+  MNA["逆周期并购低品位矿"] --> GEO["自营地质与五环工程"]
+  GEO --> CASH["矿山毛利68%强造血"]
+  CASH --> SPIN["分拆02259与零息发债"]
+  SPIN --> EXP["铜金扩产与锂矿卡位"]
+  EXP --> CASH
+  RISK["海外国别税费与干股"] -.->|"压测减6至20%"| CASH
+
+  class MNA,GEO core
+  class CASH,SPIN capital
+  class EXP growth
+  class RISK risk`,
+          callout: {
+            title: "高敏海外区三档压力测试（占归母净利 ~38%–42%）",
+            body: "若刚果（金）、哥伦比亚及西非/中亚敏感矿区遭遇极端冲击致盈利折损 -15% / -30% / -50%，对 2027E 基准净利（¥820 亿）静态拖累分别为 -¥49 亿（-6.0%）/ -¥98 亿（-12.0%）/ -¥164 亿（-20.0%）。即便出现 -30% 极端冲击，依托西藏巨龙 + 塞尔维亚 + 西澳三大安全底座，盈利仍守住 ¥722 亿（H 股仅 8.0x P/E）。",
+            tone: "warn",
+          },
+        },
+        appendix: {
+          title: "展开核对：全球六大海外资源国税费、无偿干股与风险全景穿透",
+          intro: "逐国拆解东道国法定权益金（Royalty）、政府无偿干股（Free Carry）与安保实况：",
+          items: [
+            { label: "刚果（金）· 高风险核心枢纽", value: "卡莫阿 39.6% / 马诺诺控股", note: "政府 20% 合计干股 + 铜权益金 3.5% + 超额利润税；25-05 震灾排水 26Q3 迎拐点，需自建电力并防政局波动" },
+            { label: "塞尔维亚 · 中低风险欧洲王牌", value: "佩吉 100% / 博尔 63%", note: "企业所得税仅 15%、特许权使用费 ~5%，营商最友好；关注欧盟 CBAM 碳关税与环保舆论" },
+            { label: "哥伦比亚 · 高风险安保仲裁", value: "武里蒂卡（归母穿透 ~59%）", note: "品位 >7g/t 超优质地下金矿，权益金 4% / 所得税 35%；遭非法采矿团伙盗采浅部矿体，已提 ICSID 国际仲裁" },
+            { label: "加纳 / 哈萨克斯坦 · 中等风险", value: "阿基姆 & 瑞果多（02259 85%）", note: "加纳浮动权益金 3%–5%+ 及政府 10% 分红干股，紧盯议会采矿租约追认；哈国按金属价阶梯征资源税" },
+            { label: "巴新波格拉 · 续约教训样本", value: "间接残余权益 24.5%", note: "2020–23 停产博弈后东道国与地主夺走 51% 控股权，复产盈利虽强但警示主权矿权续约的极限让渡" },
+            { label: "阿根廷 / 秘鲁 / 西澳 · 分化可控", value: "3Q 锂 / La Arena / 诺顿金田", note: "阿根廷 3Q 申请米莱 RIGI 税优（全成本 ~¥7.5 万/吨）；西澳诺顿法治优但 AISC $2,146/oz，已投运无人矿卡" },
+          ],
+        },
+      },
+      en: {
+        title: "Engineering Flywheel vs. Geopolitical Stress: Diversified Floor Holds -30% Hit",
+        stance: "Only operator turning 0.35% alpine porphyry ore into 65% GM, yet ~40% of profit sits in DRC/Colombia/West Africa—requiring country-by-country fiscal audits",
+        summary:
+          "As Western majors shrink from grade decline and permitting bloat, Zijin compounds via counter-cyclical M&A, captive geological engineering, and spin-off financing. The flip side is sovereign royalty, free-carry, and security risk across four continents—requiring explicit 3-tier stress testing.",
+        mermaid: {
+          title: "Zijin Geo-Engineering + Spin-Off Flywheel vs. Sovereign Risk Drag",
+          caption: "Captive engineering compresses CapEx and unit costs, while 02259.HK & 0% CBs recycle capital into Cu-Au-Li growth against host-country drag",
+          code: `flowchart LR
+  MNA["Counter-Cyclical M&A"] --> GEO["In-House Geo & Eng"]
+  GEO --> CASH["68% Mine GM Cash Flow"]
+  CASH --> SPIN["02259 Spin-Off & 0% CB"]
+  SPIN --> EXP["Cu-Au Ramp & Li Option"]
+  EXP --> CASH
+  RISK["Host Tax & Free Carry"] -.->|"-6% to -20% Stress"| CASH
+
+  class MNA,GEO core
+  class CASH,SPIN capital
+  class EXP growth
+  class RISK risk`,
+          callout: {
+            title: "3-Tier Geopolitical Stress Test (~38%–42% Sensitive Profit Exposure)",
+            body: "A -15% / -30% / -50% earnings hit across DRC, Colombia, and West Africa/Central Asia trims 2027E Base profit (¥82.0B) by -¥4.9B (-6.0%) / -¥9.8B (-12.0%) / -¥16.4B (-20.0%). Even under an extreme -30% shock, Julong (China), Serbia, and Western Australia defend ¥72.2B NI—just 8.0x H-share P/E.",
+            tone: "warn",
+          },
+        },
+        appendix: {
+          title: "Country-by-Country Audit: Royalties, Free Carry & Sovereign Risks",
+          intro: "Mapping statutory fiscal terms and operational realities across six core overseas jurisdictions:",
+          items: [
+            { label: "DRC · High-Risk Core Hub", value: "Kamoa 39.6% / Manono Control", note: "20% total state free carry at Kamoa + 3.5% Cu royalty + super-profit clause; Q3 26 dewatering inflection, grid risk remains" },
+            { label: "Serbia · Low-Mid Risk EU Ace", value: "Peki 100% / Bor 63%", note: "15% corporate tax & ~5% royalty in Europe's friendliest mining jurisdiction; monitor EU CBAM carbon border rules" },
+            { label: "Colombia · High-Risk Security", value: "Buriticá (~59% eff. via 02259)", note: "World-class >7g/t underground gold (4% royalty / 35% CIT), but illegal mining triggered an ICSID arbitration claim" },
+            { label: "Ghana / Kazakhstan · Mid Risk", value: "Akyem & Raygorodok (85% eff.)", note: "Ghana 3%–5%+ sliding gold royalty + 10% free carry (watch parliament lease ratification); Kazakh tiered extraction tax" },
+            { label: "PNG Porgera · Renewal Lesson", value: "24.5% Residual Indirect Stake", note: "After 2020–23 shutdown, PNG state & landowners took 51% control—strong cash generator now, but a stark renewal precedent" },
+            { label: "Argentina / Peru / WA · Mixed", value: "3Q Li / La Arena / Norton Au", note: "3Q seeking Milei RIGI tax regime (~¥75k/t cost); WA Norton enjoys rule-of-law & autonomous trucks at $2,146/oz AISC" },
+          ],
+        },
+      },
+    },
+
+    // 9. Deduplicated SOTP Scenarios & 6 Quarterly KPIs (scenarios)
+    {
+      id: "valuation",
+      released: true,
+      layout: "scenarios",
+      source: "紫金矿业 2027E 严格去重 SOTP 模型、三情景标尺、伟大公司 6 大基因与 Kill Switch（全稀释 274.0 亿股，H 股基准 HK$25.36）",
+      zh: {
+        title: "去重 SOTP 三情景标尺、伟大公司体检与每季必看 6 大 KPI",
+        stance: "按铜 $10,500 / 金 $3,500 保守常态 + 全额扣减 ARO ¥89.4 亿：H 股基准值 HK$33.68（+32.8% + ~5% 股息），熊市下行仅 -7.4%",
+        summary:
+          "杜绝“既算 02259.HK 市价又算其利润”的双重计价以及忽略 ARO 与可转债稀释的估值虚胖：我们在 2027E 保守常态下全额剔除单列上市平台归母利润（¥233 亿），全额扣减广义净债务 ¥898 亿（含 ARO ¥89.4 亿 + 永续债 ¥16.1 亿），并强制采用 274.0 亿全稀释股本（同步加回实值 CB 转股消债 ¥134 亿），呈现清晰非对称赔率。",
+        formula: {
+          title: "2027E 严格去重 SOTP 估值公式（全稀释 274.0 亿股，HKD/CNY = 0.8565）",
+          expression: "归母公允价值 = 02259折价 + 核心铜/国内金P/E + 自营锂期权 + 藏格/龙净折价 − 广义净债(含ARO) + 实值CB消债",
+          variables: [
+            { symbol: "¥1,919 亿", meaning: "Base 紫金黄金国际（02259.HK 85% 归属市值 ¥2,257 亿施以 -15% 控股折价；主业已 100% 剔除其 ¥215 亿归母净利）" },
+            { symbol: "¥6,215 亿", meaning: "Base 核心铜 + 国内金主业（剔除单列平台后归母 ¥565 亿 × 11.0x，含卡莫阿权益收益，严禁重加 ¥555.4 亿长投）" },
+            { symbol: "¥280 + ¥253 亿", meaning: "自营两湖两矿锂期权（2028 冲 30 万吨，¥280 亿）+ 藏格(25%)/龙净(~25%) 归属市值 ¥298 亿打 -15% 折价（¥253 亿）" },
+            { symbol: "-¥898 + ¥134 亿", meaning: "全额扣除广义净债（账面 793.0 + 矿山复垦 ARO 89.4 + 永续债 16.1 = 898 亿），加回 2024 实值 CB 转股消债 +¥134 亿" },
+          ],
+          note: "Base 总公允权益 = ¥7,903 亿 ÷ 274.0 亿全稀释股本 = ¥28.84 / 股（折合 H 股 HK$33.68，较 H 股 +32.8% / 较 A 股 +16.3%）。",
+        },
+        scenarios: {
+          caption: "12 个月维度 H 股（02899.HK）去重 SOTP 目标价标尺（锚定 2026-12-09 收盘价 HK$25.36，全稀释 274.0 亿股）",
+          cards: [
+            {
+              tag: "乐观情景 Bull",
+              title: "铜 $12,000+ / 金 $4,000+ 延续，铜锂产能如期满血",
+              headline: "HK$46.20 / 股",
+              tone: "bull",
+              range: {
+                min: 41,
+                max: 49,
+                scaleMax: 52,
+                baseline: 25.36,
+                baselineLabel: "H 现价 HK$25.36",
+                unit: "HK$",
+              },
+              metrics: [
+                { label: "核心主业估值 / 总权益", value: "12.5x (670亿) / ¥10,842 亿" },
+                { label: "02259 / 锂 / 藏格龙净", value: "2,483 / 450 / 298 亿" },
+                { label: "对应人民币价值", value: "¥39.57 (A 股 +59.6%)" },
+                { label: "H 股空间（另含分红）", value: "+82.2% (+~6% 息)" },
+              ],
+              premise: "AI 数据中心用铜与美国 232 关税支撑高铜价，卡莫阿与巨龙满产共振，02259.HK 获 +10% 溢价、锂板块盈利爆发。",
+              verdict: "量价估值三击，向万亿市值大关发起二轮冲锋。",
+            },
+            {
+              tag: "基准情景 Base",
+              title: "铜回归 $10,500 / 金回落 $3,500，保守常态稳健兑现",
+              headline: "HK$33.68 / 股",
+              tone: "base",
+              range: {
+                min: 30,
+                max: 37,
+                scaleMax: 52,
+                baseline: 25.36,
+                baselineLabel: "H 现价 HK$25.36",
+                unit: "HK$",
+              },
+              metrics: [
+                { label: "2027E 归母 / 核心主业", value: "¥820 亿 / 565×11.0x" },
+                { label: "去重总权益（扣 ARO）", value: "¥7,903 亿（02259 -15%）" },
+                { label: "对应人民币价值", value: "¥28.84 (A 股 +16.3%)" },
+                { label: "H 股空间 + 税前息率", value: "+32.8% (+4.97% 息)" },
+              ],
+              premise: "主动挤干商品现货泡沫、严守 22% 少数股东分流与 274 亿全稀释股本，巨龙/塞尔维亚放量与卡莫阿复产驱动内生增长。",
+              verdict: "B+ 级复利基石：3–5 年有望实现 1.8x–2.5x 回报叠加每年 4%–5% 现金分红。",
+            },
+            {
+              tag: "悲观情景 Bear",
+              title: "宏观硬着陆致铜金双杀 + 02259.HK 重挫 -30%",
+              headline: "HK$23.48 / 股",
+              tone: "bear",
+              range: {
+                min: 20.5,
+                max: 25,
+                scaleMax: 52,
+                baseline: 25.36,
+                baselineLabel: "H 现价 HK$25.36",
+                unit: "HK$",
+              },
+              metrics: [
+                { label: "核心主业估值 / 总权益", value: "9.0x (480亿) / ¥5,510 亿" },
+                { label: "02259 / 锂 / 藏格龙净", value: "1,580 / 150 / 224 亿" },
+                { label: "对应人民币价值", value: "¥20.11 (A 股 -18.9%)" },
+                { label: "H 股回撤（含息近保本）", value: "-7.4% (+~4% 息)" },
+              ],
+              premise: "金属价格深度回撤叠加海外地缘扰动，02259.HK 折价 -30%、主业缩至 9.0x，但低成本矿山底座封死暴跌空间。",
+              verdict: "H 股叠加一年分红近乎保本，而 A 股将承受 -18.9% 的溢价回吐。",
+            },
+          ],
+          gauges: {
+            title: "买方每季必看 6 项核心 KPI 追踪仪表盘",
+            items: [
+              { index: "01", label: "铜金季度产量兑现", signal: "核查矿产铜向 32–34 万吨/季迈进（盯巨龙月产 & Ivanhoe 卡莫阿季报）、矿产金破 27–28 吨/季" },
+              { index: "02", label: "少数股东分流比例", signal: "紧盯 少数股东损益 ÷ 合并净利 稳定在 21%–23% 区间，严防失控连两季突破 26%" },
+              { index: "03", label: "单位成本与矿山毛利", signal: "铜精矿成本守住 ¥2.7 万/吨以内、金锭成本随权益金回稳、矿山综合毛利率维持 >62%" },
+              { index: "04", label: "FCF 与广义净债台阶", signal: "单季 OCF 持续覆盖 CapEx 2 倍以上，广义净债务（含 ARO）继续下破 ¥750 亿" },
+              { index: "05", label: "锂板块量本盈亏拐点", signal: "季度产量向 4–5 万吨 LCE 爬坡，同时单吨综合全成本切实压进 ¥6.0 万/吨以内" },
+              { index: "06", label: "A/H 溢价与 02259 折价", signal: "追踪 H 股相对 A 股折价率及 02259.HK 占 H 股市值比，捕捉极端母子折价套利窗口" },
+            ],
+          },
+        },
+        appendix: {
+          title: "展开核对：伟大公司 6 大基因（23.0/30）、五大 Kill Switch、催化剂与产业链雷达",
+          intro: "B+ 级全球资源复利巨头客观体检与无条件止损红线：",
+          items: [
+            { label: "伟大公司 6 大基因", value: "23.0 / 30（B+ 级基石）", note: "成本悬崖 4.5｜生态锁死 2.5｜多幕 S 曲线 4.0｜治理执行 4.0｜FCF 杠杆 4.5｜5–10 年赔率 3.5（3–5 年 1.8–2.5x + 4%–5% 息）" },
+            { label: "Kill Switch 1：铜金双杀", value: "LME 铜 <$8,500 且金 <$2,500", note: "宏观硬着陆叠加 AI CapEx 证伪，铜金同步跌破红线并持续超 1 季度，无条件重估底部" },
+            { label: "Kill Switch 2：少数失血", value: "少数股东占比连两季 >26%", note: "若继续高折价分拆铜/锂板块稀释归母弹性且缺乏对应市价重估补偿，立即下调估值倍数" },
+            { label: "Kill Switch 3：海外黑天鹅", value: "核心矿停产 >1 季 / 减值 >100 亿", note: "卡莫阿/巨龙/塞尔维亚发生非计划停产超 1 季度，或单年海外采矿权减值超 ¥100 亿" },
+            { label: "Kill Switch 4 & 5：欠产与高债", value: "27H1 铜<60万/金<50吨 · 负债>58%", note: "2027 上半年兑现率 <90%，或激进高溢价并购致负债率反弹破 58% / 现金分红违背 35% 底线" },
+            { label: "未来 6–12 个月催化剂", value: "2026-12-30 → 2027 H1", note: "12/30 临时股东大会与回购进度 → 27/01 美国铜 232 关税裁决 & 26 年报 ≥35% 高分红 → Q1–Q2 卡莫阿复产 10 万吨/季 + 50 万吨冶炼厂 → H1 巨龙二期满产 & 马诺诺锂投料" },
+            { label: "产业链 10x 候选雷达", value: "艾芬豪矿业 · 矿山无人驾驶/绿电", note: "① 艾芬豪矿业（TSX: IVN，卡莫阿搭档 + 西部前沿高品位铜勘探）；② 高海拔矿区无人矿卡自动驾驶与离网光储微网龙头" },
+          ],
+        },
+      },
+      en: {
+        title: "Deduplicated SOTP Scenarios, Great-Company Audit & 6 Quarterly KPIs",
+        stance: "At conservative $10.5k Cu / $3.5k Au & post-ARO debt: Base HK$33.68 (+32.8% + ~5% yield), while Bear limits H-share downside to -7.4%",
+        summary:
+          "Eliminating both parent-subsidiary double-counting and hidden dilution: we strip ¥23.3B attributable profit from separately marked platforms (02259.HK, Zangge, Longking), deduct 100% of ¥89.8B adjusted net debt (incl. ¥8.94B ARO + ¥1.61B perpetuals), and divide by 27.40B fully diluted shares (adding back ¥13.4B ITM CB extinguishment).",
+        formula: {
+          title: "2027E Strict Deduplicated SOTP Formula (27.40B Diluted Shares, HKD/CNY 0.8565)",
+          expression: "Fair Equity = 02259 Haircut + Core Cu/Au P/E + Self-Owned Li + Zangge/Longking − Adj. Net Debt(ARO) + ITM CB",
+          variables: [
+            { symbol: "¥191.9B", meaning: "Base 02259.HK (85% stake ¥225.7B at -15% holdco discount; its ¥21.5B NI is 100% stripped from core)" },
+            { symbol: "¥621.5B", meaning: "Base Core Cu + Dom. Au (¥56.5B remaining NI × 11.0x incl. Kamoa equity income; zero double-count of ¥55.5B LT inv)" },
+            { symbol: "¥28.0B + ¥25.3B", meaning: "Captive lithium option (300kt 28E, ¥28.0B) + Zangge(25%)/Longking(~25%) ¥29.8B cap at -15% haircut (¥25.3B)" },
+            { symbol: "-¥89.8B + ¥13.4B", meaning: "Full adjusted net debt (¥79.3B net debt + ¥8.94B ARO + ¥1.61B perpetuals) + ¥13.4B debt retired on 2024 CB conversion" },
+          ],
+          note: "Base fair equity = ¥790.3B ÷ 27.40B diluted shares = ¥28.84/sh (HK$33.68 at 0.8565: +32.8% vs H-share, +16.3% vs A-share).",
+        },
+        scenarios: {
+          caption: "12-Month H-Share (02899.HK) Deduplicated SOTP Ruler (anchored to Dec 9, 2026 close HK$25.36 on 27.40B diluted shares)",
+          cards: [
+            {
+              tag: "Bull Case",
+              title: "Cu $12k+ & Au $4k+ hold as Cu-Li capacity fires on all cylinders",
+              headline: "HK$46.20 / sh",
+              tone: "bull",
+              range: {
+                min: 41,
+                max: 49,
+                scaleMax: 52,
+                baseline: 25.36,
+                baselineLabel: "H Spot HK$25.36",
+                unit: "HK$",
+              },
+              metrics: [
+                { label: "Core Multiple / SOTP Cap", value: "12.5x (¥67B) / ¥1,084.2B" },
+                { label: "02259 / Li / Zangge+LK", value: "¥248.3B / ¥45B / ¥29.8B" },
+                { label: "RMB Equivalent", value: "¥39.57 (A +59.6%)" },
+                { label: "H Upside (ex-Div)", value: "+82.2% (+~6% yield)" },
+              ],
+              premise: "AI data-center copper & US Section 232 tariffs keep metals tight while Kamoa/Julong peak and 02259.HK re-rates +10%.",
+              verdict: "Volume, price, and multiple triple-play driving a second run at ¥1T market cap.",
+            },
+            {
+              tag: "Base Case",
+              title: "Metals normalize to $10,500 Cu & $3,500 Au; organic growth delivers",
+              headline: "HK$33.68 / sh",
+              tone: "base",
+              range: {
+                min: 30,
+                max: 37,
+                scaleMax: 52,
+                baseline: 25.36,
+                baselineLabel: "H Spot HK$25.36",
+                unit: "HK$",
+              },
+              metrics: [
+                { label: "2027E NI / Core Stub", value: "¥82.0B / ¥56.5B × 11.0x" },
+                { label: "Post-ARO Equity Cap", value: "¥790.3B (02259 -15%)" },
+                { label: "RMB Equivalent", value: "¥28.84 (A +16.3%)" },
+                { label: "H Upside + Gross Yield", value: "+32.8% (+4.97% div)" },
+              ],
+              premise: "Spot froth stripped, 22% NCI and 27.40B shares enforced, while Julong, Serbia, and Kamoa recovery compound earnings.",
+              verdict: "Class-B+ compounder targeting 1.8x–2.5x over 3–5 years plus 4%–5% annual dividends.",
+            },
+            {
+              tag: "Bear Case",
+              title: "Macro hard landing hits Cu & Au while 02259.HK drops -30%",
+              headline: "HK$23.48 / sh",
+              tone: "bear",
+              range: {
+                min: 20.5,
+                max: 25,
+                scaleMax: 52,
+                baseline: 25.36,
+                baselineLabel: "H Spot HK$25.36",
+                unit: "HK$",
+              },
+              metrics: [
+                { label: "Core Multiple / SOTP Cap", value: "9.0x (¥48B) / ¥551.0B" },
+                { label: "02259 / Li / Zangge+LK", value: "¥158.0B / ¥15B / ¥22.4B" },
+                { label: "RMB Equivalent", value: "¥20.11 (A -18.9%)" },
+                { label: "H Downside (Near Flat w/ Div)", value: "-7.4% (+~4% div)" },
+              ],
+              premise: "Commodity slump + sovereign friction cut 02259.HK -30% and compress core Cu/Au to 9.0x, cushioned by left-curve costs.",
+              verdict: "H-shares nearly break even with one year of dividends, whereas A-shares face a -18.9% drawdown.",
+            },
+          ],
+          gauges: {
+            title: "6 Mandatory Quarterly KPI Gauges",
+            items: [
+              { index: "01", label: "Cu & Au Quarterly Delivery", signal: "Track mined Cu toward 320–340kt/qtr (Julong & Ivanhoe Kamoa reports) and Au past 27–28t/qtr" },
+              { index: "02", label: "NCI Leakage Ratio", signal: "Confirm Minority Interest ÷ Consolidated NI stays inside 21%–23% (red alert if >26% for 2Q)" },
+              { index: "03", label: "Unit Cost & Mine Margin", signal: "Keep Cu concentrate cost ≤¥27k/t, watch gold ingot cost plateau, and defend >62% mine GM" },
+              { index: "04", label: "FCF & Adjusted Net Debt", signal: "Require quarterly OCF >2x CapEx and adjusted net debt (incl. ARO) stepping below ¥75B" },
+              { index: "05", label: "Lithium Profit Inflection", signal: "Output ramping to 40–50kt LCE/qtr while pushing all-in unit cost inside ¥60k/t" },
+              { index: "06", label: "A/H Spread & 02259 Ratio", signal: "Monitor H-share discount vs A-shares and 02259.HK share of H-cap for holdco arb windows" },
+            ],
+          },
+        },
+        appendix: {
+          title: "6-Gene Scorecard (23.0/30), 5 Hard Kill Switches, Catalysts & 10x Radar",
+          intro: "Objective Class-B+ resource compounder audit and unconditional exit triggers:",
+          items: [
+            { label: "Great Company 6 Genes", value: "23.0 / 30 (Class B+)", note: "Cost Cliff 4.5 | Ecosystem 2.5 | Multi-Act TAM 4.0 | Governance 4.0 | FCF Leverage 4.5 | 5–10Y Payoff 3.5" },
+            { label: "Kill Switch 1: Twin Crash", value: "Cu <$8,500 & Au <$2,500 (1Q+)", note: "Hard landing + AI CapEx bust breaking both floors for >1 quarter forces full re-underwriting" },
+            { label: "Kill Switch 2: NCI Bleed", value: "NCI Share >26% for 2Q", note: "Further discounted Cu/Li spin-offs diluting parent upside without market re-rating compensation" },
+            { label: "Kill Switch 3: Mine Shock", value: "Core Outage >1Q / Impair >¥10B", note: "Unplanned >1Q halt at Kamoa/Julong/Serbia, or annual overseas mining-right write-downs >¥10B" },
+            { label: "Kill Switch 4 & 5: Miss / Debt", value: "27H1 <600kt Cu / Debt >58%", note: "27H1 Cu <600kt or Au <50t (<90% run-rate), or overpriced M&A lifting debt >58% / cutting payout <35%" },
+            { label: "6–12 Month Catalysts", value: "Dec 30, 2026 → 2027 H1", note: "Dec 30 EGM & buyback → Jan 27 US Cu 232 tariff ruling & FY26 ≥35% dividend → Q1–Q2 Kamoa 100kt/qtr + smelter → H1 Julong Ph2 & Manono Li" },
+            { label: "Adjacent 10x Radar", value: "Ivanhoe Mines · Auto Haulage", note: "1) Ivanhoe Mines (TSX: IVN, Kamoa partner + Western Forelands Cu); 2) Autonomous mining trucks & alpine off-grid solar-storage microgrids" },
+          ],
+        },
+      },
+    },
+  ],
+};

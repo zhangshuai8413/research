@@ -290,6 +290,61 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "nvda") {
+    return (
+      <Frame>
+        <rect x="24" y="24" width="48" height="48" rx="6" fill="none" stroke={green} strokeWidth="2.5" />
+        <rect x="33" y="33" width="30" height="30" rx="4" fill={green} />
+        <path d="M39 48 Q48 39 57 48 Q48 57 39 48 Z" fill={paper} />
+        <circle cx="48" cy="48" r="3.5" fill={copper} />
+        <line x1="34" y1="18" x2="34" y2="24" stroke={copper} strokeWidth="2.2" />
+        <line x1="48" y1="18" x2="48" y2="24" stroke={copper} strokeWidth="2.2" />
+        <line x1="62" y1="18" x2="62" y2="24" stroke={copper} strokeWidth="2.2" />
+        <line x1="34" y1="72" x2="34" y2="80" stroke={ink} strokeWidth="2.2" />
+        <line x1="48" y1="72" x2="48" y2="80" stroke={ink} strokeWidth="2.2" />
+        <line x1="62" y1="72" x2="62" y2="80" stroke={ink} strokeWidth="2.2" />
+      </Frame>
+    );
+  }
+  if (id === "tsmc") {
+    return (
+      <Frame>
+        <circle cx="48" cy="48" r="24" fill="none" stroke={copper} strokeWidth="2.5" />
+        <circle cx="48" cy="48" r="15" fill="none" stroke={green} strokeWidth="2" />
+        <line x1="32" y1="36" x2="64" y2="36" stroke={line} strokeWidth="1.5" />
+        <line x1="28" y1="48" x2="68" y2="48" stroke={line} strokeWidth="1.5" />
+        <line x1="32" y1="60" x2="64" y2="60" stroke={line} strokeWidth="1.5" />
+        <line x1="40" y1="28" x2="40" y2="68" stroke={line} strokeWidth="1.5" />
+        <line x1="56" y1="28" x2="56" y2="68" stroke={line} strokeWidth="1.5" />
+        <rect x="43" y="43" width="10" height="10" rx="2" fill={green} />
+        <line x1="26" y1="80" x2="70" y2="80" stroke={ink} strokeWidth="2" />
+      </Frame>
+    );
+  }
+  if (id === "tencent") {
+    return (
+      <Frame>
+        <circle cx="40" cy="46" r="16" fill={green} />
+        <circle cx="58" cy="58" r="12" fill={copper} opacity="0.92" />
+        <circle cx="35" cy="44" r="2.2" fill={paper} />
+        <circle cx="45" cy="44" r="2.2" fill={paper} />
+        <circle cx="55" cy="57" r="1.8" fill={paper} />
+        <circle cx="62" cy="57" r="1.8" fill={paper} />
+        <path d="M26 78 H70" stroke={ink} strokeWidth="2" strokeDasharray="3 3" />
+      </Frame>
+    );
+  }
+  if (id === "zijin") {
+    return (
+      <Frame>
+        <polygon points="48,20 70,56 26,56" fill="none" stroke={copper} strokeWidth="2.5" strokeLinejoin="round" />
+        <polygon points="48,30 62,54 34,54" fill={copper} opacity="0.88" />
+        <rect x="26" y="62" width="18" height="10" rx="2" fill={green} />
+        <rect x="48" y="62" width="22" height="10" rx="2" fill={ink} />
+        <line x1="24" y1="80" x2="72" y2="80" stroke={line} strokeWidth="2" />
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>

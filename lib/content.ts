@@ -13,6 +13,10 @@ import { luxshareBook } from "./books/luxshare";
 import { amazonBook } from "./books/amazon";
 import { amdBook } from "./books/amd";
 import { cnoocBook } from "./books/cnooc";
+import { nvdaBook } from "./books/nvda";
+import { tsmcBook } from "./books/tsmc";
+import { tencentBook } from "./books/tencent";
+import { zijinBook } from "./books/zijin";
 
 function draft(id: string, zh: string, en: string): Chapter {
   return { id, released: false, zh: { title: zh }, en: { title: en } };
@@ -2295,6 +2299,10 @@ export const books: Book[] = [
     ],
   },
   semiconductorBook,
+  nvdaBook,
+  tsmcBook,
+  tencentBook,
+  zijinBook,
   amazonBook,
   amdBook,
   cnoocBook,
