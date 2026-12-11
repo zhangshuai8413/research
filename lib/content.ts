@@ -17,6 +17,16 @@ import { nvdaBook } from "./books/nvda";
 import { tsmcBook } from "./books/tsmc";
 import { tencentBook } from "./books/tencent";
 import { zijinBook } from "./books/zijin";
+import { vrtBook } from "./books/vrt";
+import { micronBook } from "./books/micron";
+import { broadcomBook } from "./books/broadcom";
+import { jpmBook } from "./books/jpm";
+import { lillyBook } from "./books/lilly";
+import { alibabaBook } from "./books/alibaba";
+import { shoshaBook } from "./books/shosha";
+import { roadmap2027Book } from "./books/roadmap2027";
+import { usH2Book } from "./books/us_h2";
+import { meituanBook } from "./books/meituan";
 
 function draft(id: string, zh: string, en: string): Chapter {
   return { id, released: false, zh: { title: zh }, en: { title: en } };
@@ -2303,6 +2313,13 @@ export const books: Book[] = [
   tsmcBook,
   tencentBook,
   zijinBook,
+  vrtBook,
+  micronBook,
+  broadcomBook,
+  jpmBook,
+  lillyBook,
+  alibabaBook,
+  shoshaBook,
   amazonBook,
   amdBook,
   cnoocBook,
@@ -2312,201 +2329,7 @@ export const books: Book[] = [
   luxshareBook,
   moutaiBook,
   hogBook,
-  {
-    id: "meituan",
-    shelf: "company",
-    updated: "2026-08-05",
-    beginnerPick: true,
-    frame: {
-      zh: {
-        title: "读美团先抓这三问",
-        points: [
-          "千亿补贴买到了什么：份额位移大约十个百分点。",
-          "减亏斜率是否成立：核心本地与新业务是否同步止血。",
-          "Keeta 能不能重开成长估值：香港转正、沙特能否更快。",
-        ],
-      },
-      en: {
-        title: "Read Meituan through three questions",
-        points: [
-          "What did the trillion-scale war buy: about ten points of share shift.",
-          "Is loss narrowing real: core local and new businesses both healing.",
-          "Can Keeta reopen a growth multiple: Hong Kong profit, Saudi faster.",
-        ],
-      },
-    },
-    zh: {
-      title: "美团",
-      stance: "最坏的利润损伤在过去，份额保卫战还没完全结束",
-      blurb: "有的章用饼图，有的用柱图和时间线。先看即时零售份额，再看减亏与 Keeta。",
-    },
-    en: {
-      title: "Meituan",
-      stance: "The worst profit damage is behind; the share war is not fully over",
-      blurb: "Pie, bars, and a timeline. Start with instant-retail share, then loss narrowing and Keeta.",
-    },
-    chapters: [
-      {
-        id: "share",
-        chart: "pie",
-        released: true,
-        values: [50.3, 39.4, 10.3],
-        source: "汇丰 2026Q1 即时零售日均单量份额估计；美团港交所业绩公告",
-        zh: {
-          title: "即时零售：美团大约一半，阿里约四成，京东约一成",
-          stance: "补贴买到的是份额位移，不是永久垄断",
-          summary:
-            "汇丰口径 2026 年一季度日均单量份额约为美团 50.3%、阿里系 39.4%、京东 10.3%。千亿级消耗战只换来大约十个百分点的位移。接下来更要看减亏和到店利润池，而不是只盯外卖口号。",
-          categories: ["美团", "阿里系", "京东"],
-          seriesName: "日均单量份额",
-          suffix: "%",
-        },
-        en: {
-          title: "Instant retail: Meituan about half, Alibaba about two fifths, JD about one tenth",
-          stance: "Subsidies bought a share shift, not permanent monopoly",
-          summary:
-            "HSBC’s 2026Q1 daily-order share estimate is about Meituan 50.3%, Alibaba 39.4%, and JD 10.3%. A roughly RMB 173 bn war moved share by about ten points. What matters next is loss narrowing and the in-store profit pool, not delivery slogans alone.",
-          categories: ["Meituan", "Alibaba", "JD"],
-          seriesName: "Daily-order share",
-          suffix: "%",
-        },
-      },
-      {
-        id: "losses",
-        released: true,
-        chart: "bar",
-        values: [-250.4, -64.7],
-        source: "美团港交所业绩公告（IFRS 经营利润）",
-        zh: {
-          title: "亏损收窄到什么程度",
-          stance: "2025 全年换份额，2026Q1 出现减亏斜率",
-          summary:
-            "2025 年 IFRS 经营亏损约 250 亿元；2026Q1 经营亏损约 65 亿元，核心本地单季减亏约 80 亿元量级。销售费用占比从峰值回落，是止血信号。",
-          categories: ["2025 全年", "2026Q1"],
-          seriesName: "经营利润",
-          suffix: " 亿元",
-        },
-        en: {
-          title: "How far losses have narrowed",
-          stance: "2025 bought share; 2026Q1 showed a healing slope",
-          summary:
-            "2025 IFRS operating loss ~RMB 250 bn; 2026Q1 operating loss ~65 bn, with core local improving by ~RMB 80 bn q/q. Selling expense ratio off the peak is the stop-bleed signal.",
-          categories: ["FY2025", "2026Q1"],
-          seriesName: "Operating profit",
-          suffix: " bn RMB",
-        },
-      },
-      {
-        id: "keeta",
-        released: true,
-        layout: "timeline",
-        source: "美团管理层沟通与财报确认（Keeta 进度）",
-        zh: {
-          title: "海外 Keeta 走到哪一步",
-          stance: "香港是模板，沙特是放大器，巴西是期权",
-          summary:
-            "香港约 29 个月做到单月 UE 转正；沙特指引更快转正；巴西只做一城。出海是唯一可能重开成长估值的叙事。",
-          timeline: [
-            { when: "2023-05", what: "Keeta 上线中国香港" },
-            { when: "2024", what: "进入沙特，首个海湾市场" },
-            { when: "2025-10", what: "香港单月 UE 转正（约 29 个月），单量当地第一" },
-            { when: "2026", what: "巴西圣保罗试点；沙特预期年底单月 UE 转正" },
-            { when: "约束", what: "2026 新业务亏损承诺低于 2025 年的约 101 亿元" },
-          ],
-        },
-        en: {
-          title: "Where overseas Keeta stands",
-          stance: "Hong Kong is the template; Saudi the amplifier; Brazil an option",
-          summary:
-            "Hong Kong reached monthly UE breakeven in ~29 months; Saudi is guided faster; Brazil is one-city only. Overseas is the narrative that can reopen a growth multiple.",
-          timeline: [
-            { when: "May 2023", what: "Keeta launches in Hong Kong" },
-            { when: "2024", what: "Enters Saudi Arabia, first Gulf market" },
-            { when: "Oct 2025", what: "Hong Kong monthly UE positive (~29 months); local order lead" },
-            { when: "2026", what: "São Paulo pilot; Saudi guided to monthly UE by year-end" },
-            { when: "Constraint", what: "2026 new-business losses guided below ~RMB 101 bn in 2025" },
-          ],
-        },
-      },
-      {
-        id: "war",
-        released: true,
-        chart: "bar",
-        values: [870, 440, 420],
-        source: "汇丰测算：2025Q2–2026Q1 即时零售消耗战亏损分摊",
-        zh: {
-          title: "千亿战争买了十个百分点",
-          stance: "负和博弈；阿里不会退出，但会要效率",
-          summary:
-            "一年合计约 1730 亿元亏损（阿里约 870、美团约 440、京东约 420），格局只移动约十个百分点。阿里把闪购当电商基石，三年内仍要规模。",
-          categories: ["阿里", "美团", "京东"],
-          seriesName: "消耗战亏损示意",
-          suffix: " 亿元",
-        },
-        en: {
-          title: "A trillion-scale war bought ten points",
-          stance: "Negative-sum; Alibaba won’t exit, but will demand efficiency",
-          summary:
-            "About RMB 173 bn of losses in a year (Alibaba ~870, Meituan ~440, JD ~420) moved share by ~10 points. Alibaba treats flash purchase as e-commerce bedrock and still wants scale within three years.",
-          categories: ["Alibaba", "Meituan", "JD"],
-          seriesName: "War-loss sketch",
-          suffix: " bn RMB",
-        },
-      },
-      {
-        id: "douyin",
-        released: true,
-        layout: "thesis",
-        source: "美团深度调研第 4.5 节：抖音到店威胁",
-        zh: {
-          title: "真正的心腹之患在到店",
-          stance: "外卖看阿里；利润池要防抖音",
-          summary:
-            "即时零售战争消耗的是利润表，到店酒旅才是美团利润池。抖音用内容分配流量，对到店的侵蚀比对配送更致命。",
-          points: [
-            {
-              judge: "外卖对手是阿里",
-              anchor: "闪购三年内仍要万亿 GMV 叙事，但已从抢份额转向要 UE。",
-              so: "50:40 格局可接受，前提是减亏持续。",
-            },
-            {
-              judge: "到店对手是抖音",
-              anchor: "内容平台改写本地生活发现路径，佣金与广告模型不同。",
-              so: "守住到店酒旅，比再抠一个外卖点份额更重要。",
-            },
-            {
-              judge: "破局六条里的优先级",
-              anchor: "结束份额战 → 修 UE → 零售化 → 守到店 → 出海 → 资本回报。",
-              so: "叙事很多，验证指标要少而硬。",
-            },
-          ],
-        },
-        en: {
-          title: "The real threat is in-store",
-          stance: "Delivery faces Alibaba; the profit pool faces Douyin",
-          summary:
-            "The instant-retail war burns the P&L; in-store and travel are Meituan’s profit pool. Douyin’s content graph hits discovery harder than logistics.",
-          points: [
-            {
-              judge: "Delivery foe: Alibaba",
-              anchor: "Flash purchase still wants RMB 1 tn GMV within three years, but pivots from share to UE.",
-              so: "A 50:40 split is fine if losses keep narrowing.",
-            },
-            {
-              judge: "In-store foe: Douyin",
-              anchor: "Content platforms rewrite local discovery; take-rate and ads differ.",
-              so: "Defending in-store/travel beats another delivery share point.",
-            },
-            {
-              judge: "Breakout priorities",
-              anchor: "End share war → fix UE → retailize → defend in-store → overseas → capital returns.",
-              so: "Many narratives; few hard verification metrics.",
-            },
-          ],
-        },
-      },
-    ],
-  },
+  meituanBook,
   mideaBook,
   {
     id: "anthropic",
@@ -6764,6 +6587,8 @@ export const books: Book[] = [
     ],
   },
   intelBook,
+  roadmap2027Book,
+  usH2Book,
   {
     id: "h1",
     shelf: "allocation",

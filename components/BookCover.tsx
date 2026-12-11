@@ -345,6 +345,97 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "vrt") {
+    return (
+      <Frame>
+        <rect x="24" y="22" width="18" height="58" rx="3" fill={green} />
+        <rect x="48" y="22" width="22" height="24" rx="3" fill={copper} />
+        <rect x="48" y="52" width="22" height="28" rx="3" fill={ink} />
+        <path d="M29 36 L37 36 L32 48 L38 48 L29 64" fill="none" stroke={paper} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      </Frame>
+    );
+  }
+  if (id === "micron") {
+    return (
+      <Frame>
+        <rect x="24" y="24" width="48" height="14" rx="3" fill={green} />
+        <rect x="24" y="42" width="48" height="14" rx="3" fill={copper} />
+        <rect x="24" y="60" width="48" height="14" rx="3" fill={ink} />
+        <line x1="36" y1="24" x2="36" y2="74" stroke={paper} strokeWidth="1.8" />
+        <line x1="60" y1="24" x2="60" y2="74" stroke={paper} strokeWidth="1.8" />
+      </Frame>
+    );
+  }
+  if (id === "broadcom") {
+    return (
+      <Frame>
+        <circle cx="48" cy="52" r="24" fill="none" stroke={green} strokeWidth="3" />
+        <path d="M28 52 Q38 34 48 52 T68 52" fill="none" stroke={copper} strokeWidth="3" strokeLinecap="round" />
+        <circle cx="48" cy="52" r="4" fill={ink} />
+      </Frame>
+    );
+  }
+  if (id === "jpm") {
+    return (
+      <Frame>
+        <polygon points="48,20 72,34 24,34" fill={ink} />
+        <rect x="26" y="38" width="8" height="32" rx="1.5" fill={green} />
+        <rect x="44" y="38" width="8" height="32" rx="1.5" fill={copper} />
+        <rect x="62" y="38" width="8" height="32" rx="1.5" fill={green} />
+        <rect x="22" y="74" width="52" height="6" rx="1.5" fill={ink} />
+      </Frame>
+    );
+  }
+  if (id === "lilly") {
+    return (
+      <Frame>
+        <circle cx="40" cy="44" r="14" fill="none" stroke={green} strokeWidth="3" />
+        <circle cx="56" cy="56" r="14" fill="none" stroke={copper} strokeWidth="3" />
+        <circle cx="48" cy="50" r="4" fill={ink} />
+        <path d="M24 78 H72" stroke={line} strokeWidth="2" />
+      </Frame>
+    );
+  }
+  if (id === "alibaba") {
+    return (
+      <Frame>
+        <path d="M26 68 Q48 22 70 68" fill="none" stroke={copper} strokeWidth="3.5" strokeLinecap="round" />
+        <rect x="34" y="48" width="28" height="18" rx="4" fill={green} />
+        <circle cx="48" cy="30" r="4" fill={ink} />
+      </Frame>
+    );
+  }
+  if (id === "shosha") {
+    return (
+      <Frame>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <rect key={i} x={22 + i * 11} y={32 + (i % 2) * 10} width="8" height={42 - (i % 2) * 10} rx="2" fill={i === 0 ? copper : green} />
+        ))}
+        <line x1="20" y1="80" x2="74" y2="80" stroke={ink} strokeWidth="2" />
+      </Frame>
+    );
+  }
+  if (id === "roadmap2027") {
+    return (
+      <Frame>
+        <rect x="24" y="66" width="10" height="16" rx="2" fill={ink} />
+        <rect x="36" y="54" width="10" height="28" rx="2" fill={copper} />
+        <rect x="48" y="42" width="10" height="40" rx="2" fill={green} />
+        <rect x="60" y="28" width="10" height="54" rx="2" fill={green} />
+        <path d="M24 24 L48 30 L70 18" fill="none" stroke={copper} strokeWidth="2.5" strokeLinecap="round" />
+      </Frame>
+    );
+  }
+  if (id === "us-h2") {
+    return (
+      <Frame>
+        <path d="M22 30 L38 66 L52 54 L70 36" fill="none" stroke={copper} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="38" cy="66" r="4" fill={ink} />
+        <circle cx="70" cy="36" r="4" fill={green} />
+        <line x1="22" y1="78" x2="72" y2="78" stroke={line} strokeWidth="2" strokeDasharray="3 3" />
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>

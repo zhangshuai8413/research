@@ -7,7 +7,7 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   mining: "全球矿业：铜为王、铁为盾",
   solar: "光伏",
   robots: "机器人：特斯拉与宇树",
-  meituan: "美团",
+  meituan: "美团（03690.HK）：9.9x 核心 EV、五大财报陷阱与 HK$99.1 反转标尺",
   anthropic: "Anthropic（Claude）深度调研",
   "spacex-tesla": "SpaceX × 特斯拉 3.4 万亿合并调研",
   google: "谷歌（Alphabet）全栈 AI 与垄断家底调研",
@@ -31,6 +31,15 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   tsmc: "台积电：66% 毛利率的“硅基算力央行”为何只卖 14.6x？",
   tencent: "腾讯控股：穿透 ¥1,662 亿 AI 资本开支休克与 8.5x 错杀",
   zijin: "紫金矿业：穿透 21.75% 少数股东分流与分拆折价",
+  vrt: "Vertiv（VRT）：$4.12B 预收锁单、800 VDC 物理卡位与 -51% 黄金坑",
+  micron: "美光与存储三寡头：穿越 $550 亿资本悬崖与 HBM4 终极分账",
+  broadcom: "博通（AVGO）：穿透 $1,250 亿 AI 算力狂潮与 TPU 客户自研博弈",
+  jpm: "摩根大通（JPM）：穿透 5.0% 长端利率反转与银行业护城河边界",
+  lilly: "礼来（LLY）：$16.08B 单季双靶皇冠、三轨利润表与 $1,395 真实锚",
+  alibaba: "阿里巴巴（BABA / 9988）：AI 云 +53% 裂变、-¥79.1B 现金流与 $132 去重价值",
+  shosha: "日本五大商社：¥63.5 万亿巴菲特压舱石、161 日元顺风与丸红 Alpha",
+  roadmap2027: "2027 Q1 跨市场配置路线图：5.01% 美债下的 24 股天梯与五桶策略",
+  "us-h2": "美股 2026 H2 复盘与 AI 见底路线图：SOX -37% 后的五层出清信号",
 };
 
 export function resolveBookTitle(bookId: string): string {
