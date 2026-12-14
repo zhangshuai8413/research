@@ -13,7 +13,10 @@ export type PlainCard = {
   risk: string;
 };
 
-type LocalizedPlainCard = Record<Locale, PlainCard>;
+type LocalizedPlainCard = Partial<Record<Locale, PlainCard>> & {
+  zh: PlainCard;
+  en: PlainCard;
+};
 
 export const plainCards: Record<string, LocalizedPlainCard> = {
   mining: {
@@ -259,5 +262,7 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
 };
 
 export function plainCardOf(bookId: string, locale: Locale): PlainCard | null {
-  return plainCards[bookId]?.[locale] ?? null;
+  const card = plainCards[bookId];
+  if (!card) return null;
+  return card[locale] ?? (locale === "zh" ? card.zh : card.en) ?? card.zh;
 }

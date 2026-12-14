@@ -369,18 +369,18 @@
    - 核验零差额勾稽、SOTP 无重复计价、所有正文/表格 `$` 已转义为 `\$`。
 3. **HTML / 网页版门禁（仅生成独立网页版时执行）**：验证 HTML 标签闭合、DOM `id` 零重复、JS 语法无错、无硬编码颜色、窄屏表格可横向滚动。
 
-### 12.6 双端协作边界：Gemini Task（研报调研）→ 反重力 Antigravity（网页书制作）
+### 12.6 双端协作边界：Gemini Task（研报调研 + 多语言翻译）↔ 反重力 Antigravity（中文网页书与工程发布）
 
-本项目采用**调研与工程解耦**的双端流水线，两类 Agent 严守各自边界：
+本项目采用**调研/翻译与工程解耦**的双端流水线，既保证工程质量，又最大化节省 Antigravity Token 额度、提升内容产能：
 
 | 协作端 | 核心职责 | 严守边界（默认不做） | 对应内置 Skills |
 | :--- | :--- | :--- | :--- |
-| **上游：Gemini Task（深度调研与财报分析）** | 联网核验一手 SEC/港/A 股财报、第一性原理追根、红队独立复核、撰写/更新 `content/memos/*.md`、打卡 `RESEARCH_PLAN.md`、沉淀 `industry-playbooks.md` | **默认不改前端代码**（不碰 `lib/books/*.ts`、`components/`、`app/`），不跑 `next build` / `wrangler deploy`，不擅自 `git push`（除非用户明确指令） | `company-earnings-research`、`earnings-red-team-audit`、`quarterly-earnings-flash`、`industry-chain-compare` |
-| **下游：反重力 Antigravity（Web Book 与上站部署）** | 读取已通过红队 Review 的 `content/memos/*.md`，按 `memo-to-web-book` 蒸馏为双语 `lib/books/<slug>.ts`、绘制 SVG 封面与章节草图、跑类型检查/QA 门禁与发布 | 不在网页蒸馏阶段凭空编造未出现在 memo 中的财报数字或主观预测 | `memo-to-web-book` |
+| **Gemini Task（深度调研 + 财报分析 + 多语言翻译）** | ① 联网核验一手 SEC/港/A 股财报、第一性原理追根、红队独立复核、撰写/更新 `content/memos/*.md`、打卡 `RESEARCH_PLAN.md`、沉淀 `industry-playbooks.md`；<br>② **多语言批量翻译**：待中文版 `lib/books/<slug>.ts` 验收定稿后，按 `book-i18n-translate` 补齐 `en` / `ja` / `ko` 译文（及可选 `plain-cards.ts` / `glossary.ts` 译文） | 不改 UI 组件与路由（不碰 `components/`、`app/`、`middleware.ts`、`lib/types.ts`、`lib/content.ts`），不篡改任何财务数值或结构字段，不跑 `wrangler deploy` / 不擅自 `git push`（除非用户明确指令） | `company-earnings-research`、`earnings-red-team-audit`、`quarterly-earnings-flash`、`industry-chain-compare`、`book-i18n-translate` |
+| **反重力 Antigravity（中文 Web Book、多语言底座与上站部署）** | 读取已通过红队 Review 的 `content/memos/*.md`，按 `memo-to-web-book` 先高质量蒸馏中文版（`zh`）`lib/books/<slug>.ts`、绘制 SVG 封面与章节草图、维护四语下拉与前端架构、跑类型检查/QA 门禁与发布 | 不在网页蒸馏阶段凭空编造未出现在 memo 中的财报数字；新书可先只产出 `zh` 验真，其余 `en`/`ja`/`ko` 交由 Gemini Task 翻译以节省额度 | `memo-to-web-book` |
 
 **跨端交接约定（Handoff Contract）**：
-- 上游定稿的每份 `content/memos/*.md` 在通过 `earnings-red-team-audit` 后，即视为“可交付反重力上站”的唯一事实源；
-- 建议在文首或文末保留清晰的**「核心三问（Frame）+ 关键数字锚点 + 风险/Kill Switch」**结构，方便反重力直接映射为大厅卡片与 6–10 章双语网页书，零损耗衔接。
+- **调研 → 上站**：上游定稿的每份 `content/memos/*.md` 在通过 `earnings-red-team-audit` 后，即视为“可交付反重力上站”的唯一事实源；建议保留清晰的**「核心三问（Frame）+ 关键数字锚点 + 风险/Kill Switch」**结构。
+- **中文定稿 → 待出库队列（i18n Outbox）**：反重力每上站一本新书（可先只出 `zh` 省额度），通过 `tsc`/`next build` 后，**自动登记到 `RESEARCH_PLAN.md`「五、多语言待出库队列」**（标明缺失的 `en`/`ja`/`ko`）；用户次日线上试读满意后，直接指令 Gemini Task 读取该队列并按 `book-i18n-translate` 批量出库、自动打卡 `[x]`。前端内置 `ja/ko → en → zh` 优雅回退，未出库书目不阻塞上线。
 
 ---
 

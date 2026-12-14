@@ -1,7 +1,17 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { ACTIVE_LOCALES, detectLocaleFromAcceptLanguage, isActiveLocale } from "@/lib/locales";
 
 const MONITOR_HOST = "monitor.alan-design.win";
+
+function extractPathLocale(pathname: string) {
+  for (const code of ACTIVE_LOCALES) {
+    if (pathname === `/${code}` || pathname.startsWith(`/${code}/`)) {
+      return code;
+    }
+  }
+  return null;
+}
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -15,7 +25,7 @@ export function middleware(request: NextRequest) {
       url.pathname = "/monitor";
       return NextResponse.rewrite(url);
     }
-    if (pathname.startsWith("/zh") || pathname.startsWith("/en")) {
+    if (extractPathLocale(pathname)) {
       const url = request.nextUrl.clone();
       url.pathname = "/";
       return NextResponse.redirect(url);
@@ -24,15 +34,15 @@ export function middleware(request: NextRequest) {
   }
 
   if (pathname === "/") {
-    const saved = request.cookies.get("locale")?.value;
+    const saved = request.cookies.get("locale")?.value ?? "";
     const header = request.headers.get("accept-language") ?? "";
-    const locale = saved === "zh" || saved === "en" ? saved : header.toLowerCase().includes("zh") ? "zh" : "en";
+    const locale = isActiveLocale(saved) ? saved : detectLocaleFromAcceptLanguage(header);
     const url = request.nextUrl.clone();
     url.pathname = `/${locale}`;
     return NextResponse.redirect(url);
   }
 
-  const locale = pathname.startsWith("/en") ? "en" : pathname.startsWith("/zh") ? "zh" : null;
+  const locale = extractPathLocale(pathname);
   if (!locale) return NextResponse.next();
 
   const requestHeaders = new Headers(request.headers);
@@ -41,5 +51,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/zh", "/zh/:path*", "/en", "/en/:path*"],
+  matcher: ["/", "/zh", "/zh/:path*", "/en", "/en/:path*", "/ja", "/ja/:path*", "/ko", "/ko/:path*"],
 };

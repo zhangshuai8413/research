@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
+import { isActiveLocale } from "@/lib/locales";
 import { isPublicSite } from "@/lib/env";
 import {
   DEFAULT_THEME,
@@ -26,7 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const locale = (await headers()).get("x-locale") === "en" ? "en" : "zh";
+  const headerLocale = (await headers()).get("x-locale") ?? "";
+  const locale = isActiveLocale(headerLocale) ? headerLocale : "zh";
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>

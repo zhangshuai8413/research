@@ -28,7 +28,7 @@ export function QuestionBox({
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [vote, setVote] = useState<"up" | "down" | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
-  const zh = locale !== "en";
+  const zh = locale === "zh";
   const voteStorageKey = `cl_vote_${bookId}_${chapterId}`;
 
   useEffect(() => {

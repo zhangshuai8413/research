@@ -3,7 +3,7 @@ import {
   type ReaderChapterItem,
   type ReaderNextBook,
 } from "@/components/ChapterReader";
-import { books, chapterCopy, getReleasedChapter, visibleChapters } from "@/lib/content";
+import { bookCopy, books, chapterCopy, getReleasedChapter, visibleChapters } from "@/lib/content";
 import { copyOf, isLocale } from "@/lib/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -63,10 +63,11 @@ export default async function ChapterPage({
       (ch) => ch.released && Boolean(chapterCopy(ch, locale))
     ).length;
     const nextMinutes = Math.max(2, Math.round(nextChapters * 0.8));
+    const nextText = bookCopy(pickedNext, locale);
     nextBook = {
       id: pickedNext.id,
-      title: pickedNext[locale].title,
-      stance: pickedNext[locale].stance,
+      title: nextText.title,
+      stance: nextText.stance,
       metaText: ui.bookMeta(nextChapters, nextMinutes),
     };
   }
@@ -75,7 +76,7 @@ export default async function ChapterPage({
     <ChapterReader
       locale={locale}
       bookId={book.id}
-      bookTitle={book[locale].title}
+      bookTitle={bookCopy(book, locale).title}
       initialChapterId={chapter.id}
       items={items}
       nextBook={nextBook}

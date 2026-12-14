@@ -17,7 +17,10 @@ description: >-
 
 严禁把 Markdown 源稿整篇粘贴上线，也不要直接往 9,000+ 行的 `lib/content.ts` 里硬塞大段文本：
 1. **独立书稿文件**：在 `lib/books/<bookId>.ts` 中导出 `export const <bookId>Book: Book = { ... }`，再在 `lib/content.ts` 顶部 `import` 并挂入对应书架（`industry` / `company` / `allocation`）。
-2. **中英同步、数字共用**：所有已发布章节必须 `released: true`、带 `source`，且 `zh` 与 `en` 完整对称。
+2. **中文优先模式（省额度推荐）或双语模式**：
+   - 所有已发布章节必须 `released: true`、带 `source`；
+   - **默认省额度模式（中文优先）**：新书可先完整产出高质量 `zh` 版本（`en`/`ja`/`ko` 留空，前端已内置 `ja/ko → en → zh` 优雅回退，不影响上站与线上试读），待用户线上试读满意后，再由 Gemini Task 通过 `book-i18n-translate` 批量补齐 `en`/`ja`/`ko`；
+   - 若用户明确要求同步双语，再同时产出 `zh` 与 `en`。
 3. **同一本书内排版多样化**（优先用 `mermaid`、`diagram`、`sheet`、`sankey` 与组合图替代纯文字/平淡表格；**凡涉及多分支因果传导、价值链路由、商业飞轮闭环、双轨技术/产能分叉、状态流转或时序交互的章节，优先使用 `mermaid`**）：
 
 | 研报内容类型 | 推荐 `layout` | 核心视觉效果 |
@@ -58,6 +61,7 @@ description: >-
 6. `app/globals.css`：全部样式 **100% 使用语义 CSS 变量**（`--paper`、`--surface`、`--ink`、`--accent`、`--copper`、`--warn`、`--line` 等），严禁硬编码明暗色值；数字加 `font-variant-numeric: tabular-nums`；宽表加 `overflow-x: auto`，移动端隐藏横向连接箭头防换行错位；
 7. `agent.md`：更新第 4 节 layout 表与第 6 节书架映射表。
 
-## Step 4: 交付与提交前强制自动化 Review
+## Step 4: 交付与提交前强制自动化 Review + 登记多语言待出库队列
 
-提交代码前，必须完整执行 [web-review-gates.md](./references/web-review-gates.md) 中的 4 道自动化体检脚本（数据双语对齐与算术校验、`LayoutGlyph` 与 `320×88` SVG 边界检查、`npx tsc --noEmit` 与 `npm run build` 零报错验证）。
+1. 提交代码前，必须完整执行 [web-review-gates.md](./references/web-review-gates.md) 中的 4 道自动化体检脚本（数据对齐与算术校验、`LayoutGlyph` 与 `320×88` SVG 边界检查、`npx tsc --noEmit` 与 `npm run build` 零报错验证），并在 `lib/analytics/labels.ts` 补齐书名映射。
+2. **自动登记待出库队列**：凡新上站或大幅改版的书籍，只要 `en`、`ja`、`ko` 任一语言尚未补齐，**必须在 `RESEARCH_PLAN.md` 的「五、多语言待出库队列（i18n Outbox）」中登记一行**（标明已完成的语言 `[x]` 与待翻译语言 `[ ]`），方便用户次日线上验收后直接交由 Gemini Task 批量翻译出库。

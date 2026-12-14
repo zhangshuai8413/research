@@ -5,7 +5,10 @@ export type GlossaryEntry = {
   plain: string;
 };
 
-export const glossary: Record<Locale, GlossaryEntry[]> = {
+export const glossary: Partial<Record<Locale, GlossaryEntry[]>> & {
+  zh: GlossaryEntry[];
+  en: GlossaryEntry[];
+} = {
   zh: [
     { term: "现货升水", plain: "现在马上提货比等三个月再提货更贵，说明眼前仓库里的货很紧俏。" },
     { term: "精铜过剩", plain: "算一整年的总账，全世界炼出来的铜比用掉的稍微多一点。" },

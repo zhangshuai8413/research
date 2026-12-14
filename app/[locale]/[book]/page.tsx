@@ -3,7 +3,7 @@ import { BookStickyBar } from "@/components/BookStickyBar";
 import { LayoutGlyph } from "@/components/ChapterSketch";
 import { GlossaryText } from "@/components/GlossaryText";
 import { chartOf, layoutOf } from "@/lib/chapter";
-import { chapterCopy, getBook, visibleChapters } from "@/lib/content";
+import { bookCopy, bookFrame, chapterCopy, getBook, visibleChapters } from "@/lib/content";
 import { plainCardOf } from "@/lib/plain-cards";
 import { copyOf, isLocale, presentationLabel } from "@/lib/ui";
 import type { Metadata } from "next";
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, book: bookId } = await params;
   if (!isLocale(locale)) return {};
   const book = getBook(bookId);
-  return { title: book ? `${book[locale].title} · ${copyOf(locale).site}` : copyOf(locale).site };
+  return { title: book ? `${bookCopy(book, locale).title} · ${copyOf(locale).site}` : copyOf(locale).site };
 }
 
 export default async function BookPage({ params }: { params: Promise<{ locale: string; book: string }> }) {
@@ -22,8 +22,8 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
   const book = getBook(bookId);
   if (!book) notFound();
   const copy = copyOf(locale);
-  const text = book[locale];
-  const frame = book.frame?.[locale];
+  const text = bookCopy(book, locale);
+  const frame = bookFrame(book, locale);
   const plain = plainCardOf(book.id, locale);
   const chapters = visibleChapters(book, locale);
   const releasedChapters = chapters.filter((chapter) => chapter.released && chapterCopy(chapter, locale));

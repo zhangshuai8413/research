@@ -1,4 +1,5 @@
-import type { Book, Chapter, Locale } from "./types";
+import type { Book, BookCopy, BookFrame, Chapter, Locale } from "./types";
+import { localeFallbackOrder } from "./locales";
 import { chapterReady } from "./chapter";
 import { intelBook } from "./books/intel";
 import { mideaBook } from "./books/midea";
@@ -6889,8 +6890,29 @@ export function getBook(id: string) {
   return books.find((book) => book.id === id);
 }
 
+export function bookCopy(book: Book, locale: Locale): BookCopy {
+  for (const code of localeFallbackOrder(locale)) {
+    const copy = book[code];
+    if (copy) return copy;
+  }
+  return book.zh;
+}
+
+export function bookFrame(book: Book, locale: Locale): BookFrame | undefined {
+  if (!book.frame) return undefined;
+  for (const code of localeFallbackOrder(locale)) {
+    const frame = book.frame[code];
+    if (frame) return frame;
+  }
+  return book.frame.zh;
+}
+
 export function chapterCopy(chapter: Chapter, locale: Locale) {
-  return locale === "zh" ? chapter.zh : chapter.en;
+  for (const code of localeFallbackOrder(locale)) {
+    const copy = chapter[code];
+    if (copy) return copy;
+  }
+  return chapter.zh;
 }
 
 export function visibleChapters(book: Book, locale: Locale) {

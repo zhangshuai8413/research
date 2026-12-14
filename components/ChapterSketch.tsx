@@ -161,7 +161,7 @@ export function LayoutGlyph({
 }
 
 function AiMetalSketch({ locale }: { locale: string }) {
-  const zh = locale !== "en";
+  const zh = locale === "zh";
   const left = zh
     ? { title: "铜", a: "50", aUnit: "万吨", aNote: "数据中心一年用铜", b: "45", bUnit: "万吨", bNote: "全球一年多出来的需求", foot: "大约吃完今年的增量" }
     : { title: "Copper", a: "0.50", aUnit: "Mt", aNote: "data-center use, one year", b: "0.45", bUnit: "Mt", bNote: "all of this year’s demand growth", foot: "one use takes the year’s increase" };
@@ -258,7 +258,7 @@ function PairSketch({
 }
 
 function GoldPathSketch({ locale }: { locale: string }) {
-  const zh = locale !== "en";
+  const zh = locale === "zh";
   const points = zh
     ? [
         ["1月上午定盘", "5502"],
@@ -294,7 +294,7 @@ function GoldPathSketch({ locale }: { locale: string }) {
 
 function metalsSketch(chapterId: string, locale: string) {
   if (chapterId === "precious") return <GoldPathSketch locale={locale} />;
-  const zh = locale !== "en";
+  const zh = locale === "zh";
   const pair = (zh
     ? {
         summary: ["机房建设", "50", "万吨", "30–70 的中枢", "其中 AI", "10–20", "万吨", "真正多出来的"],
@@ -371,7 +371,7 @@ function TriSketch({
 }
 
 function anthropicSketch(chapterId: string, locale: string) {
-  const zh = locale !== "en";
+  const zh = locale === "zh";
   if (chapterId === "origin") {
     return (
       <TriSketch
@@ -444,7 +444,7 @@ function anthropicSketch(chapterId: string, locale: string) {
 }
 
 function spacexTeslaSketch(chapterId: string, locale: string) {
-  const zh = locale !== "en";
+  const zh = locale === "zh";
   if (chapterId === "arc") {
     return (
       <TriSketch
@@ -534,7 +534,7 @@ function spacexTeslaSketch(chapterId: string, locale: string) {
 }
 
 function googleSketch(chapterId: string, locale: string) {
-  const zh = locale !== "en";
+  const zh = locale === "zh";
   if (chapterId === "buffett") {
     return (
       <TriSketch
@@ -624,7 +624,7 @@ function googleSketch(chapterId: string, locale: string) {
 }
 
 function berkshireSketch(chapterId: string, locale: string) {
-  const zh = locale !== "en";
+  const zh = locale === "zh";
   if (chapterId === "philosophy-evolution") {
     return (
       <TriSketch
@@ -1166,7 +1166,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "moutai") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "snapshot" || chapterId === "bridge" || chapterId === "flywheel") {
       return (
         <Frame>
@@ -1235,7 +1235,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "hog") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "snapshot" || chapterId === "cycle" || chapterId === "cost") {
       return (
         <Frame>
@@ -1304,7 +1304,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "pharma") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "lens" || chapterId === "value-chain" || chapterId === "pricing") {
       return (
         <Frame>
@@ -1373,7 +1373,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "catl") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "segments" || chapterId === "quarterly") {
       return (
         <Frame>
@@ -1442,7 +1442,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "wuxi") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "segments" || chapterId === "profit-bridge") {
       return (
         <Frame>
@@ -1511,7 +1511,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "luxshare") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "segments" || chapterId === "profit-bridge") {
       return (
         <Frame>
@@ -1580,7 +1580,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "baijiu") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "barbell" || chapterId === "landscape" || chapterId === "yield-scatter") {
       return (
         <Frame>
@@ -1649,7 +1649,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "amazon") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "segments" || chapterId === "capex-valley") {
       return (
         <Frame>
@@ -1718,7 +1718,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "amd") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "pnl-sankey" || chapterId === "ramp-combo") {
       return (
         <Frame>
@@ -1787,7 +1787,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "cnooc") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "segments" || chapterId === "quarterly-combo") {
       return (
         <Frame>
@@ -1856,7 +1856,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "nvda") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "valuation") {
       return (
         <Frame>
@@ -1925,7 +1925,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "tsmc") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "peer-scatter" || chapterId === "valuation") {
       return (
         <Frame>
@@ -1994,7 +1994,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "tencent") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "pnl-sheet" || chapterId === "fcf-bridge") {
       return (
         <Frame>
@@ -2063,7 +2063,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "zijin") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "ah-compare") {
       return (
         <Frame>
@@ -2132,7 +2132,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "vrt") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "valuation") {
       return (
         <Frame>
@@ -2181,7 +2181,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "micron") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "valuation") {
       return (
         <Frame>
@@ -2230,7 +2230,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "broadcom") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "valuation") {
       return (
         <Frame>
@@ -2279,7 +2279,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "jpm") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "valuation") {
       return (
         <Frame>
@@ -2328,7 +2328,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "lilly") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "valuation") {
       return (
         <Frame>
@@ -2377,7 +2377,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "alibaba") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "valuation") {
       return (
         <Frame>
@@ -2426,7 +2426,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "shosha") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "top-pick-scenarios") {
       return (
         <Frame>
@@ -2475,7 +2475,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "roadmap2027") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     return (
       <Frame>
         <rect x="14" y="18" width="88" height="52" rx="8" fill={green} />
@@ -2504,7 +2504,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "us-h2") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     return (
       <Frame>
         <rect x="14" y="18" width="88" height="52" rx="8" fill={copper} />
@@ -2533,7 +2533,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "meituan") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "valuation") {
       return (
         <Frame>
@@ -2582,7 +2582,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
   }
 
   if (bookId === "apple") {
-    const zh = locale !== "en";
+    const zh = locale === "zh";
     if (chapterId === "verdict" || chapterId === "valuation") {
       return (
         <Frame>

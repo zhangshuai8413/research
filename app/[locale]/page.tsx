@@ -1,7 +1,7 @@
 import { BookCover } from "@/components/BookCover";
 import { ContinueReadingBar } from "@/components/ContinueReadingBar";
 import { HallLibrary, type HallBookCard, type HallShelfMeta } from "@/components/HallLibrary";
-import { books, visibleChapters } from "@/lib/content";
+import { bookCopy, books, visibleChapters } from "@/lib/content";
 import { plainCardOf } from "@/lib/plain-cards";
 import { copyOf, isLocale } from "@/lib/ui";
 import type { Shelf } from "@/lib/types";
@@ -22,7 +22,7 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
   const latestUpdated = books.reduce((max, book) => (book.updated > max ? book.updated : max), "");
 
   const cards: HallBookCard[] = books.map((book) => {
-    const text = book[locale];
+    const text = bookCopy(book, locale);
     const plain = plainCardOf(book.id, locale);
     const releasedCount = visibleChapters(book, locale).filter((ch) => ch.released).length;
     const minutes = Math.max(2, Math.round(releasedCount * 0.8));

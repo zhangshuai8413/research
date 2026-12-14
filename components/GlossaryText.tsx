@@ -55,7 +55,13 @@ export function GlossaryText({
   locale: Locale;
 }) {
   const [active, setActive] = useState<GlossaryEntry | null>(null);
-  const segments = useMemo(() => splitWithGlossary(text, glossary[locale], locale), [text, locale]);
+  const hasExactGlossary = Boolean(glossary[locale]);
+  const effectiveLocale: Locale = hasExactGlossary ? locale : locale === "ja" || locale === "ko" ? "en" : locale;
+  const entries = glossary[effectiveLocale] ?? [];
+  const segments = useMemo(
+    () => splitWithGlossary(text, entries, effectiveLocale),
+    [text, entries, effectiveLocale]
+  );
 
   return (
     <>

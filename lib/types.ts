@@ -1,4 +1,4 @@
-export type Locale = "zh" | "en";
+export type Locale = "zh" | "en" | "ja" | "ko";
 export type Shelf = "industry" | "company" | "allocation";
 
 /** Page composition for a chapter. */
@@ -348,11 +348,19 @@ export type Chapter = {
   source?: string;
   zh: ChapterCopy;
   en?: ChapterCopy;
+  ja?: ChapterCopy;
+  ko?: ChapterCopy;
 };
 
 export type BookFrame = {
   title: string;
   points: string[];
+};
+
+export type BookCopy = {
+  title: string;
+  stance: string;
+  blurb: string;
 };
 
 export type Book = {
@@ -362,9 +370,11 @@ export type Book = {
   /** Highlight on the hall page as a gentle first read for beginners. */
   beginnerPick?: boolean;
   /** Industry-specific reading frame shown above the TOC. */
-  frame?: { zh: BookFrame; en: BookFrame };
-  zh: { title: string; stance: string; blurb: string };
-  en: { title: string; stance: string; blurb: string };
+  frame?: { zh: BookFrame; en?: BookFrame; ja?: BookFrame; ko?: BookFrame };
+  zh: BookCopy;
+  en?: BookCopy;
+  ja?: BookCopy;
+  ko?: BookCopy;
   chapters: Chapter[];
 };
 
