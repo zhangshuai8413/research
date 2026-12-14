@@ -21,6 +21,22 @@ export const broadcomBook: Book = {
         "With $28.60B net debt ($1,588.9B EV), $122.5B goodwill/intangibles, and FY27E post-SBC SOTP at $355.74 vs. $316.37 spot, how do the 12–18M $243/$410.4/$553.5 scenarios frame risk-reward?",
       ],
     },
+    ja: {
+      title: "ブロードコム（NASDAQ: AVGO）を読む3つの問い",
+      points: [
+        "Q4 FY26のAI半導体売上が+245%の$22.3B、FY27E AI見通しが$125B（Q1予想$38.7B、+100%）へ急拡大する中、なぜ年$8.33BのSBCを控除して初めて真のオーナー利益が見えるのか？",
+        "GoogleがTPU v8をブロードコム（8t）とメディアテック（8i）に分割した後も、OpenAI 10 GW・Meta 2nm MTIA・Tomahawk 6/7が「反NVIDIA税の総徴収所」の地位をどう固めているか？",
+        "純有利子負債$28.60B（EV $1,588.9B）・のれん無形資産$122.5Bのもと、FY27E SBC控除後SOTP $355.74（現値$316.37）に対し、12–18カ月$243/$410.4/$553.5のリスクリワードをどう読むか？",
+      ],
+    },
+    ko: {
+      title: "브로드컴(NASDAQ: AVGO)을 읽는 3가지 핵심 질문",
+      points: [
+        "Q4 FY26 AI 반도체 매출이 +245%($22.3B) 급증하고 FY27E AI 전망이 $125B(Q1 가이던스 $38.7B, +100%)로 상향된 가운데, 왜 연 $8.33B SBC를 차감해야 진짜 오너 이익이 보이는가?",
+        "구글이 TPU v8을 브로드컴(8t)과 미디어텍(8i)으로 이원화한 뒤에도 OpenAI 10 GW·Meta 2nm MTIA·Tomahawk 6/7이 어떻게 ‘반(反)엔비디아세 통행료 징수소’ 지위를 지키는가?",
+        "순부채 $28.60B(EV $1,588.9B)·영업권/무형자산 $122.5B 조건에서 FY27E SBC 차감 후 SOTP $355.74(현재가 $316.37) 대비 12–18개월 $243/$410.4/$553.5 시나리오의 손익비는 어떠한가?",
+      ],
+    },
   },
   zh: {
     title: "博通（AVGO）：$1,250 亿 AI 展望、三轨含 SBC 账本与 $410 基准目标",
@@ -33,6 +49,18 @@ export const broadcomBook: Book = {
     stance: "6-Gene Score 26.4/30 (Class A/B Core, 25% of AI Trio): Q4 AI +245% validates custom XPU + Ethernet scaling, leaving +29.7% Base upside even after expensing $8.33B SBC",
     blurb:
       "Anchored to Dec 9's $316.37 close (~+3%–4% AH post Q4 FY26 8-K): zero-diff 3-track P&L (GAAP / Non-GAAP / Post-SBC Owner), quarterly ramp to $38.7B Q1 guide, Google TPU v8 split vs OpenAI/Meta/Tomahawk compare, $36.95B Owner FCF & share-count check, and $243/$410.4/$553.5 scenarios.",
+  },
+  ja: {
+    title: "ブロードコム（AVGO）：$125B AI見通し、SBC控除3トラック損益と基本目標$410",
+    stance: "6因子26.4/30（A/Bコア・AI三銃士25%枠）：Q4 AI +245%でカスタムXPU＋イーサネットの双輪を実証、$8.33B SBC控除後でも基本目標$410.4へ+29.7%の上昇余地",
+    blurb:
+      "2026-12-09終値$316.37（Q4 8-K後時間外+3%–4%）基準：GAAP/Non-GAAP/SBC控除オーナー利益の3トラックゼロ差額P&L、Q1予想$38.7Bへの加速曲線、TPU v8分割対OpenAI/Meta/Tomahawk比較、$36.95BオーナーFCFと株数検証、$243/$410.4/$553.5の3シナリオを収録。",
+  },
+  ko: {
+    title: "브로드컴(AVGO): $125B AI 전망, SBC 차감 3트랙 손익과 기본 목표 $410",
+    stance: "6팩터 26.4/30(A/B 코어·AI 3강 25% 비중): Q4 AI +245%로 커스텀 XPU+이더넷 쌍두마차 입증, $8.33B SBC 비용 처리 후에도 기본 $410.4(+29.7%) 상승 여력",
+    blurb:
+      "2026-12-09 종가 $316.37(Q4 FY26 8-K 발표 후 시간외 +3%–4%) 기준: GAAP/Non-GAAP/SBC 포함 오너 3트랙 제로차이 손익계산서, Q1 가이던스 $38.7B 가속 추이, 구글 TPU v8 분화 vs OpenAI/Meta/Tomahawk 비교, $36.95B 오너 FCF와 주식수 검증, $243/$410.4/$553.5 시나리오 제시.",
   },
   chapters: [
     // 1. One-Page Verdict (thesis)
@@ -135,6 +163,102 @@ export const broadcomBook: Book = {
         footnotes: [
           { id: "1", text: "Based on Dec 9, 2026 close of $316.37 (+1.39%; ~+3%–4% AH to ~$326–$329 post Q4 8-K; 52w $278.00–$495.00, -36.1% off June 3 peak)." },
           { id: "2", text: "Q4 GAAP diluted shares 4,882M ($1,544.5B); Non-GAAP diluted 4,932M ($1,560.3B cap). Net debt $28.60B ($57.22B LT debt − $28.62B cash) → EV = $1,588.9B (0.39x EBITDA)." },
+        ],
+      },
+      ja: {
+        title: "1ページ結論：反「NVIDIA税」の総徴収所、SBC控除後の真の成長尺度",
+        stance: "6因子26.4/30（AI三銃士：NVDA 50% + AVGO 25% + AMD 25%）：FY27E AI $125Bが上限を刷新、基本目標$410.40（+29.7%）",
+        summary:
+          "ハイパースケーラー各社がNVIDIAの73%粗利エコシステム回避を急ぐほど、カスタムASIC（XPU）と高速イーサネットスイッチ需要はブロードコムへ集中する。Q4 FY26半導体売上は+140%の$26.53B（AI $22.3B、+245%）、FY27E AI見通しは$125B、Q1 FY27予想は$38.7B（+100%）へ引き上げられた。",
+        points: [
+          {
+            judge: "核心判断1：カスタムXPU（75%）＋AIネットワーク（25%）が急伸、ソフトOPM 83%が下支え",
+            contrast: {
+              left: "$125B AI",
+              leftLabel: "FY27E AI見通し上方修正（Q4 $22.3B +245%）",
+              right: "OPM 83%",
+              rightLabel: "VMwareソフト（上位1万社の90%超がVCF移行）",
+            },
+            anchor:
+              "Q4 AI売上$22.3Bの内訳はXPU約75%（+270% YoY）・AIネットワーク約25%。インフラソフト$8.91B（+28%、OPM約83%）と軽量設備投資（売上の1.84%）が34.7%のオーナーFCF率を生む。",
+            so: "カスタム半導体・Tomahawk相互接続・企業プライベートクラウドの三重徴収モデルを確立。",
+          },
+          {
+            judge: "核心判断2：年$8.33BのSBCを費用計上――オーナーEPSはNon-GAAP比12%低い",
+            contrast: {
+              left: "$11.72 NG",
+              leftLabel: "FY26表面Non-GAAP EPS（SBC除外）",
+              right: "$10.31 Owner",
+              rightLabel: "$8.33B SBC控除後のオーナーEPS",
+            },
+            anchor:
+              "市場コンセンサスはFY26 SBC $8,328M（売上の7.82%）を除外するが、年間配当$12.4B＋自社株買い$10.3Bでも希薄化株数は前年比+0.68%（4,932M株）と微増した。",
+            so: "本稿は全編でSBC控除後オーナー利益（FY27E $17.94 / FY28E $22.80）を評価軸に固定する。",
+          },
+          {
+            judge: "核心判断3：Hock Tan 2030年続投が実行力を担保、TPU分割と中華圏17.5%を織り込む",
+            contrast: {
+              left: "$355.74 SOTP",
+              leftLabel: "FY27E 重複排除SOTP（SBC控除後）",
+              right: "$410.40 基本",
+              rightLabel: "12–18カ月基本目標（+29.7%）",
+            },
+            anchor:
+              "Hock Tan CEOの2030年までの続投（$90B/$120B PSU連動）が規律を担保する一方、GoogleのTPU 8i分流やHBM4/TSMC +10%コスト増（転嫁ゼロ時GM -2.5pt / EPS -$0.75）には保守倍率で備える。",
+            so: "FY28EオーナーEPS $22.80×18.0xで基本目標$410.40（+29.7%）、確率加重$397.17（+25.5%）。",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "2026-12-09終値$316.37（+1.39%、Q4 8-K後時間外+3%–4%の~$326–$329；52週$278.00–$495.00、6/3高値比-36.1%）。" },
+          { id: "2", text: "Q4 GAAP希薄化4,882M株（$1,544.5B）、Non-GAAP希薄化4,932M株（$1,560.3B）。純負債$28.60B（長期債$57.22B − 現金$28.62B）→ EV $1,588.9B（0.39x EBITDA）。" },
+        ],
+      },
+      ko: {
+        title: "한 페이지 결론: 반(反)‘엔비디아세’ 총통행료 징수소, SBC 차감 후 진짜 성장 척도",
+        stance: "6팩터 26.4/30(AI 3강 NVDA 50% + AVGO 25% + AMD 25%): FY27E AI $125B로 천장 재설정, 기본 목표 $410.40(+29.7%)",
+        summary:
+          "하이퍼스케일러들이 엔비디아의 73% 마진 폐쇄 스택을 우회하려 할수록 커스텀 ASIC(XPU)과 고속 이더넷 스위치 주문은 브로드컴으로 몰린다. Q4 FY26 반도체 매출은 +140%($26.53B, AI $22.3B +245%) 급증했고 FY27E AI 전망은 $125B, Q1 FY27 가이던스는 $38.7B(+100%)로 상향됐다.",
+        points: [
+          {
+            judge: "핵심 판단 1: 커스텀 XPU(75%) + AI 네트워킹(25%) 폭발, 소프트웨어 OPM 83%가 현금흐름 지지",
+            contrast: {
+              left: "$125B AI",
+              leftLabel: "FY27E AI 전망 상향 (Q4 $22.3B +245%)",
+              right: "OPM 83%",
+              rightLabel: "VMware 소프트웨어 (상위 1만 사 90%+ VCF 전환)",
+            },
+            anchor:
+              "Q4 AI 매출 $22.3B 중 XPU 약 75%(+270% YoY)·AI 네트워킹 약 25%가 급증했고, 인프라 소프트웨어 $8.91B(+28%, OPM ~83%)와 경량 CapEx(매출의 1.84%)가 34.7% 오너 FCF 마진을 만든다.",
+            so: "커스텀 실리콘·Tomahawk 인터커넥트·기업 프라이빗 클라우드 삼중 통행료 구조를 구축했다.",
+          },
+          {
+            judge: "핵심 판단 2: 연 $8.33B SBC를 비용에 포함—오너 EPS는 Non-GAAP 대비 12% 낮다",
+            contrast: {
+              left: "$11.72 NG",
+              leftLabel: "FY26 표면 Non-GAAP EPS (SBC 제외)",
+              right: "$10.31 Owner",
+              rightLabel: "$8.33B SBC 차감 후 오너 EPS",
+            },
+            anchor:
+              "시장 멀티플은 FY26 SBC $8,328M(매출의 7.82%)을 제외하지만, 연간 배당 $12.4B + 자사주 매입 $10.3B에도 희석 주식수는 전년 대비 +0.68%(4,932M주) 소폭 증가했다.",
+            so: "전편 밸류에이션을 SBC 포함 오너 이익(FY27E $17.94 / FY28E $22.80)에 고정한다.",
+          },
+          {
+            judge: "핵심 판단 3: 혹 탄 2030년 연임이 실행력 담보, TPU 분화·중화권 17.5% 리스크 반영",
+            contrast: {
+              left: "$355.74 SOTP",
+              leftLabel: "FY27E 중복제거 SOTP (SBC 포함)",
+              right: "$410.40 기본",
+              rightLabel: "12–18개월 기본 목표 (+29.7%)",
+            },
+            anchor:
+              "혹 탄 CEO 2030년 연임($90B/$120B PSU 연동)이 규율을 담보하는 한편, 구글 TPU 8i 이원화 및 HBM4/TSMC +10% 원가 충격(미전가 시 GPM -2.5pt / EPS -$0.75)을 감안해 보수적 멀티플을 적용한다.",
+            so: "FY28E 오너 EPS $22.80×18.0x 기준 기본 목표 $410.40(+29.7%), 확률가중 $397.17(+25.5%).",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "2026-12-09 종가 $316.37(+1.39%, Q4 8-K 후 시간외 +3%–4% ~$326–$329; 52주 $278.00–$495.00, 6/3 고점 대비 -36.1%)." },
+          { id: "2", text: "Q4 GAAP 희석 4,882M주($1,544.5B), Non-GAAP 희석 4,932M주($1,560.3B). 순부채 $28.60B(장기채 $57.22B − 현금 $28.62B) → EV $1,588.9B(0.39x EBITDA)." },
         ],
       },
     },
@@ -329,6 +453,190 @@ export const broadcomBook: Book = {
           },
         },
       },
+      ja: {
+        title: "3トラック・ゼロ差額P&L：$8.33B SBCフィルターを透かした真の収益力",
+        stance: "Q4純利益はGAAP $15.72B（$3.22）、Non-GAAP $19.27B（$3.91）、SBC控除オーナー$17.56B（$3.56）；FY26売上は$106.53B突破",
+        summary:
+          "ブロードコム決算の難所は買収無形資産償却（$2,005M/四半期）と巨額SBC（$2,041M/四半期）が混在する点にある。GAAP・Non-GAAP・償却のみ戻しSBCを残すオーナー利益の3トラックで0.00差額検証した。",
+        sheet: {
+          caption: "Q4 FY26 & FY26通期 ブロードコム3トラック・ゼロ差額P&L（$百万、差額0.00）",
+          kpis: [
+            { label: "FY26 売上高", value: "$106,531M", note: "+66.7% YoY・Q4 $35,442M", tone: "good" },
+            { label: "Q4 / FY26 GAAP純利益", value: "$15,719M / $45,466M", note: "EPS $3.22 / $9.31", tone: "good" },
+            { label: "Q4 / FY26 NG純利益", value: "$19,272M / $57,903M", note: "EPS $3.91 / $11.72 (SBC除)", tone: "warn" },
+            { label: "FY26 オーナー純利益", value: "$50,907M", note: "EPS $10.31・$8,328M SBC控除", tone: "good" },
+          ],
+          headers: ["Q4 FY26 ($M)", "FY26 通期 ($M)", "会計口径と主要ドライバー"],
+          rows: [
+            {
+              label: "半導体ソリューション",
+              badge: "AI +188% YoY",
+              tone: "good",
+              indent: 1,
+              cells: [
+                { text: "$26,534M", delta: "+140%", deltaTone: "good", tone: "good", align: "right" },
+                { text: "$74,897M", delta: "+103.2%", deltaTone: "good", align: "right" },
+                "FY26売上の70.31%；通期AI約$58.2B (+188%) + 非AI約$16.7B；Q4 AI $22.3B",
+              ],
+            },
+            {
+              label: "インフラソフトウェア",
+              indent: 1,
+              cells: [
+                { text: "$8,908M", delta: "+28%", deltaTone: "good", align: "right" },
+                { text: "$31,634M", delta: "+17.0%", deltaTone: "good", align: "right" },
+                "FY26売上の29.69%；VMware VCF移行90%超、OPM約83%の安定基盤",
+              ],
+            },
+            {
+              label: "= 連結売上高合計",
+              rowKind: "subtotal",
+              cells: [
+                { text: "$35,442M", tone: "highlight", align: "right" },
+                { text: "$106,531M", tone: "highlight", align: "right" },
+                "Q1 $19,311 + Q2 $22,187 + Q3 $29,591 + Q4 $35,442 = 106,531",
+              ],
+            },
+            {
+              label: "= GAAP 粗利 / GAAP 営業利益",
+              indent: 1,
+              cells: [
+                { text: "$23,985M / $19,436M", align: "right" },
+                { text: "GAAP OP $54,742M", align: "right" },
+                "Q4 GAAP粗利率67.67% / OPM 54.84%（償却$2,005M＋SBC $2,041M含む）",
+              ],
+            },
+            {
+              label: "= Non-GAAP 営業利益 (SBC除)",
+              badge: "セルサイド基準",
+              tone: "warn",
+              indent: 1,
+              cells: [
+                { text: "$23,551M (66.45%)", tone: "warn", align: "right" },
+                { text: "$71,400M (67.02%)", tone: "warn", align: "right" },
+                "償却$2,005M＋SBC $2,041M＋構造改革$69Mを全額足し戻し（過大評価気味）",
+              ],
+            },
+            {
+              label: "= オーナー営業利益 (SBC控除)",
+              badge: "バイサイド基準",
+              tone: "good",
+              rowKind: "subtotal",
+              cells: [
+                { text: "$21,510M (60.69%)", tone: "good", align: "right" },
+                { text: "$63,072M (59.21%)", tone: "good", align: "right" },
+                "買収償却・構造改革のみ戻し、年間$8,328M SBC（売上7.82%）を実質費用計上",
+              ],
+            },
+            {
+              label: "= オーナー純利益 / EPS",
+              rowKind: "total",
+              cells: [
+                { text: "$17,558M ($3.56)", tone: "highlight", align: "right" },
+                { text: "$50,907M ($10.31)", tone: "highlight", align: "right" },
+                "SBC税効果16%考慮（除外時$3.49 / $10.04）；対NG $19,272M ($3.91)",
+              ],
+            },
+          ],
+          callout: {
+            title: "株主還元の実態：オーナーFCF $36.95B、自社株買いはSBC相殺が精一杯",
+            body: "FY26営業CF $47,239M − CapEx $1,958M (1.84%) = 表面FCF $45,281M (42.51%)、SBC控除後オーナーFCFは$36,953M (34.69%)。配当$12.4B（Q4に+11%増配で$0.72/四半期=$2.88/年、利回り0.91%）＋自社株買い$10.3Bでも株数は+0.68%微増。新たに$20B自社株買い枠を承認。",
+            tone: "tip",
+          },
+        },
+      },
+      ko: {
+        title: "3트랙 제로차이 손익계산서: $8.33B SBC 필터 너머 진짜 수익력",
+        stance: "Q4 순이익 GAAP $15.72B($3.22)·Non-GAAP $19.27B($3.91)·SBC 포함 오너 $17.56B($3.56); FY26 매출 $106.53B 돌파",
+        summary:
+          "브로드컴 실적의 함정은 M&A 무형자산 상각($2,005M/분기)과 거액 SBC($2,041M/분기)가 뒤섞여 있다는 점이다. GAAP·Non-GAAP·상각만 제외하고 SBC를 비용에 남긴 오너 이익 3트랙으로 오차 0.00 대조했다.",
+        sheet: {
+          caption: "Q4 FY26 & FY26 연간 브로드컴 3트랙 제로차이 손익계산서 ($백만, 오차 0.00)",
+          kpis: [
+            { label: "FY26 매출액", value: "$106,531M", note: "+66.7% YoY · Q4 $35,442M", tone: "good" },
+            { label: "Q4 / FY26 GAAP 순이익", value: "$15,719M / $45,466M", note: "EPS $3.22 / $9.31", tone: "good" },
+            { label: "Q4 / FY26 NG 순이익", value: "$19,272M / $57,903M", note: "EPS $3.91 / $11.72 (SBC 제외)", tone: "warn" },
+            { label: "FY26 오너 순이익", value: "$50,907M", note: "EPS $10.31 · $8,328M SBC 반영", tone: "good" },
+          ],
+          headers: ["Q4 FY26 ($M)", "FY26 연간 ($M)", "회계 기준 및 핵심 요인"],
+          rows: [
+            {
+              label: "반도체 솔루션",
+              badge: "AI +188% YoY",
+              tone: "good",
+              indent: 1,
+              cells: [
+                { text: "$26,534M", delta: "+140%", deltaTone: "good", tone: "good", align: "right" },
+                { text: "$74,897M", delta: "+103.2%", deltaTone: "good", align: "right" },
+                "FY26 매출의 70.31%; 연간 AI ~$58.2B(+188%) + 비AI ~$16.7B; Q4 AI $22.3B",
+              ],
+            },
+            {
+              label: "인프라 소프트웨어",
+              indent: 1,
+              cells: [
+                { text: "$8,908M", delta: "+28%", deltaTone: "good", align: "right" },
+                { text: "$31,634M", delta: "+17.0%", deltaTone: "good", align: "right" },
+                "FY26 매출의 29.69%; VMware VCF 전환율 >90%, OPM ~83% 안정 기반",
+              ],
+            },
+            {
+              label: "= 연결 총매출",
+              rowKind: "subtotal",
+              cells: [
+                { text: "$35,442M", tone: "highlight", align: "right" },
+                { text: "$106,531M", tone: "highlight", align: "right" },
+                "Q1 $19,311 + Q2 $22,187 + Q3 $29,591 + Q4 $35,442 = 106,531",
+              ],
+            },
+            {
+              label: "= GAAP 매출총이익 / 영업이익",
+              indent: 1,
+              cells: [
+                { text: "$23,985M / $19,436M", align: "right" },
+                { text: "GAAP OP $54,742M", align: "right" },
+                "Q4 GAAP GPM 67.67% / OPM 54.84% (상각 $2,005M + SBC $2,041M 포함)",
+              ],
+            },
+            {
+              label: "= Non-GAAP 영업이익 (SBC 제외)",
+              badge: "셀사이드 기준",
+              tone: "warn",
+              indent: 1,
+              cells: [
+                { text: "$23,551M (66.45%)", tone: "warn", align: "right" },
+                { text: "$71,400M (67.02%)", tone: "warn", align: "right" },
+                "상각 $2,005M + SBC $2,041M + 구조조정 $69M 전액 환원 (과대계상 주의)",
+              ],
+            },
+            {
+              label: "= 오너 영업이익 (SBC 포함)",
+              badge: "바이사이드 진척도",
+              tone: "good",
+              rowKind: "subtotal",
+              cells: [
+                { text: "$21,510M (60.69%)", tone: "good", align: "right" },
+                { text: "$63,072M (59.21%)", tone: "good", align: "right" },
+                "M&A 상각·구조조정만 제외, 연간 $8,328M SBC(매출 7.82%)는 실질 비용 처리",
+              ],
+            },
+            {
+              label: "= 오너 순이익 / 오너 EPS",
+              rowKind: "total",
+              cells: [
+                { text: "$17,558M ($3.56)", tone: "highlight", align: "right" },
+                { text: "$50,907M ($10.31)", tone: "highlight", align: "right" },
+                "SBC 세금효과 16% 반영(제외 시 $3.49 / $10.04); 대비 NG $19,272M($3.91)",
+              ],
+            },
+          ],
+          callout: {
+            title: "현금환원 실상: 오너 FCF $36.95B, 자사주 매입은 SBC 상쇄 수준",
+            body: "FY26 OCF $47,239M − CapEx $1,958M(1.84%) = 표면 FCF $45,281M(42.51%), SBC 차감 오너 FCF는 $36,953M(34.69%). 배당 $12.4B(Q4 +11% 인상 $0.72/분기=$2.88/연, 배당률 0.91%) + 자사주 매입 $10.3B에도 희석 주식수는 +0.68% 증가. 신규 $20B 자사주 한도 승인.",
+            tone: "tip",
+          },
+        },
+      },
     },
 
     // 3. Quarterly Revenue & AI Acceleration (chart: combo)
@@ -366,6 +674,38 @@ export const broadcomBook: Book = {
           barValues: [19.31, 22.19, 29.59, 35.44, 38.70],
           barSuffix: "B",
           lineName: "AI Revenue Mix",
+          lineValues: [42.0, 48.0, 56.0, 62.9, 67.2],
+          lineSuffix: "%",
+        },
+      },
+      ja: {
+        title: "成長の再加速：Q1 FY27E予想$38.7B（+100% YoY）、AIは$125Bへ",
+        stance: "四半期売上はQ1 FY26 $19.31BからQ1 FY27E $38.7Bへ倍増し、AI構成比は67.2%まで急上昇",
+        summary:
+          "FY26の4四半期で売上は階段状に加速（$19.31B→$22.19B→$29.59B→$35.44B）。Q1 FY27ガイダンスは$38.7B（+100% YoY、うちAI $26.0B・構成比67.2%、NG粗利率約71%、NG OPM約66%）と$125B通期AI見通しへ直進する。",
+        comboChart: {
+          caption: "Q1 FY26–Q1 FY27E 四半期売上高（左軸棒、$B）vs. AI売上比率（右軸線、%）",
+          categories: ["Q1 26", "Q2 26", "Q3 26", "Q4 26", "Q1 27E"],
+          barName: "連結売上高",
+          barValues: [19.31, 22.19, 29.59, 35.44, 38.70],
+          barSuffix: "B",
+          lineName: "AI売上構成比",
+          lineValues: [42.0, 48.0, 56.0, 62.9, 67.2],
+          lineSuffix: "%",
+        },
+      },
+      ko: {
+        title: "2차 성장 가속: Q1 FY27E 가이던스 $38.7B(+100% YoY), AI $125B 직행",
+        stance: "분기 매출이 Q1 FY26 $19.31B에서 Q1 FY27E $38.7B로 2배 급증하며 AI 비중은 67.2% 도달",
+        summary:
+          "FY26 4개 분기 내내 매출이 계단식 상승($19.31B→$22.19B→$29.59B→$35.44B)한 데 이어 Q1 FY27 가이던스도 $38.7B(+100% YoY, AI $26.0B·비중 67.2%, NG GPM ~71%, NG OPM ~66%)를 제시하며 연간 $125B AI 전망을 뒷받침했다.",
+        comboChart: {
+          caption: "Q1 FY26–Q1 FY27E 분기 연결 매출(좌측 막대, $B) vs AI 매출 비중(우측 선, %)",
+          categories: ["Q1 26", "Q2 26", "Q3 26", "Q4 26", "Q1 27E"],
+          barName: "연결 총매출",
+          barValues: [19.31, 22.19, 29.59, 35.44, 38.70],
+          barSuffix: "B",
+          lineName: "AI 매출 비중",
           lineValues: [42.0, 48.0, 56.0, 62.9, 67.2],
           lineSuffix: "%",
         },
@@ -426,6 +766,58 @@ export const broadcomBook: Book = {
               "Off-BS Credit Guarantees (Q4 FY26): compute-lease credit guarantees for two AI customers will rise to ~$50B by end-FY2027 (counterparty tail risk)",
               "Goodwill $97,995M + Intangibles $24,532M = $122.5B; purchase commitments just $128M",
               "FY25 ship-to mix: China+HK 17.46% (~8–11% domestic); sensitive China -50% trims FY27E EPS by just -$0.91 (-5.1%)",
+            ],
+          },
+        },
+      },
+      ja: {
+        title: "多極顧客エコシステム vs. リスク境界：TPU v8分割・簿外保証・コスト耐性",
+        stance: "TPU 8iの一部流出をOpenAI 10 GW・Meta 2nm・Tomahawk 6/7が補完；上流+10%値上げでもEPS影響は-$0.75",
+        summary:
+          "GoogleがTPU v8を8t（ブロードコム）と8i（メディアテック）に分けたものの、OpenAI（10 GW＋Jalapeño）、Meta（2nm MTIA 2029年契約）、Tomahawk 6/7＋Jericho 4が$125Bパイプラインを埋める。一方、HBM4/TSMCコスト増やQ4新開示の約$50B計算リース信用保証、中華圏17.46%出荷は定量監視が必須。",
+        compare: {
+          left: {
+            name: "多極ハイパースケーラー＆イーサネット堀",
+            lines: [
+              "Google TPU v8：高付加価値の8t学習ラインを維持（8i推論のみメディアテック参入）",
+              "OpenAI＋Meta：OpenAI 10 GW＆Jalapeño獲得、Meta MTIA 2nmを2029年まで確保",
+              "イーサネット覇権：Tomahawk 6 (102.4T)量産、Tomahawk 7（27年末）＋Jericho 4へ継続",
+              "経営コミット：Hock Tan 2030年続投、$90B / $120B段階PSU業績条件と連動",
+            ],
+          },
+          right: {
+            name: "コスト・簿外信用保証・地政学の定量上限",
+            lines: [
+              "上流コスト耐性：HBM4/TSMC +10%・転嫁0%でも粗利率-2.5pt（EPS -$0.75）にとどまる",
+              "簿外信用保証（Q4新開示）：AI顧客2社向け計算リース信用保証がFY27末に約$50Bへ拡大（相手方テールリスク）",
+              "のれん$97,995M＋無形資産$24,532M＝$122.5B；購入コミットメントは$128Mと極めて軽量",
+              "地政学試算：FY25中港出荷17.46%（実質国内~8–11%）、感応出荷-50%でもFY27E EPS影響は-$0.91 (-5.1%)",
+            ],
+          },
+        },
+      },
+      ko: {
+        title: "다극 고객 생태계 vs 리스크 경계: TPU v8 이원화·부외 보증·원가 스트레스",
+        stance: "TPU 8i 일부 분산을 OpenAI 10 GW·Meta 2nm·Tomahawk 6/7이 상쇄; 원가 +10% 충격 시 EPS 영향 -$0.75",
+        summary:
+          "구글이 TPU v8을 8t(브로드컴)와 8i(미디어텍)로 나눴지만 OpenAI(10 GW+Jalapeño), Meta(2nm MTIA 2029년), Tomahawk 6/7+Jericho 4가 $125B 파이프라인을 채운다. 다만 Q4 신규 공시된 ~$50B AI 임차 신용보증과 중화권 17.46% 출하 비중은 정량 점검이 필요하다.",
+        compare: {
+          left: {
+            name: "멀티 하이퍼스케일러 실리콘 & 이더넷 해자",
+            lines: [
+              "Google TPU v8: 고부가 8t 핵심 라인 수성 (8i 추론만 미디어텍 이원화)",
+              "OpenAI + Meta: OpenAI 10 GW·Jalapeño 수주, Meta MTIA 2nm 2029년까지 록인",
+              "이더넷 스위칭 패권: Tomahawk 6(102.4T) 양산, Tomahawk 7(27년 말)+Jericho 4 연계",
+              "리더십 앵커: 혹 탄 2030년 연임 및 $90B / $120B 단계별 PSU 성과 연동",
+            ],
+          },
+          right: {
+            name: "원가·부외 신용보증·지정학 정량 한계",
+            lines: [
+              "상류 원가 테스트: HBM4/TSMC +10%·미전가 시 GPM -2.5pt(EPS -$0.75) 수준",
+              "부외 신용보증(Q4 신규 공시): AI 고객 2사 컴퓨팅 리스 신용보증이 FY27 말 ~$50B로 확대(거래상대방 테일 리스크)",
+              "영업권 $97,995M + 무형자산 $24,532M = $122.5B; 구매 약정은 $128M로 극경량",
+              "지정학 테스트: FY25 중·홍콩 출하 17.46%(실제 내수 ~8–11%), 민감 물량 -50% 시 FY27E EPS -$0.91(-5.1%)",
             ],
           },
         },
@@ -582,6 +974,154 @@ export const broadcomBook: Book = {
               { index: "04", label: "Dual-Sourcing Boundaries", signal: "Track Google TPU 8t/8i split and OpenAI/Meta 2nm tape-out milestones" },
               { index: "05", label: "VMware 83% OPM Stability", signal: "Ensure software cash flow continues funding dividends and R&D" },
               { index: "06", label: "AI Lease Credit Guarantees (~$50B)", signal: "Kill Switch: de-risk immediately if end-FY27 ~$50B compute-lease guarantees suffer >$5B default/impairment or expand past $100B" },
+            ],
+          },
+        },
+      },
+      ja: {
+        title: "重複排除SOTP・3シナリオ目標株価 & 6因子26.4/30運用規律",
+        stance: "FY27E SBC控除後SOTP $355.74；12–18カ月基本目標$410.40（+29.7%）、確率加重$397.17（+25.5%）",
+        summary:
+          "FY27E SBC控除後オーナー純利益$88.6B（$17.94/株）を事業別評価：AI $59.6B×20x＋ソフト$22.3B×22x＋非AI $6.7B×15xから純負債$28.6Bを差し引き4,932M株で除すと$355.74。12–18カ月先（FY28E $22.80×18.0x）の基本目標は$410.40（+29.7%）。",
+        formula: {
+          title: "FY27E SBC控除後・重複排除SOTP式（4,932M株）",
+          expression: "1株価値 = (AI $1,192.0B + ソフト $490.6B + 非AI $100.5B − 純負債 $28.6B) ÷ 4,932M株 = $355.74",
+          variables: [
+            { symbol: "$88.6B", meaning: "FY27E SBC控除オーナー純利益（$17.94/株）：AI $59.6B + ソフト $22.3B + 非AI $6.7B" },
+            { symbol: "$410.40", meaning: "12–18M基本目標（FY28E AI +35%、総売上$224.9B、オーナーEPS $22.80 × 18.0x）" },
+            { symbol: "$397.17", meaning: "確率加重期待値（25%×$243 + 55%×$410.4 + 20%×$553.5）、$316.37比+25.5%" },
+          ],
+          note: "ポートフォリオ位置付け：AI三銃士（NVDA 50% + AVGO 25% + AMD 25%）の中核25%枠、6因子26.4/30。",
+        },
+        scenarios: {
+          caption: "12–18カ月目標株価レンジ（2026-12-09終値$316.37基準・全口径SBC控除）",
+          cards: [
+            {
+              tag: "強気シナリオ Bull (20%)",
+              title: "OpenAI 10 GW＋Meta 2nmが想定超加速、オーナーEPS $27.00",
+              headline: "$553.50 / 株",
+              tone: "bull",
+              range: { min: 490, max: 575, scaleMax: 600, baseline: 316.37, baselineLabel: "現値 $316.37", unit: "$" },
+              metrics: [
+                { label: "FY28E オーナーEPS", value: "$27.00" },
+                { label: "目標SBC込PER", value: "20.5x" },
+                { label: "上昇余地", value: "+75.0%" },
+              ],
+              premise: "推論ASICとTomahawk 7が全面拡大し、連結粗利率71%+を維持。",
+              verdict: "増益と倍率拡大のダブル効果で$550超・時価総額2.5兆ドル圏へ。",
+            },
+            {
+              tag: "基本シナリオ Base (55%)",
+              title: "FY28E AI +35%（総売上$224.9B）、オーナーEPS $22.80",
+              headline: "$410.40 / 株",
+              tone: "base",
+              range: { min: 365, max: 445, scaleMax: 600, baseline: 316.37, baselineLabel: "現値 $316.37", unit: "$" },
+              metrics: [
+                { label: "FY28E Owner / NG EPS", value: "$22.80 / $24.43" },
+                { label: "目標SBC込PER", value: "18.0x" },
+                { label: "上昇余地", value: "+29.7%" },
+              ],
+              premise: "FY27E $125B AI見通しを着実に達成し、FY28Eは+35%へ巡航化。",
+              verdict: "ソフトのキャッシュ創出力とASIC成長性を兼ね備えた王道複利シナリオ。",
+            },
+            {
+              tag: "弱気シナリオ Bear (25%)",
+              title: "顧客内製化・二社購買拡大＋原価圧迫でPER 15.0xへ低下",
+              headline: "$243.00 / 株",
+              tone: "bear",
+              range: { min: 215, max: 270, scaleMax: 600, baseline: 316.37, baselineLabel: "現値 $316.37", unit: "$" },
+              metrics: [
+                { label: "FY28E オーナーEPS", value: "$16.20" },
+                { label: "目標SBC込PER", value: "15.0x" },
+                { label: "下落リスク", value: "-23.2%" },
+              ],
+              premise: "Google/Metaの分散発注が進み、HBM4原価高とクラウド投資減速が重なる。",
+              verdict: "VMware OPM 83%の下支えにより下落幅-23.2%は純粋ハード銘柄より抑制。",
+            },
+          ],
+          gauges: {
+            title: "四半期必読の6大KPI & キルスイッチ",
+            items: [
+              { index: "01", label: "Q1 FY27E $26.0B AI達成", signal: "$125B通期軌道とXPU(~75%)・ネットワーク(~25%)の同時拡大を検証" },
+              { index: "02", label: "粗利率70%+防衛線", signal: "AIハード比率67%超に伴う連結粗利希薄化（Q1予想~71%）を監視" },
+              { index: "03", label: "SBCと純株数削減", signal: "新$20B自社株買い枠で希薄化株数（+0.68%）を純減へ転じられるか確認" },
+              { index: "04", label: "大口顧客の二社購買境界", signal: "Google TPU 8t/8i配分とOpenAI/Meta 2nmテープアウト進捗を追跡" },
+              { index: "05", label: "VMware VCF OPM 83%維持", signal: "ソフトのキャッシュ創出がR&Dと増配を支え続けられるか点検" },
+              { index: "06", label: "AIリース信用保証（~$50B）", signal: "キルスイッチ：FY27末約$50Bの保証で>$5Bの減損発生または>$100B超拡大なら即減額" },
+            ],
+          },
+        },
+      },
+      ko: {
+        title: "중복제거 SOTP·3시나리오 목표가 & 6팩터 26.4/30 운용 규율",
+        stance: "FY27E SBC 포함 SOTP $355.74; 12–18개월 기본 목표 $410.40(+29.7%), 확률가중 $397.17(+25.5%)",
+        summary:
+          "FY27E SBC 차감 오너 순이익 $88.6B($17.94/주)를 SOTP로 합산—AI $59.6B×20x + 소프트웨어 $22.3B×22x + 비AI $6.7B×15x에서 순부채 $28.6B를 빼고 4,932M주로 나누면 $355.74다. 12–18개월(FY28E $22.80×18.0x) 기본 목표가는 $410.40(+29.7%)이다.",
+        formula: {
+          title: "FY27E SBC 포함 중복제거 SOTP 공식 (4,932M주)",
+          expression: "주당가치 = (AI $1,192.0B + 소프트웨어 $490.6B + 비AI $100.5B − 순부채 $28.6B) ÷ 4,932M주 = $355.74",
+          variables: [
+            { symbol: "$88.6B", meaning: "FY27E SBC 포함 오너 순이익($17.94/주): AI $59.6B + 소프트웨어 $22.3B + 비AI $6.7B" },
+            { symbol: "$410.40", meaning: "12–18M 기본 목표(FY28E AI +35%, 총매출 $224.9B, 오너 EPS $22.80 × 18.0x)" },
+            { symbol: "$397.17", meaning: "확률가중 기대가(25%×$243 + 55%×$410.4 + 20%×$553.5), $316.37 대비 +25.5%" },
+          ],
+          note: "포트폴리오 역할: AI 3강(NVDA 50% + AVGO 25% + AMD 25%) 중 공수 겸비 25% 핵심 비중, 6팩터 26.4/30.",
+        },
+        scenarios: {
+          caption: "12–18개월 목표가 레인지 (2026-12-09 종가 $316.37 기준 · 전 항목 SBC 포함)",
+          cards: [
+            {
+              tag: "강세 시나리오 Bull (20%)",
+              title: "OpenAI 10 GW + Meta 2nm 조기 확대, 오너 EPS $27.00",
+              headline: "$553.50 / 주",
+              tone: "bull",
+              range: { min: 490, max: 575, scaleMax: 600, baseline: 316.37, baselineLabel: "현재가 $316.37", unit: "$" },
+              metrics: [
+                { label: "FY28E 오너 EPS", value: "$27.00" },
+                { label: "목표 SBC 포함 PER", value: "20.5x" },
+                { label: "상승 여력", value: "+75.0%" },
+              ],
+              premise: "커스텀 XPU·Tomahawk 7 수요 폭발 속 연결 GPM 71%+ 방어.",
+              verdict: "실적·멀티플 동반 확장으로 $550 상회 및 시총 $2.5T 돌파.",
+            },
+            {
+              tag: "기본 시나리오 Base (55%)",
+              title: "FY28E AI +35%(총매출 $224.9B), 오너 EPS $22.80",
+              headline: "$410.40 / 주",
+              tone: "base",
+              range: { min: 365, max: 445, scaleMax: 600, baseline: 316.37, baselineLabel: "현재가 $316.37", unit: "$" },
+              metrics: [
+                { label: "FY28E Owner / NG EPS", value: "$22.80 / $24.43" },
+                { label: "목표 SBC 포함 PER", value: "18.0x" },
+                { label: "상승 여력", value: "+29.7%" },
+              ],
+              premise: "FY27E $125B AI 가이던스 달성 후 FY28E +35% 안정 성장 지속.",
+              verdict: "VMware 현금흐름과 ASIC 성장성을 겸비한 견실한 복리 경로.",
+            },
+            {
+              tag: "약세 시나리오 Bear (25%)",
+              title: "대형 고객 내재화·이원화 확대 + 원가 압박으로 PER 15.0x 하락",
+              headline: "$243.00 / 주",
+              tone: "bear",
+              range: { min: 215, max: 270, scaleMax: 600, baseline: 316.37, baselineLabel: "현재가 $316.37", unit: "$" },
+              metrics: [
+                { label: "FY28E 오너 EPS", value: "$16.20" },
+                { label: "목표 SBC 포함 PER", value: "15.0x" },
+                { label: "하락 리스크", value: "-23.2%" },
+              ],
+              premise: "구글·메타 물량 분산 심화와 HBM4 원가 상승·클라우드 투자 둔화 중첩.",
+              verdict: "VMware OPM 83% 완충 덕에 -23.2% 하락폭은 순수 하드웨어 대비 양호.",
+            },
+          ],
+          gauges: {
+            title: "분기 필수 점검 6대 KPI & 킬스위치",
+            items: [
+              { index: "01", label: "Q1 FY27E $26.0B AI 달성", signal: "$125B 연간 궤적 및 XPU(~75%)·네트워킹(~25%) 동반 성장 검증" },
+              { index: "02", label: "GPM 70%+ 방어선", signal: "AI 하드웨어 비중 67%+ 확대에 따른 연결 마진 희석 폭(Q1 가이던스 ~71%) 점검" },
+              { index: "03", label: "SBC 및 순주식수 감축", signal: "신규 $20B 자사주 한도로 희석 주식수(+0.68%)의 순감 전환 여부 확인" },
+              { index: "04", label: "대형 고객 이원화 경계", signal: "구글 TPU 8t/8i 배분과 OpenAI·Meta 2nm 테이프아웃 일정 추적" },
+              { index: "05", label: "VMware VCF OPM 83% 유지", signal: "소프트웨어 현금창출력이 R&D·배당을 지속 지지하는지 점검" },
+              { index: "06", label: "AI 리스 신용보증 (~$50B)", signal: "킬스위치: FY27 말 ~$50B 컴퓨팅 리스 보증에서 >$5B 부실·손상 발생 또는 >$100B 초과 시 즉시 비중 축소" },
             ],
           },
         },

@@ -21,6 +21,22 @@ export const appleBook: Book = {
         "At $338.65 ($4.94T diluted cap, 37.7x TTM P/E), AAPL trades well above our $284.5 SOTP and $318 Base target—what price restores margin of safety?",
       ],
     },
+    ja: {
+      title: "アップル（NASDAQ: AAPL）を読む3つの問い",
+      points: [
+        "FY26売上高は+15.1%の$478.8B・純利益$132.2B（+18.0%）と好調ながら、$3.3B+の一過性IEEPA関税還付剥落とメモリ高騰により、Q1 FY27粗利率予想が45%–46%へ急低下する理由は？",
+        "表面CapExが-28.9%の$9.04Bへ減少し軽量に見える一方、R&Dが+32.5%の$45.77Bへ急増し簿外購入義務が$117.0Bに達する背景は何か？",
+        "現値$338.65（時価総額$4.94T・PER 37.7x）はSOTP $284.5・基本目標$318を大きく上回る――安全域が回復する押し目ゾーンはどこか？",
+      ],
+    },
+    ko: {
+      title: "애플(NASDAQ: AAPL)을 읽는 3가지 핵심 질문",
+      points: [
+        "FY26 매출 +15.1%($478.8B)·순이익 $132.2B(+18.0%) 호실적에도 $3.3B+ 일회성 IEEPA 관세 환급 소멸과 메모리 가격 상승으로 Q1 FY27 매출총이익률 가이던스가 45%–46%로 낮아지는 이유는?",
+        "장부상 CapEx는 -28.9%($9.04B)로 줄어 경자산처럼 보이지만 R&D가 +32.5%($45.77B) 폭증하고 부외 구매 약정이 $117.0B에 달하는 실체는 무엇인가?",
+        "현재가 $338.65(희석 시총 $4.94T, TTM PER 37.7x)는 SOTP $284.5 및 기본 목표 $318을 크게 상회한다—안전마진이 회복되는 매수 구간은 어디인가?",
+      ],
+    },
   },
   zh: {
     title: "苹果（AAPL）：$4.94 万亿生态堡垒、六大红队暗礁与 $270–$295 击球纪律",
@@ -33,6 +49,18 @@ export const appleBook: Book = {
     stance: "79.2/100 Gene Score franchise: $132.2B FY26 net income and 93.8% FCF conversion, yet 37.7x P/E prices in perfection ahead of $117B off-BS commitments and Jan 2027 DOJ TAC oral arguments—wait for $270–$295",
     blurb:
       "Anchored to Dec 11's $338.65 close and FY26 Form 10-K (ended Sep 26, 2026): zero-diff $478.83B → $132.18B profit Sankey, red-team audit of $117.0B off-BS obligations, CapEx-to-OpEx AI cloud leasing, $3.3B+ tariff refund illusion, Dec 8 iPhone Duo cut & +154% inventory surge, intangibles amortization cliff, and $284.5 SOTP / $245–$410 scenario ruler.",
+  },
+  ja: {
+    title: "アップル（AAPL）：$4.94Tエコシステム要塞、6大レッドチーム暗礁と$270–$295規律",
+    stance: "スコア79.2/100の消費テック王者：FY26純利益$132.2B・FCF転換率93.8%だが、PER 37.7xは$117B簿外義務と2027年1月DOJ TAC口頭弁論を前に割高――$270–$295待ち",
+    blurb:
+      "2026-12-11終値$338.65・FY26 10-K基準：$478.83B→$132.18Bゼロ差額サンキー図、$117.0B簿外購入義務・AIクラウド賃借によるCapExのOpEx化・$3.3B+関税還付錯覚・12/8 iPhone Duo減産と在庫+154%・無形資産償却の崖を検証し、SOTP $284.5と$245/$318/$410目標レンジを提示。",
+  },
+  ko: {
+    title: "애플(AAPL): $4.94T 생태계 요새, 6대 레드팀 암초와 $270–$295 매복 규율",
+    stance: "79.2/100점 소비테크 제왕: FY26 순이익 $132.2B·FCF 전환율 93.8%이나 PER 37.7x는 $117B 부외 약정과 2027년 1월 DOJ TAC 변론을 앞두고 고평가—$270–$295 대기",
+    blurb:
+      "2026-12-11 종가 $338.65 및 FY26 10-K 기준: $478.83B→$132.18B 제로차이 산키 다이어그램, $117.0B 부외 구매 약정·AI 클라우드 임차(CapEx의 OpEx화)·$3.3B+ 관세 환급 착시·12/8 iPhone Duo 감산 및 재고 +154%·무형자산 상각 절벽 점검과 SOTP $284.5 / $245–$410 시나리오 제시.",
   },
   chapters: [
     {
@@ -136,6 +164,102 @@ export const appleBook: Book = {
           { id: "2", text: "FY26 shareholder return: $1.08 dividend (0.32% yield) + $86.39B buybacks (6.27x SBC of $13.79B) = 2.07% total yield." },
         ],
       },
+      ja: {
+        title: "1ページ結論：スコア79.2の消費帝国――偉大な企業だがチケットは割高",
+        stance: "現値$338.65はPER 37.7x（還付除き約38.5x）・FCF利回り2.75%――高値追いを避け$270–$295を待つ",
+        summary:
+          "FY26売上高は過去5年で最も強い+15.1%（$478,834M）、希薄化EPSは+20.4%の$8.98、FCFは$136.06B（転換率93.8%）と盤石だった。しかし$4.941Tの時価総額（14.591B株）でPER 37.7x・総還元利回り2.07%は許容誤差ゼロの水準だ。",
+        points: [
+          {
+            judge: "核心判断1：PER 37.7xでFY27E増益+4.8%を買う構図――同業比でリスクリワード劣位",
+            contrast: {
+              left: "$338.65 / PER 37.7x",
+              leftLabel: "12/11終値（還付除き実力約38.5x）",
+              right: "2.75% / 2.07%",
+              rightLabel: "FCF利回り / 総株主還元利回り",
+            },
+            anchor:
+              "希薄化時価総額$4.941Tから純現金+$56.82Bを控除したEVは$4.884T。コンセンサスFY27E EPS $9.41（+4.8%、36.0x）・FY28E $10.60（+12.4%、31.9x）、P/FCFは36.3x。",
+            so: "MSFT（~22x）・META（21.2x）・NVDA（13.8x）比で最高倍率かつ最低成長率。",
+          },
+          {
+            judge: "核心判断2：FY26利益は「$3.3B+一時関税還付」の錯覚を含む",
+            contrast: {
+              left: "$3.3B+ (約$0.19/株)",
+              leftLabel: "FY26一過性IEEPA関税還付の上振れ",
+              right: "45%–46%",
+              rightLabel: "Q1 FY27粗利率予想（FY26 48.79%比）",
+            },
+            anchor:
+              "Q3（+200bps、約$2.2B）とQ4（+100bps、約$1.1B）の還付が実力EPS約$8.79を$8.98へ押し上げた。DRAM/NAND高騰（+20%で粗利-110〜135bps）と相まってQ1 FY27粗利率予想は45%–46%へ急低下。",
+            so: "48.79%を新常態として外挿してはならず、FY27上期は高水準比較と原価圧迫に直面する。",
+          },
+          {
+            judge: "核心判断3：優良企業でも高値追い厳禁――$270–$295の安全域を待つ",
+            contrast: {
+              left: "$284.5 / $318",
+              leftLabel: "SOTP内在価値 / 12M基本目標(-6.1%)",
+              right: "$270–$295",
+              rightLabel: "規律ある押し目帯（FY28E約26–28x）",
+            },
+            anchor:
+              "SOTPはハード$66.0B×20x＋サービス$71.8B×38x＋純現金$57B＝$4,105B（$284.5/株）。12/8 iPhone Duo減産や2027年1月DOJ v. Google TAC口頭弁論が押し目機会を生み得る。",
+            so: "リリー・JPM・マイクロンと並ぶ4銘柄待機リストに収め、$270–$295到達時のみ段階投入。",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "2026-12-11終値$338.65：基本14.532B株（$4.921T）、希薄化約14.591B株（$4.941T）、純現金+$56.82B、EV $4.884T。" },
+          { id: "2", text: "FY26株主還元：配当$1.08（利回り0.32%）＋自社株買い$86.39B（SBC $13.79Bの6.27倍）＝総還元利回り2.07%。" },
+        ],
+      },
+      ko: {
+        title: "한 페이지 결론: 점수 79.2 소비 제국—위대한 기업이나 비싼 티켓",
+        stance: "현재가 $338.65는 TTM PER 37.7x(환급 제외 ~38.5x)·FCF 수익률 2.75%—$270–$295 매복 구간 대기",
+        summary:
+          "FY26 애플은 5년 내 최고 매출 성장(+15.1%, $478,834M), 희석 EPS +20.4%($8.98), FCF $136.06B(전환율 93.8%)을 달성했다. 그러나 $4.941T 시총(14.591B주)에서 PER 37.7x·총주주환원율 2.07%는 오차 허용 폭이 거의 없다.",
+        points: [
+          {
+            judge: "핵심 판단 1: PER 37.7x로 FY27E +4.8% 성장을 사는 구도—빅테크 대비 손익비 열위",
+            contrast: {
+              left: "$338.65 / PER 37.7x",
+              leftLabel: "12/11 종가 (관세환급 제외 ~38.5x)",
+              right: "2.75% / 2.07%",
+              rightLabel: "FCF 수익률 / 총주주환원율",
+            },
+            anchor:
+              "희석 시총 $4.941T에서 순현금 +$56.82B를 뺀 EV는 $4.884T다. 컨센서스 FY27E EPS $9.41(+4.8%, 36.0x)·FY28E $10.60(+12.4%, 31.9x), P/FCF는 36.3x에 달한다.",
+            so: "MSFT(~22x)·META(21.2x)·NVDA(13.8x) 대비 가장 비싼 배수로 가장 낮은 성장을 거래 중이다.",
+          },
+          {
+            judge: "핵심 판단 2: FY26 마진에는 ‘$3.3B+ 일회성 관세 환급’ 착시가 포함",
+            contrast: {
+              left: "$3.3B+ (~$0.19/주)",
+              leftLabel: "FY26 일회성 IEEPA 관세 환급 효과",
+              right: "45%–46%",
+              rightLabel: "Q1 FY27 GPM 가이던스 (FY26 48.79% 대비)",
+            },
+            anchor:
+              "Q3(+200bps, ~$2.2B)와 Q4(+100bps, ~$1.1B) 관세 환급이 정상화 EPS ~$8.79를 $8.98로 끌어올렸다. DRAM/NAND 상승(+20% 시 GPM -110~135bps)까지 겹쳐 Q1 FY27 GPM 가이던스가 45%–46%로 급락했다.",
+            so: "48.79%를 새 표준으로 외삽해선 안 되며 FY27 상반기 역기저와 원가 압박을 직면한다.",
+          },
+          {
+            judge: "핵심 판단 3: 추격 매수 금지—$270–$295 안전마진 구간까지 대기",
+            contrast: {
+              left: "$284.5 / $318",
+              leftLabel: "SOTP 내재가치 / 12M 기본 목표 (-6.1%)",
+              right: "$270–$295",
+              rightLabel: "목표 매복 구간 (FY28E 약 26–28x)",
+            },
+            anchor:
+              "SOTP는 하드웨어 $66.0B×20x + 서비스 $71.8B×38x + 순현금 $57B = $4,105B($284.5/주)다. 12/8 iPhone Duo 감산과 2027년 1월 DOJ v. Google TAC 변론이 조정 기회를 줄 수 있다.",
+            so: "릴리·JPM·마이크론과 함께 4종목 매복 리스트에 두고 $270–$295 진입 시 분할 매수한다.",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "2026-12-11 종가 $338.65: 기본 14.532B주($4.921T), 희석 ~14.591B주($4.941T), 순현금 +$56.82B, EV $4.884T." },
+          { id: "2", text: "FY26 주주환원: 배당 $1.08(0.32%) + 자사주 매입 $86.39B(SBC $13.79B의 6.27배) = 총환원율 2.07%." },
+        ],
+      },
     },
 
     {
@@ -213,6 +337,80 @@ export const appleBook: Book = {
           callout: {
             title: "Product Split ($355.53B) & Cash Flow Tie-Out",
             body: "iPhone $254.10B (+21.2%) + Mac $37.93B (+12.5%) + iPad $27.93B (-0.3%) + Wearables $35.58B (-0.3%) = $355.53B; OCF $145.10B (+30.2%) − CapEx $9.04B (-28.9%, 1.9% rev) = FCF $136.06B (93.8% conversion).",
+            tone: "info",
+          },
+        },
+      },
+      ja: {
+        title: "FY26 P&Lサンキー図：$478.8B売上高から$132.2B純利益への完全フロー",
+        stance: "サービスは売上比率25.8%（$123.3B）ながら粗利率76.2%で全社粗利の40.2%（$93.9B）を創出",
+        summary:
+          "FY26製品売上$355.53B（+15.8%、粗利39.3%）＋サービス$123.30B（+13.0%、粗利76.2%）＝$478.83B。原価$245.23B控除後の粗利$233.60B（48.79%）からR&D $45.77B（+32.5%）と販管費$29.77B（+7.9%）を引き、営業利益$158.06B（33.01%）・純利益$132.18B（27.60%）へ到達。",
+        sankey: {
+          caption: "アップル FY26 損益計算書ゼロ差額フロー（$B；全ノード流入＝流出）",
+          nodes: [
+            { id: "products", label: "製品事業 Products", value: 355.53, display: "$355.5B", column: 0, tone: "core", sublabel: "74.2%・粗利39.3%" },
+            { id: "services", label: "サービス Services", value: 123.3, display: "$123.3B", column: 0, tone: "profit", sublabel: "25.8%・粗利76.2%" },
+            { id: "revenue", label: "売上高 Total Rev", value: 478.83, display: "$478.8B", column: 1, tone: "core", sublabel: "+15.1% YoY" },
+            { id: "cogs", label: "売上原価 COGS", value: 245.23, display: "$245.2B", column: 2, tone: "cost", sublabel: "売上比51.2%" },
+            { id: "gp", label: "売上総利益 GP", value: 233.6, display: "$233.6B", column: 2, tone: "profit", sublabel: "粗利率48.79%" },
+            { id: "rd", label: "研究開発費 R&D", value: 45.77, display: "$45.8B", column: 3, tone: "cost", sublabel: "+32.5%・9.56%" },
+            { id: "sga", label: "販管費 SG&A", value: 29.77, display: "$29.8B", column: 3, tone: "cost", sublabel: "+7.9%・6.22%" },
+            { id: "opinc", label: "営業利益 OpInc", value: 158.06, display: "$158.1B", column: 3, tone: "profit", sublabel: "OPM 33.01%" },
+            { id: "taxnet", label: "純税負担 (税-他)", value: 25.89, display: "$25.9B", column: 4, tone: "cost", sublabel: "税$27.1B-他$1.2B" },
+            { id: "ni", label: "純利益 Net Income", value: 132.17, display: "$132.2B", column: 4, tone: "profit", sublabel: "27.60%・EPS $8.98" },
+          ],
+          links: [
+            { from: "products", to: "revenue", value: 355.53, tone: "core" },
+            { from: "services", to: "revenue", value: 123.3, tone: "profit" },
+            { from: "revenue", to: "cogs", value: 245.23, tone: "cost" },
+            { from: "revenue", to: "gp", value: 233.6, tone: "profit" },
+            { from: "gp", to: "rd", value: 45.77, tone: "cost" },
+            { from: "gp", to: "sga", value: 29.77, tone: "cost" },
+            { from: "gp", to: "opinc", value: 158.06, tone: "profit" },
+            { from: "opinc", to: "taxnet", value: 25.89, tone: "cost" },
+            { from: "opinc", to: "ni", value: 132.17, tone: "profit" },
+          ],
+          callout: {
+            title: "ハード内訳（$355.53B）とキャッシュフロー突合",
+            body: "iPhone $254.10B（+21.2%）+ Mac $37.93B（+12.5%）+ iPad $27.93B（-0.3%）+ ウェアラブル$35.58B（-0.3%）＝$355.53B；営業CF $145.10B（+30.2%）− CapEx $9.04B（-28.9%、売上比1.9%）＝FCF $136.06B（転換率93.8%）。",
+            tone: "info",
+          },
+        },
+      },
+      ko: {
+        title: "FY26 손익 산키 다이어그램: $478.8B 매출이 $132.2B 순이익으로 흐르는 구조",
+        stance: "서비스는 매출 비중 25.8%($123.3B)로 GPM 76.2%를 기록하며 전사 매출총이익의 40.2%($93.9B) 창출",
+        summary:
+          "FY26 제품 매출 $355.53B(+15.8%, GPM 39.3%) + 서비스 $123.30B(+13.0%, GPM 76.2%) = $478.83B. 원가 $245.23B 차감 후 총이익 $233.60B(48.79%)에서 R&D $45.77B(+32.5%)·판관비 $29.77B(+7.9%)를 빼면 영업이익 $158.06B(33.01%), 순이익 $132.18B(27.60%)에 도달한다.",
+        sankey: {
+          caption: "애플 FY26 손익계산서 제로차이 흐름 ($B; 모든 노드 유입 = 유출)",
+          nodes: [
+            { id: "products", label: "제품 사업 Products", value: 355.53, display: "$355.5B", column: 0, tone: "core", sublabel: "74.2% · GPM 39.3%" },
+            { id: "services", label: "서비스 Services", value: 123.3, display: "$123.3B", column: 0, tone: "profit", sublabel: "25.8% · GPM 76.2%" },
+            { id: "revenue", label: "총매출 Total Rev", value: 478.83, display: "$478.8B", column: 1, tone: "core", sublabel: "+15.1% YoY" },
+            { id: "cogs", label: "매출원가 COGS", value: 245.23, display: "$245.2B", column: 2, tone: "cost", sublabel: "매출의 51.2%" },
+            { id: "gp", label: "매출총이익 GP", value: 233.6, display: "$233.6B", column: 2, tone: "profit", sublabel: "GPM 48.79%" },
+            { id: "rd", label: "연구개발비 R&D", value: 45.77, display: "$45.8B", column: 3, tone: "cost", sublabel: "+32.5% · 9.56%" },
+            { id: "sga", label: "판관비 SG&A", value: 29.77, display: "$29.8B", column: 3, tone: "cost", sublabel: "+7.9% · 6.22%" },
+            { id: "opinc", label: "영업이익 OpInc", value: 158.06, display: "$158.1B", column: 3, tone: "profit", sublabel: "OPM 33.01%" },
+            { id: "taxnet", label: "순세부담 (세-기타)", value: 25.89, display: "$25.9B", column: 4, tone: "cost", sublabel: "세 $27.1B-기타 $1.2B" },
+            { id: "ni", label: "순이익 Net Income", value: 132.17, display: "$132.2B", column: 4, tone: "profit", sublabel: "27.60% · EPS $8.98" },
+          ],
+          links: [
+            { from: "products", to: "revenue", value: 355.53, tone: "core" },
+            { from: "services", to: "revenue", value: 123.3, tone: "profit" },
+            { from: "revenue", to: "cogs", value: 245.23, tone: "cost" },
+            { from: "revenue", to: "gp", value: 233.6, tone: "profit" },
+            { from: "gp", to: "rd", value: 45.77, tone: "cost" },
+            { from: "gp", to: "sga", value: 29.77, tone: "cost" },
+            { from: "gp", to: "opinc", value: 158.06, tone: "profit" },
+            { from: "opinc", to: "taxnet", value: 25.89, tone: "cost" },
+            { from: "opinc", to: "ni", value: 132.17, tone: "profit" },
+          ],
+          callout: {
+            title: "하드웨어 세부($355.53B) 및 현금흐름 대조",
+            body: "iPhone $254.10B(+21.2%) + Mac $37.93B(+12.5%) + iPad $27.93B(-0.3%) + 웨어러블 $35.58B(-0.3%) = $355.53B; OCF $145.10B(+30.2%) − CapEx $9.04B(-28.9%, 매출의 1.9%) = FCF $136.06B(전환율 93.8%).",
             tone: "info",
           },
         },
@@ -364,6 +562,146 @@ export const appleBook: Book = {
           },
         },
       },
+      ja: {
+        title: "レッドチーム監査＆Big-5比較：37.7x倍率の裏に潜む6つの財務暗礁",
+        stance: "ビッグテック最低の粗利率（48.8%）で最高PER（37.7x）がつき、$117B簿外義務と償却の崖を内包",
+        summary:
+          "2026-12-11終値で米ビッグテック5社を横並び比較しFY26 10-K注記の6大発見を突き合わせると、「軽量キャッシュマシン」の旧来ラベルで高値追いできない理由が明確になる。",
+        sheet: {
+          caption: "2026-12-11 米ビッグテック5社 バリュエーション＆粗利率比較",
+          kpis: [
+            { label: "簿外購入義務", value: "$117.0B", note: "製造$89.7B ($82.7B <12M) + 他$27.3B", tone: "bad" },
+            { label: "無形資産純額", value: "$20.28B", note: "+82.8% YoY・FY27償却+35%の$6.62B", tone: "warn" },
+            { label: "実効税率上昇", value: "17.00%", note: "OECD Pillar Two（15.61%→17.00%）", tone: "warn" },
+            { label: "在庫急増警報", value: "$14.54B", note: "+154% YoY・12/8 iPhone Duo減産", tone: "bad" },
+          ],
+          headers: ["株価 / 時価総額", "PER倍率", "粗利率", "レッドチーム比較要点"],
+          rows: [
+            {
+              label: "Apple (AAPL)",
+              badge: "本稿対象",
+              tone: "warn",
+              cells: [
+                { text: "$338.65 / $4.94T", align: "right" },
+                { text: "37.7x TTM / 36.0x 27E", tone: "bad", align: "right" },
+                { text: "48.79%", tone: "warn", align: "right" },
+                { text: "最低成長・最高倍率；AI投資をCapExからR&D（+32.5%）へ移転", align: "left" },
+              ],
+            },
+            {
+              label: "Microsoft (MSFT)",
+              cells: [
+                { text: "$439.91 / $3.30T", align: "right" },
+                { text: "~22.0x", tone: "good", align: "right" },
+                { text: "67.66%", tone: "good", align: "right" },
+                { text: "法人クラウド＋ソフト高粗利堀、アップル比40%超割安", align: "left" },
+              ],
+            },
+            {
+              label: "Alphabet (GOOGL)",
+              cells: [
+                { text: "$268.85 / $3.29T", align: "right" },
+                { text: "~20–23x 27E", tone: "good", align: "right" },
+                { text: "60.86%", tone: "good", align: "right" },
+                { text: "自社TPU保有＋アップルへPCC賃貸＋年$20B+のSafari TAC支払", align: "left" },
+              ],
+            },
+            {
+              label: "Meta (META)",
+              cells: [
+                { text: "$688.00 / $1.76T", align: "right" },
+                { text: "21.19x", tone: "good", align: "right" },
+                { text: "81.03%", tone: "good", align: "right" },
+                { text: "5社最高粗利率ながらPERはアップルの約半分", align: "left" },
+              ],
+            },
+            {
+              label: "Nvidia (NVDA)",
+              cells: [
+                { text: "$132.82 / $3.21T", align: "right" },
+                { text: "13.8x", tone: "good", align: "right" },
+                { text: "70%+", tone: "good", align: "right" },
+                { text: "AI計算覇者がアップルの約3分の1強の倍率で取引", align: "left" },
+              ],
+            },
+          ],
+          callout: {
+            title: "レッドチーム検証：CapExのOpEx化という「軽量アリバイ」",
+            body: "2026年6月にPrivate Cloud ComputeでGoogle Cloud/NVIDIA計算資源を大規模賃借したことで、AI支出はCapEx（-28.9%の$9.04B）からR&D（+32.5%の$45.77B）へ移行。$117.0B簿外義務、無形資産+82.8%に伴うFY27 $6.617B償却の崖（+35%）、OECD最低税（+1pt毎に純利益約-$1.65B）が重荷となる。",
+            tone: "warn",
+          },
+        },
+      },
+      ko: {
+        title: "레드팀 감사 & 빅테크 5강 비교: 37.7x 배수 뒤 6대 재무 암초",
+        stance: "빅테크 최저 GPM(48.8%)으로 최고 PER(37.7x)을 받으며 $117B 부외 약정과 상각 절벽을 내포",
+        summary:
+          "2026-12-11 종가 기준 미국 빅테크 5사와 나란히 비교하고 FY26 10-K 주석 6대 레드팀 발견을 대조하면, ‘경자산 현금기계’라는 옛 라벨로 추격 매수할 수 없는 이유가 드러난다.",
+        sheet: {
+          caption: "2026-12-11 미국 빅테크 5사 밸류에이션 및 GPM 비교",
+          kpis: [
+            { label: "부외 구매 약정", value: "$117.0B", note: "제조 $89.7B ($82.7B <12M) + 기타 $27.3B", tone: "bad" },
+            { label: "무형자산 순액", value: "$20.28B", note: "+82.8% YoY · FY27 상각 +35%($6.62B)", tone: "warn" },
+            { label: "실효세율 상승", value: "17.00%", note: "OECD Pillar Two (15.61%→17.00%)", tone: "warn" },
+            { label: "재고 급증 경보", value: "$14.54B", note: "+154% YoY · 12/8 iPhone Duo 감산", tone: "bad" },
+          ],
+          headers: ["현재가 / 시총", "PER 배수", "매출총이익률", "레드팀 비교 핵심"],
+          rows: [
+            {
+              label: "Apple (AAPL)",
+              badge: "분석 대상",
+              tone: "warn",
+              cells: [
+                { text: "$338.65 / $4.94T", align: "right" },
+                { text: "37.7x TTM / 36.0x 27E", tone: "bad", align: "right" },
+                { text: "48.79%", tone: "warn", align: "right" },
+                { text: "최저 성장·최고 배수; AI 지출이 CapEx에서 R&D(+32.5%)로 이동", align: "left" },
+              ],
+            },
+            {
+              label: "Microsoft (MSFT)",
+              cells: [
+                { text: "$439.91 / $3.30T", align: "right" },
+                { text: "~22.0x", tone: "good", align: "right" },
+                { text: "67.66%", tone: "good", align: "right" },
+                { text: "기업 클라우드·SW 고마진 해자, 애플 대비 40% 이상 할인", align: "left" },
+              ],
+            },
+            {
+              label: "Alphabet (GOOGL)",
+              cells: [
+                { text: "$268.85 / $3.29T", align: "right" },
+                { text: "~20–23x 27E", tone: "good", align: "right" },
+                { text: "60.86%", tone: "good", align: "right" },
+                { text: "자체 TPU 보유 + 애플 PCC 임대 + 연 ~$20B+ Safari TAC 지급", align: "left" },
+              ],
+            },
+            {
+              label: "Meta (META)",
+              cells: [
+                { text: "$688.00 / $1.76T", align: "right" },
+                { text: "21.19x", tone: "good", align: "right" },
+                { text: "81.03%", tone: "good", align: "right" },
+                { text: "5사 최고 GPM에도 PER은 애플의 절반 수준", align: "left" },
+              ],
+            },
+            {
+              label: "Nvidia (NVDA)",
+              cells: [
+                { text: "$132.82 / $3.21T", align: "right" },
+                { text: "13.8x", tone: "good", align: "right" },
+                { text: "70%+", tone: "good", align: "right" },
+                { text: "AI 연산 패권주가 애플의 3분의 1 남짓한 배수에 거래", align: "left" },
+              ],
+            },
+          ],
+          callout: {
+            title: "레드팀 진단: CapEx의 OpEx화 ‘경자산 알리바이’",
+            body: "2026년 6월 Private Cloud Compute 확장에서 구글 클라우드·엔비디아 칩을 대규모 임차해 AI 지출을 CapEx(-28.9%, $9.04B)에서 R&D(+32.5%, $45.77B)로 옮겼다. $117.0B 부외 약정, 무형자산 +82.8%에 따른 FY27 $6.617B 상각 절벽(+35%), OECD 글로벌 최저한세(+1%p당 순이익 ~-$1.65B)가 중첩된다.",
+            tone: "warn",
+          },
+        },
+      },
     },
 
     {
@@ -456,6 +794,94 @@ export const appleBook: Book = {
             { from: "iPhone Flagship", to: "App Store / iCloud / Subs", label: "Installed base feeds 76.2% GM services", tone: "good" },
             { from: "Google Safari TAC", to: "PCC Cloud Leasing", label: "Dual link: top profit contributor & AI cloud landlord", tone: "warn" },
             { from: "Purchase Obligations", to: "iPhone Flagship", label: "Memory inflation + $14.54B inventory press GM", tone: "warn" },
+          ],
+        },
+      },
+      ja: {
+        title: "エコシステム堀＆サプライチェーン構造：端末基盤が支える高粗利サービス徴収所",
+        stance: "圧倒的な稼働端末基盤がサービス粗利76.2%を固定するが、Google TACと簿外供給リスクが急所",
+        summary:
+          "アップルの本質は「高リピート端末入口（$355.5B）＋粗利76.2%サービス徴収所（$123.3B）」だが、外部AIクラウド賃借と2027年1月DOJ TAC口頭弁論により外部依存が表面化している。",
+        diagram: {
+          mode: "architecture",
+          caption: "アップル FY26 3層エコシステム＆簿外・クラウド依存アーキテクチャ",
+          groups: [
+            {
+              title: "1. ハード端末入口 ($355.5B / 粗利39.3%)",
+              subtitle: "稼働基盤＆買替サイクルエンジン",
+              tone: "core",
+              nodes: [
+                { title: "iPhone主力フラッグシップ", badge: "+21.2% YoY", metric: "$254.10B", note: "売上の53.1%；12/8 iPhone Duo減産は初期歩留まり（~60%）と需要鈍化を示唆。" },
+                { title: "Mac / iPad / ウェアラブル", badge: "エコシステム連携", metric: "$101.43B", note: "Mac $37.93B（+12.5%）牽引；iPad $27.93B（-0.3%）とウェアラブル$35.58B（-0.3%）は横ばい。" },
+              ],
+            },
+            {
+              title: "2. 高粗利サービス徴収所 ($123.3B / 粗利76.2%)",
+              subtitle: "全社粗利の40.2%を創出",
+              tone: "growth",
+              nodes: [
+                { title: "App Store / iCloud / サブスク", badge: "複利基盤", metric: "粗利 $93.94B", note: "高継続率とロックインが評価プレミアムを支え、SOTPで38x（$2,728B）付与。" },
+                { title: "Google Safari TAC配分", badge: "規制リスク", metric: "年~$20B–$24B", note: "ほぼ100%利益（税前利益の12.5%–15%）；2027年1月DOJ控訴審口頭弁論に直面。" },
+              ],
+            },
+            {
+              title: "3. 簿外供給＆AIクラウド基盤",
+              subtitle: "潜在的資本集約度と原価波及",
+              tone: "risk",
+              nodes: [
+                { title: "簿外製造購入義務", badge: "簿外債務性", metric: "$117.0B", note: "製造$89.7B（$82.7Bが12カ月以内）＋その他$27.3B（$24.84Bが1年超）。" },
+                { title: "PCCクラウド賃借", badge: "OpEx化", metric: "R&D $45.77B", note: "Google Cloud・NVIDIA計算資源の賃借でCapEx（-28.9%）を抑えつつR&Dが+32.5%急増。" },
+              ],
+            },
+          ],
+          relations: [
+            { from: "iPhone主力フラッグシップ", to: "App Store / iCloud / サブスク", label: "端末基盤が粗利76.2%サービスへ送客", tone: "good" },
+            { from: "Google Safari TAC配分", to: "PCCクラウド賃借", label: "最大収益源かつAIクラウド大家の二重関係", tone: "warn" },
+            { from: "簿外製造購入義務", to: "iPhone主力フラッグシップ", label: "メモリ高騰＋在庫$14.54Bが粗利圧迫", tone: "warn" },
+          ],
+        },
+      },
+      ko: {
+        title: "생태계 해자 & 공급망 구조: 하드웨어 설치 기반이 서비스 통행료를 고정",
+        stance: "압도적 설치 기반이 76.2% 서비스 마진을 방어하나 구글 TAC와 부외 공급 리스크가 급소",
+        summary:
+          "애플의 본질은 ‘고충성 하드웨어 입구($355.5B) + 76.2% 마진 서비스 통행료($123.3B)’이나, 외부 AI 클라우드 임차와 2027년 1월 DOJ TAC 변론이 이례적 외부 의존성을 노출시켰다.",
+        diagram: {
+          mode: "architecture",
+          caption: "애플 FY26 3계층 생태계 및 부외·클라우드 의존 아키텍처",
+          groups: [
+            {
+              title: "1. 하드웨어 입구 ($355.5B / GPM 39.3%)",
+              subtitle: "설치 기반 및 교체 주기 엔진",
+              tone: "core",
+              nodes: [
+                { title: "iPhone 핵심 플래그십", badge: "+21.2% YoY", metric: "$254.10B", note: "매출의 53.1%; 12/8 iPhone Duo 감산은 초기 수율(~60%)과 수요 둔화 시사." },
+                { title: "Mac / iPad / 웨어러블", badge: "생태계 시너지", metric: "$101.43B", note: "Mac $37.93B(+12.5%) 선도; iPad $27.93B(-0.3%)·웨어러블 $35.58B(-0.3%) 보합." },
+              ],
+            },
+            {
+              title: "2. 고마진 서비스 통행료 ($123.3B / GPM 76.2%)",
+              subtitle: "전사 매출총이익의 40.2% 기여",
+              tone: "growth",
+              nodes: [
+                { title: "App Store / iCloud / 구독", badge: "복리 기반", metric: "GPM $93.94B", note: "높은 유지율과 록인으로 SOTP 38x($2,728B) 멀티플 지지." },
+                { title: "Google Safari TAC 배분", badge: "규제 초점", metric: "연 ~$20B–$24B", note: "사실상 100% 이익(세전이익의 12.5%–15%); 2027년 1월 DOJ 항소심 구두변론 직면." },
+              ],
+            },
+            {
+              title: "3. 부외 공급 및 AI 클라우드 기반",
+              subtitle: "숨겨진 자본집약도와 원가 전이",
+              tone: "risk",
+              nodes: [
+                { title: "부외 제조 구매 약정", badge: "부외 약정", metric: "$117.0B", note: "제조 $89.7B($82.7B 12개월 이내) + 기타 $27.3B($24.84B 1년 초과)." },
+                { title: "PCC 클라우드 임차", badge: "OpEx 전환", metric: "R&D $45.77B", note: "구글 클라우드·엔비디아 칩 임차로 CapEx(-28.9%)는 줄었으나 R&D +32.5% 급증." },
+              ],
+            },
+          ],
+          relations: [
+            { from: "iPhone 핵심 플래그십", to: "App Store / iCloud / 구독", label: "설치 기반이 76.2% 고마진 서비스로 유입", tone: "good" },
+            { from: "Google Safari TAC 배분", to: "PCC 클라우드 임차", label: "최대 현금젖소이자 AI 클라우드 임대인", tone: "warn" },
+            { from: "부외 제조 구매 약정", to: "iPhone 핵심 플래그십", label: "메모리 상승 + 재고 $14.54B 마진 압박", tone: "warn" },
           ],
         },
       },
@@ -558,6 +984,102 @@ export const appleBook: Book = {
               catalyst: "Jan 2027 DOJ v. Google oral argument puts ~$20B–$24B in near-100%-margin Safari TAC revenue under legal scrutiny.",
               result: "Any adverse remedy threatens 12.5%–15% of pre-tax profit—the likeliest catalyst to pull AAPL into our buy zone.",
               metric: "$0 insider buys / $282.8M sells · TAC = 12.5%–15% pre-tax profit.",
+            },
+          ],
+        },
+      },
+      ja: {
+        title: "資本配分の減速と4大逆風：株数削減半減・新機種減産・CEO交代検証",
+        stance: "高バリュエーションが最強のEPSエンジンを鈍化――年$86.4Bの自社株買いでも純株数削減は-1.6%（FY21の-3.2%から半減）",
+        summary:
+          "$4.94Tの高時価総額で自社株買い効率が半減した一方、12/8 iPhone Duo減産、在庫+154%、無形資産償却の崖、CEO交代、2027年1月DOJ口頭弁論が同時に重なる。",
+        flow: {
+          caption: "アップル FY27の4大逆風と業績・評価への波及経路",
+          kickers: ["現状ボトルネック", "波及メカニズム", "財務・評価インパクト"],
+          stages: [
+            {
+              title: "自社株買い効率の半減（PER 37.7xの反作用）",
+              badge: "資本効率低下",
+              tone: "mid",
+              bottleneck: "FY26自社株買いは$86.39B（SBC $13.79Bの6.27倍）と巨額だが、高株価により1ドル当たり消却株数が激減。",
+              catalyst: "純株数削減率はFY21の-3.2%からFY26は-1.6%へ半減。配当0.32%を合わせた総還元利回りは2.07%に低下。",
+              result: "金融工学でEPS成長を+3〜4pt押し上げる追い風が剥落し、バリュエーションの許容誤差が縮小。",
+              metric: "FY26自社株買い$86.39B・純株数-1.6%・総還元利回り2.07%。",
+            },
+            {
+              title: "12/8 iPhone Duo減産＋在庫$14.54B急増",
+              badge: "ハード警戒",
+              tone: "warn",
+              bottleneck: "10/23発売のiPhone Duoが2カ月足らずで減産報道。初期歩留まり約60%と高価格帯需要の失速が重なる。",
+              catalyst: "期末在庫は+154%の$14.54Bへ急増し、DRAM/NAND +20%高騰が粗利率を約110–135bps圧迫。",
+              result: "$3.3B+ IEEPA関税還付剥落と相まって、Q1 FY27粗利率予想は45%–46%へ急落。",
+              metric: "在庫$14.54B（+154% YoY）・Q1 FY27粗利率予想45%–46%。",
+            },
+            {
+              title: "無形資産償却の崖＋OECDグローバル最低税",
+              badge: "静かな利益圧迫",
+              tone: "warn",
+              bottleneck: "無形資産純額が+82.8%（$11.09B→$20.28B）へ急増し、OECD Pillar Two最低税も本格適用。",
+              catalyst: "年間償却費は$3.7B→$4.9BからFY27は$6.617B（+35%）へ急増；実効税率も15.61%→17.00%へ上昇。",
+              result: "税率+1pt毎に純利益約-$1.65B（約-$0.11/株）が恒常的に削られ、純利益率の上限を抑制。",
+              metric: "FY27償却$6.617B（+35%）・ETR 17.00%（+1pt毎に-$1.65B）。",
+            },
+            {
+              title: "CEO交代・インサイダー買いゼロ・2027年1月DOJ TAC弁論",
+              badge: "ガバナンス＆規制",
+              tone: "long",
+              bottleneck: "2026年9月1日にJohn Ternus CEO就任（Tim Cook執行会長）。バークシャーは227.9M株（1.57%）据え置きだが、直近1年のインサイダー売買は買い$0対売り$282.8M（非10b5-1任意売却$157.3M含む）。",
+              catalyst: "2027年1月のDOJ v. Google控訴審口頭弁論が年約$20B–$24BのSafari検索配分（TAC）を直撃。",
+              result: "不利な是正命令が出れば税前利益の12.5%–15%が影響し、押し目ゾーンへの最大トリガーになり得る。",
+              metric: "インサイダー買い$0 / 売り$282.8M・TACは税前利益の12.5%–15%。",
+            },
+          ],
+        },
+      },
+      ko: {
+        title: "자본배분 둔화와 4대 역풍: 소각률 반토막·Duo 감산·DOJ 변론",
+        stance: "고밸류에이션이 애플 최강 EPS 엔진을 둔화—연 $86.4B 자사주 매입에도 순주식수 감축률은 -1.6%(FY21 -3.2% 대비 반토막)",
+        summary:
+          "$4.94T 시총에서 자사주 소각 효율이 반토막 난 가운데 12/8 iPhone Duo 감산, 재고 +154%, 무형자산 상각 절벽, CEO 교체, 2027년 1월 DOJ TAC 변론이 겹쳤다.",
+        flow: {
+          caption: "애플 FY27 4대 핵심 역풍과 인과 전이",
+          kickers: ["현황 병목", "전이 메커니즘", "재무·밸류에이션 영향"],
+          stages: [
+            {
+              title: "PER 37.7x 고평가에 따른 자사주 소각 효율 반감",
+              badge: "자본배분 둔화",
+              tone: "mid",
+              bottleneck: "FY26 자사주 매입은 $86.39B(SBC $13.79B의 6.27배)로 막대하나 높은 주가로 달러당 소각 주식수가 급감.",
+              catalyst: "연간 순주식수 감축률이 FY21 -3.2%에서 FY26 -1.6%로 반감; 배당 0.32% 포함 총환원율은 2.07%에 불과.",
+              result: "금융공학으로 EPS 성장률을 +3~4%p 끌어올리던 순풍이 약화되며 밸류에이션 오차 허용 폭 축소.",
+              metric: "FY26 자사주 매입 $86.39B · 순감축 -1.6% · 총환원율 2.07%.",
+            },
+            {
+              title: "12/8 iPhone Duo 감산 + $14.54B 재고 급증",
+              badge: "하드웨어 경고",
+              tone: "warn",
+              bottleneck: "10/23 출시된 iPhone Duo가 두 달 만에 감산 보도; 초기 수율 ~60% 및 고가 수요 둔화 중첩.",
+              catalyst: "기말 재고가 +154%($14.54B) 급증했고 DRAM/NAND +20% 상승이 GPM을 ~110–135bps 잠식.",
+              result: "$3.3B+ IEEPA 관세 환급 소멸과 맞물려 Q1 FY27 GPM 가이던스가 45%–46%로 하향.",
+              metric: "재고 $14.54B(+154% YoY) · Q1 FY27 GPM 가이던스 45%–46%.",
+            },
+            {
+              title: "무형자산 상각 절벽 + OECD 글로벌 최저한세",
+              badge: "손익 잠식 요인",
+              tone: "warn",
+              bottleneck: "무형자산 순액이 +82.8%($11.09B→$20.28B) 급증하고 OECD Pillar Two가 본격 시행.",
+              catalyst: "연간 상각비가 $3.7B→$4.9B에서 FY27 $6.617B(+35%)로 급등; 실효세율도 15.61%→17.00% 상승.",
+              result: "세율 +1%p 추가 상승마다 순이익 ~$1.65B(~$0.11/주) 감소로 장기 순이익률 상단 제한.",
+              metric: "FY27 상각 $6.617B(+35%) · ETR 17.00%(+1%p당 -$1.65B).",
+            },
+            {
+              title: "CEO 교체·내부자 매수 전무·2027년 1월 DOJ TAC 변론",
+              badge: "지배구조·규제",
+              tone: "long",
+              bottleneck: "2026년 9월 1일 존 터너스 CEO 취임(팀 쿡 이사회 의장); 버크셔는 227.9M주(1.57%) 유지, 최근 1년 내부자 매수 $0 대 매도 $282.8M(비10b5-1 임의매도 $157.3M 포함).",
+              catalyst: "2027년 1월 DOJ v. Google 항소심 구두변론이 연 ~$20B–$24B Safari 기본 검색 배분(TAC)을 정조준.",
+              result: "불리한 시정명령 시 세전이익의 12.5%–15% 타격으로 매복 구간 조정의 최대 촉매가 될 수 있음.",
+              metric: "내부자 매수 $0 / 매도 $282.8M · TAC = 세전이익 12.5%–15%.",
             },
           ],
         },
@@ -691,6 +1213,132 @@ export const appleBook: Book = {
               { index: "03", label: "Inventory Digestion & iPhone Duo Yield", signal: "Track whether $14.54B inventory (+154%) clears cleanly post-holiday" },
               { index: "04", label: "R&D Intensity vs. PCC Cloud Leases", signal: "Watch if R&D (+32.5%) breaches 10% of revenue as external AI cloud rent scales" },
               { index: "05", label: "Ambush Trigger ($270–$295)", signal: "Deploy cash reserve around SOTP $284.5 (~26–28x FY28E)" },
+            ],
+          },
+        },
+      },
+      ja: {
+        title: "SOTP $284.5・3シナリオ目標株価 & $270–$295押し目待機規律",
+        stance: "基本$318（-6.1%）・弱気$245（-27.7%）と現値$338.65は下値偏重――$270–$295まで忍耐強く待機",
+        summary:
+          "SOTPはハード$66.0B×20x（$1,320B）＋サービス$71.8B×38x（$2,728B）＋純現金$57B＝$4,105B（$284.5/株）。12カ月FY28E 3シナリオに照らすと現値は楽観を織り込み過ぎており、2027 Q1決算やDOJ弁論の調整で$270–$295へ押す好機を待つのが最善策。",
+        scenarios: {
+          caption: "アップル 12カ月目標株価レンジ（2026-12-11終値$338.65基準・SOTP $284.5）",
+          cards: [
+            {
+              tag: "強気シナリオ Bull",
+              title: "AI端末買替スーパーサイクル＋DOJ温和決着＋サービス15%成長",
+              headline: "$410.00 / 株",
+              tone: "bull",
+              range: { min: 385, max: 430, scaleMax: 460, baseline: 338.65, baselineLabel: "現値 $338.65", unit: "$" },
+              metrics: [
+                { label: "目標株価 / 余地", value: "$410 (+21.1%)" },
+                { label: "示唆倍率", value: "~36–38x FY28E" },
+                { label: "主要カタリスト", value: "AI買替スーパーサイクル" },
+              ],
+              premise: "オンデバイスAI買替がFY28まで続き、メモリ価格沈静化とSafari TAC年次更新が無傷通過。",
+              verdict: "避難先プレミアムを維持し時価総額$6.0Tへ接近するが、完璧な実行が条件。",
+            },
+            {
+              tag: "基本シナリオ Base",
+              title: "FY27増益+4.8%減速＋還付剥落＋倍率30xへの正常化",
+              headline: "$318.00 / 株",
+              tone: "base",
+              range: { min: 295, max: 335, scaleMax: 460, baseline: 338.65, baselineLabel: "現値 $338.65", unit: "$" },
+              metrics: [
+                { label: "目標株価 / 余地", value: "$318 (-6.1%)" },
+                { label: "SOTP内在軸", value: "$284.5 (-16.0%)" },
+                { label: "評価根拠", value: "30x FY28E $10.45 + 純現金" },
+              ],
+              premise: "FY27E EPS $9.41（+4.8%）・FY28E基本$10.45（市場予想$10.60）のもと、税率・償却増でPERが30xへ回帰。",
+              verdict: "現値は1年先の上昇を先取り済み。高値追いを避け$270–$295を厳守。",
+            },
+            {
+              tag: "弱気シナリオ Bear",
+              title: "DOJによるTAC制限＋メモリ高騰・iPhone需要減速",
+              headline: "$245.00 / 株",
+              tone: "bear",
+              range: { min: 225, max: 265, scaleMax: 460, baseline: 338.65, baselineLabel: "現値 $338.65", unit: "$" },
+              metrics: [
+                { label: "目標株価 / 余地", value: "$245 (-27.7%)" },
+                { label: "主要ショック", value: "TAC毀損 + PER 26x" },
+                { label: "利益感応度", value: "税前利益 -12.5%〜15%" },
+              ],
+              premise: "排他的デフォルト検索配分の制限（-$1.10 EPS→$9.40）とiPhone Duo減産・増税が重なりPER 26xへ低下。",
+              verdict: "$245–$270へ下落すれば逆に安全域が大きく開き、絶好の逆張り好機となる。",
+            },
+          ],
+          gauges: {
+            title: "今後4四半期必読の5大監視指標",
+            items: [
+              { index: "01", label: "2027年1月 DOJ v. Google TAC弁論", signal: "年約$20B–$24BのSafari検索配分に対する司法判断の方向性を注視" },
+              { index: "02", label: "Q1 FY27粗利率（45%–46%予想）", signal: "メモリ高騰とIEEPA関税還付剥落後の実質粗利下限を検証" },
+              { index: "03", label: "在庫消化＆iPhone Duo歩留まり", signal: "$14.54B在庫（+154%）が年末商戦で円滑に消化されるか監視" },
+              { index: "04", label: "R&D比率 vs. PCCクラウド賃借", signal: "R&D（+32.5%）の売上比率が10%を超えAI賃借コストが膨張しないか確認" },
+              { index: "05", label: "押し目トリガー（$270–$295）", signal: "SOTP $284.5近傍（FY28E約26–28x）到達時に待機資金を段階投入" },
+            ],
+          },
+        },
+      },
+      ko: {
+        title: "SOTP $284.5·3시나리오 목표가 & $270–$295 매복 규율",
+        stance: "기본 $318(-6.1%)·약세 $245(-27.7%)로 현재가 $338.65는 하방 우위—$270–$295까지 인내심 대기",
+        summary:
+          "SOTP는 하드웨어 $66.0B×20x($1,320B) + 서비스 $71.8B×38x($2,728B) + 순현금 $57B = $4,105B($284.5/주)다. 12개월 FY28E 시나리오상 현재가는 낙관을 선반영했으므로 2027 Q1 실적이나 DOJ 변론 변동성으로 $270–$295 진입 시 대응한다.",
+        scenarios: {
+          caption: "애플 12개월 목표가 레인지 (2026-12-11 종가 $338.65 기준 · SOTP $284.5)",
+          cards: [
+            {
+              tag: "강세 시나리오 Bull",
+              title: "AI 교체 슈퍼사이클 + DOJ 온건 결론 + 서비스 15% 성장",
+              headline: "$410.00 / 주",
+              tone: "bull",
+              range: { min: 385, max: 430, scaleMax: 460, baseline: 338.65, baselineLabel: "현재가 $338.65", unit: "$" },
+              metrics: [
+                { label: "목표가 / 여력", value: "$410 (+21.1%)" },
+                { label: "적용 배수", value: "~36–38x FY28E" },
+                { label: "핵심 촉매", value: "AI 교체 슈퍼사이클" },
+              ],
+              premise: "온디바이스 AI 교체 주기가 FY28까지 연장되고 메모리 안정화·Safari TAC 연차 갱신이 무사 통과.",
+              verdict: "안전자산 프리미엄을 지키며 시총 $6.0T 접근, 단 무결점 실행이 전제.",
+            },
+            {
+              tag: "기본 시나리오 Base",
+              title: "FY27 성장 +4.8% 둔화 + 환급 소멸 + PER 30x 정상화",
+              headline: "$318.00 / 주",
+              tone: "base",
+              range: { min: 295, max: 335, scaleMax: 460, baseline: 338.65, baselineLabel: "현재가 $338.65", unit: "$" },
+              metrics: [
+                { label: "목표가 / 여력", value: "$318 (-6.1%)" },
+                { label: "SOTP 내재 기준", value: "$284.5 (-16.0%)" },
+                { label: "평가 근거", value: "30x FY28E $10.45 + 순현금" },
+              ],
+              premise: "FY27E EPS $9.41(+4.8%)·FY28E 기본 $10.45(컨센서스 $10.60) 속 세율·상각 상승으로 PER 30x 회귀.",
+              verdict: "현 주가는 향후 1년 상승분을 선반영; 추격 금지 및 $270–$295 대기.",
+            },
+            {
+              tag: "약세 시나리오 Bear",
+              title: "DOJ TAC 제한 + 메모리 압박 + iPhone 수요 둔화",
+              headline: "$245.00 / 주",
+              tone: "bear",
+              range: { min: 225, max: 265, scaleMax: 460, baseline: 338.65, baselineLabel: "현재가 $338.65", unit: "$" },
+              metrics: [
+                { label: "목표가 / 여력", value: "$245 (-27.7%)" },
+                { label: "핵심 충격", value: "TAC 타격 + PER 26x" },
+                { label: "이익 민감도", value: "세전이익 -12.5%~15%" },
+              ],
+              premise: "독점 기본 검색 배분 제한(-$1.10 EPS→$9.40)과 iPhone Duo 부진·증세 중첩으로 PER 26x 하락.",
+              verdict: "$245–$270 구간 진입 시 오히려 안전마진이 열리며 역발상 매수 기회 제공.",
+            },
+          ],
+          gauges: {
+            title: "향후 4분기 필수 점검 5대 지표",
+            items: [
+              { index: "01", label: "2027년 1월 DOJ v. Google TAC 변론", signal: "연 ~$20B–$24B 무원가 Safari 검색 배분에 대한 항소심 기류 점검" },
+              { index: "02", label: "Q1 FY27 GPM (45%–46% 가이던스)", signal: "메모리 상승 및 IEEPA 관세 환급 소멸 후 실질 마진 바닥 확인" },
+              { index: "03", label: "재고 소진 & iPhone Duo 수율", signal: "$14.54B 재고(+154%)의 연말 성수기 정상 소진 여부 추적" },
+              { index: "04", label: "R&D 비중 vs PCC 클라우드 임차", signal: "R&D(+32.5%) 매출 비중 10% 돌파 및 AI 임차비 통제 여부 확인" },
+              { index: "05", label: "매복 가격 트리거 ($270–$295)", signal: "SOTP $284.5 근방(FY28E 약 26–28x) 도달 시 대기 현금 풀 투입" },
             ],
           },
         },

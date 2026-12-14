@@ -21,6 +21,22 @@ export const lillyBook: Book = {
         "At $1,374.86, LLY sits right on our $1,395 deduplicated SOTP and $1,445 weighted target: chase here or wait for the $1,180–$1,250 ambush zone?",
       ],
     },
+    ja: {
+      title: "イーライリリー（NYSE: LLY）を読む3つの問い",
+      points: [
+        "10-Q表紙の発行済株式940.75M株（表面時価総額$1.293T）には従業員福利信託（EBT）保有のシャドー株50.0M株が含まれる。控除後の実質希薄化893.44M株（$1,228.36B）こそが真の評価軸。",
+        "Q3 2026売上高は+39%の$24,397M、チルゼパチド単季$16,075M（65.89%）と圧巻ながら、Non-GAAP OPM（37.05%）とIPR&D控除後Core OPM（54.19%）に17ptの乖離がある理由は何か？",
+        "現値$1,374.86は重複排除SOTP $1,395・確率加重$1,445とほぼ一致。高値追いを避け、$1,180–$1,250の押し目待機を徹底すべき理由は？",
+      ],
+    },
+    ko: {
+      title: "일라이 릴리(NYSE: LLY)를 읽는 3가지 핵심 질문",
+      points: [
+        "10-Q 표지 주식수 940.75M주(표면 시총 $1.293T)에는 직원복지신탁(EBT) 그림자 주식 50.0M주가 포함돼 있다. 이를 제외한 경제적 희석 주식수 893.44M주($1,228.36B)가 진짜 밸류에이션 기준이다.",
+        "Q3 2026 매출이 +39%($24,397M), 티르제파타이드 분기 매출이 $16,075M(65.89%)로 급증했는데 Non-GAAP OPM(37.05%)과 IPR&D 제외 Core OPM(54.19%)이 17%p 차이나는 이유는 무엇인가?",
+        "현재가 $1,374.86은 중복제거 SOTP $1,395 및 확률가중 $1,445에 근접했다. 추격 매수 대신 $1,180–$1,250 매복 구간을 기다려야 하는 이유는?",
+      ],
+    },
   },
   zh: {
     title: "礼来（LLY）：$16.08B 单季双靶皇冠、三轨利润表与 $1,395 真实锚",
@@ -33,6 +49,18 @@ export const lillyBook: Book = {
     stance: "Top-ranked global franchise (28.0/30, 93.3 score): +39% Q3 revenue and 54.19% Core OPM, though $1,374.86 prices in our $1,395 SOTP—making $1,180–$1,250 the disciplined buy zone",
     blurb:
       "Anchored to Dec 11's $1,374.86 close and Q3 2026 Form 10-Q: strips 50.0M Employee Benefit Trust shadow shares to 893.44M economic diluted shares, reconciles GAAP / Non-GAAP / Core ex-IPR&D P&L tracks, breaks down $24,397M Q3 product mix, walks the $1,288B EV → $1,395/sh SOTP bridge, and sets $960/$1,450/$1,920 2028E scenarios.",
+  },
+  ja: {
+    title: "イーライリリー（LLY）：四半期$16.08B二重作動薬、3トラックP&Lと$1,395適正軸",
+    stance: "世界首位スコア（28.0/30・93.3点）の代謝領域王者：Q3売上+39%・Core OPM 54.19%だが、$1,374.86はSOTP $1,395を織り込み済み――$1,180–$1,250待ち",
+    blurb:
+      "2026-12-11終値$1,374.86とQ3 2026 10-Q基準：50.0Mシャドー株控除後の893.44M実質株数で再算定し、GAAP/Non-GAAP/Core（IPR&D除）3トラックP&L、$24,397M製品別内訳、$1,288B EV→$1,395/株の重複排除SOTPブリッジ、2028E $960/$1,450/$1,920の3シナリオを提示。",
+  },
+  ko: {
+    title: "일라이 릴리(LLY): 분기 $16.08B 이중작용제 왕관, 3트랙 손익과 $1,395 적정가",
+    stance: "글로벌 1위 점수(28.0/30, 93.3점) 대사질환 왕관: Q3 매출 +39%·Core OPM 54.19%이나 $1,374.86은 SOTP $1,395 선반영—$1,180–$1,250 대기",
+    blurb:
+      "2026-12-11 종가 $1,374.86 및 Q3 2026 10-Q 기준: 50.0M 직원신탁 그림자 주식 제외 893.44M 경제적 주식수 환원, GAAP/Non-GAAP/Core(IPR&D 제외) 3트랙 손익, $24,397M 제품별 매출, $1,288B EV→$1,395/주 중복제거 SOTP 브리지와 2028E $960/$1,450/$1,920 시나리오 제시.",
   },
   chapters: [
     {
@@ -134,6 +162,102 @@ export const lillyBook: Book = {
         footnotes: [
           { id: "1", text: "Q3 2026 geographic split: US $15,136M (62.04%) + Ex-US $9,261M (37.96%) = $24,397M." },
           { id: "2", text: "9M 2026 cash flow: OCF $27,420M − CapEx $8,437M = FCF $18,983M; $4,334M buybacks = 7.71x SBC ($562M, 0.84% of revenue)." },
+        ],
+      },
+      ja: {
+        title: "1ページ結論：スコア93.3の世界製薬王者――優良企業だが現値の妙味は中立",
+        stance: "全カバレッジ首位28.0/30だが、$1,374.86はSOTP $1,395近傍；$1,180–$1,250の押し目規律を厳守",
+        summary:
+          "リリーは数量急増（+53%、価格-15%）と次世代パイプラインを両立する稀有な製薬王者だ。Q3 2026売上高は$24,397M（+39%）、9M FCFは$18,983M、自社株買い$4,334MはSBC（$562M）の7.71倍に達する。ただし12/11終値$1,374.86（893.44M実質株数で時価総額$1,228.36B）はSOTP $1,395をほぼ織り込み済み。",
+        points: [
+          {
+            judge: "核心判断1：50Mシャドー株を除外――893.44M株こそが真の時価総額基準",
+            contrast: {
+              left: "940.75M株 / $1.293T",
+              leftLabel: "10-Q表紙株数（50M信託株含む）",
+              right: "893.44M株 / $1,228.36B",
+              rightLabel: "EBT除外後の実質希薄化時価総額",
+            },
+            anchor:
+              "表紙株数940.75M株はEBT保有50.0M株（簿価$3.0B、外部請求権なし）を含み時価総額を約$66B過大計上する。実質893.44M株に純負債$44.64B（総債$49.50B−現金$4.87B）を加えた真のEVは$1,273.00B（戦略投資$4.10B別掲）。",
+            so: "893.44M株で統一することで1株当たりSOTPの5%過小評価を防ぐ。",
+          },
+          {
+            judge: "核心判断2：数量+53%が値下げ-15%を圧倒、経口薬＆三重作動薬が次代を牽引",
+            contrast: {
+              left: "$16,075M (65.89%)",
+              leftLabel: "Q3 チルゼパチド2剤合計売上",
+              right: "25.7% vs. 20.3%",
+              rightLabel: "Retatrutide TRIUMPH-5対Zepbound減量率",
+            },
+            anchor:
+              "Mounjaro（$10,723M、+65%）とZepbound（$5,352M、+49%）が売上の65.89%を占める。経口Foundayo（$149/月、4/1肥満承認・Q3 $184M）は12/11に成人2型糖尿病でもFDA承認を取得。三重作動薬RetatrutideはTRIUMPH-5で25.7%/28.9%（77.4lb）を達成しQ1 2027にNDA申請予定。",
+            so: "2036年特許切れに先駆けて自社次世代薬＋$55B+製造投資で物理的堀を固めている。",
+          },
+          {
+            judge: "核心判断3：配当利回り約0.58%、$1,374.86は追わず$1,180–$1,250を待つ",
+            contrast: {
+              left: "$1,395 / $1,445",
+              leftLabel: "重複排除SOTP / 2028E確率加重目標",
+              right: "$1,180–$1,250",
+              rightLabel: "理想の押し目待機ゾーン（Core約20–21x）",
+            },
+            anchor:
+              "Q1 2027の+15%増配（$1.99/四半期）後も配当利回りは約0.58%、現値$1,374.86から確率加重$1,445（+5.1%）・基本$1,450（+5.5%）までの上値余地は限定的。",
+            so: "10%米短期債待機プールの筆頭候補とし、マクロ調整で$1,180–$1,250へ押した局面で果断に配分。",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "Q3 2026地域別売上：米国$15,136M（62.04%）＋海外$9,261M（37.96%）＝$24,397M。" },
+          { id: "2", text: "9M 2026キャッシュフロー：営業CF $27,420M − CapEx $8,437M ＝ FCF $18,983M；自社株買い$4,334MはSBC $562M（売上比0.84%）の7.71倍。" },
+        ],
+      },
+      ko: {
+        title: "한 페이지 결론: 점수 93.3 글로벌 제약 왕관—위대한 기업이나 현 주가는 중립",
+        stance: "전체 커버리지 1위 28.0/30이나 $1,374.86은 SOTP $1,395에 근접; $1,180–$1,250 매복 규율 준수",
+        summary:
+          "일라이 릴리는 물량 폭증(+53%, 가격 -15%)과 차세대 파이프라인 릴레이를 겸비한 글로벌 제약 최강자다. Q3 2026 매출 $24,397M(+39%), 9M FCF $18,983M, 자사주 매입 $4,334M은 SBC($562M)의 7.71배에 달한다. 다만 12/11 종가 $1,374.86(893.44M주 기준 시총 $1,228.36B)은 SOTP $1,395를 이미 반영했다.",
+        points: [
+          {
+            judge: "핵심 판단 1: 50M 그림자 주식 제거—893.44M 경제적 희석 주식수가 진짜 기준",
+            contrast: {
+              left: "940.75M주 / $1.293T",
+              leftLabel: "10-Q 표지 주식수 (50M 신탁 포함)",
+              right: "893.44M주 / $1,228.36B",
+              rightLabel: "EBT 제외 경제적 희석 시총",
+            },
+            anchor:
+              "10-Q 표지 940.75M주는 외부 청구권이 없는 직원복지신탁(EBT) 50.0M주($3.0B)를 포함해 시총을 ~$66B 과대계상한다. 경제적 893.44M주에 순부채 $44.64B(총부채 $49.50B−현금 $4.87B)를 더한 실질 EV는 $1,273.00B(전략투자 $4.10B 별도)다.",
+            so: "893.44M주 기준을 고정해야 주당 SOTP의 5% 과소평가를 막을 수 있다.",
+          },
+          {
+            judge: "핵심 판단 2: 물량 +53%가 약가 -15%를 압도, 경구제·삼중작용제 바통 터치",
+            contrast: {
+              left: "$16,075M (65.89%)",
+              leftLabel: "Q3 티르제파타이드 2종 합산 매출",
+              right: "25.7% vs 20.3%",
+              rightLabel: "Retatrutide TRIUMPH-5 대 Zepbound 감량률",
+            },
+            anchor:
+              "Mounjaro($10,723M, +65%)와 Zepbound($5,352M, +49%)가 매출의 65.89%를 차지한다. 경구제 Foundayo($149/월, 4/1 비만 승인·Q3 $184M)는 12/11 성인 2형 당뇨 FDA 추가 승인을 획득했고, 삼중작용제 Retatrutide는 TRIUMPH-5에서 25.7%/28.9%(77.4파운드)를 기록해 Q1 2027 NDA 제출 예정이다.",
+            so: "2036년 특허 만료 전 자체 경구·삼중작용제 전환과 $55B+ 제조 투자로 물리적 해자를 완성하고 있다.",
+          },
+          {
+            judge: "핵심 판단 3: 배당률 ~0.58%, $1,374.86 추격 금지—$1,180–$1,250 대기",
+            contrast: {
+              left: "$1,395 / $1,445",
+              leftLabel: "중복제거 SOTP / 2028E 확률가중",
+              right: "$1,180–$1,250",
+              rightLabel: "목표 매복 구간 (Core 약 20–21x)",
+            },
+            anchor:
+              "Q1 2027 배당 +15% 인상($1.99/분기)에도 배당수익률은 ~0.58%에 그치며, 현 주가 $1,374.86에서 확률가중 $1,445(+5.1%)·기본 $1,450(+5.5%)까지 여력이 좁다.",
+            so: "10% 달러 단기채 매복 풀 최우선 후보로 두고 거시 변동성으로 $1,180–$1,250 조정 시 과감히 진입한다.",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "Q3 2026 지역별 매출: 미국 $15,136M(62.04%) + 해외 $9,261M(37.96%) = $24,397M." },
+          { id: "2", text: "9M 2026 현금흐름: OCF $27,420M − CapEx $8,437M = FCF $18,983M; 자사주 매입 $4,334M은 SBC $562M(매출의 0.84%)의 7.71배." },
         ],
       },
     },
@@ -335,6 +459,198 @@ export const lillyBook: Book = {
           },
         },
       },
+      ja: {
+        title: "3トラックP&L分解：$4.18BのIPR&D控除後にOPMが54.19%へ跳ね上がる理由",
+        stance: "Non-GAAPは四半期$4,181M（9M $7,541M）の取得IPR&Dを費用に残す；控除後の本業Core OPMは54.19%",
+        summary:
+          "リリー決算でNon-GAAP EPS $7.48をそのまま本業収益力とみなすと実力を過小評価する。外部BD取得に伴うAcquired IPR&D $4,181Mが費用に計上されているためで、GAAP・Non-GAAP・Core（IPR&D除）を並べて実力を可視化する。",
+        sheet: {
+          caption: "Q3 2026 イーライリリー3トラックP&L比較（$百万、EPSは893.44M株基準）",
+          kpis: [
+            { label: "Q3 連結売上高", value: "$24,397M", note: "+39% YoY (量+53% / 価-15%)", tone: "good" },
+            { label: "Core粗利率 (償却除)", value: "84.4%", note: "$20,592M・GAAP 83.9%", tone: "good" },
+            { label: "Core OPM (IPR&D除)", value: "54.19%", note: "$13,220M・9M 53.16%", tone: "good" },
+            { label: "Q3 Core EPS", value: "$12.05", note: "Non-GAAP $7.48 / GAAP $7.22", tone: "good" },
+          ],
+          headers: ["GAAP 報告基準", "Non-GAAP 基準", "Core (IPR&D除)"],
+          rows: [
+            {
+              label: "売上高 (Total Revenue)",
+              rowKind: "subtotal",
+              cells: [
+                { text: "$24,397M", align: "right" },
+                { text: "$24,397M", align: "right" },
+                { text: "$24,397M", tone: "highlight", align: "right" },
+              ],
+            },
+            {
+              label: "売上総利益・粗利率",
+              indent: 1,
+              cells: [
+                { text: "$20,464M (83.9%)", align: "right" },
+                { text: "$20,592M (84.4%)", align: "right" },
+                { text: "$20,592M (84.4%)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "自社研究開発費 (R&D)",
+              indent: 1,
+              cells: [
+                { text: "$4,247M (17.4%)", align: "right" },
+                { text: "$4,247M (17.4%)", align: "right" },
+                { text: "$4,247M (17.4%)", align: "right" },
+              ],
+            },
+            {
+              label: "販管費 (SG&A)",
+              indent: 1,
+              cells: [
+                { text: "$3,125M (12.8%)", align: "right" },
+                { text: "$3,125M (12.8%)", align: "right" },
+                { text: "$3,125M (12.8%)", align: "right" },
+              ],
+            },
+            {
+              label: "Acquired IPR&D（外部BD）",
+              badge: "主要乖離要因",
+              tone: "warn",
+              indent: 1,
+              cells: [
+                { text: "$4,181M", tone: "warn", align: "right" },
+                { text: "$4,181M (計上)", tone: "warn", align: "right" },
+                { text: "$0 (SOTPで別途控除)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "= 営業利益・OPM",
+              rowKind: "subtotal",
+              cells: [
+                { text: "$8,608M (35.28%)", align: "right" },
+                { text: "$9,039M (37.05%)", align: "right" },
+                { text: "$13,220M (54.19%)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "= 純利益 (Net Income)",
+              cells: [
+                { text: "$6,451M", align: "right" },
+                { text: "$6,679M", align: "right" },
+                { text: "$10,763M", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "= 希薄化EPS（9M累計参考）",
+              rowKind: "total",
+              cells: [
+                { text: "$7.22", align: "right" },
+                { text: "$7.48 (9M $24.41)", align: "right" },
+                { text: "$12.05 (9M $31.00)", tone: "highlight", align: "right" },
+              ],
+            },
+          ],
+          callout: {
+            title: "9M累計基準：Core純利益$27,727M（$31.00/株）vs. Non-GAAP $21,835M（$24.41/株）",
+            body: "9M 2026売上高は$67,170M・Core OPM 53.16%。二重計上を防ぐためSOTPでは本社・経常BD現価-$35.0BをEVから明確に控除している。",
+            tone: "info",
+          },
+        },
+      },
+      ko: {
+        title: "3트랙 손익계산서 해부: $4.18B IPR&D 제외 시 Core OPM이 54.19%인 이유",
+        stance: "Non-GAAP은 분기 $4,181M(9M $7,541M) 취득 IPR&D를 비용 유지; 제외 시 본업 Core OPM은 54.19%",
+        summary:
+          "표면 Non-GAAP EPS($7.48)는 외부 BD 마일스톤(Acquired IPR&D $4,181M)이 비용에 남아 본업 수익력을 과소평가한다. 아래 3트랙 표에서 GAAP·Non-GAAP·Core(IPR&D 제외)를 명확히 분리했다.",
+        sheet: {
+          caption: "Q3 2026 일라이 릴리 3트랙 손익 비교 ($백만, EPS 893.44M주 기준)",
+          kpis: [
+            { label: "Q3 연결 매출", value: "$24,397M", note: "+39% YoY (물량 +53% / 가격 -15%)", tone: "good" },
+            { label: "Core GPM (상각 제외)", value: "84.4%", note: "$20,592M · GAAP 83.9%", tone: "good" },
+            { label: "Core OPM (IPR&D 제외)", value: "54.19%", note: "$13,220M · 9M 53.16%", tone: "good" },
+            { label: "Q3 Core EPS", value: "$12.05", note: "Non-GAAP $7.48 / GAAP $7.22", tone: "good" },
+          ],
+          headers: ["GAAP 보고 기준", "Non-GAAP 기준", "Core (IPR&D 제외)"],
+          rows: [
+            {
+              label: "매출액 (Total Revenue)",
+              rowKind: "subtotal",
+              cells: [
+                { text: "$24,397M", align: "right" },
+                { text: "$24,397M", align: "right" },
+                { text: "$24,397M", tone: "highlight", align: "right" },
+              ],
+            },
+            {
+              label: "매출총이익 / GPM",
+              indent: 1,
+              cells: [
+                { text: "$20,464M (83.9%)", align: "right" },
+                { text: "$20,592M (84.4%)", align: "right" },
+                { text: "$20,592M (84.4%)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "자체 연구개발비 (R&D)",
+              indent: 1,
+              cells: [
+                { text: "$4,247M (17.4%)", align: "right" },
+                { text: "$4,247M (17.4%)", align: "right" },
+                { text: "$4,247M (17.4%)", align: "right" },
+              ],
+            },
+            {
+              label: "판관비 (SG&A)",
+              indent: 1,
+              cells: [
+                { text: "$3,125M (12.8%)", align: "right" },
+                { text: "$3,125M (12.8%)", align: "right" },
+                { text: "$3,125M (12.8%)", align: "right" },
+              ],
+            },
+            {
+              label: "Acquired IPR&D (외부 BD)",
+              badge: "핵심 괴리 항목",
+              tone: "warn",
+              indent: 1,
+              cells: [
+                { text: "$4,181M", tone: "warn", align: "right" },
+                { text: "$4,181M (포함)", tone: "warn", align: "right" },
+                { text: "$0 (SOTP 별도 차감)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "= 영업이익 / OPM",
+              rowKind: "subtotal",
+              cells: [
+                { text: "$8,608M (35.28%)", align: "right" },
+                { text: "$9,039M (37.05%)", align: "right" },
+                { text: "$13,220M (54.19%)", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "= 순이익 (Net Income)",
+              cells: [
+                { text: "$6,451M", align: "right" },
+                { text: "$6,679M", align: "right" },
+                { text: "$10,763M", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "= 희석 EPS (9M 누적 참고)",
+              rowKind: "total",
+              cells: [
+                { text: "$7.22", align: "right" },
+                { text: "$7.48 (9M $24.41)", align: "right" },
+                { text: "$12.05 (9M $31.00)", tone: "highlight", align: "right" },
+              ],
+            },
+          ],
+          callout: {
+            title: "9M 2026 누적 기준: Core 순이익 $27,727M($31.00/주) vs Non-GAAP $21,835M($24.41/주)",
+            body: "9M 매출은 $67,170M·Core OPM 53.16%다. 중복계상 방지를 위해 SOTP에서 본사·경상 BD 현가 -$35.0B를 EV에서 직접 차감한다.",
+            tone: "info",
+          },
+        },
+      },
     },
 
     {
@@ -402,6 +718,68 @@ export const lillyBook: Book = {
             { label: "Tirzepatide Duo ($16,075M / 65.89%)", value: "Mounjaro $10,723M + Zepbound $5,352M", note: "Mounjaro US $5.0B + Intl $5.7B (+65% YoY); Zepbound +49% YoY" },
             { label: "One-Off & New Oral Launch", value: "Jardiance $1,578M / Foundayo $184M", note: "Jardiance includes $410M BI milestone; Foundayo approved Apr 1 (obesity) + Dec 11 (T2D, $149/mo)" },
             { label: "Remaining Portfolio", value: "$6,560M", note: "Other $1,953M + Verzenio $1,514M + Trulicity $904M + Taltz $856M + Humalog $593M + Jaypirca $231M + Ebglyss $202M + Kisunla $193M (+175%) + Omvoh $114M" },
+          ],
+        },
+      },
+      ja: {
+        title: "製品別売上マトリクス：二重作動薬$16.08Bが軸、がん・アルツハイマーも伸長",
+        stance: "Mounjaro（$10.72B）＋Zepbound（$5.35B）＝$16.08B（65.89%）；JardianceはBI一時金$410M含む",
+        summary:
+          "Q3 2026開示の13製品ラインは正確に$24,397Mへ一致。チルゼパチド2剤に加え、Verzenio（$1,514M）・Taltz（$856M）が土台を固め、Kisunlaは+175%の$193M、経口Foundayoも発売初期で$184Mを記録した。",
+        categories: [
+          "Mounjaro",
+          "Zepbound",
+          "Other",
+          "Jardiance*",
+          "Verzenio",
+          "Trulicity",
+          "Taltz",
+          "Humalog",
+          "Jaypirca",
+          "Ebglyss",
+          "Kisunla",
+          "Foundayo",
+          "Omvoh",
+        ],
+        seriesName: "Q3 2026 四半期売上高 ($M)",
+        suffix: "M",
+        appendix: {
+          title: "Q3 2026 全13製品ライン完全突合明細（$24,397M）",
+          items: [
+            { label: "チルゼパチド2剤 ($16,075M / 65.89%)", value: "Mounjaro $10,723M + Zepbound $5,352M", note: "Mounjaro米国$5.0B＋海外$5.7B（+65% YoY）；Zepbound +49% YoY" },
+            { label: "一過性要因＆新経口薬", value: "Jardiance $1,578M / Foundayo $184M", note: "JardianceはBI社マイルストーン$410M含む；Foundayoは4/1肥満＋12/11 T2D承認（$149/月）" },
+            { label: "その他基盤＆新薬計", value: "$6,560M", note: "Other $1,953M + Verzenio $1,514M + Trulicity $904M + Taltz $856M + Humalog $593M + Jaypirca $231M + Ebglyss $202M + Kisunla $193M (+175%) + Omvoh $114M" },
+          ],
+        },
+      },
+      ko: {
+        title: "제품별 매출 매트릭스: 티르제파타이드 $16.08B 중심·항암/알츠하이머 다변화",
+        stance: "Mounjaro($10.72B)+Zepbound($5.35B) 비중 65.89%; Jardiance는 일회성 BI 마일스톤 $410M 포함",
+        summary:
+          "Q3 2026 공시 13개 제품군 매출이 정확히 $24,397M으로 합산된다. 티르제파타이드 양대 축 외에 Verzenio($1,514M)·Taltz($856M)가 항암·면역 기반을 지키고 Kisunla(+175%, $193M)와 경구제 Foundayo($184M)가 가세했다.",
+        categories: [
+          "Mounjaro",
+          "Zepbound",
+          "Other",
+          "Jardiance*",
+          "Verzenio",
+          "Trulicity",
+          "Taltz",
+          "Humalog",
+          "Jaypirca",
+          "Ebglyss",
+          "Kisunla",
+          "Foundayo",
+          "Omvoh",
+        ],
+        seriesName: "Q3 2026 분기 매출액 ($M)",
+        suffix: "M",
+        appendix: {
+          title: "Q3 2026 13개 제품군 정밀 합산 내역 ($24,397M)",
+          items: [
+            { label: "티르제파타이드 2종 ($16,075M / 65.89%)", value: "Mounjaro $10,723M + Zepbound $5,352M", note: "Mounjaro 미국 $5.0B + 해외 $5.7B(+65% YoY); Zepbound +49% YoY" },
+            { label: "일회성 & 신규 경구제", value: "Jardiance $1,578M / Foundayo $184M", note: "Jardiance는 BI 마일스톤 $410M 포함; Foundayo 4/1 비만 + 12/11 당뇨 승인($149/월)" },
+            { label: "잔여 포트폴리오 합계", value: "$6,560M", note: "Other $1,953M + Verzenio $1,514M + Trulicity $904M + Taltz $856M + Humalog $593M + Jaypirca $231M + Ebglyss $202M + Kisunla $193M(+175%) + Omvoh $114M" },
           ],
         },
       },
@@ -533,6 +911,126 @@ export const lillyBook: Book = {
           ],
         },
       },
+      ja: {
+        title: "重複排除SOTPブリッジ：WACC 8%で$1,288B EVが1株$1,395になる根拠",
+        stance: "3大フランチャイズ合計から本社・経常BD現価-$35Bを控除＝$1,288B EV、純負債調整後$1,246.5B（$1,395/株）",
+        summary:
+          "Core P&LでIPR&Dを除外する以上、EV段階での経常BD費用控除が必須。チルゼパチド（$635B）・次世代代謝（$430B）・非代謝（$258B）の合計から-$35Bを差し引きEV $1,288.0Bを算出、戦略投資$3.1B加算・純負債$44.6B控除で株主価値$1,246.5B（$1,395/株）を得る。",
+        bridge: {
+          caption: "イーライリリー重複排除SOTPブリッジ（$B：635 + 430 + 258 − 35 + 3.1 − 44.6 = 1,246.5）",
+          steps: [
+            {
+              label: "1. チルゼパチド二重作動薬基盤",
+              value: 635.0,
+              kind: "base",
+              display: "$635.0B",
+              note: "Mounjaro＋Zepboundの2036年特許期および残存価値をWACC 8%で割引。",
+            },
+            {
+              label: "2. + 次世代代謝パイプライン（経口/三重）",
+              value: 430.0,
+              kind: "add",
+              display: "+$430.0B",
+              note: "肥満・12/11 T2D両承認のFoundayoとQ1'27 NDA予定のRetatrutide（25.7%/28.9%）。",
+            },
+            {
+              label: "3. + 非代謝事業＆早期BD資産",
+              value: 258.0,
+              kind: "add",
+              display: "+$258.0B",
+              note: "Verzenio・Taltz・Jaypirca・Ebglyss・Kisunla（+175%）など腫瘍/免疫/神経領域。",
+            },
+            {
+              label: "4. − 本社＆経常BD支出現価",
+              value: -35.0,
+              kind: "sub",
+              display: "-$35.0B",
+              note: "Core P&LでのIPR&D除外と二重計上を防ぐ控除項目。ここまででEV＝$1,288.0B。",
+            },
+            {
+              label: "5. + 戦略投資（割引後）",
+              value: 3.1,
+              kind: "add",
+              display: "+$3.1B",
+              note: "簿価$4.10Bの戦略出資に流動性ディスカウントを適用。",
+            },
+            {
+              label: "6. − コア純有利子負債",
+              value: -44.6,
+              kind: "sub",
+              display: "-$44.6B",
+              note: "総負債$49.50B − 現金$4.87B（コア純負債$44.64B）。",
+            },
+            {
+              label: "= SOTP株主価値 ($1,395/株)",
+              value: 1246.5,
+              kind: "total",
+              display: "$1,246.5B",
+              note: "$1,246.5B ÷ 893.44M実質株数 ＝ $1,395/株（12/11終値$1,374.86比+1.5%）。",
+            },
+          ],
+        },
+      },
+      ko: {
+        title: "중복제거 SOTP 브리지: WACC 8% 기준 $1,288B EV가 주당 $1,395인 근거",
+        stance: "3대 파이프라인 합산에서 본사·경상 BD 현가 -$35B 차감 = $1,288B EV, 순부채 조정 후 $1,246.5B($1,395/주)",
+        summary:
+          "Core P&L에서 취득 IPR&D를 제외한 만큼 EV 단계에서 경상 BD 비용을 차감해야 한다. 티르제파타이드($635B)·차세대 대사($430B)·비대사($258B)에서 -$35B를 뺀 EV $1,288.0B에 전략투자 $3.1B를 더하고 순부채 $44.6B를 빼면 주주가치 $1,246.5B($1,395/주)가 도출된다.",
+        bridge: {
+          caption: "일라이 릴리 중복제거 SOTP 브리지 ($B: 635 + 430 + 258 − 35 + 3.1 − 44.6 = 1,246.5)",
+          steps: [
+            {
+              label: "1. 티르제파타이드 프랜차이즈",
+              value: 635.0,
+              kind: "base",
+              display: "$635.0B",
+              note: "Mounjaro + Zepbound 2036년 특허 만료 및 잔존가치 WACC 8% 현가.",
+            },
+            {
+              label: "2. + 차세대 대사 파이프라인 (경구/삼중)",
+              value: 430.0,
+              kind: "add",
+              display: "+$430.0B",
+              note: "비만·12/11 당뇨 이중 승인 Foundayo 및 Q1'27 NDA 예정 Retatrutide(25.7%/28.9%).",
+            },
+            {
+              label: "3. + 비대사 본업 및 초기 BD 자산",
+              value: 258.0,
+              kind: "add",
+              display: "+$258.0B",
+              note: "Verzenio·Taltz·Jaypirca·Ebglyss 및 Kisunla(+175%) 항암·면역·신경 파이프라인.",
+            },
+            {
+              label: "4. − 본사 및 경상 BD 현가",
+              value: -35.0,
+              kind: "sub",
+              display: "-$35.0B",
+              note: "Core P&L IPR&D 제외에 따른 중복계상 방지 차감; 순 EV = $1,288.0B.",
+            },
+            {
+              label: "5. + 전략적 지분투자 할인 반영",
+              value: 3.1,
+              kind: "add",
+              display: "+$3.1B",
+              note: "장부 $4.10B 전략적 지분투자에 보수적 유동성 할인 적용.",
+            },
+            {
+              label: "6. − 핵심 순부채",
+              value: -44.6,
+              kind: "sub",
+              display: "-$44.6B",
+              note: "총부채 $49.50B − 현금 $4.87B (핵심 순부채 $44.64B).",
+            },
+            {
+              label: "= SOTP 주주가치 ($1,395/주)",
+              value: 1246.5,
+              kind: "total",
+              display: "$1,246.5B",
+              note: "$1,246.5B ÷ 893.44M 경제적 주식수 = $1,395/주(12/11 종가 $1,374.86 대비 +1.5%).",
+            },
+          ],
+        },
+      },
     },
 
     {
@@ -660,6 +1158,130 @@ export const lillyBook: Book = {
               { index: "02", label: "Foundayo Script Ramp", signal: "Post-Dec 11 T2D approval, monitor obesity + T2D volume slope at $149/mo and payer coverage" },
               { index: "03", label: "Volume-Price Spread", signal: "Ensure +53% volume continues outpacing -15% price erosion to defend 84% GM" },
               { index: "04", label: "Ambush Trigger", signal: "Deploy cash reserve if macro/rate volatility brings LLY into $1,180–$1,250" },
+            ],
+          },
+        },
+      },
+      ja: {
+        title: "2028E 3シナリオ目標株価 & $1,180–$1,250押し目待機規律",
+        stance: "確率加重$1,445（+5.1%）は現値妙味中立を示唆；$1,180–$1,250到達まで忍耐強く待機",
+        summary:
+          "2028E Core EPSを軸に、基本は$58×25.0x＝$1,450（+5.5%）、強気はFoundayo・Retatrutide拡大で$68.5×28.0x＝$1,920（+39.7%）、弱気は米国薬価引き下げや競合激化で$46×20.9x＝$960（-30.2%）と算出。",
+        scenarios: {
+          caption: "2028E イーライリリー目標株価レンジ（2026-12-11終値$1,374.86基準）",
+          cards: [
+            {
+              tag: "強気シナリオ Bull (25%)",
+              title: "経口Foundayo普及＋Retatrutide Q1'27順調申請・承認",
+              headline: "$1,920.00 / 株",
+              tone: "bull",
+              range: { min: 1780, max: 2020, scaleMax: 2150, baseline: 1374.86, baselineLabel: "現値 $1,374.86", unit: "$" },
+              metrics: [
+                { label: "2028E Core EPS", value: "$68.50" },
+                { label: "目標PER", value: "28.0x" },
+                { label: "上昇余地", value: "+39.7%" },
+              ],
+              premise: "経口GLP-1が一般診療層を開拓し、$55B+製造投資が高粗利・FCFへ転換。",
+              verdict: "希少成長プレミアムで医療時価総額$1.7Tへ到達。",
+            },
+            {
+              tag: "基本シナリオ Base (55%)",
+              title: "数量拡大が値下げを完全相殺（確率加重$1,445）",
+              headline: "$1,450.00 / 株",
+              tone: "base",
+              range: { min: 1350, max: 1550, scaleMax: 2150, baseline: 1374.86, baselineLabel: "現値 $1,374.86", unit: "$" },
+              metrics: [
+                { label: "2028E Core EPS", value: "$58.00" },
+                { label: "目標PER", value: "25.0x" },
+                { label: "上昇余地", value: "+5.5%" },
+              ],
+              premise: "年-10%〜-15%の薬価低下を海外展開で吸収し、Core OPM 52%–54%を維持。",
+              verdict: "現値は適正水準。$1,180–$1,250で安全域を確保してからエントリー。",
+            },
+            {
+              tag: "弱気シナリオ Bear (20%)",
+              title: "米保険リベート急拡大または競合経口薬のシェア侵食",
+              headline: "$960.00 / 株",
+              tone: "bear",
+              range: { min: 850, max: 1080, scaleMax: 2150, baseline: 1374.86, baselineLabel: "現値 $1,374.86", unit: "$" },
+              metrics: [
+                { label: "2028E Core EPS", value: "$46.00" },
+                { label: "目標PER", value: "20.9x" },
+                { label: "下落リスク", value: "-30.2%" },
+              ],
+              premise: "20%超の価格下落で粗利とピーク売上期待が後退し、大手製薬並み倍率へ収斂。",
+              verdict: "SOTP超の高値追いを避け、相場変動による押し目を待つべき根拠。",
+            },
+          ],
+          gauges: {
+            title: "四半期必読の4大マイルストーン",
+            items: [
+              { index: "01", label: "Q1 2027 Retatrutide NDA", signal: "TRIUMPH-5（25.7%/28.9%）に基づくFDA受理・優先審査日程を追跡" },
+              { index: "02", label: "Foundayo処方立ち上がり", signal: "12/11 T2D承認後、$149/月価格帯での肥満＋糖尿病合算の処方曲線と保険適用を監視" },
+              { index: "03", label: "数量・価格スプレッド", signal: "数量（+53%）が価格（-15%）を上回り続け84%粗利率を防衛できるか検証" },
+              { index: "04", label: "押し目トリガー", signal: "金利・株式市場調整で$1,180–$1,250へ下落した際に10%待機資金を投入" },
+            ],
+          },
+        },
+      },
+      ko: {
+        title: "2028E 3시나리오 목표가 & $1,180–$1,250 매복 규율",
+        stance: "확률가중 $1,445(+5.1%)는 현 주가 중립 시사; $1,180–$1,250 도달까지 인내심 유지",
+        summary:
+          "2028E Core EPS 기준으로 기본은 $58×25.0x = $1,450(+5.5%), 강세는 Foundayo·Retatrutide 흥행으로 $68.5×28.0x = $1,920(+39.7%), 약세는 미국 약가 인하·경쟁 심화로 $46×20.9x = $960(-30.2%)을 제시한다.",
+        scenarios: {
+          caption: "2028E 일라이 릴리 목표가 레인지 (2026-12-11 종가 $1,374.86 기준)",
+          cards: [
+            {
+              tag: "강세 시나리오 Bull (25%)",
+              title: "경구 Foundayo 대중화 + Q1'27 Retatrutide 순조로운 승인",
+              headline: "$1,920.00 / 주",
+              tone: "bull",
+              range: { min: 1780, max: 2020, scaleMax: 2150, baseline: 1374.86, baselineLabel: "현재가 $1,374.86", unit: "$" },
+              metrics: [
+                { label: "2028E Core EPS", value: "$68.50" },
+                { label: "목표 PER", value: "28.0x" },
+                { label: "상승 여력", value: "+39.7%" },
+              ],
+              premise: "경구 GLP-1이 1차 의료 시장을 개척하며 $55B+ 제조 투자가 마진과 FCF로 전환.",
+              verdict: "희소 성장 프리미엄으로 헬스케어 시총 $1.7T 시대 개막.",
+            },
+            {
+              tag: "기본 시나리오 Base (55%)",
+              title: "글로벌 물량 성장이 약가 하락 상쇄 (확률가중 $1,445)",
+              headline: "$1,450.00 / 주",
+              tone: "base",
+              range: { min: 1350, max: 1550, scaleMax: 2150, baseline: 1374.86, baselineLabel: "현재가 $1,374.86", unit: "$" },
+              metrics: [
+                { label: "2028E Core EPS", value: "$58.00" },
+                { label: "목표 PER", value: "25.0x" },
+                { label: "상승 여력", value: "+5.5%" },
+              ],
+              premise: "연 -10%~-15% 가격 하락을 해외 확산으로 방어하며 Core OPM 52%–54% 유지.",
+              verdict: "현 주가는 펀더멘털을 충분히 반영; $1,180–$1,250 안전마진 대기.",
+            },
+            {
+              tag: "약세 시나리오 Bear (20%)",
+              title: "미국 보험 리베이트 급증 또는 경쟁 경구제 점유율 잠식",
+              headline: "$960.00 / 주",
+              tone: "bear",
+              range: { min: 850, max: 1080, scaleMax: 2150, baseline: 1374.86, baselineLabel: "현재가 $1,374.86", unit: "$" },
+              metrics: [
+                { label: "2028E Core EPS", value: "$46.00" },
+                { label: "목표 PER", value: "20.9x" },
+                { label: "하락 리스크", value: "-30.2%" },
+              ],
+              premise: "20% 초과 약가 하락으로 마진·피크 매출 눈높이가 낮아지며 대형 제약 멀티플로 회귀.",
+              verdict: "SOTP 이상 추격 매수를 피하고 변동성 조정을 기다려야 하는 이유.",
+            },
+          ],
+          gauges: {
+            title: "분기 필수 점검 4대 마일스톤",
+            items: [
+              { index: "01", label: "Q1 2027 Retatrutide NDA", signal: "TRIUMPH-5(25.7%/28.9%) 데이터 기반 FDA 접수 및 우선심사 일정 추적" },
+              { index: "02", label: "Foundayo 처방 램프업", signal: "12/11 당뇨 승인 후 $149/월 가격대 비만+당뇨 합산 처방 추이 및 보험 커버리지 점검" },
+              { index: "03", label: "물량·가격 스프레드", signal: "물량(+53%)이 가격(-15%) 하락을 지속 상쇄해 84% GPM을 방어하는지 확인" },
+              { index: "04", label: "매복 가격 트리거", signal: "거시·금리 변동성으로 $1,180–$1,250 진입 시 10% 현금 풀 투입" },
             ],
           },
         },
