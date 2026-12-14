@@ -96,9 +96,9 @@
 
 - **Index performance**: The S&P 500 rose about **+7%** in H1, closing near **7,354** on June 29; the Dow closed near **51,876**; the Nasdaq Composite near **25,297**. The Nasdaq / Nasdaq-100 gained roughly **+9% to +18%** for the half (depending on the gauge), clearly outpacing the broad market.
 - **Path**: Early-year weakness from Middle East geopolitical conflict and rising oil (notable March drop) → record highs in late May/early June led by chipmakers → **in the final week of June, tech stocks fell for five straight sessions and the Nasdaq dropped about 4.6% for the week, while the Dow edged up about 0.6%**.
-- **Core driver**: AI capital expenditure. Tech giants (Alphabet, Microsoft, Amazon, Meta, Oracle) are expected to spend over **$700 billion** on data centers and expansion in 2026, directly benefiting semiconductors and memory (Nvidia, Broadcom, Micron). S&P 500 Q1 earnings grew **28.6%** YoY, the highest since late 2021.
+- **Core driver**: AI capital expenditure. Tech giants (Alphabet, Microsoft, Amazon, Meta, Oracle) are expected to spend over **\$700 billion** on data centers and expansion in 2026, directly benefiting semiconductors and memory (Nvidia, Broadcom, Micron). S&P 500 Q1 earnings grew **28.6%** YoY, the highest since late 2021.
 - **Key signal**: The late-June "Nasdaq down, Dow up" split is read as a live preview of **capital rotating out of highly concentrated tech leaders into broader sectors** (cyclicals, financials, industrials)—market "breadth" is broadening.
-- **Risks**: Inflation showing signs of resurgence; the Fed (under new leadership) held rates but a hike is possible from September; the 10-year Treasury yield rose near **4.5%**; trend-following (CTA) funds held about **$93 billion** net long, posing a mechanical-selling liquidity risk (>$100 billion).
+- **Risks**: Inflation showing signs of resurgence; the Fed (under new leadership) held rates but a hike is possible from September; the 10-year Treasury yield rose near **4.5%**; trend-following (CTA) funds held about **\$93 billion** net long, posing a mechanical-selling liquidity risk (>\$100 billion).
 
 ### 1.2 China A-Shares: Extreme structural divergence, with tech in solo command
 
@@ -126,7 +126,7 @@
 Two seemingly contradictory yet coexisting forces shape today's global capital map:
 
 1. **Stock level: the U.S. remains heavily overweight.** U.S. equities make up roughly **two-thirds** of global equity benchmarks; both domestic and international investors are historically overweight dollar assets. The AI narrative plus strong earnings kept the U.S. a top magnet for capital in H1.
-2. **Marginal level: rotation (rebalancing) has begun.** Multiple firms (Ashmore, T. Rowe Price, Wellington, J.P. Morgan) note **capital flowing at the margin out of highly concentrated U.S. assets toward emerging markets (EM)**. Drivers: a softer dollar, a huge US-vs-EM valuation gap, improving EM earnings, and AI/semiconductor supply-chain tailwinds. 2025 saw post-Covid-record EM equity-fund inflows (~$88 billion into EM ETFs); in January 2026 the iShares EM ETF drew over $4 billion in a single month, its strongest since 2015.
+2. **Marginal level: rotation (rebalancing) has begun.** Multiple firms (Ashmore, T. Rowe Price, Wellington, J.P. Morgan) note **capital flowing at the margin out of highly concentrated U.S. assets toward emerging markets (EM)**. Drivers: a softer dollar, a huge US-vs-EM valuation gap, improving EM earnings, and AI/semiconductor supply-chain tailwinds. 2025 saw post-Covid-record EM equity-fund inflows (~\$88 billion into EM ETFs); in January 2026 the iShares EM ETF drew over \$4 billion in a single month, its strongest since 2015.
 
 > The key variable is the **dollar's direction**. Because U.S. equities are so large, "even a one-point underweight shift away from the U.S. is a meaningful inflow for the smaller EM asset class." So "capital is in the U.S." is a stock fact, but "marginal flows are leaving the U.S. toward non-U.S./EM" is the trend that matters more.
 

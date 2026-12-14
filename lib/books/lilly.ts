@@ -3,59 +3,59 @@ import type { Book } from "../types";
 export const lillyBook: Book = {
   id: "lilly",
   shelf: "company",
-  updated: "2026-12-10",
+  updated: "2026-12-13",
   frame: {
     zh: {
       title: "读礼来（NYSE: LLY）先抓这三问",
       points: [
-        "10-Q 封面股本 940.75M（表观市值 $1.324T）与员工福利信托 50.0M 影子股怎么回事？扣除后真实经济稀释股本 893.44M（$1,257.69B）才是定价锚。",
+        "10-Q 封面股本 940.75M（表观市值 $1.293T）与员工福利信托 50.0M 影子股怎么回事？扣除后真实经济稀释股本 893.44M（$1,228.36B）才是定价锚。",
         "Q3 2026 营收暴增 +39% 至 $243.97 亿、Tirzepatide 单季 $160.75 亿（65.89%），为何 Non-GAAP OPM（37.05%）与剔除 IPR&D 后的核心 OPM（54.19%）相差 17 个百分点？",
-        "现价 $1,407.69 几乎精准贴近去重 SOTP $1,395 与加权期望 $1,445：重仓追高还是等 $1,180–$1,250 击球区？",
+        "现价 $1,374.86 几乎精准贴近去重 SOTP $1,395 与加权期望 $1,445：重仓追高还是等 $1,180–$1,250 击球区？",
       ],
     },
     en: {
       title: "Read Eli Lilly (NYSE: LLY) through three questions",
       points: [
-        "Why does the 10-Q cover show 940.75M shares ($1.324T optical cap) when 50.0M are Employee Benefit Trust shadow shares? Economic diluted shares of 893.44M ($1,257.69B cap) are the true anchor.",
+        "Why does the 10-Q cover show 940.75M shares ($1.293T optical cap) when 50.0M are Employee Benefit Trust shadow shares? Economic diluted shares of 893.44M ($1,228.36B cap) are the true anchor.",
         "Q3 2026 sales surged +39% to $24,397M with Tirzepatide at $16,075M (65.89% share)—why is Non-GAAP OPM (37.05%) 17 pts below Core ex-IPR&D OPM (54.19%)?",
-        "At $1,407.69, LLY sits right on our $1,395 deduplicated SOTP and $1,445 weighted target: chase here or wait for the $1,180–$1,250 ambush zone?",
+        "At $1,374.86, LLY sits right on our $1,395 deduplicated SOTP and $1,445 weighted target: chase here or wait for the $1,180–$1,250 ambush zone?",
       ],
     },
   },
   zh: {
     title: "礼来（LLY）：$16.08B 单季双靶皇冠、三轨利润表与 $1,395 真实锚",
-    stance: "全球基因评分第一（28.0/30，93.3 分）的代谢皇冠：Q3 营收 +39%、核心营利率 54.19%，但 $1,407.69 已充分定价 SOTP $1,395，建议以 $1,180–$1,250 为击球区",
+    stance: "全球基因评分第一（28.0/30，93.3 分）的代谢皇冠：Q3 营收 +39%、核心营利率 54.19%，但 $1,374.86 已充分定价 SOTP $1,395，建议以 $1,180–$1,250 为击球区",
     blurb:
-      "基于 2026-12-09 收盘 $1,407.69 与 Q3 2026 Form 10-Q：拨开 50.0M 员工福利信托影子股迷雾还原 893.44M 经济股本，三轨对照 GAAP / Non-GAAP / Core ex-IPR&D 利润表，拆解 $24,397M 单季收入矩阵（Mounjaro $10.72B + Zepbound $5.35B + Foundayo $184M），用去重 SOTP 桥推导出 $1,395/股，并给出 2028E $960/$1,450/$1,920 标尺。",
+      "基于 2026-12-11 收盘 $1,374.86 与 Q3 2026 Form 10-Q：拨开 50.0M 员工福利信托影子股迷雾还原 893.44M 经济股本，三轨对照 GAAP / Non-GAAP / Core ex-IPR&D 利润表，拆解 $24,397M 单季收入矩阵（Mounjaro $10.72B + Zepbound $5.35B + Foundayo $184M），用去重 SOTP 桥推导出 $1,395/股，并给出 2028E $960/$1,450/$1,920 标尺。",
   },
   en: {
     title: "Eli Lilly (LLY): $16.1B Quarterly Tirzepatide Crown, 3-Track P&L & $1,395 Fair Anchor",
-    stance: "Top-ranked global franchise (28.0/30, 93.3 score): +39% Q3 revenue and 54.19% Core OPM, though $1,407.69 prices in our $1,395 SOTP—making $1,180–$1,250 the disciplined buy zone",
+    stance: "Top-ranked global franchise (28.0/30, 93.3 score): +39% Q3 revenue and 54.19% Core OPM, though $1,374.86 prices in our $1,395 SOTP—making $1,180–$1,250 the disciplined buy zone",
     blurb:
-      "Anchored to Dec 9's $1,407.69 close and Q3 2026 Form 10-Q: strips 50.0M Employee Benefit Trust shadow shares to 893.44M economic diluted shares, reconciles GAAP / Non-GAAP / Core ex-IPR&D P&L tracks, breaks down $24,397M Q3 product mix, walks the $1,288B EV → $1,395/sh SOTP bridge, and sets $960/$1,450/$1,920 2028E scenarios.",
+      "Anchored to Dec 11's $1,374.86 close and Q3 2026 Form 10-Q: strips 50.0M Employee Benefit Trust shadow shares to 893.44M economic diluted shares, reconciles GAAP / Non-GAAP / Core ex-IPR&D P&L tracks, breaks down $24,397M Q3 product mix, walks the $1,288B EV → $1,395/sh SOTP bridge, and sets $960/$1,450/$1,920 2028E scenarios.",
   },
   chapters: [
     {
       id: "verdict",
       released: true,
       layout: "thesis",
-      source: "Eli Lilly Q3 2026 Form 10-Q；股价截至 2026-12-09 收盘 ($1,407.69，52 周 $850.51–$1,475.25)",
+      source: "Eli Lilly Q3 2026 Form 10-Q；股价截至 2026-12-11 收盘 ($1,374.86，52 周 $850.51–$1,475.25)",
       zh: {
         title: "一页定调：基因评分 93.3 的全球药王，好公司但现价赔率中性",
-        stance: "28.0/30 基因分全宇宙第一，但 $1,407.69 已贴近 $1,395 SOTP 中枢，守住 $1,180–$1,250 击球纪律",
+        stance: "28.0/30 基因分全宇宙第一，但 $1,374.86 已贴近 $1,395 SOTP 中枢，守住 $1,180–$1,250 击球纪律",
         summary:
-          "礼来是全球制药工业罕见的“量暴增 + 管线接力”双引擎：Q3 2026 营收达 $24,397M（+39% YoY，其中销量狂飙 +53%、价格 -15%），9 个月自由现金流达 $18,983M，且回购 $4,334M 达到 SBC（$562M）的 7.71 倍。但 12/9 收盘 $1,407.69 对应 893.44M 真实稀释股本已达 $1,257.69B 市值，恰好与我们的去重 SOTP $1,395/股齐平。",
+          "礼来是全球制药工业罕见的“量暴增 + 管线接力”双引擎：Q3 2026 营收达 $24,397M（+39% YoY，其中销量狂飙 +53%、价格 -15%），9 个月自由现金流达 $18,983M，且回购 $4,334M 达到 SBC（$562M）的 7.71 倍。但 12/11 收盘 $1,374.86 对应 893.44M 真实稀释股本已达 $1,228.36B 市值，恰好与我们的去重 SOTP $1,395/股齐平。",
         points: [
           {
             judge: "核心判断一：先除影子股——893.44M 经济稀释股本才是真实市值锚",
             contrast: {
-              left: "940.75M 股 / $1.324T",
+              left: "940.75M 股 / $1.293T",
               leftLabel: "10-Q 封面表观股本（含 50.0M 影子股）",
-              right: "893.44M 股 / $1,257.69B",
+              right: "893.44M 股 / $1,228.36B",
               rightLabel: "扣除员工福利信托后的经济稀释市值",
             },
             anchor:
-              "10-Q 封面列示 940.75M 股会高估市值约 $66B，实际其中 50.0M 股由 Employee Benefit Trust 持有（账面成本 $3.0B，无外部经济索取权）。剔除后真实经济稀释股本为 893.44M，加上总债 $49.50B 减现金 $4.87B = $44.64B 净债，对应真实 EV $1,302.32B（另有战略投资 $4.10B）。",
+              "10-Q 封面列示 940.75M 股会高估市值约 $66B，实际其中 50.0M 股由 Employee Benefit Trust 持有（账面成本 $3.0B，无外部经济索取权）。剔除后真实经济稀释股本为 893.44M，加上总债 $49.50B 减现金 $4.87B = $44.64B 净债，对应真实 EV $1,273.00B（另有战略投资 $4.10B）。",
             so: "所有估值倍数与 SOTP 必须锁死 893.44M 股本，否则每股内在价值会被系统性低估 5%。",
           },
           {
@@ -67,11 +67,11 @@ export const lillyBook: Book = {
               rightLabel: "Retatrutide TRIUMPH-5 减重对比 Zepbound",
             },
             anchor:
-              "Mounjaro（$10,723M，+65%）与 Zepbound（$5,352M，+49%）合计占总营收 65.89%；4 月 1 日获批的口服小分子 Foundayo（$149/月定价）Q3 已放量至 $184M，而三靶激动剂 Retatrutide 在 TRIUMPH-5 拿下 25.7% 减重幅度（vs Zepbound 20.3%），将于 Q1 2027 递交 NDA。",
+              "Mounjaro（$10,723M，+65%）与 Zepbound（$5,352M，+49%）合计占总营收 65.89%；口服小分子 Foundayo（orforglipron，$149/月）继 4/1 减重获批（Q3 已放量 $184M）后，于 12/11 凭 CNPV 试点与 5 项 ACHIEVE 三期再获 FDA 成人 2 型糖尿病批准；三靶 Retatrutide 在 TRIUMPH-5 80 周录得 25.7%（治疗方案估计量）/ 28.9%（77.4 磅，疗效估计量）减重，将于 Q1 2027 递交 NDA。",
             so: "礼来正用自研口服 + 三靶接力主动覆盖 2036 年专利悬崖，并砸下 $55B+ 制造产能构筑物理护城河。",
           },
           {
-            judge: "核心判断三：股息率仅 0.57%，$1,407.69 不追高，等待 $1,180–$1,250",
+            judge: "核心判断三：股息率仅 ~0.58%，$1,374.86 不追高，等待 $1,180–$1,250",
             contrast: {
               left: "$1,395 / $1,445",
               leftLabel: "去重 SOTP 中枢 / 2028E 概率加权价",
@@ -79,7 +79,7 @@ export const lillyBook: Book = {
               rightLabel: "最佳左侧伏击击球区（约 20–21x Core）",
             },
             anchor:
-              "尽管 Q1 2027 股息上调 +15% 至 $1.99/季，当前股息率仅 0.57%，且 $1,407.69 距离概率加权目标 $1,445（+2.7%）与 Base $1,450（+3.0%）空间极窄。",
+              "尽管 Q1 2027 股息上调 +15% 至 $1.99/季，当前股息率仅 ~0.58%，且 $1,374.86 距离概率加权目标 $1,445（+5.1%）与 Base $1,450（+5.5%）空间极窄。",
             so: "在跨市场配置中先列入 10% 美元短债伏击池头号候选，仅在宏观波动回踩 $1,180–$1,250 时果断重仓。",
           },
         ],
@@ -90,20 +90,20 @@ export const lillyBook: Book = {
       },
       en: {
         title: "One-Page Verdict: Top-Ranked 93.3 Global Pharma Crown—Fairly Priced at Spot",
-        stance: "28.0/30 Gene Score leads our coverage, yet $1,407.69 sits right on $1,395 SOTP; keep dry powder for $1,180–$1,250",
+        stance: "28.0/30 Gene Score leads our coverage, yet $1,374.86 sits right on $1,395 SOTP; keep dry powder for $1,180–$1,250",
         summary:
-          "Eli Lilly pairs +53% volume growth (-15% price) with an unmatched metabolic pipeline: Q3 2026 revenue surged +39% YoY to $24,397M, 9M FCF hit $18,983M, and $4,334M buybacks covered SBC ($562M) 7.71x. However, Dec 9's $1,407.69 close ($1,257.69B economic cap on 893.44M shares) already prices in our $1,395 deduplicated SOTP.",
+          "Eli Lilly pairs +53% volume growth (-15% price) with an unmatched metabolic pipeline: Q3 2026 revenue surged +39% YoY to $24,397M, 9M FCF hit $18,983M, and $4,334M buybacks covered SBC ($562M) 7.71x. However, Dec 11's $1,374.86 close ($1,228.36B economic cap on 893.44M shares) already prices in our $1,395 deduplicated SOTP.",
         points: [
           {
             judge: "Thesis #1: Strip the 50M Trust shadow shares—893.44M is the true denominator",
             contrast: {
-              left: "940.75M / $1.324T",
+              left: "940.75M / $1.293T",
               leftLabel: "10-Q cover shares (incl. 50M Trust)",
-              right: "893.44M / $1,257.69B",
+              right: "893.44M / $1,228.36B",
               rightLabel: "Economic diluted shares & market cap",
             },
             anchor:
-              "Cover shares overstate equity value by ~$66B because 50.0M shares sit in an Employee Benefit Trust ($3.0B cost) with no external economic claim. Economic diluted shares of 893.44M plus $44.64B core net debt ($49.50B debt − $4.87B cash) give $1,302.32B EV (plus $4.10B strategic investments).",
+              "Cover shares overstate equity value by ~$66B because 50.0M shares sit in an Employee Benefit Trust ($3.0B cost) with no external economic claim. Economic diluted shares of 893.44M plus $44.64B core net debt ($49.50B debt − $4.87B cash) give $1,273.00B EV (plus $4.10B strategic investments).",
             so: "Using 893.44M shares prevents a 5% artificial understatement of per-share SOTP.",
           },
           {
@@ -115,11 +115,11 @@ export const lillyBook: Book = {
               rightLabel: "Retatrutide TRIUMPH-5 vs. Zepbound",
             },
             anchor:
-              "Mounjaro ($10,723M, +65%) and Zepbound ($5,352M, +49%) generate 65.89% of sales. Oral Foundayo (approved Apr 1, 2026 at $149/mo) reached $184M in Q3, while Retatrutide posted 25.7% weight loss in TRIUMPH-5 (vs. 20.3% Zepbound) ahead of a Q1 2027 NDA.",
+              "Mounjaro ($10,723M, +65%) and Zepbound ($5,352M, +49%) generate 65.89% of sales. Oral Foundayo (orforglipron, $149/mo; Apr 1 obesity approval, $184M in Q3) won Dec 11 FDA approval for adult Type 2 Diabetes via the CNPV pilot across 5 Phase 3 ACHIEVE trials, while Retatrutide posted 25.7% (treatment-regimen) / 28.9% (77.4 lbs, efficacy estimand) in TRIUMPH-5 ahead of a Q1 2027 NDA.",
             so: "Self-cannibalizing oral and triple-agonist launches plus $55B+ manufacturing scale fortify the moat well before 2036 LoE.",
           },
           {
-            judge: "Thesis #3: 0.57% yield & tight spot upside—wait for $1,180–$1,250",
+            judge: "Thesis #3: ~0.58% yield & tight spot upside—wait for $1,180–$1,250",
             contrast: {
               left: "$1,395 / $1,445",
               leftLabel: "Deduplicated SOTP / Weighted 2028E",
@@ -127,7 +127,7 @@ export const lillyBook: Book = {
               rightLabel: "Target ambush zone (~20–21x Core)",
             },
             anchor:
-              "Even after Q1 2027's +15% dividend hike to $1.99/qtr (0.57% yield), spot $1,407.69 leaves only +2.7% to weighted $1,445 and +3.0% to Base $1,450.",
+              "Even after Q1 2027's +15% dividend hike to $1.99/qtr (~0.58% yield), spot $1,374.86 leaves only +5.1% to weighted $1,445 and +5.5% to Base $1,450.",
             so: "Keep LLY atop our 10% T-Bill ambush reserve list and deploy aggressively on any macro dip to $1,180–$1,250.",
           },
         ],
@@ -369,7 +369,7 @@ export const lillyBook: Book = {
           title: "展开核对：Q3 2026 全部 13 项产品精确轧平明细",
           items: [
             { label: "Tirzepatide 双星 ($16,075M / 65.89%)", value: "Mounjaro $10,723M + Zepbound $5,352M", note: "Mounjaro 美国 $5.0B + 国际 $5.7B（+65% YoY）；Zepbound +49% YoY" },
-            { label: "重点一次性与新药", value: "Jardiance $1,578M / Foundayo $184M", note: "Jardiance 含勃林格殷格翰 $410M 一次性里程碑；Foundayo 4/1 获批（$149/月）" },
+            { label: "重点一次性与新药", value: "Jardiance $1,578M / Foundayo $184M", note: "Jardiance 含勃林格殷格翰 $410M 一次性里程碑；Foundayo 4/1 减重 + 12/11 T2D 双获批（$149/月）" },
             { label: "其余基石与管线合计", value: "$6,560M", note: "Other $1,953M + Verzenio $1,514M + Trulicity $904M + Taltz $856M + Humalog $593M + Jaypirca $231M + Ebglyss $202M + Kisunla $193M (+175%) + Omvoh $114M；总计 $24,397M" },
           ],
         },
@@ -400,7 +400,7 @@ export const lillyBook: Book = {
           title: "Exact Q3 2026 13-Line Product Tie-Out ($24,397M)",
           items: [
             { label: "Tirzepatide Duo ($16,075M / 65.89%)", value: "Mounjaro $10,723M + Zepbound $5,352M", note: "Mounjaro US $5.0B + Intl $5.7B (+65% YoY); Zepbound +49% YoY" },
-            { label: "One-Off & New Oral Launch", value: "Jardiance $1,578M / Foundayo $184M", note: "Jardiance includes $410M BI milestone; Foundayo approved Apr 1 ($149/mo)" },
+            { label: "One-Off & New Oral Launch", value: "Jardiance $1,578M / Foundayo $184M", note: "Jardiance includes $410M BI milestone; Foundayo approved Apr 1 (obesity) + Dec 11 (T2D, $149/mo)" },
             { label: "Remaining Portfolio", value: "$6,560M", note: "Other $1,953M + Verzenio $1,514M + Trulicity $904M + Taltz $856M + Humalog $593M + Jaypirca $231M + Ebglyss $202M + Kisunla $193M (+175%) + Omvoh $114M" },
           ],
         },
@@ -433,7 +433,7 @@ export const lillyBook: Book = {
               value: 430.0,
               kind: "add",
               display: "+$430.0B",
-              note: "Foundayo 口服 GLP-1 与 Q1'27 递交 NDA 的 Retatrutide（TRIUMPH-5 减重 25.7%）。",
+              note: "Foundayo 口服 GLP-1（减重+12/11 T2D 双获批）与 Q1'27 递交 NDA 的 Retatrutide（TRIUMPH-5 25.7%/28.9%）。",
             },
             {
               label: "3. + 非代谢主业与早期 BD 资产",
@@ -468,7 +468,7 @@ export const lillyBook: Book = {
               value: 1246.5,
               kind: "total",
               display: "$1,246.5B",
-              note: "$1,246.5B ÷ 893.44M 经济稀释股本 = $1,395/股（较 12/9 收盘 $1,407.69 为 -0.9%）。",
+              note: "$1,246.5B ÷ 893.44M 经济稀释股本 = $1,395/股（较 12/11 收盘 $1,374.86 为 +1.5%）。",
             },
           ],
         },
@@ -493,7 +493,7 @@ export const lillyBook: Book = {
               value: 430.0,
               kind: "add",
               display: "+$430.0B",
-              note: "Oral Foundayo plus Retatrutide (25.7% weight loss; Q1 2027 NDA).",
+              note: "Dual-label oral Foundayo (obesity + Dec 11 T2D) plus Retatrutide (25.7%/28.9% TRIUMPH-5; Q1'27 NDA).",
             },
             {
               label: "3. + Non-Metabolic & Early BD",
@@ -528,7 +528,7 @@ export const lillyBook: Book = {
               value: 1246.5,
               kind: "total",
               display: "$1,246.5B",
-              note: "$1,246.5B ÷ 893.44M economic shares = $1,395/sh (-0.9% vs. Dec 9 close $1,407.69).",
+              note: "$1,246.5B ÷ 893.44M economic shares = $1,395/sh (+1.5% vs. Dec 11 close $1,374.86).",
             },
           ],
         },
@@ -542,22 +542,22 @@ export const lillyBook: Book = {
       source: "礼来 2028E Core EPS 三情景标尺（$960 / $1,450 / $1,920，加权 $1,445）与 $1,180–$1,250 伏击纪律",
       zh: {
         title: "2028E 三情景标尺与 $1,180–$1,250 伏击纪律",
-        stance: "加权期望 $1,445（+2.7%）提示现价赔率中性；耐住性子等 $1,180–$1,250 再扣扳机",
+        stance: "加权期望 $1,445（+5.1%）提示现价赔率中性；耐住性子等 $1,180–$1,250 再扣扳机",
         summary:
-          "以 2028E Core EPS 为标尺：基准情景按 $58 × 25.0x 给到 $1,450（+3.0%），乐观情景看 Foundayo 与 Retatrutide 放量冲击 $68.5 × 28.0x = $1,920（+36.4%），悲观情景考虑医保降价与竞品分流下压至 $46 × 20.9x = $960（-31.8%）。",
+          "以 2028E Core EPS 为标尺：基准情景按 $58 × 25.0x 给到 $1,450（+5.5%），乐观情景看 Foundayo 与 Retatrutide 放量冲击 $68.5 × 28.0x = $1,920（+39.7%），悲观情景考虑医保降价与竞品分流下压至 $46 × 20.9x = $960（-30.2%）。",
         scenarios: {
-          caption: "2028E 礼来三情景目标价区间（锚定 2026-12-09 收盘 $1,407.69）",
+          caption: "2028E 礼来三情景目标价区间（锚定 2026-12-11 收盘 $1,374.86）",
           cards: [
             {
               tag: "乐观情景 Bull (25%)",
               title: "Foundayo 全球普及 + Retatrutide Q1'27 顺利获批放量",
               headline: "$1,920.00 / 股",
               tone: "bull",
-              range: { min: 1780, max: 2020, scaleMax: 2150, baseline: 1407.69, baselineLabel: "现价 $1,407.69", unit: "$" },
+              range: { min: 1780, max: 2020, scaleMax: 2150, baseline: 1374.86, baselineLabel: "现价 $1,374.86", unit: "$" },
               metrics: [
                 { label: "2028E Core EPS", value: "$68.50" },
                 { label: "目标 P/E 倍数", value: "28.0x" },
-                { label: "潜在上行空间", value: "+36.4%" },
+                { label: "潜在上行空间", value: "+39.7%" },
               ],
               premise: "口服 GLP-1 打开基层全科处方天花板，$55B+ 产能全面转化为毛利与现金流。",
               verdict: "全球医疗市值迈向 $1.7T，享受稀缺成长溢价。",
@@ -567,11 +567,11 @@ export const lillyBook: Book = {
               title: "双靶稳步渗透 + 降价由销量全额对冲（加权期望 $1,445）",
               headline: "$1,450.00 / 股",
               tone: "base",
-              range: { min: 1350, max: 1550, scaleMax: 2150, baseline: 1407.69, baselineLabel: "现价 $1,407.69", unit: "$" },
+              range: { min: 1350, max: 1550, scaleMax: 2150, baseline: 1374.86, baselineLabel: "现价 $1,374.86", unit: "$" },
               metrics: [
                 { label: "2028E Core EPS", value: "$58.00" },
                 { label: "目标 P/E 倍数", value: "25.0x" },
-                { label: "潜在空间", value: "+3.0%" },
+                { label: "潜在空间", value: "+5.5%" },
               ],
               premise: "年降价 -10%~-15% 由国际市场与产能爬坡消化，Core OPM 维持 52%–54%。",
               verdict: "现价已充分反映基本面，等待 $1,180–$1,250 买出安全边际。",
@@ -581,11 +581,11 @@ export const lillyBook: Book = {
               title: "美国医保谈判狠砍净价或竞品口服强冲击",
               headline: "$960.00 / 股",
               tone: "bear",
-              range: { min: 850, max: 1080, scaleMax: 2150, baseline: 1407.69, baselineLabel: "现价 $1,407.69", unit: "$" },
+              range: { min: 850, max: 1080, scaleMax: 2150, baseline: 1374.86, baselineLabel: "现价 $1,374.86", unit: "$" },
               metrics: [
                 { label: "2028E Core EPS", value: "$46.00" },
                 { label: "目标 P/E 倍数", value: "20.9x" },
-                { label: "潜在回撤", value: "-31.8%" },
+                { label: "潜在回撤", value: "-30.2%" },
               ],
               premise: "价格跌幅超 -20% 拖累毛利率与单药峰值预期，估值回归常规大药企。",
               verdict: "严守伏击区纪律，不在 25x+ 情绪高点硬接回撤风险。",
@@ -595,7 +595,7 @@ export const lillyBook: Book = {
             title: "礼来每季必盯 4 大里程碑",
             items: [
               { index: "01", label: "Q1 2027 Retatrutide NDA", signal: "跟踪三靶减重 25.7% 数据的 FDA 受理与优先审评时间表" },
-              { index: "02", label: "Foundayo 处方爬坡", signal: "观察 $149/月定价下 Q4→Q1 放量斜率及自费/商保覆盖率" },
+              { index: "02", label: "Foundayo 处方爬坡", signal: "12/11 T2D 获批后，观察 $149/月定价下减重+糖病联合放量斜率及商保覆盖" },
               { index: "03", label: "量价剪刀差", signal: "紧盯销量（+53%）能否持续覆盖价格侵蚀（-15%），守住 84% 毛利率" },
               { index: "04", label: "伏击价格触发器", signal: "若随美股大盘或利率波动回踩 $1,180–$1,250，启动 10% 现金池建仓" },
             ],
@@ -604,22 +604,22 @@ export const lillyBook: Book = {
       },
       en: {
         title: "2028E Three-Scenario Ruler & $1,180–$1,250 Ambush Discipline",
-        stance: "Probability-weighted $1,445 (+2.7%) means spot offers neutral odds; stay patient for $1,180–$1,250",
+        stance: "Probability-weighted $1,445 (+5.1%) means spot offers neutral odds; stay patient for $1,180–$1,250",
         summary:
-          "Anchored to 2028E Core EPS: Base values $58 × 25.0x at $1,450 (+3.0%), Bull prices Foundayo and Retatrutide upside at $68.5 × 28.0x = $1,920 (+36.4%), and Bear stress-tests harsher US net pricing at $46 × 20.9x = $960 (-31.8%).",
+          "Anchored to 2028E Core EPS: Base values $58 × 25.0x at $1,450 (+5.5%), Bull prices Foundayo and Retatrutide upside at $68.5 × 28.0x = $1,920 (+39.7%), and Bear stress-tests harsher US net pricing at $46 × 20.9x = $960 (-30.2%).",
         scenarios: {
-          caption: "2028E Eli Lilly Target Price Ruler (vs. Dec 9, 2026 close $1,407.69)",
+          caption: "2028E Eli Lilly Target Price Ruler (vs. Dec 11, 2026 close $1,374.86)",
           cards: [
             {
               tag: "Bull Case (25%)",
               title: "Oral Foundayo mass adoption + smooth Q1'27 Retatrutide NDA",
               headline: "$1,920.00 / sh",
               tone: "bull",
-              range: { min: 1780, max: 2020, scaleMax: 2150, baseline: 1407.69, baselineLabel: "Spot $1,407.69", unit: "$" },
+              range: { min: 1780, max: 2020, scaleMax: 2150, baseline: 1374.86, baselineLabel: "Spot $1,374.86", unit: "$" },
               metrics: [
                 { label: "2028E Core EPS", value: "$68.50" },
                 { label: "Target P/E", value: "28.0x" },
-                { label: "Upside", value: "+36.4%" },
+                { label: "Upside", value: "+39.7%" },
               ],
               premise: "Oral GLP-1 unlocks primary-care volume as $55B+ capex converts into margin and FCF.",
               verdict: "Expands toward a $1.7T franchise on scarcity growth.",
@@ -629,11 +629,11 @@ export const lillyBook: Book = {
               title: "Steady global volume offsets price erosion (Weighted $1,445)",
               headline: "$1,450.00 / sh",
               tone: "base",
-              range: { min: 1350, max: 1550, scaleMax: 2150, baseline: 1407.69, baselineLabel: "Spot $1,407.69", unit: "$" },
+              range: { min: 1350, max: 1550, scaleMax: 2150, baseline: 1374.86, baselineLabel: "Spot $1,374.86", unit: "$" },
               metrics: [
                 { label: "2028E Core EPS", value: "$58.00" },
                 { label: "Target P/E", value: "25.0x" },
-                { label: "Upside", value: "+3.0%" },
+                { label: "Upside", value: "+5.5%" },
               ],
               premise: "-10% to -15% annual pricing stays offset by ex-US expansion and 52%–54% Core OPM.",
               verdict: "Fairly priced at spot; wait for $1,180–$1,250 to build margin of safety.",
@@ -643,11 +643,11 @@ export const lillyBook: Book = {
               title: "Steeper US payer rebates or rival oral GLP-1 share loss",
               headline: "$960.00 / sh",
               tone: "bear",
-              range: { min: 850, max: 1080, scaleMax: 2150, baseline: 1407.69, baselineLabel: "Spot $1,407.69", unit: "$" },
+              range: { min: 850, max: 1080, scaleMax: 2150, baseline: 1374.86, baselineLabel: "Spot $1,374.86", unit: "$" },
               metrics: [
                 { label: "2028E Core EPS", value: "$46.00" },
                 { label: "Target P/E", value: "20.9x" },
-                { label: "Downside", value: "-31.8%" },
+                { label: "Downside", value: "-30.2%" },
               ],
               premise: ">20% price erosion compresses margins and resets LLY toward large-cap pharma multiples.",
               verdict: "Avoid chasing above SOTP; let volatility bring the entry to you.",
@@ -656,8 +656,8 @@ export const lillyBook: Book = {
           gauges: {
             title: "4 Mandatory Quarterly Milestones",
             items: [
-              { index: "01", label: "Q1 2027 Retatrutide NDA", signal: "Track FDA filing and priority review on 25.7% TRIUMPH-5 weight-loss data" },
-              { index: "02", label: "Foundayo Script Ramp", signal: "Monitor volume slope at $149/mo cash pricing and payer coverage expansion" },
+              { index: "01", label: "Q1 2027 Retatrutide NDA", signal: "Track FDA filing and priority review on 25.7%/28.9% TRIUMPH-5 weight-loss data" },
+              { index: "02", label: "Foundayo Script Ramp", signal: "Post-Dec 11 T2D approval, monitor obesity + T2D volume slope at $149/mo and payer coverage" },
               { index: "03", label: "Volume-Price Spread", signal: "Ensure +53% volume continues outpacing -15% price erosion to defend 84% GM" },
               { index: "04", label: "Ambush Trigger", signal: "Deploy cash reserve if macro/rate volatility brings LLY into $1,180–$1,250" },
             ],

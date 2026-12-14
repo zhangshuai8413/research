@@ -36,6 +36,7 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   broadcom: "博通（AVGO）：穿透 $1,250 亿 AI 算力狂潮与 TPU 客户自研博弈",
   jpm: "摩根大通（JPM）：穿透 5.0% 长端利率反转与银行业护城河边界",
   lilly: "礼来（LLY）：$16.08B 单季双靶皇冠、三轨利润表与 $1,395 真实锚",
+  apple: "苹果（AAPL）：$4.94 万亿生态堡垒、六大红队暗礁与 $270–$295 击球纪律",
   alibaba: "阿里巴巴（BABA / 9988）：AI 云 +53% 裂变、-¥79.1B 现金流与 $132 去重价值",
   shosha: "日本五大商社：¥63.5 万亿巴菲特压舱石、161 日元顺风与丸红 Alpha",
   roadmap2027: "2027 Q1 跨市场配置路线图：5.01% 美债下的 24 股天梯与五桶策略",

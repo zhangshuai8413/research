@@ -436,6 +436,17 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "apple") {
+    return (
+      <Frame>
+        <circle cx="48" cy="58" r="24" fill="none" stroke={ink} strokeWidth="2.5" />
+        <path d="M48 34 C48 25 56 22 60 22 C59 29 53 33 48 34 Z" fill={green} />
+        <rect x="33" y="48" width="30" height="20" rx="4" fill={paper} stroke={copper} strokeWidth="2" />
+        <path d="M38 61 L44 55 L50 58 L58 51" fill="none" stroke={green} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1="22" y1="88" x2="74" y2="88" stroke={line} strokeWidth="2" strokeDasharray="3 3" />
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>

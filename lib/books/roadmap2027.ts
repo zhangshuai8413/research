@@ -3,7 +3,7 @@ import type { Book } from "../types";
 export const roadmap2027Book: Book = {
   id: "roadmap2027",
   shelf: "allocation",
-  updated: "2026-12-10",
+  updated: "2026-12-13",
   frame: {
     zh: {
       title: "读《2027 Q1 跨市场配置路线图》先抓这三问",
@@ -44,7 +44,7 @@ export const roadmap2027Book: Book = {
         title: "宏观总纲：4.96% 无风险利率逼出跨市场 ERP 大搬家",
         stance: "标普 17.5x 仅剩 +0.76% ERP，而中国/港股核心桶 7.8x 享 +10.8%+ 溢价——必须用正交因子分散而非押注单一贝塔",
         summary:
-          "2026 年 12 月 9 日凯文·沃什执掌的 FOMC 加息 25bp 至 4.00%–4.25%，10 年期美债收益率周内触及 5.01%（收于 4.92%–4.96%）。同一天，台积电公布 11 月营收 NT$561.91B（+63.5% YoY）提前锁死 Q4 超预期。当 AI 景气极强但无风险利率逼近 5% 时，标普 500 的股权风险溢价（ERP）被压缩至 +0.76%，迫使资金寻找高 ERP 现金牛与硬资源对冲。",
+          "2026 年 12 月 9 日凯文·沃什执掌的 FOMC 加息 25bp 至 4.00%–4.25%，次日 12/10 公布的美国 11 月 CPI 录得 -0.1% MoM / +3.7% YoY，10 年期美债收益率周内触及 5.01%（收于 4.92%–4.96%）。同一天，台积电公布 11 月营收 NT$561.91B（+63.5% YoY）提前锁死 Q4 超预期。当 AI 景气极强但无风险利率逼近 5% 时，标普 500 的股权风险溢价（ERP）被压缩至 +0.76%，迫使资金寻找高 ERP 现金牛与硬资源对冲。",
         points: [
           {
             judge: "核心矛盾一：美债 4.96% 吞噬标普 +0.76% 溢价，AI 桶买的是 14.9x 真成长",
@@ -71,15 +71,15 @@ export const roadmap2027Book: Book = {
             so: "用 B2（26%）+ B3（17%）合计 43% 仓位构建高 ERP 与实体资源防火墙。",
           },
           {
-            judge: "核心纪律三：留足 10% 美元短债（4.15%）专等三大伏击价格",
+            judge: "核心纪律三：留足 10% 美元短债（4.15%）专等四大伏击价格",
             contrast: {
               left: "4.15% 现金底座",
               leftLabel: "B5 美元短债无风险利息垫底",
               right: "三大精确击球线",
-              rightLabel: "LLY $1,180–1,250 · JPM $240–265 · MU <$580–620",
+              rightLabel: "LLY $1,180–1,250 · AAPL $270–295 · JPM $240–265 · MU <$580–620",
             },
             anchor:
-              "全 universe 排名第一的礼来（93.3 分）现价 $1,407.69 略贵，JPM 与美光也暂不急于追高；保留 10% 美元短债不仅赚取 4.15% 年化，更是专门捕获 Q1 利率波动黄金坑的子弹。",
+              "礼来（93.3 分，12/11 报 $1,374.86 且 Foundayo 获 T2D 批准）与新纳入的苹果（79.2 分，伏击 $270–$295）、JPM 及美光均不追高；保留 10% 美元短债赚取 4.15% 票息并静候 Q1 利率波动黄金坑。",
             so: "不把所有子弹打在第一天，是跨市场组合跑赢大盘的核心纪律。",
           },
         ],
@@ -88,7 +88,7 @@ export const roadmap2027Book: Book = {
         title: "Macro Anchor: 4.96% UST Yields Force a Global ERP Re-Allocation",
         stance: "SPX at 17.5x offers just +0.76% ERP vs. +10.8%+ in 7.8x China/HK cash cows—diversify across 5 orthogonal buckets targeting +31.55%",
         summary:
-          "On Dec 9, 2026, Kevin Warsh's FOMC hiked 25 bps to 4.00%–4.25% while 10Y UST yields touched 5.01% (4.92%–4.96% close). Simultaneously, TSMC's Nov sales jumped +63.5% YoY to NT$561.91B, locking in AI strength. With SPX ERP squeezed to +0.76%, portfolios must balance capped US AI (14.9x) with 7.8x China/HK cash cows and 15x Japan Shosha.",
+          "On Dec 9, 2026, Kevin Warsh's FOMC hiked 25 bps to 4.00%–4.25%, followed on Dec 10 by US Nov CPI at -0.1% MoM / +3.7% YoY, while 10Y UST yields touched 5.01% (4.92%–4.96% close). Simultaneously, TSMC's Nov sales jumped +63.5% YoY to NT$561.91B, locking in AI strength. With SPX ERP squeezed to +0.76%, portfolios must balance capped US AI (14.9x) with 7.8x China/HK cash cows and 15x Japan Shosha.",
         points: [
           {
             judge: "Tension #1: 4.96% UST squeezes SPX (+0.76% ERP); US AI (14.9x) relies on EPS speed",
@@ -119,11 +119,11 @@ export const roadmap2027Book: Book = {
             contrast: {
               left: "4.15% Cash Floor",
               leftLabel: "B5 Short-duration T-Bills",
-              right: "3 Ambush Triggers",
-              rightLabel: "LLY $1,180–1,250 · JPM $240–265 · MU <$580–620",
+              right: "4 Ambush Triggers",
+              rightLabel: "LLY $1,180–1,250 · AAPL $270–295 · JPM $240–265 · MU <$580–620",
             },
             anchor:
-              "#1-ranked Eli Lilly (93.3) is fairly valued at $1,407.69; holding 10% in 4.15% T-Bills preserves dry powder for Q1 volatility dips.",
+              "#1-ranked Eli Lilly (93.3; $1,374.86 on Dec 11 after Foundayo T2D approval) and newly covered Apple (79.2; ambush $270–$295), alongside JPM and MU, sit on our 10% 4.15% T-Bill ambush reserve for Q1 rate dips.",
             so: "Patience turns rate volatility from a risk into an entry weapon.",
           },
         ],
@@ -239,7 +239,7 @@ export const roadmap2027Book: Book = {
             { label: "平衡型 (主推荐)", value: "+31.55%", note: "12–18M 总回报 · 2.23% 现金股息", tone: "good" },
             { label: "进取型", value: "+36.00%", note: "B1 48% + B2 33% 进攻配置", tone: "good" },
             { label: "股息防御型", value: "+27.99%", note: "4.53% 高现金股息 · B1 仅 4%", tone: "good" },
-            { label: "美债伏击池 (B5)", value: "4.15% Yield", note: "待机 LLY / JPM / MU 黄金坑", tone: "neutral" },
+            { label: "美债伏击池 (B5)", value: "4.15% Yield", note: "待机 LLY / AAPL / JPM / MU 黄金坑", tone: "neutral" },
           ],
           headers: ["平衡型 (推荐)", "进取型", "股息防御型", "核心持仓明细与角色"],
           rows: [
@@ -291,7 +291,7 @@ export const roadmap2027Book: Book = {
                 { text: "10.0%", align: "right" },
                 { text: "6.0%", align: "right" },
                 { text: "15.0%", align: "right" },
-                "无风险 4.15% 收益垫底，专待 LLY ($1,180–1,250)、JPM ($240–265)、MU (<$580–620)",
+                "无风险 4.15% 收益垫底，专待 LLY ($1,180–1,250)、AAPL ($270–295)、JPM ($240–265)、MU (<$580–620)",
               ],
             },
             {
@@ -307,7 +307,7 @@ export const roadmap2027Book: Book = {
           ],
           callout: {
             title: "执行顺序建议：先建 90% 权益底仓 + 保留 10% B5 短债伏击",
-            body: "当前腾讯（85.0 分，7.0:1 赔率）、阿里（+50.8%）、Vertiv（19.6x）与丸红（+25.8%）均已进入击球区；礼来、摩根大通与美光则放入 10% 短债盯盘单，触发即换仓。",
+            body: "当前腾讯（85.0 分，盯防 $487M 育碧投资纪律）、阿里（+50.7%，AI ARR >$10B）、Vertiv（19.6x）与日本商社 Alpha #1 丸红（+25.8%）已入击球区，同时博通增设 ~$50B AI 租赁担保 Kill Switch；礼来、苹果（79.2 分）、JPM 与美光放入 10% 短债伏击单。",
             tone: "tip",
           },
         },
@@ -323,7 +323,7 @@ export const roadmap2027Book: Book = {
             { label: "Balanced (Core Pick)", value: "+31.55%", note: "12–18M total return · 2.23% yield", tone: "good" },
             { label: "Aggressive", value: "+36.00%", note: "48% B1 + 33% B2 growth tilt", tone: "good" },
             { label: "Dividend Defensive", value: "+27.99%", note: "4.53% cash yield · 4% B1", tone: "good" },
-            { label: "T-Bill Ambush (B5)", value: "4.15% Yield", note: "Stalking LLY / JPM / MU dips", tone: "neutral" },
+            { label: "T-Bill Ambush (B5)", value: "4.15% Yield", note: "Stalking LLY / AAPL / JPM / MU dips", tone: "neutral" },
           ],
           headers: ["Balanced (Pick)", "Aggressive", "Div. Defensive", "Holdings & Factor Role"],
           rows: [
@@ -374,7 +374,7 @@ export const roadmap2027Book: Book = {
                 { text: "10.0%", align: "right" },
                 { text: "6.0%", align: "right" },
                 { text: "15.0%", align: "right" },
-                "4.15% carry waiting for LLY ($1,180–1,250), JPM ($240–265), MU (<$580–620)",
+                "4.15% carry waiting for LLY ($1,180–1,250), AAPL ($270–295), JPM ($240–265), MU (<$580–620)",
               ],
             },
             {
@@ -390,7 +390,7 @@ export const roadmap2027Book: Book = {
           ],
           callout: {
             title: "Execution Order: Deploy 90% Equities Now + Keep 10% B5 Powder",
-            body: "Tencent (85.0, 7.0:1), Alibaba (+50.8%), Vertiv (19.6x), and Marubeni (+25.8%) sit in buy zones today; keep LLY, JPM, and MU on GTC limit orders funded by B5.",
+            body: "Tencent (85.0; monitor $487M Ubisoft spend), Alibaba (+50.7%; >$10B AI ARR), Vertiv (19.6x), and Japan Shosha Alpha #1 Marubeni (+25.8%) sit in buy zones today (with Broadcom's ~$50B AI lease guarantee Kill Switch active); keep LLY, AAPL (79.2), JPM, and MU on B5 GTC limit orders.",
             tone: "tip",
           },
         },

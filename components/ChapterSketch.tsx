@@ -2049,7 +2049,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
           {zh ? "去重 SOTP 基准目标" : "Base SOTP Target"}
         </text>
         <text x="86" y="57" textAnchor="middle" fill={paper} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-          HK$526.2 (+51.4%)
+          HK$526.2 (+51.6%)
         </text>
         <rect x="170" y="20" width="136" height="48" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
         <text x="238" y="40" textAnchor="middle" fill={copper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
@@ -2337,7 +2337,7 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
             {zh ? "现价 / SOTP 锚" : "Spot / SOTP"}
           </text>
           <text x="58" y="56" textAnchor="middle" fill={paper} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            $1,408 · $1,395
+            $1,375 · $1,395
           </text>
           <rect x="116" y="18" width="88" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
           <text x="160" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
@@ -2386,14 +2386,14 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
             {zh ? "现价 / 2.49B ADS" : "Spot / 2.49B ADS"}
           </text>
           <text x="58" y="56" textAnchor="middle" fill={paper} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            $87.55 / HK$85.5
+            $87.61 / HK$85.5
           </text>
           <rect x="116" y="18" width="88" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
           <text x="160" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
             {zh ? "去重 SOTP Base" : "SOTP Base"}
           </text>
           <text x="160" y="56" textAnchor="middle" fill={green} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            $132.0 (+50.8%)
+            $132.0 (+50.7%)
           </text>
           <rect x="218" y="18" width="88" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
           <text x="262" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
@@ -2576,6 +2576,55 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
         </text>
         <text x="237" y="56" textAnchor="middle" fill={copper} fontSize="10.2" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
           ¥3.11B · ¥31.0B
+        </text>
+      </Frame>
+    );
+  }
+
+  if (bookId === "apple") {
+    const zh = locale !== "en";
+    if (chapterId === "verdict" || chapterId === "valuation") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="88" height="52" rx="8" fill={green} />
+          <text x="58" y="38" textAnchor="middle" fill={paper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "现价 / TTM PE" : "Spot / TTM PE"}
+          </text>
+          <text x="58" y="56" textAnchor="middle" fill={paper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            $338.65 / 37.7×
+          </text>
+          <rect x="116" y="18" width="88" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="160" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "Base 目标价" : "Base Target"}
+          </text>
+          <text x="160" y="56" textAnchor="middle" fill={green} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            $318 (-6.1%)
+          </text>
+          <rect x="218" y="18" width="88" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="262" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "Bear / Bull" : "Bear / Bull"}
+          </text>
+          <text x="262" y="56" textAnchor="middle" fill={copper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            $245 / $410
+          </text>
+        </Frame>
+      );
+    }
+    return (
+      <Frame>
+        <rect x="14" y="18" width="138" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+        <text x="83" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "FY26 营收 / 毛利率" : "FY26 Rev / GM"}
+        </text>
+        <text x="83" y="56" textAnchor="middle" fill={green} fontSize="10.2" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          $478.8B · 48.8%
+        </text>
+        <rect x="168" y="18" width="138" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+        <text x="237" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          {zh ? "服务毛利 / 净现金" : "Services GM / Net Cash"}
+        </text>
+        <text x="237" y="56" textAnchor="middle" fill={copper} fontSize="10.2" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+          76.2% · +$56.8B
         </text>
       </Frame>
     );

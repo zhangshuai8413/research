@@ -2,9 +2,9 @@
 
 > **副标题**：全球代谢与创新药绝对霸主——万亿美元估值下的“口服小分子 + 三靶点”代差统治、Acquired IPR&D 会计穿透与去 AI 相关性复利底仓算账
 >
-> **报告基准日**：2026 年 12 月 10 日 ｜ **最新收盘价基准日**：2026 年 12 月 9 日 ｜ **最新财报口径**：2026 年 Q3 Form 10-Q（截至 2026-09-30）& FY2025 Form 10-K
+> **报告基准日**：2026 年 12 月 10 日（**2026-12-13 红队同步**：已补入 12/11 收盘价 **\$1,374.86** 与 **12/11 FDA 正式批准 Foundayo 2 型糖尿病适应症**[^13]） ｜ **最新财报口径**：2026 年 Q3 Form 10-Q（截至 2026-09-30）& FY2025 Form 10-K
 >
-> **市场快照（双口径股本校验）**：收盘价 **\$1,407.69**（52 周区间 **\$850.51–\$1,475.25**，距历史高点仅 -4.6%）｜ 10-Q 封面登记股本 **940.75M 股**（表观终端市值 **\$1.324 万亿**）｜ 扣除 Employee Benefit Trust 锁定的 **50.0M 影子库存股**后，**Q3 稀释有效股本 = 893.44M 股** → **真实经济总市值 \$1,257.69B（\$1.258 万亿）** ｜ 总有息债务 **\$49.50B** − 账面现金 **\$4.87B** = **核心净债务 \$44.64B**（另持战略/金融投资组合 **\$4.10B**）→ **经济口径 EV \$1,302.32B** ｜ 前瞻股息率 **0.57%**（Q1 2027 季息刚上调 +15% 至 **\$1.99/股**，年化 \$7.96）
+> **市场快照（双口径股本校验）**：12/9 基准收盘价 **\$1,407.69**（12/11 最新收盘 **\$1,374.86**，52 周区间 **\$850.51–\$1,475.25**，距历史高点 -6.8%）｜ 10-Q 封面登记股本 **940.75M 股**（表观终端市值 **\$1.324 万亿**）｜ 扣除 Employee Benefit Trust 锁定的 **50.0M 影子库存股**后，**Q3 稀释有效股本 = 893.44M 股** → **真实经济总市值 \$1,257.69B（12/11 约 \$1.228 万亿）** ｜ 总有息债务 **\$49.50B** − 账面现金 **\$4.87B** = **核心净债务 \$44.64B**（另持战略/金融投资组合 **\$4.10B**）→ **经济口径 EV \$1,302.32B** ｜ 前瞻股息率 **0.57%**（Q1 2027 季息刚上调 +15% 至 **\$1.99/股**，年化 \$7.96）
 >
 > **估值快照（锚定经济股本 893.44M）**：FY2026E 营收指引 **\$91.0B–\$92.0B**（+40% YoY）｜ FY2026E Non-GAAP EPS 指引 **\$35.00–\$36.00**（中值 \$35.50，**表观 Forward P/E 39.7x**）｜ **剥离年内一次性 Acquired IPR&D（9M 达 \$7.54B）后，FY2026E 常态化 Core EPS 约 \$43.80 → 真实 Core P/E 32.1x** ｜ 华尔街 FY2027E 共识 EPS **\$51.45** → **27.4x** ｜ FY2028E 共识 EPS **\$59.36** → **23.7x** ｜ 9M2026 FCF **\$18.98B**（年化 FCF 收益率 ~2.0%）
 >
@@ -24,7 +24,7 @@
 
 | 维度 | 多头核心支柱（Bull Pillars） | 空头核心压制（Bear Overhangs） |
 |---|---|---|
-| **临床代差与接力** | 替尔泊肽（双靶点）统治美国 AOM 约 **60%** 份额；**Foundayo** 成为全球首个无饮食限制非肽口服小分子；**Retatrutide** TRIUMPH-5 减重 **25.7%** 提前锁死 2030s 王座，专利延至 **2036–2040s**。 | 代谢/肠促胰岛素占比已高达 **70.4%**（单分子替尔泊肽 **65.9%**），成为极度单一因子依赖的巨无霸；若三靶点胃肠道耐受性或长期安全性在审批/上市中出现瑕疵，将触发估值双杀。 |
+| **临床代差与接力** | 替尔泊肽（双靶点）统治美国 AOM 约 **60%** 份额；**Foundayo** 成为全球首个无饮食限制非肽口服小分子（2026-04 获批减重，**2026-12-11 再获 FDA 批准成人 2 型糖尿病适应症**[^13]）；**Retatrutide** TRIUMPH-5 80 周减重 **25.7%**（治疗方案估计量）/ **28.9%（77.4 磅，疗效估计量）**[^14] 提前锁死 2030s 王座，专利延至 **2036–2040s**。 | 代谢/肠促胰岛素占比已高达 **70.4%**（单分子替尔泊肽 **65.9%**），成为极度单一因子依赖的巨无霸；若三靶点胃肠道耐受性或长期安全性在审批/上市中出现瑕疵，将触发估值双杀。 |
 | **盈利质量与毛利** | Q3 净价承压 **-15%** 下，Non-GAAP 毛利率仍逆势抬升至 **84.4%**；剔除一次性 Acquired IPR&D 后，**9M26 真实主业营利率高达 53.16%**，Q3 达 **54.19%**，盈利密度堪比英伟达。 | 频繁高溢价 BD 收购导致 **Acquired IPR&D 成为“准经常性失血项”**（9M26 高达 **\$7.54B**）；2026 Q3 Jardiance 含 **\$410M 末期一次性里程碑**，后续将归零。 |
 | **支付与药价政策** | 2026 年 7 月启动 **Medicare GLP-1 桥梁计划（\$50/月共付）** 与 LillyDirect / TrumpRx 现金通道，把原本被医保排除在外的千万级银发与自费人群彻底释放，以量补价逻辑跑通。 | 美国 **MFN 协议** 与 **TrumpRx** 首次系统性击穿美国“\$1,000+/月”定价神话（口服起价 \$149/月）；若国会推动 MFN 法典化或商保借锚压价，2027–2028 年化净价跌幅可能持续突破 **-10%**。 |
 | **产能与重资本** | 累计 **\$55B+ 全球制造投入**（含印第安纳、北卡、得州休斯顿小分子厂、爱尔兰、德国）解除供应瓶塞；Foundayo 化学小分子跳过多肽冷链与注射笔，重构全球产能上限。 | 重资本建厂令 PP&E 净值激增至 **\$32.19B**、账面总债务升至 **\$49.50B**（核心净债务 **\$44.64B**）；未来 2–4 年新厂集中转固将推高固定折旧，一旦增速换挡即面临利润率挤压。 |
@@ -246,8 +246,8 @@ quadrantChart
 | 药企与核心资产 | 作用机制 | 给药方式 | 核心三期/二期减重疗效 | 2026-12 最新进展与商业化地位 | 对礼来的真实威胁评估 |
 |---|---|---|---|---|---|
 | **礼来 · Mounjaro/Zepbound** | GIP/GLP-1 双激动 | 每周皮下注射 | **20.3%–22.5%** | 🟢 全球霸主，Q3 单季 **\$16.08B**，美 AOM 份额 **~60%** | —（核心基本盘） |
-| **礼来 · Foundayo (orforglipron)** | **非肽小分子 GLP-1** | **每日口服（无饮食限制）** | ~14%–15%（极佳耐受） | 🟢 **2026-04-01 FDA 获批上市**，Q3 销售 \$184M，起价 \$149/月 | —（增量核弹：打开全球十亿人市场） |
-| **礼来 · Retatrutide** | **GIP/GLP-1/GCG 三激动** | 每周皮下注射 | **25.7%** *(TRIUMPH-5 80周)* | 🟢 **2026-12 头对头击败 Zepbound**，计划 **2027 Q1 申报 FDA** | —（终极王座：直追缩胃手术疗效） |
+| **礼来 · Foundayo (orforglipron)** | **非肽小分子 GLP-1** | **每日口服（无饮食限制）** | ~14%–15%（极佳耐受） | 🟢 **2026-04-01 获批减重、2026-12-11 获批成人 2 型糖尿病（CNPV 通道，5 项 ACHIEVE 三期击败口服司美格鲁肽与达格列净）**[^13]，Q3 销售 \$184M，起价 \$149/月 | —（增量核弹：打开全球十亿人市场） |
+| **礼来 · Retatrutide** | **GIP/GLP-1/GCG 三激动** | 每周皮下注射 | **25.7%** *(治疗方案估计量)* / **28.9% (77.4 lbs)** *(疗效估计量)*[^14] | 🟢 **2026-12 头对头击败 Zepbound**，计划 **2027 Q1 申报 FDA** | —（终极王座：直追缩胃手术疗效） |
 | **诺和诺德 · Wegovy / 口服片** | GLP-1 单激动 | 每周注射 / 每日空腹口服 | ~15%–17% | 🟡 口服片上市拉动 80% 初治新客，但需严格空腹饮水，份额失守 | 🟡 中等：靠先发口服抢入门客，但易被 Foundayo 便利性反杀 |
 | **诺和诺德 · CagriSema** | GLP-1 + Amylin 复方 | 每周皮下注射（双腔笔） | **~21%** *(REDEFINE 9)* | 🟡 推进申报，但未明显拉开与 Zepbound 差距，且制造复杂度极高 | 🟡 中等：守住诺和基本盘，但无力撼动 Retatrutide 25.7% 压制 |
 | **安进 · MariTide** | GLP-1 激动 / GIP 拮抗偶联 | **每月一次**（或更低频） | ~20%（三期 MARITIME 中） | 🟡 2026 推进三期，主打长效低频差异化，关注 GI 呕吐耐受性 | 🟡 中高（2028+）：若月制剂耐受过关，将在维持治疗期分流部分份额 |
@@ -394,8 +394,9 @@ $$
 
 **未来 6–12 个月核心催化剂日历**：
 - **2026-12-18**：美国 BIOSECURE 法案 OMB 首批清单落地（影响上游 CRDMO 供应链短期情绪与转单节奏）；
-- **2027 Q1（1–3 月）**：**Retatrutide（三靶点）正式向 FDA 递交减重 NDA** + 2026 Q4 年报与 **2027 全年营收/EPS 指引**（首次完整反映 Foundayo 与 Medicare 桥梁计划放量）；
-- **2027 H1**：**Foundayo（orforglipron）2 型糖尿病适应症审批进展 + 商业化放量首个完整年度检验**；
+- **2026-12-11（已兑现 ✅）**：**FDA 经 CNPV 试点通道正式批准 Foundayo（orforglipron）用于成人 2 型糖尿病**（5 项 ACHIEVE 三期临床击败口服司美格鲁肽 Rybelsus 与达格列净）[^13]，T2D 与减重双适应症提前合拢；
+- **2027 Q1（1–3 月）**：**Retatrutide（三靶点）正式向 FDA 递交减重 NDA** + 2026 Q4 年报与 **2027 全年营收/EPS 指引**（首次完整反映 Foundayo 双适应症与 Medicare 桥梁计划放量）；
+- **2027 H1**：**Foundayo（orforglipron）减重 + 2 型糖尿病双适应症商业化放量首个完整年度检验**；
 - **2027 H2**：**Retatrutide FDA 审评决定（PDUFA）与商业化上市** + 竞争对手诺和诺德 CagriSema / 安进 MariTide 关键临床与审批更新。
 
 **五大风险矩阵与无条件止损证伪红线（Kill Switch）**：
@@ -466,3 +467,5 @@ $$
 [^10]: Eli Lilly 2026 Business Development & Acquisition Disclosures (AtaiBeckley up to \$3.8B / \$2.8B upfront; Orna Therapeutics ~\$2.4B; Curevo, Ventyx, LimmaTech transactions driving 9M 2026 \$7.54B Acquired IPR&D).
 [^11]: White House / CMS Fact Sheets (Late 2025 MFN Pricing Accords; Feb 5, 2026 TrumpRx.gov launch; July 1, 2026 Medicare GLP-1 Bridge Program with \$50 monthly copay).
 [^12]: U.S. Patent & Trademark Office / Orange Book & Litigation Filings: Tirzepatide core compound patent US 9,474,780 expiring May 13, 2036 (secondary/formulation patents to 2039; EU 2037; Japan 2040; mid-2026 Paragraph IV challenges).
+[^13]: Eli Lilly Official Press Release (Dec 11, 2026, https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill) & Market Close Coverage (Dec 11–12, 2026, https://www.fool.com/investing/2026/12/12/eli-lilly-just-delivered-incredible-news-to-investors-for-2027/): FDA approved Foundayo (orforglipron) once-daily oral GLP-1 pill for adults with type 2 diabetes under CNPV pilot program, backed by 5 Phase 3 ACHIEVE trials beating oral semaglutide (Rybelsus) and dapagliflozin; Dec 11, 2026 close \$1,374.86.
+[^14]: BioSpace TRIUMPH-5 Head-to-Head Trial Readout (Dec 2026, https://www.biospace.com/drug-development/lillys-next-gen-weight-loss-drug-beats-zepbound-in-head-to-head-study): Retatrutide achieved 25.7% 80-week weight loss under the treatment-regimen estimand and 28.9% (77.4 lbs) under the efficacy estimand.

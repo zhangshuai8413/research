@@ -27,6 +27,7 @@ import { shoshaBook } from "./books/shosha";
 import { roadmap2027Book } from "./books/roadmap2027";
 import { usH2Book } from "./books/us_h2";
 import { meituanBook } from "./books/meituan";
+import { appleBook } from "./books/apple";
 
 function draft(id: string, zh: string, en: string): Chapter {
   return { id, released: false, zh: { title: zh }, en: { title: en } };
@@ -2318,6 +2319,7 @@ export const books: Book[] = [
   broadcomBook,
   jpmBook,
   lillyBook,
+  appleBook,
   alibabaBook,
   shoshaBook,
   amazonBook,

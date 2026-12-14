@@ -3,7 +3,7 @@ import type { Book } from "../types";
 export const broadcomBook: Book = {
   id: "broadcom",
   shelf: "company",
-  updated: "2026-12-10",
+  updated: "2026-12-13",
   frame: {
     zh: {
       title: "读博通（NASDAQ: AVGO）先抓这三问",
@@ -394,12 +394,12 @@ export const broadcomBook: Book = {
             ],
           },
           right: {
-            name: "成本、资产与地缘定量边界",
+            name: "成本、表外担保与地缘定量边界",
             lines: [
               "上游涨价压测：HBM4/TSMC 成本 +10% 且 0% 转嫁 → 损毛利 -2.5 pct（-$0.75 EPS）",
+              "表外信用担保（Q4 新披露）：为两大 AI 客户算力租赁提供的信用担保将于 FY2027 末升至 ~$50B（交易对手尾部风险）",
               "商誉与承诺：商誉 $97,995M + 无形 $24,532M = $122.5B；采购承诺仅 $128M（极轻）",
-              "地缘出货分布（FY25 $63.9B）：美国 25.84%、中港 17.46%（真本土 ~8–11%）、新加坡 16.90%、台湾 10.10%",
-              "出口极端压测：大中华敏感出货 -50% 仅损 FY27E EPS -$0.91（-5.1%）",
+              "地缘与出口压测：FY25 中港出货 17.46%（真本土 ~8–11%），敏感出货 -50% 仅损 FY27E EPS -$0.91（-5.1%）",
             ],
           },
         },
@@ -420,12 +420,12 @@ export const broadcomBook: Book = {
             ],
           },
           right: {
-            name: "Cost, Balance Sheet & Geo Stress Bounds",
+            name: "Cost, Off-BS Guarantees & Geo Bounds",
             lines: [
               "+10% HBM4/TSMC cost with 0% pass-through = -2.5 pts GM (-$0.75 EPS)",
+              "Off-BS Credit Guarantees (Q4 FY26): compute-lease credit guarantees for two AI customers will rise to ~$50B by end-FY2027 (counterparty tail risk)",
               "Goodwill $97,995M + Intangibles $24,532M = $122.5B; purchase commitments just $128M",
-              "FY25 ship-to mix: US 25.84%, China+HK 17.46% (~8–11% domestic), SG 16.90%, TW 10.10%",
-              "Sensitive China -50% stress trims FY27E EPS by just -$0.91 (-5.1%)",
+              "FY25 ship-to mix: China+HK 17.46% (~8–11% domestic); sensitive China -50% trims FY27E EPS by just -$0.91 (-5.1%)",
             ],
           },
         },
@@ -500,13 +500,14 @@ export const broadcomBook: Book = {
             },
           ],
           gauges: {
-            title: "每季必盯 5 项核心 KPI & Kill Switch",
+            title: "每季必盯 6 项核心 KPI & Kill Switch",
             items: [
               { index: "01", label: "Q1 FY27E $26.0B AI 兑现", signal: "验证 $125B 全年路径，盯紧 XPU 占比 (~75%) 与网络 (~25%) 同步放量" },
               { index: "02", label: "毛利率 70%+ 防线", signal: "监控 XPU 硬件占比升至 67% 后对合并毛利率的稀释幅度（Q1 指引 ~71%）" },
               { index: "03", label: "SBC 与股本净缩减", signal: "追踪 $20B 新回购能否把稀释股本从 +0.68% 真正扭转为负增长" },
               { index: "04", label: "大客户二供分流边界", signal: "跟踪 Google TPU 8t/8i 份额分配及 OpenAI / Meta 2nm 流片节点" },
               { index: "05", label: "VMware VCF 83% OPM", signal: "确保软件现金牛不失速，维持对半导体研发与分红的稳健支撑" },
+              { index: "06", label: "AI 租赁信用担保 (~$50B)", signal: "Kill Switch：FY27 末 ~$50B 算力租赁担保若出现 >$5B 违约减值或总额扩张 >$100B，立即降仓风控" },
             ],
           },
         },
@@ -573,13 +574,14 @@ export const broadcomBook: Book = {
             },
           ],
           gauges: {
-            title: "5 Mandatory Quarterly KPI Gauges & Kill Switches",
+            title: "6 Mandatory Quarterly KPI Gauges & Kill Switches",
             items: [
               { index: "01", label: "Q1 FY27E $26.0B AI Delivery", signal: "Confirm $125B FY27 trajectory across ~75% XPU and ~25% networking" },
               { index: "02", label: "70%+ Gross Margin Floor", signal: "Watch hardware mix dilution as AI reaches 67%+ of revenue (Q1 guide ~71%)" },
               { index: "03", label: "SBC & Net Share Shrink", signal: "Verify new $20B buyback flips diluted share count from +0.68% into net contraction" },
               { index: "04", label: "Dual-Sourcing Boundaries", signal: "Track Google TPU 8t/8i split and OpenAI/Meta 2nm tape-out milestones" },
               { index: "05", label: "VMware 83% OPM Stability", signal: "Ensure software cash flow continues funding dividends and R&D" },
+              { index: "06", label: "AI Lease Credit Guarantees (~$50B)", signal: "Kill Switch: de-risk immediately if end-FY27 ~$50B compute-lease guarantees suffer >$5B default/impairment or expand past $100B" },
             ],
           },
         },

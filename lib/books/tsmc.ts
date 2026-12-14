@@ -3,12 +3,12 @@ import type { Book } from "../types";
 export const tsmcBook: Book = {
   id: "tsmc",
   shelf: "company",
-  updated: "2026-12-10",
+  updated: "2026-12-13",
   frame: {
     zh: {
       title: "读台积电（NYSE: TSM / TWSE: 2330.TW）先抓这三问",
       points: [
-        "2026 Q3 营收飙至 NT$1,494.24B（$46.72B）、毛利率 66.4%、净利暴增 +68.7%，10 月单月更冲上 NT$586.89B（+59.7%）——坐拥 41% ROE 的“硅基算力央行”，为何只卖 14.6x FY27E P/E（台股仅 14.0x）？",
+        "2026 Q3 营收飙至 NT$1,494.24B（$46.72B）、毛利率 66.4%、净利暴增 +68.7%，10–11 月合计 NT$1,148.80B（11 月 NT$561.91B，+63.5% YoY）提前锁死 Q4 超上限——坐拥 41% ROE 的“硅基算力央行”，为何只卖 14.6x FY27E P/E（台股仅 14.0x）？",
         "亚利桑那、熊本、德累斯顿海外三厂毛利稀释将从 2–3pct 扩大至 3–4pct，叠加台湾电价翻倍（≥1pct）与 2027E $80B CapEx——靠 N2（$30k/片）与 CoWoS-L 涨价，真能把常态毛利率死守在 62%–65% 吗？",
         "外资持股跌至 ~68%（2005 年以来 21 年新低）把 ADR 溢价从 25%+ 碾压回 +4.43%（TSM $335.10 vs. 2330.TW NT$2,120）：扣除 25%–30% 永久台海折价后，美股与台股该怎么定价、怎么择券？",
       ],
@@ -16,7 +16,7 @@ export const tsmcBook: Book = {
     en: {
       title: "Read TSMC (NYSE: TSM / TWSE: 2330.TW) through three questions",
       points: [
-        "Q3 2026 revenue surged to NT$1,494.24B ($46.72B) at 66.4% gross margin and +68.7% net profit, while Oct sales hit NT$586.89B (+59.7%)—why does a 41%-ROE 'Central Bank of Compute' trade at just 14.6x FY27E P/E (14.0x in Taipei)?",
+        "Q3 2026 revenue surged to NT$1,494.24B ($46.72B) at 66.4% gross margin and +68.7% net profit, while Oct+Nov sales hit NT$1,148.80B (Nov NT$561.91B, +63.5% YoY), locking in a Q4 beat—why does a 41%-ROE 'Central Bank of Compute' trade at just 14.6x FY27E P/E (14.0x in Taipei)?",
         "With Arizona, Kumamoto, and Dresden fab dilution widening from 2–3pct to 3–4pct, Taiwan power costs doubling (≥1pct drag), and FY27E CapEx nearing $80B—can N2 ($30k/wafer) and CoWoS-L pricing defend a 62%–65% structural gross margin?",
         "Foreign ownership hit a 21-year low (~68%), crushing the ADR premium from 25%+ down to +4.43% (TSM $335.10 vs. 2330.TW NT$2,120): after a permanent 25%–30% Taiwan Strait discount, how should investors value and pick between TSM and 2330.TW?",
       ],
@@ -26,13 +26,13 @@ export const tsmcBook: Book = {
     title: "台积电：66% 毛利与 14.6 倍估值的硅基算力央行",
     stance: "N2（$30k/片）+ CoWoS-L 定价权完全消化海外厂 3–4pct 稀释；扣除 25%–30% 永久台海折价后，14.6x 远期估值是全球算力链最均衡的第一压舱石",
     blurb:
-      "基于 2026 Q3 Form 6-K 与 10 月实际营收：零差额桑基图拆透 NT$1.49 万亿利润与 Q2 VIS 浮盈剥离，堆叠还原 HPC 68% 与 2nm 首季破 8% 跃迁，六巨头散点暴露 30% 台海折价，瀑布桥定量对冲海外厂与电价，硬刚 Intel 18A/Samsung SF2，多维体检全球建厂与 $80B 资本周期，并给出 ADR/台股双轨标尺。",
+      "基于 2026 Q3 Form 6-K 与 10–11 月官方营收（11 月 NT$561.91B / +63.5% YoY）：零差额桑基图拆透 NT$1.49 万亿利润与 Q2 VIS 浮盈剥离，堆叠还原 HPC 68% 与 2nm 首季破 8% 跃迁，六巨头散点暴露 30% 台海折价，瀑布桥定量对冲海外厂与电价，硬刚 Intel 18A/Samsung SF2，多维体检全球建厂与 $80B 资本周期，并给出 ADR/台股双轨标尺。",
   },
   en: {
     title: "TSMC: The 66%-Margin Central Bank of Compute at 14.6x",
     stance: "N2 ($30k/wafer) + CoWoS-L pricing absorbs 3–4pct overseas fab dilution; even after a 25%–30% Taiwan Strait discount, 14.6x FY27E P/E is AI's premier ballast",
     blurb:
-      "Built from Q3 2026 Form 6-K and Oct actual sales: zero-diff NT$1.49T P&L Sankey stripping Q2's VIS gain, HPC 68% & 2nm 8% stacked ramp, 6-giant valuation scatter, overseas-dilution margin bridge, foundry moat compare vs Intel 18A/Samsung SF2, global fab & $80B CapEx sheet, ADR flywheel Mermaid, and dual-track scenarios.",
+      "Built from Q3 2026 Form 6-K and official Oct–Nov sales (Nov NT$561.91B, +63.5% YoY): zero-diff NT$1.49T P&L Sankey stripping Q2's VIS gain, HPC 68% & 2nm 8% stacked ramp, 6-giant valuation scatter, overseas-dilution margin bridge, foundry moat compare vs Intel 18A/Samsung SF2, global fab & $80B CapEx sheet, ADR flywheel Mermaid, and dual-track scenarios.",
   },
   chapters: [
     // 1. Core Verdict (thesis)
@@ -40,12 +40,12 @@ export const tsmcBook: Book = {
       id: "verdict",
       released: true,
       layout: "thesis",
-      source: "台积电 Q3 2026 Form 6-K（2026-10-15）、2026 年 10 月营收公告（11-10）；收盘价与汇率（33.033）截至 2026-12-09",
+      source: "台积电 Q3 2026 Form 6-K（2026-10-15）、2026 年 10–11 月官方营收公告（12-10 披露 11 月 NT$561.91B）；收盘价与汇率（33.033）截至 2026-12-09",
       zh: {
         title: "一页定调：66% 毛利与 41% ROE 的“硅基算力央行”，为何只卖 14.6x？",
         stance: "B+ 类组合第一核心压舱石：基本面封神与地缘压制制造出极端错配，现价 $335.10 兼具高确定性复利与折价修复双击赔率",
         summary:
-          "2026 年的台积电已彻底告别传统周期晶圆代工厂，进化为全球 AI 时代的“硅基算力央行”：Q3 单季营收 NT$1,494.24B（$46.72B，+41.2% USD YoY）、毛利 66.4%、净利 NT$763.06B（+68.7% YoY），10 月单月更冲破 NT$586.89B（+59.7% YoY）。截至 2026-12-09 收盘，TSM ADR 报 $335.10（2330.TW 报 NT$2,120），仅交易在 14.6x FY27E P/E。",
+          "2026 年的台积电已彻底告别传统周期晶圆代工厂，进化为全球 AI 时代的“硅基算力央行”：Q3 单季营收 NT$1,494.24B（$46.72B，+41.2% USD YoY）、毛利 66.4%、净利 NT$763.06B（+68.7% YoY），10 月 NT$586.89B（+59.7% YoY）叠加 12/10 官宣的 11 月 NT$561.91B（+63.5% YoY、-4.3% MoM），前两月即完成 Q4 中枢 67.8%。截至 2026-12-09 收盘，TSM ADR 报 $335.10（2330.TW 报 NT$2,120），仅交易在 14.6x FY27E P/E。",
         points: [
           {
             judge: "逆向分歧一：垄断提价权完胜结构逆风，常态毛利中枢永久抬升至 62%–65%",
@@ -99,7 +99,7 @@ export const tsmcBook: Book = {
         title: "One-Page Verdict: Why Does a 66%-GM, 41%-ROE 'Compute Central Bank' Trade at 14.6x?",
         stance: "Class B+ premier portfolio ballast: unmatched fundamentals vs. geopolitical compression create a rare compounder + re-rating setup at $335.10",
         summary:
-          "In 2026, TSMC has transcended cyclical foundry status to become the AI era's 'Central Bank of Compute': Q3 revenue hit NT$1,494.24B ($46.72B, +41.2% USD YoY) at 66.4% gross margin and NT$763.06B net profit (+68.7% YoY), followed by a blowout NT$586.89B (+59.7%) October print. Yet at $335.10 (2330.TW NT$2,120, Dec 9 close), TSM trades at just 14.6x FY27E P/E.",
+          "In 2026, TSMC has transcended cyclical foundry status to become the AI era's 'Central Bank of Compute': Q3 revenue hit NT$1,494.24B ($46.72B, +41.2% USD YoY) at 66.4% gross margin and NT$763.06B net profit (+68.7% YoY), followed by Oct NT$586.89B (+59.7%) and Dec 10's official Nov print of NT$561.91B (+63.5% YoY, -4.3% MoM). Yet at $335.10 (2330.TW NT$2,120), TSM trades at just 14.6x FY27E P/E.",
         points: [
           {
             judge: "Variant #1: Monopoly pricing beats structural drags—locking normal GM at 62%–65%",
@@ -111,7 +111,7 @@ export const tsmcBook: Book = {
             },
             anchor:
               "Bears still anchor on management's conservative 53%+ floor and fear overseas fabs will crush margins. In reality, N2 ($30,000+/wafer, +50%–66% vs. N3), CoWoS-L (+10%–20% hikes), and Arizona's 15%–30% regional pricing premium fully absorb ~4–5pct of structural drags, lifting steady-state GM to 62%–65%.",
-            so: "October alone achieved 34.6% of Q4's $53.3B midpoint guide—and with USD/TWD at 33.03 (vs. 31.8 guided), beating $54.3B and 67% GM looks nearly locked in.",
+            so: "Oct+Nov combined revenue hit NT$1,148.80B (67.8% of Q4's NT$1,694.94B midpoint)—with USD/TWD at 33.03 (vs. 31.8 guided), beating the $54.3B top end is locked in.",
           },
           {
             judge: "Variant #2: 14.6x already deducts a $500B–$650B 'geopolitical insurance fee'",
@@ -206,9 +206,9 @@ export const tsmcBook: Book = {
               note: "Q2 表观 EPS NT$27.25 ($4.31/ADR) 扣减 VIS 重估 NT$2.44 ($0.39/ADR) = 核心 EPS NT$24.81 ($3.92/ADR)，核心净利率 50.6% 与 Q3 51.1% 完全自洽",
             },
             {
-              label: "2026 10 月实际营收校验 Q4",
-              value: "NT$586.89B (+59.7% YoY)",
-              note: "环比 +14.7%，1–10 月累计 NT$4,485.62B 精准勾稽 9M 3,898.72B + 10 月 586.89B；单月即完成 Q4 指引中枢（NT$1,694.94B / $53.3B）的 34.63%",
+              label: "2026 10–11 月官方营收锁死 Q4 超上限",
+              value: "11 月 NT$561.91B (+63.5% YoY)",
+              note: "11 月环比 -4.3%，1–11 月累计 NT$5,047.52B（+45.3% YoY）；10+11 月合计 NT$1,148.80B = Q4 指引中枢（NT$1,694.94B）的 67.8%，超 $54.3B 上限已锁死",
             },
             {
               label: "营销费用率与零稀释股本",
@@ -267,9 +267,9 @@ export const tsmcBook: Book = {
               note: "Reported Q2 EPS NT$27.25 ($4.31/ADR) less NT$2.44 ($0.39/ADR) VIS gain = Core EPS NT$24.81 ($3.92/ADR); 50.6% core NM aligns cleanly with Q3's 51.1%",
             },
             {
-              label: "Oct 2026 Sales Check vs. Q4 Guide",
-              value: "NT$586.89B (+59.7% YoY)",
-              note: "+14.7% MoM; Jan–Oct NT$4,485.62B ties cleanly to 9M 3,898.72B + Oct 586.89B; October alone hit 34.63% of Q4's midpoint guide (NT$1,694.94B / $53.3B)",
+              label: "Oct–Nov 2026 Official Sales Lock Q4 Beat",
+              value: "Nov NT$561.91B (+63.5% YoY)",
+              note: "-4.3% MoM; Jan–Nov cumulative NT$5,047.52B (+45.3% YoY); Oct+Nov NT$1,148.80B = 67.8% of Q4 midpoint (NT$1,694.94B), locking in a beat above $54.3B top end",
             },
             {
               label: "0.30% Marketing & Zero Dilution",
@@ -1259,7 +1259,7 @@ export const tsmcBook: Book = {
             {
               label: "未来 6–12 个月核心催化剂",
               value: "2026.12 – 2027 H2",
-              note: "12/10 11 月营收校验 Q4 超上限 → 2027.01 业绩会官宣 27 年 CapEx（$75–85B）与增速指引 → Q1–Q2 N2 翻倍交付 A20/MI455X → H2 A16 量产",
+              note: "12/10 已兑现 11 月营收 NT$561.91B（+63.5% YoY，10+11 月达 Q4 中枢 67.8% 锁死超上限）→ 2027.01 业绩会官宣 27 年 CapEx（$75–85B）与增速指引 → Q1–Q2 N2 翻倍交付 A20/MI455X → H2 A16 量产",
             },
             {
               label: "产业链 10x 候选雷达",
@@ -1399,7 +1399,7 @@ export const tsmcBook: Book = {
             {
               label: "Next 6–12 Month Catalysts",
               value: "Dec 2026 – 2027 H2",
-              note: "Dec 10 Nov sales beat check → Mid-Jan Q4 call (2027 CapEx $75–85B & growth guide) → Q1–Q2 doubled N2 for A20/MI455X → H2 A16 volume ramp",
+              note: "Dec 10 confirmed Nov sales NT$561.91B (+63.5% YoY; Oct+Nov 67.8% of Q4 midpoint locks beat) → Mid-Jan Q4 call (2027 CapEx $75–85B & growth guide) → Q1–Q2 doubled N2 for A20/MI455X → H2 A16 volume ramp",
             },
             {
               label: "Adjacent 10x Radar",

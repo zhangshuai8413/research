@@ -3,12 +3,12 @@ import type { Book } from "../types";
 export const tencentBook: Book = {
   id: "tencent",
   shelf: "company",
-  updated: "2026-12-10",
+  updated: "2026-12-13",
   frame: {
     zh: {
       title: "读腾讯控股（00700.HK / TCEHY）先抓这三问",
       points: [
-        "股价自高点 HK$639.00 腰斩 -45.6% 至 HK$347.60、3Q26 自由现金流录得 -¥691 亿：是现金牛永久恶化，还是 ¥860 亿一次性算力预付款制造的账面休克？",
+        "股价自高点 HK$639.00 腰斩 -45.7% 至 HK$347.20、3Q26 自由现金流录得 -¥691 亿：是现金牛永久恶化，还是 ¥860 亿一次性算力预付款制造的账面休克？",
         "前三季度 ¥1,661.5 亿 AI 资本开支打破了旧“克制叙事”：对比美股云巨头 $1,400–$2,200 亿军备竞赛，腾讯 2.40%–3.00% 离岸人民币长债 + WorkBuddy $5 亿 ARR 的资本效率到底处于什么段位？",
         "严格剥离全部联营利润、对 ¥9,026 亿外部投资施加 38.8% 综合折价并按 91.57 亿全稀释股本平摊后，为什么现价对核心主业仅隐含 8.5x 2027E P/E（扣 SBC 9.5x）、对应 Base HK$526 给出 7:1 赔率？",
       ],
@@ -16,7 +16,7 @@ export const tencentBook: Book = {
     en: {
       title: "Read Tencent (00700.HK / TCEHY) through three questions",
       points: [
-        "Shares plunged -45.6% from HK$639.00 to HK$347.60 as Q3 2026 reported FCF hit -¥69.1B: is the cash cow permanently broken, or is an ¥86.0B one-off compute prepayment masking +¥16.9B true FCF?",
+        "Shares plunged -45.7% from HK$639.00 to HK$347.20 as Q3 2026 reported FCF hit -¥69.1B: is the cash cow permanently broken, or is an ¥86.0B one-off compute prepayment masking +¥16.9B true FCF?",
         "9M26 CapEx of ¥166.15B ended the 'restrained CapEx' narrative—yet against US hyperscalers spending $140B–$220B at 6.5% debt costs, how disciplined is Tencent's $34B–$39B pace funded by 2.40%–3.00% RMB bonds alongside WorkBuddy's $500M ARR?",
         "After stripping 100% of associate income, applying a 38.8% blended haircut to ¥902.6B in external investments, and dividing by 9.157B fully diluted shares, why does the market imply just 8.5x 2027E P/E (9.5x post-SBC) for core ops—a 7:1 payoff to Base HK$526?",
       ],
@@ -40,12 +40,12 @@ export const tencentBook: Book = {
       id: "verdict",
       released: true,
       layout: "thesis",
-      source: "腾讯控股 2026 Q3 业绩公告（2026-11-18）、FY2025 年报、MTN 发债公告、Prosus 1H FY27；收盘价截至 2026-12-09",
+      source: "腾讯控股 2026 Q3 业绩公告（2026-11-18）、FY2025 年报、MTN 发债公告、Prosus 1H FY27；收盘价截至 2026-12-11",
       zh: {
-        title: "一页定调：暴跌 45.6% 后的 8.5x 核心主业与 7:1 非对称赔率",
-        stance: "B+ 类被“AI 资本开支恐慌”深度错杀的超级现金牛：现价 HK$347.60 封死基本面下行（Bear HK$322 仅 -7.4%），直指 Base HK$526（+51.4%）",
+        title: "一页定调：暴跌 45.7% 后的 8.5x 核心主业与 7:1 非对称赔率",
+        stance: "B+ 类被“AI 资本开支恐慌”深度错杀的超级现金牛：现价 HK$347.20 封死基本面下行（Bear HK$322 仅 -7.2%），直指 Base HK$526（+51.6%）",
         summary:
-          "2026 下半年，腾讯亲手打破了过去两年“克制 CapEx + 千亿回购 + 丰厚净现金”的旧剧本，股价从 HK$639.00 腰斩至 HK$347.60（-45.6%，全稀释市值 HK$3.183 万亿 / ¥2.714 万亿 / $4,066 亿）。但穿透 3Q26 账本可见，市场把一次性算力锁单预付款线性外推为现金牛永久恶化，砸出了罕见的历史级错杀坑。",
+          "2026 下半年，腾讯亲手打破了过去两年“克制 CapEx + 千亿回购 + 丰厚净现金”的旧剧本，股价从 HK$639.00 腰斩至 HK$347.20（-45.7%，全稀释市值 HK$3.179 万亿 / ¥2.711 万亿 / $4,061 亿）。但穿透 3Q26 账本可见，市场把一次性算力锁单预付款线性外推为现金牛永久恶化，砸出了罕见的历史级错杀坑。",
         points: [
           {
             judge: "逆向分歧一：-¥691 亿 FCF 休克 80% 属一次性算力预付款，剔除后实为 +¥169 亿",
@@ -77,7 +77,7 @@ export const tencentBook: Book = {
               left: "8.5x / 9.5x",
               leftLabel: "现价隐含核心主业 27E P/E（含/扣 SBC）",
               right: "7.0 : 1 赔率",
-              rightLabel: "Base HK$526 (+51.4%) vs Bear HK$322 (-7.4%)",
+              rightLabel: "Base HK$526 (+51.6%) vs Bear HK$322 (-7.2%)",
             },
             anchor:
               "100% 剔除分占联营收益、对 ¥9,026 亿外部投资施加 38.8% 综合折价（净值 ¥5,524 亿）、加回 ¥137 亿净债务并按 91.57 亿全稀释股本计算，核心主业较 Meta（~23.5x）折价逾 60%，全稀释市值较非上市字节跳动（$5,500–$6,000 亿）折价超三成。",
@@ -87,19 +87,19 @@ export const tencentBook: Book = {
         footnotes: [
           {
             id: "1",
-            text: "基准行情（2026-12-09 收盘）：HK$347.60（52 周 HK$333.00–HK$639.00）；Q3 基础股本 90.11 亿股 / 全稀释股本 91.57 亿股（总市值 HK$3.183 万亿 / ¥2.714 万亿 / $4,066 亿）；汇率 USD/HKD 7.8285、CNY/HKD 1.1728、USD/CNY 6.6747。",
+            text: "基准行情（2026-12-11 收盘）：HK$347.20（52 周 HK$333.00–HK$639.00）；Q3 基础股本 90.11 亿股 / 全稀释股本 91.57 亿股（总市值 HK$3.179 万亿 / ¥2.711 万亿 / $4,061 亿）；汇率 USD/HKD 7.8285、CNY/HKD 1.1728、USD/CNY 6.6747。",
           },
           {
             id: "2",
-            text: "FY2025 末期股息 HK$5.30/股（静态股息率 1.52%）；组合定性为 B+ 类（超级现金牛复利基石 + 微信 14.49 亿生态 AI Agent 变现 + ¥9,026 亿股权安全垫）。",
+            text: "巴菲特/芒格资本配置观察点：12/9–10 披露向育碧（Ubisoft）追加投资 $487M（>$450M），FCF 低谷期须严控非核心海外股权开支；12/10 摩根士丹利下调目标价至 HK$450（增持，熊/基/牛 HK$300/450/550）仍高于现价 +29.6%。FY25 末期股息 HK$5.30/股（1.53%）。",
           },
         ],
       },
       en: {
-        title: "One-Page Verdict: 8.5x Core Business After a -45.6% Drop & 7:1 Odds",
-        stance: "Class B+ cash-cow compounder mispriced by AI CapEx panic: at HK$347.60, Bear floor (HK$322, -7.4%) caps downside against Base HK$526 (+51.4%)",
+        title: "One-Page Verdict: 8.5x Core Business After a -45.7% Drop & 7:1 Odds",
+        stance: "Class B+ cash-cow compounder mispriced by AI CapEx panic: at HK$347.20, Bear floor (HK$322, -7.2%) caps downside against Base HK$526 (+51.6%)",
         summary:
-          "In 2H26, Tencent broke its own 'restrained CapEx + HK$80B–110B buyback + net cash' script, sending shares down -45.6% from HK$639.00 to HK$347.60 ($406.6B fully diluted cap on 9.157B shares). Dissecting the Q3 ledger shows the market extrapolated a one-off compute prepayment into permanent decay.",
+          "In 2H26, Tencent broke its own 'restrained CapEx + HK$80B–110B buyback + net cash' script, sending shares down -45.7% from HK$639.00 to HK$347.20 ($406.1B fully diluted cap on 9.157B shares). Dissecting the Q3 ledger shows the market extrapolated a one-off compute prepayment into permanent decay.",
         points: [
           {
             judge: "Variant #1: 80% of the -¥69.1B FCF shock is a one-off compute prepayment; true FCF is +¥16.9B",
@@ -131,7 +131,7 @@ export const tencentBook: Book = {
               left: "8.5x / 9.5x",
               leftLabel: "Implied 27E core P/E (Non-IFRS / Post-SBC)",
               right: "7.0 : 1 Payoff",
-              rightLabel: "Base HK$526 (+51.4%) vs Bear HK$322 (-7.4%)",
+              rightLabel: "Base HK$526 (+51.6%) vs Bear HK$322 (-7.2%)",
             },
             anchor:
               "Stripping 100% of associate earnings, applying a harsh 38.8% haircut to ¥902.6B external stakes (¥552.4B net), adding ¥13.7B net debt, and using 9.157B diluted shares prices core Tencent >60% below Meta (~23.5x) and >30% below private ByteDance ($550B–$600B).",
@@ -141,11 +141,11 @@ export const tencentBook: Book = {
         footnotes: [
           {
             id: "1",
-            text: "Market close (Dec 9, 2026): HK$347.60 (52W HK$333.00–HK$639.00); 9.011B basic / 9.157B diluted shares ($406.6B / ¥2.714T / HK$3.183T full cap); FX USD/HKD 7.8285, CNY/HKD 1.1728, USD/CNY 6.6747.",
+            text: "Market close (Dec 11, 2026): HK$347.20 (52W HK$333.00–HK$639.00); 9.011B basic / 9.157B diluted shares ($406.6B / ¥2.714T / HK$3.183T full cap); FX USD/HKD 7.8285, CNY/HKD 1.1728, USD/CNY 6.6747.",
           },
           {
             id: "2",
-            text: "FY25 final dividend HK$5.30/sh (1.52% yield); portfolio role: Class B+ compounder ballast with 1.449B WeChat AI Agent monetization and a ¥902.6B equity cushion.",
+            text: "Buffett/Munger capital-allocation watchpoint: Dec 9–10's $487M (>$450M) Ubisoft investment requires discipline during an FCF trough; Morgan Stanley's Dec 10 PT cut (HK$480→HK$450, OW; Bear HK$300 / Base HK$450 / Bull HK$550) still sits +29.6% above spot. FY25 final dividend HK$5.30/sh (1.53%).",
           },
         ],
       },
@@ -866,7 +866,7 @@ export const tencentBook: Book = {
         title: "筹码倒挂复盘：Prosus 年抛 $50 亿撞上回购骤降，砸出左侧黄金坑",
         stance: "3Q26 腾讯回购骤降至 HK$70 亿，自 2023 年以来首次跌破 Prosus 季均减持（吸收比 0.72x）——这是放大 45.6% 跌幅的微观元凶",
         summary:
-          "2023–2025 年腾讯牛市的筹码底座是“注销式回购 2 倍吞掉 Prosus 减持 + SBC”。2026 Q3 随着 AI 预付款抽走现金，日均回购从 HK$5 亿砍至 HK$1 亿，触发红利资金出逃与筹码倒挂；但在 HK$347.60 处，低价缩股效率暴增 +72% 且南向资金日均超 10 亿港元逆势抄底。",
+          "2023–2025 年腾讯牛市的筹码底座是“注销式回购 2 倍吞掉 Prosus 减持 + SBC”。2026 Q3 随着 AI 预付款抽走现金，日均回购从 HK$5 亿砍至 HK$1 亿，触发红利资金出逃与筹码倒挂；但在 HK$347.20 处，低价缩股效率暴增 +72% 且南向资金日均超 10 亿港元逆势抄底。",
         flow: {
           caption: "从 Prosus 刚性减持供给 → 3Q26 回购跌破 1.0x 吸收线 → 低位缩股提效与南向承接的三段筹码传导",
           kickers: ["筹码卡点", "现实传导", "买方结论"],
@@ -892,7 +892,7 @@ export const tencentBook: Book = {
               catalyst:
                 "叠加年化 ¥310 亿（~HK$364 亿，占营收 3.8%）SBC 费用，若全年回购降至 HK$400–450 亿，扣 SBC 后真实净缩股率将收窄至 -0.5% 至 -0.7%，叠加 1.52% 股息率，综合股东回报由 ~3.8% 骤降至 ~2.0%。",
               result:
-                "叠加 DoD 1260H 清单压制欧美长线外资配置上限，红利/价值资金阶段性撤离，把股价从 HK$639 瀑布式砸向 HK$347.60（-45.6%）。",
+                "叠加 DoD 1260H 清单压制欧美长线外资配置上限，红利/价值资金阶段性撤离，把股价从 HK$639 瀑布式砸向 HK$347.20（-45.7%）。",
               metric: "3Q 吸收比 0.72x · 9M 回购 ~HK$308 亿",
             },
             {
@@ -902,7 +902,7 @@ export const tencentBook: Book = {
               bottleneck:
                 "短期内 Prosus 减持与 1260H 噪音仍压制海外资金回流速度（2026 年 6 月复核仍在 1260H 清单，但属美军采购清单而非 OFAC 投资禁令，Riot/Supercell 流水零受阻）。",
               catalyst:
-                "同样 HK$400 亿回购资金在 HK$347.60 处可注销股数较 HK$600 高点暴增 +72%；马化腾持股逆势升至 8.82%（一股一票零减持）；南向港股通 12 月上旬频现单日超 10 亿港元强力抄底（整体持股稳守 19.5%）。",
+                "同样 HK$400 亿回购资金在 HK$347.20 处可注销股数较 HK$600 高点暴增 +72%；马化腾持股逆势升至 8.82%（一股一票零减持）；南向港股通 12 月上旬频现单日超 10 亿港元强力抄底（整体持股稳守 19.5%）。",
               result:
                 "一旦 4Q26 算力预付款回落释放 FCF 并推动 FY26 年报重申 HK$600 亿+ 回购计划（吸收比重站 1.5x+），筹码面将瞬间切换为强力逼空引擎。",
               metric: "低价缩股 +72% · 马化腾 8.82% · 南向日买 10 亿+",
@@ -940,7 +940,7 @@ export const tencentBook: Book = {
         title: "Flow Reversal: Prosus's $5B Selling vs. Q3 Buyback Dip Creates a Pit",
         stance: "Q3 buybacks plunged to HK$7.0B—falling below Prosus's ~HK$9.7B quarterly selling (0.72x ratio) for the first time since 2023",
         summary:
-          "From 2023 to 2025, Tencent's buybacks absorbed ~2x of Prosus's selling plus SBC. In Q3 2026, compute prepayments cut daily buybacks from HK$500M to HK$100M, triggering dividend-fund outflows and a -45.6% slide—yet at HK$347.60, buyback share-retirement power jumps +72% as Southbound money buys >HK$1B/day.",
+          "From 2023 to 2025, Tencent's buybacks absorbed ~2x of Prosus's selling plus SBC. In Q3 2026, compute prepayments cut daily buybacks from HK$500M to HK$100M, triggering dividend-fund outflows and a -45.7% slide—yet at HK$347.20, buyback share-retirement power jumps +72% as Southbound money buys >HK$1B/day.",
         flow: {
           caption: "Prosus Structural Supply → Q3 Buyback Dip Below 1.0x Absorption → Southbound Floor & Buyback Torque",
           kickers: ["Flow Bottleneck", "Market Transmission", "Buy-Side Verdict"],
@@ -966,7 +966,7 @@ export const tencentBook: Book = {
               catalyst:
                 "With ¥31B/yr (~HK$36.4B, 3.8% of rev) in SBC, full-year buybacks around HK$40B–45B compress net share shrink to -0.5% to -0.7%; combined with a 1.52% dividend yield, true shareholder yield dipped from ~3.8% to ~2.0%.",
               result:
-                "Paired with DoD 1260H overhang capping Western funds, income/value rotation amplified the waterfall drop from HK$639 to HK$347.60 (-45.6%).",
+                "Paired with DoD 1260H overhang capping Western funds, income/value rotation amplified the waterfall drop from HK$639 to HK$347.20 (-45.7%).",
               metric: "Q3 Ratio 0.72x · 9M Buybacks ~HK$30.8B",
             },
             {
@@ -976,7 +976,7 @@ export const tencentBook: Book = {
               bottleneck:
                 "1260H (retained in June 2026 review) remains a DoD procurement/disclosure list—NOT an OFAC investment ban—leaving Riot and Supercell operations untouched, though Western flows stay cautious.",
               catalyst:
-                "At HK$347.60, the exact same HK$40B buyback retires +72% more shares than at HK$600; Pony Ma's stake rose organically to 8.82% (one-share-one-vote); Southbound Connect repeatedly net-bought >HK$1B/day in early Dec (19.5% market share).",
+                "At HK$347.20, the exact same HK$40B buyback retires +72% more shares than at HK$600; Pony Ma's stake rose organically to 8.82% (one-share-one-vote); Southbound Connect repeatedly net-bought >HK$1B/day in early Dec (19.5% market share).",
               result:
                 "Once Q4 prepayments unwind and FY26 results restore a HK$60B+ 2027 buyback guide (>1.5x absorption), positioning flips straight into a short-covering catalyst.",
               metric: "+72% Retire Torque · Pony Ma 8.82% · SB >HK$1B/d",
@@ -1224,7 +1224,7 @@ export const tencentBook: Book = {
       source: "腾讯控股 2026 Q3 资产负债表、全稀释股本 91.57 亿股、CNY/HKD 1.1728 基准汇率与去重 SOTP 模型",
       zh: {
         title: "严格去重 SOTP 估值拆解流：四块拼图精准推演 HK$526.2",
-        stance: "100% 剔除联营利润 + 外部投资综合打 6.1 折 + 扣净债务且不加回预付款 + 按 91.57 亿全稀释股本平摊，仍值 HK$526.2（+51.4%）",
+        stance: "100% 剔除联营利润 + 外部投资综合打 6.1 折 + 扣净债务且不加回预付款 + 按 91.57 亿全稀释股本平摊，仍值 HK$526.2（+51.6%）",
         summary:
           "很多卖方 SOTP 把合并利润（含联营）与原值投资相加导致严重重复计价。下方极简拆解流执行四重买方纪律：核心主业 35,700 亿（2,550 亿 × 14.0x）+ 上市折价 3,538 亿 + 非上市折价 1,986 亿 − 净债务 137 亿 = 41,087 亿人民币，折合每股 526.2 港元。",
         mermaid: {
@@ -1235,15 +1235,15 @@ export const tencentBook: Book = {
   Listed["上市股权 3,538亿\n打七折 (-30%)"] --> Total
   Unlisted["非上市 1,986亿\n打五折 (-50%)"] --> Total
   Debt["扣净债务 -137亿\n不加回预付款"] --> Total
-  Total --> Target["目标价 526.2港元\n+51.4% (91.57亿股)"]
+  Total --> Target["目标价 526.2港元\n+51.6% (91.57亿股)"]
 
   class Core core
   class Listed,Unlisted capital
   class Debt risk
   class Total,Target growth`,
           callout: {
-            title: "为什么说 HK$347.60 几乎封死了基本面下行空间？",
-            body: "敏感性矩阵显示：即便 2027E 剔联营核心净利保守停滞在 ¥2,400 亿（较 2026E 仅微增 +2%），哪怕市场只给寒酸的 9.0x P/E，加上折价投资安全垫（HK$69/股）后每股价值仍达 HK$345.6，与现价 HK$347.60 几乎持平！",
+            title: "为什么说 HK$347.20 几乎封死了基本面下行空间？",
+            body: "敏感性矩阵显示：即便 2027E 剔联营核心净利保守停滞在 ¥2,400 亿（较 2026E 仅微增 +2%），哪怕市场只给寒酸的 9.0x P/E，加上折价投资安全垫（HK$69/股）后每股价值仍达 HK$345.6，与现价 HK$347.20 几乎持平！",
             tone: "tip",
           },
         },
@@ -1259,12 +1259,12 @@ export const tencentBook: Book = {
             {
               label: "¥2,400 亿（偏保守微增）",
               value: "9x: 345.6 ｜ 11x: 407.1 ｜ 14x: 499.3",
-              note: "16x: HK$560.8 ｜ 18x: HK$622.3（9.0x 即几乎打平现价 HK$347.60）",
+              note: "16x: HK$560.8 ｜ 18x: HK$622.3（9.0x 即几乎打平现价 HK$347.20）",
             },
             {
               label: "¥2,550 亿（基准预测中枢）",
               value: "9x: 362.9 ｜ 11x: 428.3 ｜ 14x: 526.2",
-              note: "16x: HK$591.5 ｜ 18x: HK$656.9（现价 HK$347.60 隐含核心主业仅 8.5x P/E）",
+              note: "16x: HK$591.5 ｜ 18x: HK$656.9（现价 HK$347.20 隐含核心主业仅 8.5x P/E）",
             },
             {
               label: "¥2,700 / ¥2,850 亿（AI 强杠杆）",
@@ -1276,7 +1276,7 @@ export const tencentBook: Book = {
       },
       en: {
         title: "Deduplicated SOTP Flow: Four Clean Blocks Building to HK$526.2",
-        stance: "100% ex-associates + 38.8% investment haircut + unadjusted net debt ÷ 9.157B fully diluted shares still reaches HK$526.2 (+51.4%)",
+        stance: "100% ex-associates + 38.8% investment haircut + unadjusted net debt ÷ 9.157B fully diluted shares still reaches HK$526.2 (+51.6%)",
         summary:
           "Many sell-side SOTPs double-count by pairing consolidated net income (including associates) with undiscounted equity stakes. This 6-node Base flow enforces strict buy-side discipline: RMB 3,570B core + RMB 353.8B listed + RMB 198.6B unlisted − RMB 13.7B net debt = RMB 4,108.7B (HKD 526.2/sh).",
         mermaid: {
@@ -1287,15 +1287,15 @@ export const tencentBook: Book = {
   Listed["Listed 353.8B\n-30% Haircut"] --> Total
   Unlisted["Unlisted 198.6B\n-50% Haircut"] --> Total
   Debt["Net Debt -13.7B\nNo Prepay Add"] --> Total
-  Total --> Target["Target HKD 526.2\n+51.4% (9.16B sh)"]
+  Total --> Target["Target HKD 526.2\n+51.6% (9.16B sh)"]
 
   class Core core
   class Listed,Unlisted capital
   class Debt risk
   class Total,Target growth`,
           callout: {
-            title: "Why HK$347.60 Effectively Floors Fundamental Downside",
-            body: "Even if 2027E ex-associate core profit stalls at RMB 240B (+2% over 26E) and trades at a washed-out 9.0x P/E, adding the HK$69/sh discounted investment cushion yields HK$345.6—virtually matching today's HK$347.60 close.",
+            title: "Why HK$347.20 Effectively Floors Fundamental Downside",
+            body: "Even if 2027E ex-associate core profit stalls at RMB 240B (+2% over 26E) and trades at a washed-out 9.0x P/E, adding the HK$69/sh discounted investment cushion yields HK$345.6—virtually matching today's HK$347.20 close.",
             tone: "tip",
           },
         },
@@ -1311,12 +1311,12 @@ export const tencentBook: Book = {
             {
               label: "¥240B (Conservative)",
               value: "9x: 345.6 | 11x: 407.1 | 14x: 499.3",
-              note: "16x: HK$560.8 | 18x: HK$622.3 (9.0x essentially equals today's HK$347.60 spot)",
+              note: "16x: HK$560.8 | 18x: HK$622.3 (9.0x essentially equals today's HK$347.20 spot)",
             },
             {
               label: "¥255B (Base Forecast)",
               value: "9x: 362.9 | 11x: 428.3 | 14x: 526.2",
-              note: "16x: HK$591.5 | 18x: HK$656.9 (spot HK$347.60 implies just 8.5x core P/E)",
+              note: "16x: HK$591.5 | 18x: HK$656.9 (spot HK$347.20 implies just 8.5x core P/E)",
             },
             {
               label: "¥270B / ¥285B (AI Leverage)",
@@ -1333,12 +1333,12 @@ export const tencentBook: Book = {
       id: "valuation",
       released: true,
       layout: "scenarios",
-      source: "腾讯控股三情景严格去重 SOTP 模型（Bear HK$322.1 / Base HK$526.2 / Bull HK$710.7，锚定 2026-12-09 收盘 HK$347.60）",
+      source: "腾讯控股三情景严格去重 SOTP 模型（Bear HK$322.1 / Base HK$526.2 / Bull HK$710.7，锚定 2026-12-11 收盘 HK$347.20）",
       zh: {
         title: "三情景目标价标尺、6 大季度 KPI 仪表盘与止损红线",
-        stance: "Bear HK$322（-7.4%）封死底部、Base HK$526（+51.4%）兑现 7:1 赔率、Bull HK$711（+104.5%）重估 AI 生态，严守五大 Kill Switch",
+        stance: "Bear HK$322（-7.2%）封死底部、Base HK$526（+51.6%）兑现 7:1 赔率、Bull HK$711（+104.7%）重估 AI 生态，严守五大 Kill Switch",
         summary:
-          "将 2027 年 AI 服务器转固折旧墙（+¥300 亿至 ¥400 亿）显性计入预测后，我们在 91.57 亿全稀释股本下划出三情景标尺：当前 HK$347.60 已深度落入左侧高赔率击球区；未来 6–12 个月聚焦 2027 年 3 月年报验证预付款回落与回购恢复。",
+          "将 2027 年 AI 服务器转固折旧墙（+¥300 亿至 ¥400 亿）显性计入预测后，我们在 91.57 亿全稀释股本下划出三情景标尺：当前 HK$347.20 已深度落入左侧高赔率击球区；未来 6–12 个月聚焦 2027 年 3 月年报验证预付款回落与回购恢复。",
         formula: {
           title: "严格去重全稀释 SOTP 核心估值公式（91.57 亿股本 · 汇率 1.1728）",
           expression:
@@ -1360,7 +1360,7 @@ export const tencentBook: Book = {
           note: "Base 目标价 HK$526.2 较卖方一致目标价均值（~HK$570–610）更审慎，对应全扣 SBC 后核心 P/E 仅 15.7x，仍较 Meta（23.5x）折价 33%。",
         },
         scenarios: {
-          caption: "12–18 个月全稀释目标价标尺（锚定 2026-12-09 收盘价 HK$347.60，已 100% 剔除联营利润并折价投资组合）",
+          caption: "12–18 个月全稀释目标价标尺（锚定 2026-12-11 收盘价 HK$347.20，已 100% 剔除联营利润并折价投资组合）",
           cards: [
             {
               tag: "乐观情景 Bull",
@@ -1371,15 +1371,15 @@ export const tencentBook: Book = {
                 min: 650,
                 max: 740,
                 scaleMax: 760,
-                baseline: 347.6,
-                baselineLabel: "现价 HK$347.60",
+                baseline: 347.2,
+                baselineLabel: "现价 HK$347.20",
                 unit: "HK$",
               },
               metrics: [
                 { label: "27E 剔联营核心净利", value: "¥2,800 亿" },
                 { label: "核心主业目标 P/E", value: "17.5x" },
                 { label: "投资组合折价净值", value: "¥6,625 亿 (-20%/-35%)" },
-                { label: "较现价上行空间", value: "+104.5%" },
+                { label: "较现价上行空间", value: "+104.7%" },
               ],
               premise:
                 "4Q26 预付款如期回落释放 FCF，WorkBuddy 迈向 $10 亿 ARR 且腾讯云保持 30%+ 高增，视频号 Ad Load 温和释放推动营销毛利率重返 56%+，总股权价值达 ¥55,488 亿（HK$65,076 亿）。",
@@ -1394,15 +1394,15 @@ export const tencentBook: Book = {
                 min: 480,
                 max: 570,
                 scaleMax: 760,
-                baseline: 347.6,
-                baselineLabel: "现价 HK$347.60",
+                baseline: 347.2,
+                baselineLabel: "现价 HK$347.20",
                 unit: "HK$",
               },
               metrics: [
                 { label: "27E 剔联营核心净利", value: "¥2,550 亿" },
                 { label: "核心主业目标 P/E", value: "14.0x (扣SBC 15.7x)" },
                 { label: "投资组合折价净值", value: "¥5,524 亿 (-30%/-50%)" },
-                { label: "较现价上行空间", value: "+51.4% (7:1 赔率)" },
+                { label: "较现价上行空间", value: "+51.6% (7:1 赔率)" },
               ],
               premise:
                 "显性吸收 2027 新增 AI 折旧后核心净利稳步增至 ¥2,550 亿，2027 全年回购回升并覆盖 Prosus 减持，去重总股权价值达 ¥41,087 亿（HK$48,187 亿）。",
@@ -1417,19 +1417,19 @@ export const tencentBook: Book = {
                 min: 290,
                 max: 355,
                 scaleMax: 760,
-                baseline: 347.6,
-                baselineLabel: "现价 HK$347.60",
+                baseline: 347.2,
+                baselineLabel: "现价 HK$347.20",
                 unit: "HK$",
               },
               metrics: [
                 { label: "27E 剔联营核心净利", value: "¥2,250 亿" },
                 { label: "核心主业目标 P/E", value: "9.5x" },
                 { label: "投资组合折价净值", value: "¥4,170 亿 (-45%/-65%)" },
-                { label: "较现价下行空间", value: "-7.4% (净债 -¥400 亿)" },
+                { label: "较现价下行空间", value: "-7.2% (净债 -¥400 亿)" },
               ],
               premise:
                 "宏观消费疲软叠加 AI 变现慢于折旧爬坡，27E 核心净利回落至 ¥2,250 亿、外部投资遭苛刻折价且净债务扩至 ¥400 亿，去重总股权价值 ¥25,145 亿（HK$29,490 亿）。",
-              verdict: "即便在多重极端悲观共振下，下行空间仍被锁死在个位数（-7.4%），安全边际极其丰厚。",
+              verdict: "即便在多重极端悲观共振下，下行空间仍被锁死在个位数（-7.2%），安全边际极其丰厚。",
             },
           ],
           gauges: {
@@ -1463,7 +1463,7 @@ export const tencentBook: Book = {
               {
                 index: "06",
                 label: "单季回购 vs Prosus 减持比",
-                signal: "跟踪供给-吸收比何时重站 1.0x 以上——若 2027 回购重回 HK$600 亿+ 将直接引爆逼空",
+                signal: "跟踪回购何时重站 1.0x Prosus 减持，并严控类似 12/9 $487M 育碧投资的非核心海外股权开支",
               },
             ],
           },
@@ -1512,9 +1512,9 @@ export const tencentBook: Book = {
       },
       en: {
         title: "Three-Scenario Valuation Ruler, 6 Quarterly KPIs & Kill Switches",
-        stance: "Bear HK$322 (-7.4%) floors downside, Base HK$526 (+51.4%) delivers a 7:1 payoff, Bull HK$711 (+104.5%) re-rates AI—policed by 5 Kill Switches",
+        stance: "Bear HK$322 (-7.2%) floors downside, Base HK$526 (+51.6%) delivers a 7:1 payoff, Bull HK$711 (+104.7%) re-rates AI—policed by 5 Kill Switches",
         summary:
-          "With the 2027 AI server depreciation wall (+¥30B–¥40B/yr) explicitly modeled across 9.157B fully diluted shares, spot HK$347.60 sits squarely in an asymmetric deep-value zone. Key 6–12M catalysts begin with March 2027 FY26 results confirming prepayment unwind and buyback recovery.",
+          "With the 2027 AI server depreciation wall (+¥30B–¥40B/yr) explicitly modeled across 9.157B fully diluted shares, spot HK$347.20 sits squarely in an asymmetric deep-value zone. Key 6–12M catalysts begin with March 2027 FY26 results confirming prepayment unwind and buyback recovery.",
         formula: {
           title: "Strictly Deduplicated Fully Diluted SOTP Formula (9.157B Shares · FX 1.1728)",
           expression:
@@ -1536,7 +1536,7 @@ export const tencentBook: Book = {
           note: "Base HK$526.2 is more conservative than sell-side consensus (~HK$570–610), implying just 15.7x post-SBC core P/E—still a 33% discount to Meta (23.5x).",
         },
         scenarios: {
-          caption: "12–18M Fully Diluted Target Price Ruler (Anchored to Dec 9 Close HK$347.60; 100% Ex-Associates & Haircut Investments)",
+          caption: "12–18M Fully Diluted Target Price Ruler (Anchored to Dec 11 Close HK$347.20; 100% Ex-Associates & Haircut Investments)",
           cards: [
             {
               tag: "Bull Case",
@@ -1547,15 +1547,15 @@ export const tencentBook: Book = {
                 min: 650,
                 max: 740,
                 scaleMax: 760,
-                baseline: 347.6,
-                baselineLabel: "Spot HK$347.60",
+                baseline: 347.2,
+                baselineLabel: "Spot HK$347.20",
                 unit: "HK$",
               },
               metrics: [
                 { label: "27E Core NI (ex-Assoc)", value: "¥280.0B" },
                 { label: "Target Core P/E", value: "17.5x" },
                 { label: "Net Discounted Stakes", value: "¥662.5B (-20%/-35%)" },
-                { label: "Upside vs. Spot", value: "+104.5%" },
+                { label: "Upside vs. Spot", value: "+104.7%" },
               ],
               premise:
                 "Q4 prepayments unwind cleanly, WorkBuddy nears $1B ARR with Cloud >30%, Video Accounts ad-load ticks up to restore 56%+ ad GM—lifting total equity to ¥5,548.8B (HK$6,507.6B).",
@@ -1570,15 +1570,15 @@ export const tencentBook: Book = {
                 min: 480,
                 max: 570,
                 scaleMax: 760,
-                baseline: 347.6,
-                baselineLabel: "Spot HK$347.60",
+                baseline: 347.2,
+                baselineLabel: "Spot HK$347.20",
                 unit: "HK$",
               },
               metrics: [
                 { label: "27E Core NI (ex-Assoc)", value: "¥255.0B" },
                 { label: "Target Core P/E", value: "14.0x (15.7x ex-SBC)" },
                 { label: "Net Discounted Stakes", value: "¥552.4B (-30%/-50%)" },
-                { label: "Upside vs. Spot", value: "+51.4% (7:1 Odds)" },
+                { label: "Upside vs. Spot", value: "+51.6% (7:1 Odds)" },
               ],
               premise:
                 "Core profit grows steadily to ¥255.0B even after absorbing higher AI D&A, while 2027 buybacks recover above Prosus supply—yielding ¥4,108.7B (HK$4,818.7B) deduplicated equity.",
@@ -1593,19 +1593,19 @@ export const tencentBook: Book = {
                 min: 290,
                 max: 355,
                 scaleMax: 760,
-                baseline: 347.6,
-                baselineLabel: "Spot HK$347.60",
+                baseline: 347.2,
+                baselineLabel: "Spot HK$347.20",
                 unit: "HK$",
               },
               metrics: [
                 { label: "27E Core NI (ex-Assoc)", value: "¥225.0B" },
                 { label: "Target Core P/E", value: "9.5x" },
                 { label: "Net Discounted Stakes", value: "¥417.0B (-45%/-65%)" },
-                { label: "Downside vs. Spot", value: "-7.4% (Net Debt -¥40B)" },
+                { label: "Downside vs. Spot", value: "-7.2% (Net Debt -¥40B)" },
               ],
               premise:
                 "Soft macro plus slower AI ROI drags 27E core profit down to ¥225.0B with steep investment haircuts and ¥40B net debt—still supporting ¥2,514.5B (HK$2,949.0B) equity value.",
-              verdict: "Even under stacked bearish assumptions, downside stops at -7.4%—providing an exceptional margin of safety.",
+              verdict: "Even under stacked bearish assumptions, downside stops at -7.2%—providing an exceptional margin of safety.",
             },
           ],
           gauges: {
@@ -1639,7 +1639,7 @@ export const tencentBook: Book = {
               {
                 index: "06",
                 label: "Buyback vs. Prosus Ratio",
-                signal: "Watch supply-absorption reclaim >1.0x—a HK$60B+ 2027 buyback guide would spark short covering",
+                signal: "Watch buyback reclaim >1.0x Prosus supply while policing non-core overseas equity spend like Dec 9's $487M Ubisoft outlay",
               },
             ],
           },
