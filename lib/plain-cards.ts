@@ -227,6 +227,198 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "Fed rate cuts directly trim billions in T-bill interest, $1.22T scale caps bull-market upside, and Western US wildfire litigation threatens utility returns.",
     },
   },
+  lilly: {
+    zh: {
+      oneLiner: "靠「降糖针 + 减重针」把减肥做成全球最赚钱的生意之一，现在连不用打针的口服新药和阿尔茨海默病药也开始接棒赚钱。",
+      what: "美国礼来制药（代码 LLY，真实市值约 1.23 万亿美元），目前全球市值最大的医药公司，核心王牌是替尔泊肽双靶降糖/减重注射针（Mounjaro 与 Zepbound）。",
+      money: "2026 年 Q3 单季卖药 244 亿美元，其中降糖针和减重针两款药就占了 66%；卖药主业毛利率高达 84.4%，不计对外买新药的开销，主业营业利润率超 54%。",
+      watch: "销量大增（目前 +53%）能否继续盖过主动降价（-15%）、口服新药 Foundayo 处方爬坡速度，以及下一代三靶减肥针 2027 年的审批进度。",
+      risk: "现价 $1,374.86 已基本透支短期合理估值（$1,395），安全边际很薄；若美国医保谈判大幅砍价，或对手口服减肥药抢走份额，估值容易回调。",
+    },
+    en: {
+      oneLiner: "Turned diabetes and weight-loss shots into pharma's biggest cash machine—and is now rolling out a daily pill and an Alzheimer's drug to stay ahead.",
+      what: "Eli Lilly (NYSE: LLY, ~$1.23T economic market cap), the world's most valuable drugmaker, led by dual-action diabetes/obesity shots Mounjaro and Zepbound.",
+      money: "$24.4B in Q3 2026 drug sales (66% from Mounjaro + Zepbound), with an 84.4% gross margin and 54.2% core operating margin before external pipeline purchases.",
+      watch: "Whether surging volume (+53%) keeps outweighing price cuts (-15%), oral Foundayo prescription ramp, and Q1 2027 FDA filing for triple-agonist Retatrutide.",
+      risk: "At $1,374.86 the stock already sits near our $1,395 fair value; steeper US Medicare price cuts or rival oral obesity drugs could compress the multiple.",
+    },
+  },
+  apple: {
+    zh: {
+      oneLiner: "全球超 25 亿台苹果设备织成最粘人的「围墙花园」，但好公司眼下卖 37.7 倍市盈率，门票确实偏贵。",
+      what: "靠 iPhone、Mac、iPad 卖硬件锁住高端用户，再用应用商店、云盘和会员订阅收长期过路费的消费科技之王。",
+      money: "软件服务只占四分之一收入，却靠 76.2% 的超高毛利率贡献了四成毛利；但去年利润掺了 33 亿美元以上一次性关税退税。",
+      watch: "2027 年 1 月谷歌默认搜索分成反垄断庭审、下季毛利率能否守住 45%–46%，以及 145 亿美元高库存消化速度。",
+      risk: "把 AI 算力改成租云藏进了研发费用（暴增 32.5%）、账外签着 1,170 亿美元采购承诺，且高估值让回购缩股效果腰斩。",
+    },
+    en: {
+      oneLiner: "Over 2.5 billion active devices form tech's stickiest walled garden—great company, but 37.7x P/E is an expensive ticket.",
+      what: "The consumer-tech fortress pairing iPhone/Mac hardware with high-margin App Store, iCloud, and subscription tolls.",
+      money: "Services are 25.8% of sales yet generate 40.2% of gross profit at 76.2% margin; FY26 also included $3.3B+ one-time tariff refunds.",
+      watch: "Jan 2027 DOJ v. Google Safari TAC oral arguments, Q1 FY27's 45%–46% gross margin guide, and $14.5B inventory digestion.",
+      risk: "AI cloud rentals pushed R&D up +32.5% alongside $117B off-BS purchase commitments, while rich valuation halved buyback shrinkage.",
+    },
+  },
+  broadcom: {
+    zh: {
+      oneLiner: "云大厂越想绕开昂贵的英伟达「显卡税」，越离不开博通的定制 AI 芯片和高速以太网交换机。",
+      what: "左手帮谷歌、OpenAI、Meta 定制专用 AI 芯片和高速网络芯片，右手握着威睿（VMware）高毛利企业软件的双引擎巨头。",
+      money: "AI 芯片单季暴涨 245% 冲向全年 1,250 亿美元预期，企业软件则以 83% 营业利润率稳稳托底现金流。",
+      watch: "下季 260 亿美元 AI 收入兑现度、全公司毛利率能否守住 70%+，以及新批 200 亿美元回购能否真正缩小总股本。",
+      risk: "每年发 83.3 亿美元员工股票奖金摊薄股东，大客户谷歌已分单给联发科，且账外背着约 500 亿美元客户算力租赁担保。",
+    },
+    en: {
+      oneLiner: "The harder cloud giants try to escape Nvidia's pricing tax, the more custom AI chips and Ethernet switches they buy from Broadcom.",
+      what: "A dual-engine giant designing custom AI accelerators (XPUs) and high-speed switches alongside high-margin VMware enterprise software.",
+      money: "AI silicon surged +245% toward a $125B FY27E outlook, while VMware's ~83% operating margin anchors cash flow.",
+      watch: "Q1's $26B AI guide, defending 70%+ blended gross margin, and whether the new $20B buyback flips share count negative.",
+      risk: "$8.33B/yr SBC dilution, hyperscaler dual-sourcing (MediaTek on TPU 8i), and ~$50B in off-BS compute-lease credit guarantees.",
+    },
+  },
+  micron: {
+    zh: {
+      oneLiner: "AI 服务器抢爆高带宽显存让美光赚出 87% 暴利，但记住存储芯片是强周期生意，低市盈率往往藏在周期顶峰。",
+      what: "全球三大内存（DRAM）和闪存（NAND）芯片制造商之一，也是 AI 显卡必备高带宽显存（HBM）的核心供应商。",
+      money: "芯片缺货涨价时毛利率能飙到 87%，但行业一旦扩产过头、价格回落，利润也会迅速收缩。",
+      watch: "12 月 17 日财报后毛利率有没有拐头、351.6 亿美元回购落地节奏，以及明年 550–580 亿美元扩厂预算守不守得住。",
+      risk: "明年砸近 580 亿建厂会在后年变成每年 240–280 亿美元巨额折旧，叠加长鑫存储扩产追击，且账上 320 亿客户押金不能算股东现金。",
+    },
+    en: {
+      oneLiner: "AI servers drove Micron to an 87% gross margin peak, but in cyclical memory, a 4x P/E is often a peak-cycle warning.",
+      what: "One of the world's top three DRAM and NAND memory makers and a key supplier of High-Bandwidth Memory (HBM) for AI GPUs.",
+      money: "Shortages send margins soaring, but heavy fab spending creates huge fixed depreciation whenever pricing cools.",
+      watch: "Q2 gross margin inflection after Dec 17 earnings, $35.16B buyback pace, and CapEx discipline around $55B–$58B.",
+      risk: "Doubling CapEx locks in a $24B–$28B FY28–29E D&A cliff alongside CXMT's 350k wpm ramp, while $32B customer deposits aren't free cash.",
+    },
+  },
+  tsmc: {
+    zh: {
+      oneLiner: "不管最后是英伟达、苹果还是谷歌定制芯片赢，全世界最顶级的 AI 芯片几乎全得找台积电代工。",
+      what: "全球绝对垄断的纯芯片代工厂，只帮客户造芯片、永不自己设计抢生意，掌握 2 纳米与 AI 先进封装核心技术。",
+      money: "2 纳米晶圆每片卖 3 万美元以上，AI 算力芯片已占 68% 收入，撑起 66% 恐怖毛利率和 41% 净资产收益率。",
+      watch: "总毛利率能否死守 62% 以上、海外三座工厂拖累有没有超 4 个百分点，以及 2 纳米和先进封装月产能爬坡速度。",
+      risk: "未来 5 年超八成最先进产能仍在台湾，台海地缘风险让市场永久扣掉 25%–30% 估值折价，另须防 2028 年 500 亿美元折旧下的开工率滑坡。",
+    },
+    en: {
+      oneLiner: "Whether Nvidia, Apple, or custom AI chips win, virtually every cutting-edge chip on earth still pays TSMC's toll.",
+      what: "The world's dominant pure-play foundry—never competing with clients—commanding leading 2nm silicon and CoWoS AI packaging.",
+      money: "2nm wafers ($30k+) and 68% HPC mix drive a 66% gross margin and 41% ROE, funding $208B+ in projected 3-year FCF.",
+      watch: "Defending ≥62% gross margin, keeping overseas fab dilution ≤4pct, and N2 / CoWoS-L capacity ramp milestones.",
+      risk: "Over 80% of leading-edge capacity remains in Taiwan (pricing in a 25%–30% Strait discount), plus $50B fixed D&A if cloud demand pauses in 2028.",
+    },
+  },
+  tencent: {
+    zh: {
+      oneLiner: "14.49 亿人每天离不开的微信底座：单季账面现金流暴跌纯因提前交了 860 亿算力定金，主业其实只卖 8.5 倍市盈率。",
+      what: "中国最大的国民级互联网平台，手握微信、全球第一游戏矩阵、微信支付、腾讯云，以及超 9,000 亿对外投资持股。",
+      money: "游戏、微信视频号广告和支付云服务三大引擎稳健印钞，剔除新 AI 投入后的主业营业利润率高达 40.2%。",
+      watch: "盯紧 Q4 算力预付款是不是真降下来、单季回购何时重新接住大股东 Prosus 减持，以及办公 AI（WorkBuddy）能不能冲向 10 亿美元年化收入。",
+      risk: "AI 服务器折旧拖慢利润增长、宏观消费偏弱导致广告毛利下滑，或外部地缘禁投风险升级。",
+    },
+    en: {
+      oneLiner: "China's 1.449B-user WeChat super-app: Q3's cash-flow scare came from ¥86B in upfront GPU prepayments, leaving core ops at just 8.5x P/E.",
+      what: "China's premier digital ecosystem spanning WeChat, the world's #1 evergreen games portfolio, payments, cloud, and ¥903B in external equity stakes.",
+      money: "Games, low-ad-load Video Accounts ads, and FinTech/Cloud print cash at a 40.2% ex-AI core operating margin.",
+      watch: "Whether Q4 compute prepayments unwind, buybacks reclaim >1x Prosus selling, and WorkBuddy pushes toward $1B ARR.",
+      risk: "Rising AI server depreciation outpacing monetization, softer ad margins, or formal US investment sanctions.",
+    },
+  },
+  alibaba: {
+    zh: {
+      oneLiner: "股价腰斩后等于按电商清仓价买进，几乎白送外部猛涨 64%、年化收入破百亿美元的国内第一 AI 云。",
+      what: "从淘宝天猫老牌电商转型为「电商现金牛 + 全栈 AI 算力基建」的双轮科技巨头，同时持有蚂蚁集团及庞大现金家底。",
+      money: "淘宝天猫和即时零售减亏扛起近四百亿单季主业利润，阿里云借企业和 AI 算力需求实现收入猛涨 +53%、利润翻倍。",
+      watch: "美国芯片管制下阿里云外部增速能不能守住 30%–45%、电商广告佣金增速能否提速，以及建机房资本开支何时见顶回落。",
+      risk: "电商价格战重启拖累商家广告费、AI 实验室持续百亿级烧钱，或再次出现低位增发新股稀释老股东。",
+    },
+    en: {
+      oneLiner: "After a 51% drawdown, the market prices Alibaba for distressed retail while throwing in a >$10B ARR AI Cloud growing +64% externally.",
+      what: "China's flagship e-commerce and cloud giant pivoting into full-stack AI compute, backed by Ant Group and a deep net-cash balance sheet.",
+      money: "Stabilizing e-commerce funds AI R&D while Alibaba Cloud doubles profit on surging enterprise GPU demand.",
+      watch: "Whether external Cloud holds 30%–45% growth under US chip rules, comparable CMR accelerates, and CapEx peaks.",
+      risk: "Renewed e-commerce price wars, escalating AI Labs burn, or another dilutive low-price share placement.",
+    },
+  },
+  roadmap2027: {
+    zh: {
+      oneLiner: "美债利息逼近 5% 时，别把鸡蛋全押昂贵的美股大盘——把钱装进 5 个互补的全球篮子才能稳赚。",
+      what: "一份面向 2027 年一季度的全球跨市场资产配置指南，给 24 家中美日台核心公司统一打分并拼出 3 套 100% 实盘方案。",
+      money: "用「不超 40% 的高增长美股 AI + 7.8 倍便宜的中港现金牛 + 抗通胀的铜油与日本五大商社」分散风险，留 10% 美元短债吃 4.15% 利息等回调。",
+      watch: "10 年期美债利率是否突破 5%、台积电等 AI 硬件月度订单，以及礼来/苹果/摩根大通/美光四大好公司有没有跌进预设抄底区。",
+      risk: "美债利率失控飙升同时杀伤全球股市估值，或 AI 算力资本开支突然熄火引发科技链共振回调。",
+    },
+    en: {
+      oneLiner: "With 10Y US Treasuries near 5%, don't bet everything on pricey US index beta—spread capital across five complementary global buckets.",
+      what: "A 2027 Q1 cross-market allocation playbook ranking 24 researched US, China/HK, Japan, and Taiwan leaders into three exact 100% portfolios.",
+      money: "Balances capped US AI growth (≤40%) with 7.8x China/HK cash cows, copper/oil/Japan Shosha inflation hedges, and 10% 4.15% T-Bills.",
+      watch: "10Y UST yields around 5%, TSMC monthly AI demand, and pullback limit triggers on Lilly, Apple, JPM, and Micron.",
+      risk: "A runaway US yield spike compressing global multiples simultaneously, or an abrupt hyperscaler AI CapEx pause.",
+    },
+  },
+  shosha: {
+    zh: {
+      oneLiner: "巴菲特重仓超过 10% 的五家日本「全球杂货铺」，从矿山、能源到便利店、农粮全做，但加息后强弱已经分化。",
+      what: "三菱、伊藤忠、三井、丸红、住友五家日本综合商社，相当于在全球到处投资入股能源、矿产、电力和消费生意的超级控股集团。",
+      money: "靠旗下全球资产赚分红和贸易差价，且美元利润换回日元吃贬值顺风；同时用赚来的钱大幅分红和回购股票（三菱总回报率高达 7.54%）。",
+      watch: "盯紧美元兑日元能否稳在 150 预算线以上、日本央行加息后各家负债压力，以及丸红能否兑现低估值修复。",
+      risk: "日本央行猛加息引发日元暴涨，压缩海外利润折算，且高负债商社（如住友）利息负担加重。",
+    },
+    en: {
+      oneLiner: "Buffett's >10% Japan holdings are giant global conglomerates spanning mines, power, and food—now diverging as rates rise.",
+      what: "Japan's five Sogo Shosha (Mitsubishi, Itochu, Mitsui, Marubeni, Sumitomo) invest in and trade resources, power, and consumer businesses worldwide.",
+      money: "They collect global dividends and trading spreads with a weak-yen tailwind, then return cash via dividends and buybacks (Mitsubishi hits 7.54% total yield).",
+      watch: "Whether USD/JPY stays above the 150 budget line, BOJ rate-hike impact on leverage, and Marubeni's value re-rating.",
+      risk: "A sharp yen surge shrinking overseas profits, or higher interest costs squeezing leveraged houses like Sumitomo.",
+    },
+  },
+  vrt: {
+    zh: {
+      oneLiner: "AI 芯片越强越费电、越发烫，维谛技术就是帮 AI 机房「通高压电、浇水降温」的卖水电煤龙头。",
+      what: "全球领先的数据中心供电（800 伏高压直流、不间断电源）和液冷散热设备商，英伟达新一代高功耗机柜绕不开它。",
+      money: "向北美云巨头卖整套供电和液冷硬件加运维服务，客户甚至提前打了 41 亿美元预付款锁产能，利润率高达 25%。",
+      watch: "客户预付款（流动递延收入）有没有继续创新高、调整后营业利润率能否守住 25%，以及北美云大厂明年的建机房预算。",
+      risk: "近七成收入靠美洲大厂，一旦云巨头放缓 AI 基建投资，或新收购的 UIG 整合拖累利润，股价会剧烈波动。",
+    },
+    en: {
+      oneLiner: "As AI chips get hotter and hungrier for power, Vertiv is the utility bottleneck keeping AI data centers powered and cool.",
+      what: "A global leader in data-center power delivery (800 VDC, UPS) and direct-to-chip liquid cooling for next-gen AI racks.",
+      money: "Sells high-margin power/thermal systems and services to hyperscalers, who have already wired $4.12B in upfront prepayments.",
+      watch: "Current deferred revenue growth, Adjusted OPM holding ~25%, and US hyperscaler CapEx budgets.",
+      risk: "69% Americas concentration means any cloud CapEx pause—or UIG acquisition integration hiccups—hits the stock hard.",
+    },
+  },
+  jpm: {
+    zh: {
+      oneLiner: "全球家底最厚、最抗风险的「堡垒银行」，高利率下照样狂赚 20%+ 回报，但现在股价不算打折便宜货。",
+      what: "美国第一大综合银行，把个人储蓄贷款、企业投行、全球支付和 5.2 万亿美元财富管理全做成行业顶流。",
+      money: "一边靠极低成本揽储（仅付 2.18% 利息）放贷吃息差，一边靠刷卡支付、投行上市和财富管理收稳健手续费。",
+      watch: "存款成本有没有被迫大涨、信用卡和写字楼坏账有没有冒头，以及管理层什么时候恢复大额股票回购。",
+      risk: "高利率持续太久刺破消费和商业地产信贷引发坏账，加上明年运营开支涨到 1,160 亿美元以上压制利润弹性。",
+    },
+    en: {
+      oneLiner: "The world's strongest 'fortress bank' earning 20%+ returns at 5% yields—great business, though fairly priced today.",
+      what: "America's largest universal bank, combining consumer banking, Wall Street investment banking, global payments, and $5.2T wealth management.",
+      money: "Pairs low-cost deposits (2.18%) with high-yielding loans, plus fee engines in payments, trading, and asset management.",
+      watch: "Deposit cost creep, credit-card and commercial real-estate defaults, and when management restarts big buybacks.",
+      risk: "Higher-for-longer rates triggering a credit cycle, alongside $116B–$117B in rising operating expenses capping upside.",
+    },
+  },
+  zijin: {
+    zh: {
+      oneLiner: "靠「低谷买矿 + 自家工程队省钱建矿」干成全球前四的铜金印钞机，大跌 45% 后 H 股性价比远高于 A 股。",
+      what: "中国最大的跨国矿业巨头，核心挖铜、金和锂，几乎没有受盖房拖累的铁矿石，旗下海外金矿还分拆成了港股紫金黄金国际。",
+      money: "矿山毛利率高达 68%，用欧美同行一半的建矿成本挖出铜和金；现在建矿大投入拐点已过，自由现金流井喷并开始高分红。",
+      watch: "铜金季度产量兑现、少数股东分走的利润比例有没有稳在 21%–23%，以及 A/H 股和母子公司折价空间。",
+      risk: "铜金价格同步大跌，或刚果金、哥伦比亚等海外矿区出现加税、停产等政治与安保突发事件。",
+    },
+    en: {
+      oneLiner: "A low-cost copper-gold cash machine built on counter-cyclical M&A and in-house engineering—now much cheaper in H-shares than A-shares.",
+      what: "China's premier global miner focused on copper, gold, and lithium (near-zero iron ore), with overseas gold listed separately as 02259.HK.",
+      money: "Earns ~68% mine gross margins by building mines at half Western CapEx, now crossing into massive free cash flow and ~5% dividends.",
+      watch: "Quarterly copper/gold output, minority-interest leakage staying near 21%–23%, and the H-share discount to A-shares.",
+      risk: "A simultaneous copper-gold crash, or sudden tax hikes, royalties, and disruptions in DRC or Colombia.",
+    },
+  },
   h1: {
     zh: {
       oneLiner: "用大白话复盘 2026 年上半年：为什么大家总说钱流向了美股，而 A 股不同板块涨跌差这么大。",

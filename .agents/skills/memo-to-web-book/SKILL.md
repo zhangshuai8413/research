@@ -43,6 +43,12 @@ description: >-
 
 > 任意章节均可在 `ChapterCopy` 选配 `appendix`（可折叠 `<details>` 抽屉），用于收纳 GAAP→Non-GAAP 口径调节明细或原始附表。
 
+### 大众可读与“说人话”铁律（面向普通读者，严禁只写给专业分析师）
+网页版《明账》是写给普通投资者的，**严禁把买方内部黑话和裸英文直接端上网页**：
+1. **禁止裸英文专有名词**：药品名、芯片代号、业务线名、财务/临床缩写（如 `Mounjaro`、`IPR&D`、`OPM`、`WACC`、`SOTP`、`NDA`、`HBM` 等）在中文版标题、图表坐标轴和正文首次出现时，**必须带中文含义或大白话解释**（例如 `Mounjaro（穆峰达·降糖）`、`外购在研新药支出 (IPR&D)`），让不认识英文的读者一眼看懂它是什么、干嘛的。
+2. **先讲人话结论，专业推导收进折叠区**：`frame`、`blurb`、章节 `title`/`stance`/`summary` 优先用普通人能听懂的话讲清「靠什么赚钱、为什么利润高/低、现在贵不贵、风险在哪」；复杂会计调节与模型细节收纳进 `appendix` 抽屉。
+3. **强制配套 `plain-cards.ts` 与 `glossary.ts`**：每本新书上线必须同步在 `lib/plain-cards.ts` 新增通俗导读卡（`oneLiner`/`what`/`money`/`watch`/`risk`），并把本书高频行业术语补入 `lib/glossary.ts`，确保悬浮词典能自动解释。
+
 ## Step 2: 视觉配套（封面与章节示意图）
 
 1. **书封 SVG**（`components/BookCover.tsx`）：为新书新增 `if (id === "<bookId>")` 专属几何矢量图标，仅使用 `green`、`copper`、`ink`、`paper`、`line` 主题变量。
