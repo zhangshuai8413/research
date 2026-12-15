@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { MouseEvent as ReactMouseEvent } from "react";
 import { BookCover } from "@/components/BookCover";
 import { ChapterBody } from "@/components/ChapterBody";
 import { ChapterSketch, LayoutGlyph } from "@/components/ChapterSketch";
 import { GlossaryText } from "@/components/GlossaryText";
 import { QuestionBox } from "@/components/QuestionBox";
 import { chartOf, layoutOf } from "@/lib/chapter";
-import { saveBookProgress } from "@/lib/reading-progress";
-import type { Chapter, ChapterCopy, Locale } from "@/lib/types";
+import { getBookProgress, saveBookProgress } from "@/lib/reading-progress";
+import type { Chapter, ChapterCopy, ChapterLayout, ChartKind, Locale } from "@/lib/types";
 import { copyOf, presentationLabel } from "@/lib/ui";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -25,6 +26,44 @@ export type ReaderNextBook = {
   metaText: string;
 };
 
+export type ReaderOverviewTocEntry = {
+  id: string;
+  title: string;
+  released: boolean;
+  releasedIndex?: number;
+  layout?: ChapterLayout;
+  chart?: ChartKind;
+  presentation?: string;
+};
+
+export type ReaderOverview = {
+  stance: string;
+  lead: string;
+  metaText: string;
+  updated: string;
+  plain?: {
+    what: string;
+    money: string;
+    watch: string;
+    risk: string;
+  } | null;
+  frame?: {
+    title: string;
+    points: string[];
+  } | null;
+  tocEntries: ReaderOverviewTocEntry[];
+};
+
+function isModifiedClick(event: ReactMouseEvent<HTMLAnchorElement>) {
+  return (
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  );
+}
+
 export function ChapterReader({
   locale,
   bookId,
@@ -32,28 +71,34 @@ export function ChapterReader({
   initialChapterId,
   items,
   nextBook,
+  overview,
 }: {
   locale: Locale;
   bookId: string;
   bookTitle: string;
-  initialChapterId: string;
+  initialChapterId?: string;
   items: ReaderChapterItem[];
   nextBook?: ReaderNextBook;
+  overview?: ReaderOverview;
 }) {
   const ui = copyOf(locale);
-  const resolvedInitial = Math.max(
-    0,
-    items.findIndex((item) => item.chapter.id === initialChapterId)
-  );
+  const hasOverview = Boolean(overview);
+  const resolvedInitial = hasOverview
+    ? 0
+    : Math.max(
+        0,
+        items.findIndex((item) => item.chapter.id === initialChapterId)
+      );
 
   const [startIndex, setStartIndex] = useState(resolvedInitial);
   const [endIndex, setEndIndex] = useState(() =>
-    Math.min(items.length - 1, resolvedInitial + 1)
+    hasOverview ? 0 : Math.min(items.length - 1, resolvedInitial + 1)
   );
-  const [activeIndex, setActiveIndex] = useState(resolvedInitial);
+  const [activeIndex, setActiveIndex] = useState(() => (hasOverview ? -1 : resolvedInitial));
   const [isBarStuck, setIsBarStuck] = useState(false);
   const [tocOpen, setTocOpen] = useState(false);
   const [openQuestions, setOpenQuestions] = useState<Record<string, boolean>>({});
+  const [resumeIndex, setResumeIndex] = useState<number | null>(null);
 
   const barSentinelRef = useRef<HTMLDivElement | null>(null);
   const stickyBarRef = useRef<HTMLDivElement | null>(null);
@@ -67,18 +112,36 @@ export function ChapterReader({
   const suppressSpyUntilRef = useRef(0);
   const lastPrependAtRef = useRef(0);
 
+  // Load saved reading progress for overview resume CTA
+  useEffect(() => {
+    if (!hasOverview) return;
+    const saved = getBookProgress(bookId);
+    if (!saved || saved.chapterIndex <= 0) return;
+    const validIndex = items.findIndex((it) => it.chapter.id === saved.chapterId);
+    if (validIndex > 0) {
+      setResumeIndex(validIndex);
+    }
+  }, [bookId, hasOverview, items]);
+
   // Sync if browser restored a different chapter URL on back/forward cache
   useEffect(() => {
     const parts = window.location.pathname.split("/").filter(Boolean);
     const urlChapterId = parts[2];
-    if (!urlChapterId || urlChapterId === initialChapterId) return;
+    if (!urlChapterId) return;
+    if (!hasOverview && urlChapterId === initialChapterId) return;
     const idx = items.findIndex((it) => it.chapter.id === urlChapterId);
     if (idx >= 0) {
-      setStartIndex(idx);
-      setEndIndex(Math.min(items.length - 1, idx + 1));
-      setActiveIndex(idx);
+      if (hasOverview) {
+        pendingJumpIndexRef.current = idx;
+        setStartIndex(0);
+        setEndIndex((prev) => Math.max(prev, Math.min(items.length - 1, idx + 1)));
+      } else {
+        setStartIndex(idx);
+        setEndIndex(Math.min(items.length - 1, idx + 1));
+        setActiveIndex(idx);
+      }
     }
-  }, [initialChapterId, items]);
+  }, [hasOverview, initialChapterId, items]);
 
   // Observe top sentinel for sticky reader bar visual elevation
   useEffect(() => {
@@ -269,14 +332,17 @@ export function ChapterReader({
       if (targetEl) {
         const barHeight = stickyBarRef.current?.offsetHeight ?? 56;
         const targetTop =
-          targetIdx === 0 && startIndex === 0
+          !hasOverview && targetIdx === 0 && startIndex === 0
             ? 0
             : window.scrollY + targetEl.getBoundingClientRect().top - barHeight - 14;
         window.scrollTo({ top: Math.max(0, targetTop) });
+        if (progressFillRef.current && items.length > 0) {
+          progressFillRef.current.style.transform = `scaleX(${((targetIdx + 0.12) / items.length).toFixed(4)})`;
+        }
         setActiveIndex(targetIdx);
       }
     }
-  }, [startIndex, endIndex, items]);
+  }, [startIndex, endIndex, hasOverview, items]);
 
   // Scroll-spy to track which chapter the user is actively reading
   useEffect(() => {
@@ -287,47 +353,55 @@ export function ChapterReader({
       if (Date.now() < suppressSpyUntilRef.current) return;
 
       const readingLine = Math.max(130, window.innerHeight * 0.35);
-      let nextActive = startIndex;
+      let nextActive = hasOverview ? -1 : startIndex;
+      const atOverviewTop = hasOverview && window.scrollY <= 8;
 
-      for (let i = startIndex; i <= endIndex; i++) {
-        const id = items[i]?.chapter.id;
-        const el = id ? chapterRefs.current.get(id) : null;
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= readingLine) {
-          nextActive = i;
-        } else {
-          break;
+      if (!atOverviewTop) {
+        for (let i = startIndex; i <= endIndex; i++) {
+          const id = items[i]?.chapter.id;
+          const el = id ? chapterRefs.current.get(id) : null;
+          if (!el) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= readingLine) {
+            nextActive = i;
+          } else {
+            break;
+          }
         }
       }
 
       const nearDocBottom =
+        !atOverviewTop &&
         window.scrollY > 40 &&
         endIndex === items.length - 1 &&
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
-      if (nearDocBottom) {
+      if (nearDocBottom && items.length > 0) {
         nextActive = endIndex;
       }
 
       // Update continuous reading progress bar directly on GPU compositor (zero React re-render)
       const fillEl = progressFillRef.current;
       if (fillEl && items.length > 0) {
-        let ratio = (nextActive + 1) / items.length;
-        if (nearDocBottom) {
-          ratio = 1;
+        if (nextActive < 0) {
+          fillEl.style.transform = "scaleX(0)";
         } else {
-          const activeId = items[nextActive]?.chapter.id;
-          const activeEl = activeId ? chapterRefs.current.get(activeId) : null;
-          if (activeEl) {
-            const rect = activeEl.getBoundingClientRect();
-            const intra =
-              rect.height > 0
-                ? Math.min(1, Math.max(0.08, (readingLine - rect.top) / rect.height))
-                : 0.5;
-            ratio = Math.min(1, Math.max(0.02, (nextActive + intra) / items.length));
+          let ratio = (nextActive + 1) / items.length;
+          if (nearDocBottom) {
+            ratio = 1;
+          } else {
+            const activeId = items[nextActive]?.chapter.id;
+            const activeEl = activeId ? chapterRefs.current.get(activeId) : null;
+            if (activeEl) {
+              const rect = activeEl.getBoundingClientRect();
+              const intra =
+                rect.height > 0
+                  ? Math.min(1, Math.max(0.08, (readingLine - rect.top) / rect.height))
+                  : 0.5;
+              ratio = Math.min(1, Math.max(0.02, (nextActive + intra) / items.length));
+            }
           }
+          fillEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
         }
-        fillEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
 
       setActiveIndex((prev) => (prev === nextActive ? prev : nextActive));
@@ -353,10 +427,27 @@ export function ChapterReader({
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("scrollend", onScrollEnd);
     };
-  }, [startIndex, endIndex, items]);
+  }, [startIndex, endIndex, hasOverview, items]);
 
   // Sync browser URL, document title & saved reading progress as active chapter settles
   useEffect(() => {
+    if (activeIndex < 0) {
+      if (!hasOverview) return;
+      setTocOpen(false);
+      document.title = `${bookTitle} · ${ui.site}`;
+      const overviewPath = `/${locale}/${bookId}`;
+      const timer = window.setTimeout(() => {
+        if (window.location.pathname !== overviewPath) {
+          try {
+            window.history.replaceState(null, "", overviewPath);
+          } catch {
+            // ignore browser history rate limits
+          }
+        }
+      }, 240);
+      return () => window.clearTimeout(timer);
+    }
+
     const activeItem = items[activeIndex];
     if (!activeItem) return;
     document.title = `${activeItem.copy.title} · ${ui.site}`;
@@ -368,6 +459,9 @@ export function ChapterReader({
         chapterIndex: activeIndex,
         totalChapters: items.length,
       });
+      if (hasOverview) {
+        setResumeIndex(activeIndex > 0 ? activeIndex : null);
+      }
       if (window.location.pathname !== targetPath) {
         try {
           window.history.replaceState(null, "", targetPath);
@@ -378,7 +472,17 @@ export function ChapterReader({
     }, 240);
 
     return () => window.clearTimeout(timer);
-  }, [activeIndex, bookId, items, locale, ui.site]);
+  }, [activeIndex, bookId, bookTitle, hasOverview, items, locale, ui.site]);
+
+  function scrollToOverview() {
+    setTocOpen(false);
+    suppressSpyUntilRef.current = Date.now() + 550;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (progressFillRef.current) {
+      progressFillRef.current.style.transform = "scaleX(0)";
+    }
+    setActiveIndex(-1);
+  }
 
   function jumpToChapter(targetIdx: number) {
     setTocOpen(false);
@@ -390,10 +494,13 @@ export function ChapterReader({
       if (targetEl) {
         const barHeight = stickyBarRef.current?.offsetHeight ?? 56;
         const targetTop =
-          targetIdx === 0 && startIndex === 0
+          !hasOverview && targetIdx === 0 && startIndex === 0
             ? 0
             : window.scrollY + targetEl.getBoundingClientRect().top - barHeight - 14;
-        const useSmooth = Math.abs(targetIdx - activeIndex) <= 2;
+        const useSmooth =
+          hasOverview && activeIndex < 0
+            ? targetIdx <= 1
+            : Math.abs(targetIdx - Math.max(0, activeIndex)) <= 2;
         if (useSmooth) {
           suppressSpyUntilRef.current = Date.now() + 550;
         }
@@ -410,27 +517,44 @@ export function ChapterReader({
     }
 
     pendingJumpIndexRef.current = targetIdx;
-    setStartIndex(targetIdx);
-    setEndIndex(Math.min(items.length - 1, targetIdx + 1));
+    suppressSpyUntilRef.current = Date.now() + 450;
+    if (hasOverview) {
+      setStartIndex(0);
+      setEndIndex((prev) => Math.max(prev, Math.min(items.length - 1, targetIdx)));
+    } else {
+      setStartIndex(targetIdx);
+      setEndIndex(Math.min(items.length - 1, targetIdx + 1));
+    }
   }
 
   function toggleQuestion(chapterId: string) {
     setOpenQuestions((prev) => ({ ...prev, [chapterId]: !prev[chapterId] }));
   }
 
-  const initialRatio = items.length > 0 ? (activeIndex + 1) / items.length : 0;
+  const inOverview = hasOverview && activeIndex < 0;
+  const initialRatio = !inOverview && items.length > 0 ? (activeIndex + 1) / items.length : 0;
   const prevHiddenItem = startIndex > 0 ? items[startIndex - 1] : null;
   const nextHiddenItem = endIndex < items.length - 1 ? items[endIndex + 1] : null;
   const visibleSlice = items.slice(startIndex, endIndex + 1);
+  const firstChapter = items[0]?.chapter;
+  const resumeTargetIndex = resumeIndex ?? 0;
+  const resumeTargetChapter = items[resumeTargetIndex]?.chapter ?? firstChapter;
+  const overviewCtaLabel =
+    resumeIndex !== null ? ui.continueReading(resumeIndex + 1) : ui.startReading;
+
+  const stickyBarClass = [
+    "reader-nav-sticky",
+    inOverview ? "is-book-page" : "",
+    isBarStuck ? "is-stuck" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <main className="reader-main">
+    <main className={hasOverview ? "reader-main book-main" : "reader-main"}>
       <div ref={barSentinelRef} className="hall-sticky-sentinel" aria-hidden="true" />
 
-      <div
-        ref={stickyBarRef}
-        className={isBarStuck ? "reader-nav-sticky is-stuck" : "reader-nav-sticky"}
-      >
+      <div ref={stickyBarRef} className={stickyBarClass}>
         <div className="reader-nav-inner">
           <a className="hall-back-btn" href={`/${locale}`}>
             <svg className="hall-back-icon" viewBox="0 0 20 20" aria-hidden="true">
@@ -446,36 +570,77 @@ export function ChapterReader({
             <span>{ui.backLibrary}</span>
           </a>
 
-          <div className="reader-nav-right">
-            <a className="reader-book-title" href={`/${locale}/${bookId}`} title={bookTitle}>
-              {bookTitle}
-            </a>
+          {inOverview && overview ? (
+            <div className="reader-nav-right">
+              {isBarStuck ? (
+                <span className="reader-book-title is-static" title={bookTitle}>
+                  {bookTitle}
+                </span>
+              ) : (
+                <span className="book-nav-meta">{overview.metaText}</span>
+              )}
+              {resumeTargetChapter ? (
+                <a
+                  className="reader-start-pill"
+                  href={`/${locale}/${bookId}/${resumeTargetChapter.id}`}
+                  onClick={(event) => {
+                    if (isModifiedClick(event)) return;
+                    event.preventDefault();
+                    jumpToChapter(resumeTargetIndex);
+                  }}
+                >
+                  {overviewCtaLabel} {resumeIndex !== null ? "→" : "↓"}
+                </a>
+              ) : null}
+            </div>
+          ) : (
+            <div className="reader-nav-right">
+              <a
+                className="reader-book-title"
+                href={`/${locale}/${bookId}`}
+                title={bookTitle}
+                onClick={
+                  hasOverview
+                    ? (event) => {
+                        if (isModifiedClick(event)) return;
+                        event.preventDefault();
+                        scrollToOverview();
+                      }
+                    : undefined
+                }
+              >
+                {bookTitle}
+              </a>
 
-            <button
-              type="button"
-              className={tocOpen ? "reader-toc-btn is-open" : "reader-toc-btn"}
-              aria-expanded={tocOpen}
-              onClick={() => setTocOpen((prev) => !prev)}
-            >
-              <span>{ui.tocLabel}</span>
-              <span className="reader-toc-num">
-                {activeIndex + 1}/{items.length}
-              </span>
-              <svg className="reader-toc-chevron" viewBox="0 0 16 16" aria-hidden="true">
-                <path
-                  d="M4 6.2L8 10.2L12 6.2"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-          </div>
+              <button
+                type="button"
+                className={tocOpen ? "reader-toc-btn is-open" : "reader-toc-btn"}
+                aria-expanded={tocOpen}
+                onClick={() => setTocOpen((prev) => !prev)}
+              >
+                <span>{ui.tocLabel}</span>
+                <span className="reader-toc-num">
+                  {Math.max(1, activeIndex + 1)}/{items.length}
+                </span>
+                <svg className="reader-toc-chevron" viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M4 6.2L8 10.2L12 6.2"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          )}
         </div>
 
-        <div className="reader-progress-track" aria-hidden="true">
+        <div
+          className={inOverview ? "reader-progress-track is-hidden" : "reader-progress-track"}
+          aria-hidden="true"
+        >
           <div
             ref={progressFillRef}
             className="reader-progress-fill"
@@ -483,12 +648,24 @@ export function ChapterReader({
           />
         </div>
 
-        {tocOpen ? (
+        {tocOpen && !inOverview ? (
           <div className="reader-toc-popover" role="dialog" aria-label={ui.tocLabel}>
             <div className="reader-toc-head">
-              <a className="reader-toc-overview" href={`/${locale}/${bookId}`}>
+              <a
+                className="reader-toc-overview"
+                href={`/${locale}/${bookId}`}
+                onClick={
+                  hasOverview
+                    ? (event) => {
+                        if (isModifiedClick(event)) return;
+                        event.preventDefault();
+                        scrollToOverview();
+                      }
+                    : undefined
+                }
+              >
                 <span>{ui.bookOverview}</span>
-                <span aria-hidden="true">→</span>
+                <span aria-hidden="true">{hasOverview ? "↑" : "→"}</span>
               </a>
             </div>
             <ol ref={tocListRef} className="reader-toc-list">
@@ -518,7 +695,109 @@ export function ChapterReader({
         ) : null}
       </div>
 
-      {prevHiddenItem ? (
+      {overview ? (
+        <section className="book-overview-section" aria-label={ui.bookOverview}>
+          <div className="book-head">
+            <BookCover id={bookId} />
+            <div>
+              <h1>{bookTitle}</h1>
+              <p className="stance">{overview.stance}</p>
+            </div>
+          </div>
+          <p className="lead">{overview.lead}</p>
+          {overview.plain ? (
+            <section className="plain-card" aria-label={ui.plainCardTitle}>
+              <h2>{ui.plainCardTitle}</h2>
+              <dl className="plain-grid">
+                <div className="plain-cell">
+                  <dt>{ui.plainWhat}</dt>
+                  <dd>{overview.plain.what}</dd>
+                </div>
+                <div className="plain-cell">
+                  <dt>{ui.plainMoney}</dt>
+                  <dd>{overview.plain.money}</dd>
+                </div>
+                <div className="plain-cell">
+                  <dt>{ui.plainWatch}</dt>
+                  <dd>{overview.plain.watch}</dd>
+                </div>
+                <div className="plain-cell is-risk">
+                  <dt>{ui.plainRisk}</dt>
+                  <dd>{overview.plain.risk}</dd>
+                </div>
+              </dl>
+            </section>
+          ) : null}
+          <div className="book-actions">
+            {firstChapter ? (
+              <a
+                className="primary-cta"
+                href={`/${locale}/${bookId}/${firstChapter.id}`}
+                onClick={(event) => {
+                  if (isModifiedClick(event)) return;
+                  event.preventDefault();
+                  jumpToChapter(0);
+                }}
+              >
+                {ui.startReading} ↓
+              </a>
+            ) : null}
+            <p className="muted">
+              {overview.metaText} · {ui.updated} {overview.updated} · {ui.disclaimer}
+            </p>
+          </div>
+          {overview.frame ? (
+            <section className="frame">
+              <h2>{overview.frame.title}</h2>
+              <ol>
+                {overview.frame.points.map((point) => (
+                  <li key={point}>
+                    <GlossaryText text={point} locale={locale} />
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
+          <ol className="toc">
+            {overview.tocEntries.map((entry) => {
+              if (entry.released && typeof entry.releasedIndex === "number") {
+                const targetIdx = entry.releasedIndex;
+                return (
+                  <li key={entry.id}>
+                    <a
+                      className="toc-link"
+                      href={`/${locale}/${bookId}/${entry.id}`}
+                      onClick={(event) => {
+                        if (isModifiedClick(event)) return;
+                        event.preventDefault();
+                        jumpToChapter(targetIdx);
+                      }}
+                    >
+                      <span className="toc-title">{entry.title}</span>
+                      {entry.layout && entry.presentation ? (
+                        <span className="layout-tag">
+                          <LayoutGlyph layout={entry.layout} chart={entry.chart ?? "bar"} />
+                          {entry.presentation}
+                        </span>
+                      ) : null}
+                    </a>
+                  </li>
+                );
+              }
+              return (
+                <li key={entry.id}>
+                  <div className="toc-link is-draft">
+                    <span className="toc-title">{entry.title}</span>
+                    <span className="muted">{ui.unreleased}</span>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ) : null}
+
+      {!hasOverview && prevHiddenItem ? (
         <div className="prev-chapter-wrap">
           <button
             type="button"
@@ -545,6 +824,7 @@ export function ChapterReader({
           const layout = layoutOf(chapter);
           const isLastOfBook = idx === items.length - 1;
           const isQuestionOpen = isLastOfBook || Boolean(openQuestions[chapter.id]);
+          const showDivider = sliceOffset > 0 || (hasOverview && sliceOffset === 0);
 
           return (
             <article
@@ -560,8 +840,14 @@ export function ChapterReader({
               }}
               className="chapter-stream-item"
             >
-              {sliceOffset > 0 ? (
-                <div className="chapter-stream-divider">
+              {showDivider ? (
+                <div
+                  className={
+                    hasOverview && sliceOffset === 0
+                      ? "chapter-stream-divider is-book-start"
+                      : "chapter-stream-divider"
+                  }
+                >
                   <span className="chapter-divider-line" aria-hidden="true" />
                   <span className="chapter-divider-pill">
                     <span>{ui.chapterOf(idx + 1, items.length)}</span>
@@ -584,7 +870,7 @@ export function ChapterReader({
                 </div>
               )}
 
-              {idx === resolvedInitial ? (
+              {!hasOverview && idx === resolvedInitial ? (
                 <h1 className="chapter-heading">{copy.title}</h1>
               ) : (
                 <h2 className="chapter-heading">{copy.title}</h2>
@@ -691,7 +977,19 @@ export function ChapterReader({
             <a className="primary-cta" href={`/${locale}`}>
               ← {ui.backLibraryCta}
             </a>
-            <a className="hero-secondary" href={`/${locale}/${bookId}`}>
+            <a
+              className="hero-secondary"
+              href={`/${locale}/${bookId}`}
+              onClick={
+                hasOverview
+                  ? (event) => {
+                      if (isModifiedClick(event)) return;
+                      event.preventDefault();
+                      scrollToOverview();
+                    }
+                  : undefined
+              }
+            >
               {ui.bookOverview}
             </a>
           </div>

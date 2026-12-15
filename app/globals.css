@@ -2098,6 +2098,12 @@ html[data-text-size="large"] .hall-search {
   height: 3px;
   background: var(--line-track);
   overflow: hidden;
+  transition: opacity 0.18s ease;
+}
+
+.reader-progress-track.is-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .reader-progress-fill {
@@ -2249,6 +2255,16 @@ html[data-text-size="large"] .hall-search {
   align-items: center;
   gap: 12px;
   margin: 46px 0 24px;
+}
+
+.chapter-stream-divider.is-book-start {
+  margin: 40px 0 24px;
+}
+
+.chapter-stream-divider.is-book-start .chapter-divider-pill {
+  background: var(--accent-soft);
+  border-color: var(--accent-border-strong);
+  color: var(--accent-deep);
 }
 
 .chapter-divider-line {

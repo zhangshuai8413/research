@@ -1,9 +1,15 @@
 import { BookCover } from "@/components/BookCover";
 import { BookStickyBar } from "@/components/BookStickyBar";
-import { LayoutGlyph } from "@/components/ChapterSketch";
+import {
+  ChapterReader,
+  type ReaderChapterItem,
+  type ReaderOverview,
+  type ReaderOverviewTocEntry,
+} from "@/components/ChapterReader";
 import { GlossaryText } from "@/components/GlossaryText";
 import { chartOf, layoutOf } from "@/lib/chapter";
 import { bookCopy, bookFrame, chapterCopy, getBook, visibleChapters } from "@/lib/content";
+import { pickNextBook } from "@/lib/next-book";
 import { plainCardOf } from "@/lib/plain-cards";
 import { copyOf, isLocale, presentationLabel } from "@/lib/ui";
 import type { Metadata } from "next";
@@ -26,9 +32,67 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
   const frame = bookFrame(book, locale);
   const plain = plainCardOf(book.id, locale);
   const chapters = visibleChapters(book, locale);
-  const releasedChapters = chapters.filter((chapter) => chapter.released && chapterCopy(chapter, locale));
-  const firstChapter = releasedChapters[0];
-  const minutes = Math.max(2, Math.round(releasedChapters.length * 0.8));
+
+  const items: ReaderChapterItem[] = [];
+  const tocEntries: ReaderOverviewTocEntry[] = [];
+
+  chapters.forEach((chapter, index) => {
+    const chapterText = chapterCopy(chapter, locale);
+    if (!chapterText) return;
+    const title = `${index + 1}. ${chapterText.title}`;
+    if (chapter.released) {
+      const releasedIndex = items.length;
+      items.push({ chapter, copy: chapterText });
+      tocEntries.push({
+        id: chapter.id,
+        title,
+        released: true,
+        releasedIndex,
+        layout: layoutOf(chapter),
+        chart: chartOf(chapter),
+        presentation: presentationLabel(locale, chapter),
+      });
+    } else {
+      tocEntries.push({
+        id: chapter.id,
+        title,
+        released: false,
+      });
+    }
+  });
+
+  const minutes = Math.max(2, Math.round(items.length * 0.8));
+  const metaText = copy.bookMeta(items.length, minutes);
+
+  if (items.length > 0) {
+    const overview: ReaderOverview = {
+      stance: text.stance,
+      lead: plain ? plain.oneLiner : text.blurb,
+      metaText,
+      updated: book.updated,
+      plain: plain
+        ? {
+            what: plain.what,
+            money: plain.money,
+            watch: plain.watch,
+            risk: plain.risk,
+          }
+        : null,
+      frame: frame ?? null,
+      tocEntries,
+    };
+
+    return (
+      <ChapterReader
+        locale={locale}
+        bookId={book.id}
+        bookTitle={text.title}
+        items={items}
+        nextBook={pickNextBook(book, locale)}
+        overview={overview}
+      />
+    );
+  }
 
   return (
     <main className="book-main">
@@ -36,9 +100,8 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
         locale={locale}
         bookId={book.id}
         bookTitle={text.title}
-        metaText={copy.bookMeta(releasedChapters.length, minutes)}
-        firstChapterId={firstChapter?.id}
-        releasedChapterIds={releasedChapters.map((ch) => ch.id)}
+        metaText={metaText}
+        releasedChapterIds={[]}
       />
 
       <div className="book-head">
@@ -73,13 +136,8 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
         </section>
       ) : null}
       <div className="book-actions">
-        {firstChapter ? (
-          <a className="primary-cta" href={`/${locale}/${book.id}/${firstChapter.id}`}>
-            {copy.startReading} →
-          </a>
-        ) : null}
         <p className="muted">
-          {copy.bookMeta(releasedChapters.length, minutes)} · {copy.updated} {book.updated} · {copy.disclaimer}
+          {metaText} · {copy.updated} {book.updated} · {copy.disclaimer}
         </p>
       </div>
       {frame ? (
@@ -93,32 +151,14 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
         </section>
       ) : null}
       <ol className="toc">
-        {chapters.map((chapter, index) => {
-          const chapterText = chapterCopy(chapter, locale);
-          if (!chapterText) return null;
-          const title = `${index + 1}. ${chapterText.title}`;
-          if (chapter.released) {
-            return (
-              <li key={chapter.id}>
-                <a className="toc-link" href={`/${locale}/${book.id}/${chapter.id}`}>
-                  <span className="toc-title">{title}</span>
-                  <span className="layout-tag">
-                    <LayoutGlyph layout={layoutOf(chapter)} chart={chartOf(chapter)} />
-                    {presentationLabel(locale, chapter)}
-                  </span>
-                </a>
-              </li>
-            );
-          }
-          return (
-            <li key={chapter.id}>
-              <div className="toc-link is-draft">
-                <span className="toc-title">{title}</span>
-                <span className="muted">{copy.unreleased}</span>
-              </div>
-            </li>
-          );
-        })}
+        {tocEntries.map((entry) => (
+          <li key={entry.id}>
+            <div className="toc-link is-draft">
+              <span className="toc-title">{entry.title}</span>
+              <span className="muted">{copy.unreleased}</span>
+            </div>
+          </li>
+        ))}
       </ol>
 
       <div className="book-bottom-nav">
@@ -135,11 +175,6 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
           </svg>
           <span>{copy.backLibraryCta}</span>
         </a>
-        {firstChapter ? (
-          <a className="primary-cta" href={`/${locale}/${book.id}/${firstChapter.id}`}>
-            {copy.startReading} →
-          </a>
-        ) : null}
       </div>
     </main>
   );
