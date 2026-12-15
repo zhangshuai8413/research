@@ -51,16 +51,84 @@ export function localeFallbackOrder(locale: Locale): readonly Locale[] {
   return [locale, "en", "zh"];
 }
 
-export function detectLocaleFromAcceptLanguage(header: string): Locale {
-  const lowered = header.toLowerCase();
-  for (const part of lowered.split(",")) {
-    const tag = part.trim().split(";")[0]?.trim() ?? "";
-    if (!tag) continue;
-    for (const code of ACTIVE_LOCALES) {
-      if (LOCALE_META[code].accept.some((prefix) => tag === prefix || tag.startsWith(`${prefix}-`))) {
-        return code;
-      }
+const COUNTRY_TO_LOCALE: Record<string, Locale> = {
+  CN: "zh",
+  TW: "zh",
+  HK: "zh",
+  MO: "zh",
+  JP: "ja",
+  KR: "ko",
+  US: "en",
+  GB: "en",
+  CA: "en",
+  AU: "en",
+  NZ: "en",
+  IE: "en",
+  SG: "en",
+};
+
+export function matchLocaleTag(tag: string): Locale | null {
+  const normalized = tag.trim().toLowerCase();
+  if (!normalized || normalized === "*") return null;
+  for (const code of ACTIVE_LOCALES) {
+    if (LOCALE_META[code].accept.some((prefix) => normalized === prefix || normalized.startsWith(`${prefix}-`))) {
+      return code;
     }
   }
-  return "en";
+  return null;
+}
+
+export function parseAcceptLanguage(header: string): Locale | null {
+  if (!header) return null;
+  const entries = header
+    .split(",")
+    .map((part, order) => {
+      const [rawTag, ...params] = part.trim().split(";");
+      const tag = (rawTag ?? "").trim();
+      let q = 1;
+      for (const param of params) {
+        const [k, v] = param.trim().split("=");
+        if (k?.trim().toLowerCase() === "q" && v !== undefined) {
+          const parsed = Number.parseFloat(v.trim());
+          if (!Number.isNaN(parsed)) q = parsed;
+        }
+      }
+      return { tag, q, order };
+    })
+    .filter((entry) => entry.tag && entry.q > 0)
+    .sort((a, b) => (b.q !== a.q ? b.q - a.q : a.order - b.order));
+
+  for (const entry of entries) {
+    const matched = matchLocaleTag(entry.tag);
+    if (matched) return matched;
+  }
+  return null;
+}
+
+export function detectLocaleFromCountry(country: string | null | undefined): Locale | null {
+  if (!country) return null;
+  const code = country.trim().toUpperCase();
+  return COUNTRY_TO_LOCALE[code] ?? null;
+}
+
+export function detectLocaleFromAcceptLanguage(header: string): Locale {
+  return parseAcceptLanguage(header) ?? "en";
+}
+
+export function detectPreferredLocale({
+  acceptLanguage,
+  country,
+}: {
+  acceptLanguage?: string | null;
+  country?: string | null;
+}): { locale: Locale; source: "accept-language" | "country" | "default" } {
+  const fromHeader = parseAcceptLanguage(acceptLanguage ?? "");
+  if (fromHeader) {
+    return { locale: fromHeader, source: "accept-language" };
+  }
+  const fromCountry = detectLocaleFromCountry(country);
+  if (fromCountry) {
+    return { locale: fromCountry, source: "country" };
+  }
+  return { locale: "en", source: "default" };
 }

@@ -1,4 +1,5 @@
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { LocaleAutoDetect } from "@/components/LocaleAutoDetect";
 import { SettingsMenu } from "@/components/SettingsMenu";
 import { UserMenu } from "@/components/UserMenu";
 import { copyOf, isLocale } from "@/lib/ui";
@@ -17,6 +18,7 @@ export default async function LocaleLayout({
 
   return (
     <>
+      <LocaleAutoDetect locale={locale} />
       <div className="wrap">
         <header className="top">
           <a className="brand" href={`/${locale}`}>
