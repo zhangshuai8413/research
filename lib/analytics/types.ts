@@ -63,6 +63,16 @@ export type RecentVisit = {
   source: string;
   staySec: number;
   scrollPct?: number;
+  /** Total pageviews for this unique visitor/IP in the selected range. */
+  visitCount?: number;
+  /** Distinct entry sessions for this unique visitor/IP in the selected range. */
+  sessionCount?: number;
+  /** Distinct entry sessions within 24 hours of this visitor's latest activity. */
+  last24hSessions?: number;
+  /** Total pageviews within 24 hours of this visitor's latest activity. */
+  last24hViews?: number;
+  /** Most recently opened unique paths (latest first, up to 6). */
+  recentPaths?: string[];
 };
 
 export type EventInsights = {

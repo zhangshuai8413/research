@@ -609,21 +609,112 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     jsErrors,
   };
 
-  const recentVisits: RecentVisit[] = allEvents
+  // Aggregate recent visits by unique visitor / IP (1 row = 1 distinct user/IP)
+  const sortedPageviews = allEvents
     .filter((event) => event.type === "pageview")
-    .sort((a, b) => b.ts - a.ts)
-    .slice(0, 40)
-    .map((event) => {
-      const key = `${event.sessionId}::${event.path}`;
+    .sort((a, b) => b.ts - a.ts);
+
+  const nowMs = Date.now();
+  const last24hCutoff = nowMs - 24 * 60 * 60 * 1000;
+
+  const visitorBuckets = new Map<
+    string,
+    {
+      latest: AnalyticsEvent;
+      events: AnalyticsEvent[];
+      sessions: Set<string>;
+      last24hSessions: Set<string>;
+      last24hViews: number;
+      recentPaths: string[];
+      pathSet: Set<string>;
+      totalStayMs: number;
+      stayKeys: Set<string>;
+      maxScrollPct?: number;
+      externalSource?: string;
+      nonInternalSource?: string;
+    }
+  >();
+
+  for (const event of sortedPageviews) {
+    const visitorKey =
+      event.visitorId ||
+      event.ipHash ||
+      (event.ip && event.ip !== "—" ? event.ip : event.sessionId);
+
+    let bucket = visitorBuckets.get(visitorKey);
+    if (!bucket) {
+      bucket = {
+        latest: event,
+        events: [],
+        sessions: new Set<string>(),
+        last24hSessions: new Set<string>(),
+        last24hViews: 0,
+        recentPaths: [],
+        pathSet: new Set<string>(),
+        totalStayMs: 0,
+        stayKeys: new Set<string>(),
+      };
+      visitorBuckets.set(visitorKey, bucket);
+    }
+
+    bucket.events.push(event);
+    bucket.sessions.add(event.sessionId);
+
+    if (event.ts >= last24hCutoff) {
+      bucket.last24hViews += 1;
+      bucket.last24hSessions.add(event.sessionId);
+    }
+
+    if (!bucket.pathSet.has(event.path) && bucket.recentPaths.length < 6) {
+      bucket.pathSet.add(event.path);
+      bucket.recentPaths.push(event.path);
+    }
+
+    const key = `${event.sessionId}::${event.path}`;
+    if (!bucket.stayKeys.has(key)) {
+      bucket.stayKeys.add(key);
+      bucket.totalStayMs += stayByKey.get(key) ?? 0;
+    }
+
+    const scroll = scrollByKey.get(key);
+    if (typeof scroll === "number") {
+      bucket.maxScrollPct =
+        typeof bucket.maxScrollPct === "number"
+          ? Math.max(bucket.maxScrollPct, scroll)
+          : scroll;
+    }
+
+    const src = parseSource(event.referrer, event.path, event.ua);
+    if (!bucket.externalSource && src !== "站内跳转" && src !== "直接访问") {
+      bucket.externalSource = src;
+    }
+    if (!bucket.nonInternalSource && src !== "站内跳转") {
+      bucket.nonInternalSource = src;
+    }
+  }
+
+  const recentVisits: RecentVisit[] = Array.from(visitorBuckets.values())
+    .sort((a, b) => b.latest.ts - a.latest.ts)
+    .slice(0, 100)
+    .map((bucket) => {
+      const event = bucket.latest;
       return {
         ts: event.ts,
         path: event.path,
         location: event.location || "未知地域",
         ip: event.ip || "—",
         device: parseDevice(event.ua),
-        source: parseSource(event.referrer, event.path, event.ua),
-        staySec: Math.round((stayByKey.get(key) ?? 0) / 1000),
-        scrollPct: scrollByKey.get(key),
+        source:
+          bucket.externalSource ||
+          bucket.nonInternalSource ||
+          parseSource(event.referrer, event.path, event.ua),
+        staySec: Math.round(bucket.totalStayMs / 1000),
+        scrollPct: bucket.maxScrollPct,
+        visitCount: bucket.events.length,
+        sessionCount: bucket.sessions.size,
+        last24hSessions: bucket.last24hSessions.size,
+        last24hViews: bucket.last24hViews,
+        recentPaths: bucket.recentPaths,
       };
     });
 

@@ -145,6 +145,12 @@ export const glossary: Partial<Record<Locale, GlossaryEntry[]>> & {
     { term: "COGS", plain: "营业成本（Cost of Goods Sold）：造出一颗芯片或一台机柜直接花掉的晶圆、内存、封装和组装成本，营收减掉它就是毛利。" },
     { term: "SOTP", plain: "分部加总估值法：把公司拆成计算芯片、网络、消费级业务、净现金、对外持股等几块分别算值多少钱，再加起来看总股价贵不贵。" },
     { term: "Take-or-Pay", plain: "照付不议死合同：不管未来芯片或算力卖不卖得掉，都必须按约定金额掏钱买单的刚性承诺，顺周期锁产能、逆周期成负担。" },
+    { term: "服务毛利", plain: "苹果应用商店抽成、云存储和谷歌搜索分成这类软件服务的毛利润；几乎不用造硬件，毛利率超 70%，是苹果最值钱的印钞机。" },
+    { term: "摊销", plain: "买下专利、版权、软件或内容许可等“无形资产”后，不能当年一次算完成本，而是分好几年每年扣掉一笔账面费用。" },
+    { term: "2 纳米", plain: "芯片制造的新一代尖端工艺代号，数字越小代表晶体管越密、算力更强且更省电；台积电 2 纳米单价已达每片 3 万美元。" },
+    { term: "GAA", plain: "环绕栅极晶体管架构（Gate-All-Around）：2 纳米时代替代传统 FinFET 的新工艺，相当于把电流通道四面裹紧，大幅减少漏电。" },
+    { term: "亚利桑那折旧", plain: "台积电在美国亚利桑那州建厂造价远高于台湾，投产后按 5 年分摊的固定设备折旧费会明显拉高单颗芯片的账面成本。" },
+    { term: "ADR 溢价", plain: "台积电在美股上市的存托凭证（TSM）比台湾本土原股（2330.TW）贵出来的百分比；溢价越低，美股买得越划算。" },
   ],
   en: [
     { term: "cash over 3M", plain: "Buying metal right now costs more than buying it 3 months later—a sign of tight local supply." },

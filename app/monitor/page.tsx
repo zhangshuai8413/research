@@ -45,6 +45,11 @@ type RecentVisit = {
   source: string;
   staySec: number;
   scrollPct?: number;
+  visitCount?: number;
+  sessionCount?: number;
+  last24hSessions?: number;
+  last24hViews?: number;
+  recentPaths?: string[];
 };
 type EventInsights = {
   scrollCompletionRate: number;
@@ -214,6 +219,7 @@ export default function AdminAnalyticsPage() {
   const [feedback, setFeedback] = useState<FeedbackItem[]>([]);
   const [previewAttachment, setPreviewAttachment] = useState<FeedbackAttachment | null>(null);
   const [tab, setTab] = useState<"overview" | "visits" | "feedback">("overview");
+  const [visitPage, setVisitPage] = useState(1);
   const [ignoreSelf, setIgnoreSelf] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -286,6 +292,7 @@ export default function AdminAnalyticsPage() {
       setApps(json.apps);
       setAppId(json.summary.appId);
       setData(json.summary);
+      setVisitPage(1);
       void loadFeedback();
     },
     [appId, from, to, loadFeedback],
@@ -656,7 +663,7 @@ export default function AdminAnalyticsPage() {
           className={`admin-tab${tab === "visits" ? " is-active" : ""}`}
           onClick={() => setTab("visits")}
         >
-          访客流水 ({data?.recentVisits?.length ?? 0})
+          独立访客 ({data?.recentVisits?.length ?? 0})
         </button>
         <button
           type="button"
@@ -879,51 +886,201 @@ export default function AdminAnalyticsPage() {
         </section>
       ) : null}
 
-      {tab === "visits" && data ? (
-        <section>
-          <h2>最近 40 条访客流水（含 IP 归属、设备、来源与滚动深度）</h2>
-          <div className="sheet-table-scroll">
-            <table className="matrix">
-              <thead>
-                <tr>
-                  <th>时间</th>
-                  <th>地域 · 脱敏 IP</th>
-                  <th>设备</th>
-                  <th>来源渠道</th>
-                  <th>访问路径</th>
-                  <th>停留</th>
-                  <th>滚动</th>
-                </tr>
-              </thead>
-              <tbody>
-                {(data.recentVisits ?? []).map((visit, idx) => (
-                  <tr key={`${visit.ts}-${visit.path}-${idx}`}>
-                    <td style={{ whiteSpace: "nowrap" }}>{formatTime(visit.ts)}</td>
-                    <td style={{ whiteSpace: "nowrap" }}>
-                      <div>{visit.location}</div>
-                      <div className="muted" style={{ fontSize: "12px" }}>
-                        {visit.ip}
-                      </div>
-                    </td>
-                    <td style={{ whiteSpace: "nowrap" }}>{visit.device}</td>
-                    <td style={{ whiteSpace: "nowrap" }}>{visit.source}</td>
-                    <td>{visit.path}</td>
-                    <td style={{ whiteSpace: "nowrap" }}>{formatStay(visit.staySec)}</td>
-                    <td style={{ whiteSpace: "nowrap" }}>
-                      {typeof visit.scrollPct === "number" ? `${visit.scrollPct}%` : "—"}
-                    </td>
-                  </tr>
-                ))}
-                {!(data.recentVisits?.length) ? (
+      {tab === "visits" && data ? (() => {
+        const VISIT_PAGE_SIZE = 40;
+        const allVisits = data.recentVisits ?? [];
+        const totalVisits = allVisits.length;
+        const totalPages = Math.max(1, Math.ceil(totalVisits / VISIT_PAGE_SIZE));
+        const safePage = Math.min(Math.max(1, visitPage), totalPages);
+        const startIdx = (safePage - 1) * VISIT_PAGE_SIZE;
+        const pagedVisits = allVisits.slice(startIdx, startIdx + VISIT_PAGE_SIZE);
+        const rangeEnd = Math.min(startIdx + VISIT_PAGE_SIZE, totalVisits);
+
+        return (
+          <section>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "12px",
+                marginBottom: "10px",
+              }}
+            >
+              <h2 style={{ margin: 0 }}>
+                最近 {totalVisits} 位独立访客（最多拉取 100 位，每页 40 位，按用户 / IP 去重聚合）
+              </h2>
+              {totalVisits > 0 ? (
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px" }}>
+                  <span className="muted">
+                    第 {startIdx + 1}–{rangeEnd} 位 / 共 {totalVisits} 位
+                  </span>
+                  {totalPages > 1 ? (
+                    <>
+                      <button
+                        type="button"
+                        className="admin-tab"
+                        disabled={safePage <= 1}
+                        onClick={() => setVisitPage((p) => Math.max(1, p - 1))}
+                      >
+                        上一页
+                      </button>
+                      <span className="muted">
+                        {safePage} / {totalPages}
+                      </span>
+                      <button
+                        type="button"
+                        className="admin-tab"
+                        disabled={safePage >= totalPages}
+                        onClick={() => setVisitPage((p) => Math.min(totalPages, p + 1))}
+                      >
+                        下一页
+                      </button>
+                    </>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+            <div className="sheet-table-scroll">
+              <table className="matrix">
+                <thead>
                   <tr>
-                    <td colSpan={7}>该时段暂无访问流水</td>
+                    <th>最近活跃</th>
+                    <th>地域 · 脱敏 IP</th>
+                    <th>设备 · 来源</th>
+                    <th>近 24h / 时段频次</th>
+                    <th>最近打开的页面</th>
+                    <th>总停留</th>
+                    <th>最大滚动</th>
                   </tr>
-                ) : null}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      ) : null}
+                </thead>
+                <tbody>
+                  {pagedVisits.map((visit, idx) => {
+                    const paths = visit.recentPaths?.length ? visit.recentPaths : [visit.path];
+                    const latestPath = paths[0];
+                    const extraPaths = paths.slice(1);
+                    const sessions24h = visit.last24hSessions ?? 0;
+                    const views24h = visit.last24hViews ?? 0;
+                    const totalViews = visit.visitCount ?? views24h;
+                    const totalSessions = visit.sessionCount ?? sessions24h;
+                    return (
+                      <tr key={`${visit.ts}-${visit.ip}-${startIdx + idx}`}>
+                        <td style={{ whiteSpace: "nowrap" }}>{formatTime(visit.ts)}</td>
+                        <td style={{ whiteSpace: "nowrap" }}>
+                          <div>{visit.location}</div>
+                          <div className="muted" style={{ fontSize: "12px" }}>
+                            {visit.ip}
+                          </div>
+                        </td>
+                        <td style={{ whiteSpace: "nowrap" }}>
+                          <div>{visit.device}</div>
+                          <div className="muted" style={{ fontSize: "12px" }}>
+                            {visit.source}
+                          </div>
+                        </td>
+                        <td style={{ whiteSpace: "nowrap" }}>
+                          {views24h > 0 ? (
+                            <>
+                              <div>
+                                <strong>近 24h {sessions24h} 次</strong> · {views24h} 页
+                              </div>
+                              {totalViews > views24h || totalSessions > sessions24h ? (
+                                <div className="muted" style={{ fontSize: "12px" }}>
+                                  时段共 {totalSessions} 次 · {totalViews} 页
+                                </div>
+                              ) : null}
+                            </>
+                          ) : (
+                            <div>
+                              <strong>时段 {totalSessions} 次</strong> · {totalViews} 页
+                            </div>
+                          )}
+                        </td>
+                        <td>
+                          <div style={{ fontWeight: 600 }}>{latestPath}</div>
+                          {extraPaths.length > 0 ? (
+                            <div
+                              className="muted"
+                              style={{
+                                fontSize: "12px",
+                                marginTop: "4px",
+                                display: "flex",
+                                flexWrap: "wrap",
+                                gap: "4px 8px",
+                              }}
+                            >
+                              {extraPaths.slice(0, 2).map((p) => (
+                                <span key={p}>↳ {p}</span>
+                              ))}
+                              {extraPaths.length > 2 ? (
+                                <details style={{ display: "inline-block" }}>
+                                  <summary style={{ cursor: "pointer", color: "var(--accent)" }}>
+                                    +{extraPaths.length - 2} 页
+                                  </summary>
+                                  <div style={{ display: "grid", gap: "2px", marginTop: "4px" }}>
+                                    {extraPaths.slice(2).map((p) => (
+                                      <span key={p}>↳ {p}</span>
+                                    ))}
+                                  </div>
+                                </details>
+                              ) : null}
+                            </div>
+                          ) : null}
+                        </td>
+                        <td style={{ whiteSpace: "nowrap" }}>{formatStay(visit.staySec)}</td>
+                        <td style={{ whiteSpace: "nowrap" }}>
+                          {typeof visit.scrollPct === "number" ? `${visit.scrollPct}%` : "—"}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  {!totalVisits ? (
+                    <tr>
+                      <td colSpan={7}>该时段暂无独立访客记录</td>
+                    </tr>
+                  ) : null}
+                </tbody>
+              </table>
+            </div>
+            {totalPages > 1 ? (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "flex-end",
+                  gap: "8px",
+                  marginTop: "12px",
+                  fontSize: "13px",
+                }}
+              >
+                <span className="muted">
+                  第 {startIdx + 1}–{rangeEnd} 位 / 共 {totalVisits} 位
+                </span>
+                <button
+                  type="button"
+                  className="admin-tab"
+                  disabled={safePage <= 1}
+                  onClick={() => setVisitPage((p) => Math.max(1, p - 1))}
+                >
+                  上一页
+                </button>
+                <span className="muted">
+                  {safePage} / {totalPages}
+                </span>
+                <button
+                  type="button"
+                  className="admin-tab"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setVisitPage((p) => Math.min(totalPages, p + 1))}
+                >
+                  下一页
+                </button>
+              </div>
+            ) : null}
+          </section>
+        );
+      })() : null}
 
       {tab === "overview" && data ? (
         <>
