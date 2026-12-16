@@ -161,9 +161,9 @@
 | P1 | `lilly.ts`（礼来 LLY） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-14 Gemini Task 完成 `ja`/`ko` 出库（`tsc` 通过）；全球基因评分第一，无 AI 相关压舱石 |
 | P1 | `tencent.ts`（腾讯控股） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-15 Gemini Task 完成 `ja`/`ko` 出库（`tsc` + 运行时 QA 通过）；中港现金牛旗舰（首批 8 本 `✅ 放行` 全数收官） |
 | P1 | `alibaba.ts`（阿里巴巴） | 待同步 3.3 节 | [x] | [x] | [ ] | [ ] | 12/13 新增 3.3 节中国电商五强终局，待同步 Web Book 后放行 |
-| P1 | `microsoft.ts`（微软 MSFT） | 待上站 | [ ] | [ ] | [ ] | [ ] | Day 15 研报已定稿，待 Antigravity 转 Web Book 后入日/韩队列 |
-| P1 | `visa.ts`（Visa V） | 待上站 | [ ] | [ ] | [ ] | [ ] | Day 16 研报已定稿并通过 Review，待转 Web Book 后入日/韩队列 |
-| P1 | `hkex.ts`（香港交易所 0388.HK） | 待上站 | [ ] | [ ] | [ ] | [ ] | Day 17 研报已定稿，待转 Web Book 后入日/韩队列 |
+| P1 | `microsoft.ts`（微软 MSFT） | 已上站（待日/韩） | [x] | [x] | [ ] | [ ] | 2026-12-16 已转中英双语 Web Book 并上站（含三层 deepDives），待入日/韩出库队列 |
+| P1 | `visa.ts`（Visa V） | 已上站（待日/韩） | [x] | [x] | [ ] | [ ] | 2026-12-16 已转中英双语 Web Book 并上站（含三层 deepDives），待入日/韩出库队列 |
+| P1 | `hkex.ts`（香港交易所 0388.HK） | 已上站（待日/韩） | [x] | [x] | [ ] | [ ] | 2026-12-16 已转中英双语 Web Book 并上站（含三层 deepDives），待入日/韩出库队列 |
 | P1 | `roadmap2027.ts`（2027 Q1 跨市场路线图） | 暂缓 | [x] | [x] | [ ] | [ ] | 全库总纲随新标的滚动更新，待 Sprint 4 完结后统一翻日/韩 |
 | P2 | `vrt.ts` / `jpm.ts` / `meituan.ts` / `zijin.ts` / `us_h2.ts` | 稳定待排期 | [x] | [x] | [ ] | [ ] | Sprint 1–3 其余 5 本均已稳定，列为第二批日/韩出库 |
 
@@ -189,42 +189,42 @@
 | [x] | `nvda.ts`（英伟达） | **0 处残留** | 0 处 | ✅ 6 个核心章 `deepDives` 已全套上线 + 中文单位化与去黑话完成（2026-12-16） | ✅ 已补齐 16 词 |
 | [x] | `apple.ts`（苹果） | **0 处残留** | 0 处 | ✅ 已补齐 `red-team-sheet`、`capital-risks`、`valuation` 三章 `deepDives` + 中文单位化与去黑话（2026-12-16） | ✅ 已补 `服务毛利`、`摊销`（`表外采购义务` 已有） |
 | [x] | `tsmc.ts`（台积电） | **0 处残留** | 0 处 | ✅ 已补齐 `margin-bridge`、`foundry-compare`、`overseas-sheet`、`valuation` 四章 `deepDives` + 中文单位化与去黑话（2026-12-16） | ✅ 已补 `2 纳米`、`GAA`、`亚利桑那折旧`、`ADR 溢价` |
-| [ ] | `amd.ts`（AMD） | **132 处** | 5 处 | `verdict` / `warrant-bridge`（3.2 亿股绩效权证怎么稀释股东？）、`helios-vs-rubin`（AMD 显存更大为何估值贵两倍？）、`valuation`（29 倍全权证估值账） | `绩效权证`、`ROCm`、`MI455X`、`EPYC`、`递延税` |
-| [ ] | `broadcom.ts`（博通） | **116 处** | 1 处 | `pnl-sheet`（扣掉 83.3 亿股票奖金后真实利润多少？）、`tpu-moat`（定制芯片分单与担保风险边界）、`valuation`（拆业务估值怎么算） | `XPU`、`VMware`、`以太网交换芯片`、`Tomahawk` |
-| [ ] | `micron.ts`（美光/HBM） | **93 处** | 3 处 | `capex-cliff`（砸 580 亿扩厂后折旧暴涨 3 倍的周期陷阱）、`cash-bridge`（为何 682 亿现金扣掉客户押金只剩 362 亿？）、`triopoly-compare`（高端 HBM 暴利 vs 中低端竞争） | `HBM3e`、`折旧海啸`、`周期顶部低PE` |
-| [ ] | `lilly.ts`（礼来） | **93 处** | 0 处 | `three-track-pnl`（外购新药 IPR&D 为何让账面利润看着少一大块？）、`sotp-bridge`（三大业务如何加出 \$1,395？）、`valuation`（现价为何不算便宜？） | `Mounjaro`、`Zepbound`、`口服GLP-1`、`三期临床` |
-| [ ] | `amazon.ts`（亚马逊） | **89 处** | 10 处 | `capex-valley`（1,757 亿建厂砸出自由现金流深坑是雷还是护城河？）、`verdict`（2,300 亿影子家底与零售倒挂怎么算？）、`valuation` | `AWS`、`Trainium`、`影子家底`、`自由现金流深谷` |
+| [x] | `amd.ts`（AMD） | **0 处残留** | 0 处 | ✅ 已补齐 `helios-vs-rubin`、`warrant-bridge`、`valuation` 三章 `deepDives` + 中文单位化与去黑话（2026-12-16） | ✅ 已补 `绩效权证`、`ROCm`、`MI455X`、`EPYC`、`递延税` |
+| [x] | `broadcom.ts`（博通） | **0 处残留** | 0 处 | ✅ 已补齐 `pnl-sheet`、`tpu-moat`、`valuation` 三章 `deepDives` + 中文单位化与去黑话（2026-12-16） | ✅ 已补 `XPU`、`VMware`、`以太网交换芯片`、`Tomahawk` |
+| [x] | `micron.ts`（美光/HBM） | **0 处残留** | 0 处 | ✅ 已补齐 `capex-cliff`、`triopoly-compare`、`cash-bridge` 三章 `deepDives` + 中文单位化与去黑话（2026-12-16） | ✅ 已补 `HBM3e`、`折旧海啸`、`周期顶部低PE` |
+| [x] | `lilly.ts`（礼来） | **0 处残留** | 0 处 | ✅ 已补齐 `three-track-pnl`、`sotp-bridge`、`valuation` 三章 `deepDives` + 中文单位化（2026-12-16） | ✅ 已补 `Mounjaro`、`Zepbound`、`口服GLP-1`、`三期临床` |
+| [x] | `amazon.ts`（亚马逊） | **0 处残留** | 0 处 | ✅ 已补齐 `verdict`、`capex-valley`、`valuation` 三章 `deepDives` + 中文单位化与去黑话（2026-12-16） | ✅ 已补 `AWS`、`Trainium`、`影子家底`、`自由现金流深谷` |
 
 ### P1 次优先改造（8 本 · 中度英文单位或黑话残留）
 
 | 状态 | 书籍 (`lib/books/`) | 中文区 `M/B/YoY` | 内部黑话 | 必加 `deepDives` 的难懂章节与大白话拆解钩子 |
 | :---: | :--- | :---: | :---: | :--- |
-| [ ] | `tencent.ts`（腾讯） | 51 处 | 8 处 | `verdict`（AI 资本开支休克为何砸出 8.5 倍错杀？）、`sotp-mermaid`（9,026 亿对外持股怎么去重算出 HK\$526？）、`valuation` |
-| [ ] | `vrt.ts`（Vertiv 液冷供电） | 39 处 | 4 处 | `tech-shift`（800 伏直流+液冷凭什么把单价推到 375 万美元？）、`uig-bridge`（收购 UIG 后净现金为何变净负债？）、`valuation` |
-| [ ] | `jpm.ts`（摩根大通） | 30 处 | 3 处 | `fortress-rates`（5.09 万亿资产+57% 贷存比如何扛 5% 高利率？）、`pnl-sheet`（银行利润表怎么看？）、`valuation` |
-| [ ] | `intel.ts`（英特尔） | 29 处 | 8 处 | `reconcile`（主业赚 53 亿为何代工亏 18.5 亿？）、`governance`（17% 股本稀释与政府补贴）、`nodes`（18A/14A 豪赌）、`crash`（闪崩复盘） |
-| [ ] | `us_h2.ts`（美股 H2 策略） | 12 处 | 0 处 | 核心策略章加 `deepDives`（5% 美债与 AI 见底五层信号大白话拆解） |
-| [ ] | `cnooc.ts`（中海油） | 11 处 | 8 处 | `segments`（拆穿“贸易占 78%”幻觉）、`sensitivity-sheet`（暴利税安全垫）、`aro-bridge`（扣光 1,210 亿海上弃置费真家底） |
-| [ ] | `wuxi.ts`（药明康德） | 10 处 | 8 处 | `profit-bridge`（剥离 31 亿套现与 9.5 亿暗汇损）、`dilution-fx`（股本扩张+汇兑暗雷）、`geopolitics`（北美敞口三档极压） |
-| [ ] | `meituan.ts`（美团） | 9 处 | 6 处 | `pnl-traps`（为什么纯经营利润实为 -3.71 亿？）、`cash-sotp-bridge`（真实自由净现金 392 亿怎么算出 HK\$99.1？） |
+| [x] | `tencent.ts`（腾讯） | 0 处 | 0 处 | ✅ 已补齐 `verdict`、`sotp-mermaid`、`valuation` 三章 `deepDives` + 去黑话（2026-12-16） |
+| [x] | `vrt.ts`（Vertiv 液冷供电） | 0 处 | 0 处 | ✅ 已补齐 `tech-shift`、`uig-bridge`、`valuation` 三章 `deepDives` + 中文单位化与去黑话（2026-12-16） |
+| [x] | `jpm.ts`（摩根大通） | 0 处 | 0 处 | ✅ 已补齐 `fortress-rates`、`pnl-sheet`、`valuation` 三章 `deepDives` + 中文单位化与去黑话（2026-12-16） |
+| [x] | `intel.ts`（英特尔） | 0 处 | 0 处 | ✅ 已补齐 `reconcile`、`governance`、`nodes`、`crash` 四章 `deepDives` + 中文单位化与去黑话（2026-12-16） |
+| [x] | `us_h2.ts`（美股 H2 策略） | 0 处 | 0 处 | ✅ 已补齐 `five-constraints`、`bottoming-flow` 两章 `deepDives` + 中文单位化（2026-12-16） |
+| [x] | `cnooc.ts`（中海油） | 0 处 | 0 处 | ✅ 已补齐 `segments`、`sensitivity-sheet`、`aro-bridge` 三章 `deepDives` + 中文单位化与去黑话（2026-12-16） |
+| [x] | `wuxi.ts`（药明康德） | 0 处 | 0 处 | ✅ 已补齐 `profit-bridge`、`dilution-fx`、`geopolitics` 三章 `deepDives` + 中文单位化与去黑话（2026-12-16） |
+| [x] | `meituan.ts`（美团） | 0 处 | 0 处 | ✅ 已补齐 `pnl-traps`、`cash-sotp-bridge` 两章 `deepDives` + 中文单位化与去黑话（2026-12-16） |
 
 ### P2 轻度清洗（10 本 · 以去内部黑话 + 难懂章补 `deepDives` 为主）
 
-- [ ] `luxshare.ts`（立讯精密：12 处黑话；重点在铜缆/高速互联与果链利润拆解章加 `deepDives`）
-- [ ] `baijiu.ts`（白酒/汾酒：9 处黑话；重点在渠道库存/合同负债与分红压舱石章加 `deepDives`）
-- [ ] `catl.ts`（宁德时代：8 处黑话；重点在质保金/折旧/海外建厂章加 `deepDives`）
-- [ ] `zijin.ts`（紫金矿业：7 处黑话；重点在 21.75% 少数股东分流与分拆折价章加 `deepDives`）
-- [ ] `pharma.ts`（全球医药：6 处黑话；重点在支付天花板/BD 首付款里程碑章加 `deepDives`）
-- [ ] `moutai.ts`（贵州茅台出海：6 处黑话；重点在渠道收权与直营毛利章加 `deepDives`）
-- [ ] `midea.ts`（美的集团：5 处黑话；重点在 OBM 出海与真实自由现金流章加 `deepDives`）
-- [ ] `alibaba.ts`（阿里巴巴：5 处黑话，顺带同步 3.3 节；重点在自由现金流转负与 AI 云裂变章加 `deepDives`）
-- [ ] `hog.ts`（牧原/生猪：3 处黑话；重点在完全养殖成本与周期底部估值章加 `deepDives`）
-- [ ] `shosha.ts`（日本五大商社：6 处英文单位；重点在日元套利发债与巴菲特持股账本章加 `deepDives`）
+- [x] `luxshare.ts`（立讯精密：0 处单位/黑话残留；已补 `profit-bridge`、`engines` 两章 `deepDives`，2026-12-16）
+- [x] `baijiu.ts`（白酒/汾酒：0 处单位/黑话残留；已补 `barbell`、`traps` 两章 `deepDives`，2026-12-16）
+- [x] `catl.ts`（宁德时代：0 处单位/黑话残留；已补 `cash-stress`、`hegemony` 两章 `deepDives`，2026-12-16）
+- [x] `zijin.ts`（紫金矿业：0 处单位/黑话残留；已补 `leakage-bridge`、`ah-compare` 两章 `deepDives`，2026-12-16）
+- [x] `pharma.ts`（全球医药：0 处单位/黑话残留；已补 `lens`、`beone-bridge` 两章 `deepDives`，2026-12-16）
+- [x] `moutai.ts`（贵州茅台出海：0 处单位/黑话残留；已补 `flywheel`、`redflags` 两章 `deepDives`，2026-12-16）
+- [x] `midea.ts`（美的集团：0 处单位/黑话残留；已补 `global-shark`、`accounting-trap` 两章 `deepDives`，2026-12-16）
+- [x] `alibaba.ts`（阿里巴巴：0 处单位/黑话残留；已补 `verdict`、`balance-sotp` 两章 `deepDives`，2026-12-16）
+- [x] `hog.ts`（牧原/生猪：0 处单位/黑话残留；已补 `cost`、`redflags` 两章 `deepDives`，2026-12-16）
+- [x] `shosha.ts`（日本五大商社：0 处单位/黑话残留；已补 `verdict`、`five-giants-sheet` 两章 `deepDives`，2026-12-16）
 
 ### 暂无需清洗（2 本）& 待新上站（2 本，直接按新标准一步到位）
 
 - 暂无需清洗：`roadmap2027.ts`、`semiconductor.ts`（0 处英文单位与黑话，按需补 `deepDives` 即可）。
-- 待新上站（直接按 `agent.md` 第一性原理 + `deepDives` 模板编写）：`microsoft.ts`（微软）、`visa.ts`（Visa）、`hkex.ts`（香港交易所）。
+- [x] 新上站（已按 `agent.md` 第一性原理 + `deepDives` 模板一步到位完成中英双语 Web Book 并注册）：`microsoft.ts`（微软）、`visa.ts`（Visa）、`hkex.ts`（香港交易所）。
 
 ---
 

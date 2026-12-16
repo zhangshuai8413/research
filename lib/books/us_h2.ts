@@ -9,7 +9,7 @@ export const usH2Book: Book = {
       title: "读《美股 2026 H2 复盘与 AI 见底路线图》先抓这三问",
       points: [
         "10/6 标普触及 7,844.52 高点后，为何短短两个月出现 SPX -12%、纳指 QQQ -19.8%、费城半导体 SOX -35% 至 -37% 的深蹲？",
-        "是 AI 叙事破灭，还是再通胀（CPI 3.7% / Brent $92）、$700B–$800B CapEx 折旧潮与 Neocloud 私人信贷风险五大约束共振？",
+        "是 AI 叙事破灭，还是再通胀（CPI 3.7% / Brent $92）、$7,000 亿–$8,000 亿 CapEx 折旧潮与 Neocloud 私人信贷风险五大约束共振？",
         "五层见底信号走到第几步，2027 年标普 7,800–8,700 目标背后 Bear / Base / Bull 三情景怎么走？",
       ],
     },
@@ -26,7 +26,7 @@ export const usH2Book: Book = {
     title: "美股 2026 H2 复盘与 AI 见底路线图：SOX -37% 后的五层出清信号",
     stance: "结构性牛市的中期压力测试：SPX 7,257（17.5x）已低于 5 年均值 19.7x，2027 年大行一致看涨 7,800–8,700，重点盯住 5% 美债与信贷拐点",
     blurb:
-      "基于 2026-12-08 收盘（SPX 7,257.08、QQQ $649.69、Nasdaq 24,026.11、VIX 21.83、10Y 美债 5.01%）：复盘 10 月至今跨板块回撤烈度（SOX -35%~-37% vs 软件 IGV -4.5%~-6.5%），拆解再通胀、$700–800B CapEx 折旧与 Oracle/Neocloud 信贷五大压制，并构建五层见底路线图与 2027 标普三情景。",
+      "基于 2026-12-08 收盘（SPX 7,257.08、QQQ $649.69、Nasdaq 24,026.11、VIX 21.83、10Y 美债 5.01%）：复盘 10 月至今跨板块回撤烈度（SOX -35%~-37% vs 软件 IGV -4.5%~-6.5%），拆解再通胀、$7,000–$8,000 亿 CapEx 折旧与 Oracle/Neocloud 信贷五大压制，并构建五层见底路线图与 2027 标普三情景。",
   },
   en: {
     title: "US Market H2 2026 Review & AI Bottoming Roadmap: After SOX's -37% Reset",
@@ -42,7 +42,7 @@ export const usH2Book: Book = {
       source: "2026-12-08 美股收盘数据（SPX 7,257.08、QQQ $649.69、VIX 21.83、10Y 美债 5.01%）及 H2 板块回撤统计",
       zh: {
         title: "H2 复盘总论：芯片杀回 15x、标普跌破五年均值 17.5x，真摔还是假摔？",
-        stance: "非基本面崩塌，而是 5.01% 美债利率 + $800B CapEx 折旧焦虑 + 税损抛售驱动的估值去泡沫",
+        stance: "非基本面崩塌，而是 5.01% 美债利率 + $8,000 亿 CapEx 折旧焦虑 + 税损抛售驱动的估值去泡沫",
         summary:
           "自 2026 年 10 月 6 日标普 500 见顶 7,844.52 以来，美股经历了一轮精准打击高 Beta AI 硬件的剧烈清洗：标普最大回撤 -11.6% 至 -12%，纳指 QQQ 于 11 月 20 日最大回撤 -19.8%，费城半导体 SOX 更是深挫 -35% 至 -37%（前瞻估值杀至 ~15x）。与此同时，SPX 17.5x 已明显低于 5 年均值（19.7x）与 10 年均值（19.1x）。",
         points: [
@@ -136,16 +136,16 @@ export const usH2Book: Book = {
       layout: "sheet",
       source: "H2 2026 压制美股与 AI 板块的五大宏观、资本开支与信贷约束拆解",
       zh: {
-        title: "五大压制约束：从 3.7% 再通胀到 $800B 折旧与 Neocloud 信贷",
+        title: "五大压制约束：从 3.7% 再通胀到 $8,000 亿 折旧与 Neocloud 信贷",
         stance: "压垮算力估值的不是需求消失，而是“加息再通胀 + 折旧海啸 + AI 应用货币化滞后”的三重挤压",
         summary:
-          "为什么台积电营收暴增 +63.5% 美股算力却在 H2 暴跌？因为五大硬约束同时发力：再通胀倒逼沃什加息、$700B–$800B 资本开支引发 2027–2029 折旧潮担忧、OpenAI ~$50B ARR（较原计划低 20%）与 Oracle CDS/Neocloud 私人信贷风险暴露、SaaSpocalypse 余波以及年底税损抛售。",
+          "为什么台积电营收暴增 +63.5% 美股算力却在 H2 暴跌？因为五大硬约束同时发力：再通胀倒逼沃什加息、$7,000 亿–$8,000 亿 资本开支引发 2027–2029 折旧潮担忧、OpenAI ~$500 亿 ARR（较原计划低 20%）与 Oracle CDS/Neocloud 私人信贷风险暴露、SaaSpocalypse 余波以及年底税损抛售。",
         sheet: {
           caption: "2026 H2 美股与 AI 板块五大核心约束矩阵",
           kpis: [
             { label: "再通胀读数", value: "CPI ~3.7%", note: "Core PCE ~3.3% · Brent ~$92", tone: "bad" },
-            { label: "云厂 CapEx 规模", value: "$700–800B", note: "2027–2029 D&A 折旧浪潮", tone: "warn" },
-            { label: "OpenAI ARR 预期差", value: "~$50B ARR", note: "较原定激进计划低约 -20%", tone: "warn" },
+            { label: "云厂 CapEx 规模", value: "$7,000–$8,000 亿", note: "2027–2029 D&A 折旧浪潮", tone: "warn" },
+            { label: "OpenAI ARR 预期差", value: "~$500 亿 ARR", note: "较原定激进计划低约 -20%", tone: "warn" },
             { label: "10Y 美债峰值", value: "5.01%", note: "VIX 升至 21.83", tone: "bad" },
           ],
           headers: ["核心数据锚点", "传导机制", "解除信号"],
@@ -165,7 +165,7 @@ export const usH2Book: Book = {
               badge: "盈利担忧",
               tone: "warn",
               cells: [
-                { text: "$700B–$800B 年化开支", tone: "warn" },
+                { text: "$7,000 亿–$8,000 亿 年化开支", tone: "warn" },
                 "市场担忧 2027–2029 年巨额 GPU 折旧集中入表，吞噬云巨头自由现金流与利润率",
                 "云业务营收/AI ARR 增速证明 ROIC > 资本成本",
               ],
@@ -175,7 +175,7 @@ export const usH2Book: Book = {
               badge: "信用传导",
               tone: "warn",
               cells: [
-                { text: "OpenAI ~$50B ARR (-20%)", tone: "warn" },
+                { text: "OpenAI ~$500 亿 ARR (-20%)", tone: "warn" },
                 "OpenAI 收入略低于激进预期，叠加 Oracle CDS 走阔与高杠杆 Neocloud 私人信贷再融资压力",
                 "Oracle/CoreWeave 等信用利差收窄、融资成本稳定",
               ],
@@ -198,6 +198,31 @@ export const usH2Book: Book = {
             },
           ],
         },
+      
+        deepDives: [
+          {
+            "tag": "为什么大跌",
+            "prompt": "台积电业绩狂涨 +63.5%，为什么下半年美股 AI 股反而暴跌？",
+            "summary": "核心结论：不是 AI 需求突然没了，而是“5% 高利率杀估值 + $7,000–$8,000 亿扩产折旧潮 + 算力信贷担忧”三座大山同时压下来。",
+            "points": [
+              {
+                "label": "第一座山：通胀抬头逼出加息，10 年美债冲破 5%",
+                "value": "CPI 3.7% · 油价 $92 · 美债 5.01%",
+                "text": "无风险利率一冲上 5%，高估值的科技股估值倍数首当其冲被压缩，得等油价回到 $80 下方才松绑。"
+              },
+              {
+                "label": "第二座山：云巨头砸 $7,000–$8,000 亿后的折旧焦虑",
+                "value": "2027–2029 年固定折旧集中爬坡",
+                "text": "市场开始计较：这么多显卡买回去，OpenAI 年化收入约 $500 亿（比最激进预期低两成）能不能迅速赚回成本？"
+              },
+              {
+                "label": "第三座山：高杠杆算力租户信贷与年底税损砸盘",
+                "value": "恐慌指数 VIX 升至 21.83",
+                "text": "年末机构集中卖亏损仓位抵税，放大了短期情绪踩踏，但往往也砸出左侧黄金坑。"
+              }
+            ]
+          }
+        ],
       },
       en: {
         title: "Five Structural Constraints: From 3.7% Reflation to Neocloud Credit",
@@ -310,7 +335,7 @@ export const usH2Book: Book = {
               title: "第 4 层 · 基本面 CapEx 与 ROIC",
               badge: "1月财报季",
               tone: "mid",
-              bottleneck: "市场质疑 $700B–$800B 开支能否覆盖 2027–2029 D&A",
+              bottleneck: "市场质疑 $7,000 亿–$8,000 亿 开支能否覆盖 2027–2029 D&A",
               catalyst: "Q4 云厂财报确认 2027 CapEx 稳健增长且云利润率未崩",
               result: "配合 TSMC +63.5% 营收铁证，确立盈利继续上修",
               metric: "2027 SPX EPS >$415",
@@ -326,6 +351,31 @@ export const usH2Book: Book = {
             },
           ],
         },
+      
+        deepDives: [
+          {
+            "tag": "五层抄底信号",
+            "prompt": "美股这一轮到底跌到位了吗？怎么判断什么时候该出手？",
+            "summary": "核心结论：情绪超卖和年底税损（第 1 层）已到尾声，适合左侧分批接回便宜硬件；但真正大涨（右侧主升浪）必须等 10 年美债回落到 4.65% 以下。",
+            "points": [
+              {
+                "label": "第 1 层（已到位）：纳指回撤近两成 + 年底税损尾声",
+                "value": "QQQ -19.8% · 半导体指数 -37%",
+                "text": "圣诞后税损抛压一结束、恐慌指数跌回 18 以下，情绪底就基本探明，可以左侧分批捡 15 倍左右的算力核心。"
+              },
+              {
+                "label": "第 2 层（最关键门闩）：10 年期美债掉头回落",
+                "value": "盯紧 10Y 美债 < 4.65%",
+                "text": "只要油价降温和核心通胀回落让美债收益率退守 4.65% 下方，标普估值的天花板就会立刻打开。"
+              },
+              {
+                "label": "第 3–4 层（中期确认）：信贷企稳 + 1 月云厂不砍单",
+                "value": "1 月财报季验 2027 建厂预算",
+                "text": "只要头部云大厂财报确认 2027 年资本开支照常推进，AI 崩盘论就会不攻自破。"
+              }
+            ]
+          }
+        ],
       },
       en: {
         title: "Five-Layer Bottoming Roadmap: From Tax-Loss Washout to Rate & Credit Relief",

@@ -26,7 +26,7 @@ export const amazonBook: Book = {
     title: "亚马逊：穿透 $2,200 亿基建迷雾与影子账本",
     stance: "表面是负自由现金流与暴增债务，底层是 $5,780 亿 RPO 工业建厂、$2,300 亿影子家底与 10 倍零售倒挂",
     blurb:
-      "基于 2026 Q3 10-Q、12 月 $130 亿可转债及 Anthropic 上市行情：用桑基图零差额轧平 $2,019.44 亿七大收入，双轴拆解利润新高与 CapEx 死亡谷，双坐标系揭开沃尔玛 40 倍倒挂，穿透 $4,658 亿广义刚性债租与 Capped Call，锚定 $255.26 给出 SOTP 三情景标尺。",
+      "基于 2026 Q3 10-Q、12 月 $130 亿可转债及 Anthropic 上市行情：用桑基图全景拆解 $2,019.44 亿七大收入，双轴拆解利润新高与 CapEx 死亡谷，双坐标系揭开沃尔玛 40 倍倒挂，穿透 $4,658 亿广义刚性债租与 Capped Call，锚定 $255.26 给出 SOTP 三情景标尺。",
   },
   en: {
     title: "Amazon: Past the $220B CapEx Fog & Shadow Ledger",
@@ -56,7 +56,7 @@ export const amazonBook: Book = {
               rightLabel: "纯金融净负债（含 12 月可转债）",
             },
             anchor:
-              "市场盯着长期债 9 个月暴增 $1,075 亿至 $1,731 亿，却忽略了 10-Q 中优先股（$925 亿）与藏在 AOCI 的可转债（$1,462 亿）；Anthropic 11 月上市（市值 ~$1.72T–$1.75T）后税前经济价值达 ~$3,500 亿，按 23% 税负 + 15% 流动性/循环折价后仍值 ~$2,300 亿。",
+              "市场盯着长期债 9 个月暴增 $1,075 亿至 $1,731 亿，却忽略了 10-Q 中优先股（$925 亿）与藏在 AOCI 的可转债（$1,462 亿）；Anthropic 11 月上市（市值 ~$1.72 万亿–$1.75 万亿）后税前经济价值达 ~$3,500 亿，按 23% 税负 + 15% 流动性/循环折价后仍值 ~$2,300 亿。",
             so: "净金融负债仅占 TTM OCF（$1,683 亿）的 0.43x，叠加影子股权足以把净债清零三遍。",
           },
           {
@@ -85,8 +85,60 @@ export const amazonBook: Book = {
           },
         ],
         footnotes: [
-          { id: "1", text: "基础股本 108.13 亿股（2026-10-21 10-Q 封面，对应市值 $2.76T）；Q3 加权稀释股本 109.29 亿股（对应市值 $2.79T）。" },
+          { id: "1", text: "基础股本 108.13 亿股（2026-10-21 10-Q 封面，对应市值 $2.76 万亿）；Q3 加权稀释股本 109.29 亿股（对应市值 $2.79 万亿）。" },
           { id: "2", text: "组合定性：B+ 类（云基础设施 + 站内广告 + 机器人履约三引擎复利基石，附带低轨卫星 Leo 与无人车 Zoox 免费期权）。" },
+        ],
+      
+        deepDives: [
+          {
+            "tag": "影子家底与倒挂",
+            "prompt": "亚马逊的“$2,300 亿影子家底”和“零售只卖 10 倍倒挂”到底怎么算的？",
+            "summary": "核心结论：Anthropic 上市后亚马逊持股税后打折仍值 $2,300 亿（够把净债清零三遍）；把云业务和股权剥出来后，利润比沃尔玛高三成的零售加广告只卖约 10 倍营业利润。",
+            "points": [
+              {
+                "label": "影子家底：Anthropic 股权把净负债盖住三倍",
+                "value": "税后折价净值 $2,300 亿 vs. 纯净债 $719 亿",
+                "text": "大家盯着长期债涨到 $1,731 亿发慌，却漏掉亚马逊手里藏着估值约 $1.72–$1.75 万亿的 Anthropic 股权（税前值 ~$3,500 亿，扣完税再打 85 折仍值 $2,300 亿）。"
+              },
+              {
+                "label": "零售倒挂：利润比沃尔玛高 33%，估值只有人家零头",
+                "value": "隐含零售仅 ~10 倍 EBIT vs. 沃尔玛 38–43 倍 PE",
+                "text": "剔除 $2,300 亿股权、加回 $720 亿净债，核心主业企业价值约 $2.63 万亿；单给 AWS 22 倍营利就值 $2.13 万亿，剩下单季赚 $103 亿营利的零售+广告只算了 $4,960 亿。"
+              },
+              {
+                "label": "一眼看穿：花合理价买 AWS，三折白捡零售广告印钞机",
+                "value": "现价 $255.26 · 对应 2027 共识 23.9 倍 PE",
+                "text": "表观 2026 年 19.9 倍市盈率掺了股权浮盈水分不能直接用，但拆开主业一算，亚马逊反而是科技巨头里少有的低估双引擎。"
+              }
+            ],
+            "more": {
+              "buttonLabel": "继续深挖：影子资产与零售倒挂拆解账",
+              "title": "亚马逊现价 $255.26 背后的隐形家底",
+              "intro": "按全稀释 109.29 亿股（总市值 $2.79 万亿）一步步剥离出最便宜的那块肉：",
+              "items": [
+                {
+                  "label": "Anthropic 股权税后折价净值",
+                  "value": "$2,300 亿",
+                  "note": "税前经济价值 ~$3,500 亿，按 23% 税率 + 15% 流动性折价保守计入"
+                },
+                {
+                  "label": "纯金融净负债（含 12 月新债）",
+                  "value": "$719 亿",
+                  "note": "仅占近 12 个月经营现金流 $1,683 亿的 0.43 倍，影子股权可覆盖 3.2 倍"
+                },
+                {
+                  "label": "AWS 云业务单独估价",
+                  "value": "$2.13 万亿（22 倍 2027E EBIT）",
+                  "note": "Q3 同比加速至 +39.3%，营业利润率 38.65%，已签积压订单 $5,780 亿"
+                },
+                {
+                  "label": "剩余零售+广告+会员隐含价",
+                  "value": "~$4,960 亿（约 10 倍 EBIT）",
+                  "note": "单季营业利润 $103 亿，远超沃尔玛的 $77.7 亿（沃尔玛市值 $1.01 万亿）"
+                }
+              ]
+            }
+          }
         ],
       },
       en: {
@@ -146,24 +198,24 @@ export const amazonBook: Book = {
       layout: "sankey",
       source: "Amazon.com, Inc. Form 10-Q for Q3 2026（截至 2026-09-30，三大分部与七大产品双口径差额均为 0.00）",
       zh: {
-        title: "零差额账本：2026 Q3 $2,019.44 亿收入与营业利润全景流向",
+        title: "全景账本：2026 Q3 $2,019.44 亿收入与营业利润全景流向",
         stance: "服务类收入占比已突破 63.3%，AWS 用 22.8% 的营收扛起了全集团 63.3% 的营业利润",
         summary:
-          "把亚马逊财报当纯电商看已经彻底过时：2026 Q3 七大业务精确汇入 $201,944M 净销售额（+12%，差额 0.00），其中 3P 卖家、AWS、广告与订阅四大高杠杆服务占比达 63.3%，推升单季合并营业利润创历史新高至 $28,076M（OPM 13.90%）。",
+          "把亚马逊财报当纯电商看已经彻底过时：2026 Q3 七大业务精确汇入 $2,019.44 亿 净销售额（+12%，差额 0.00），其中 3P 卖家、AWS、广告与订阅四大高杠杆服务占比达 63.3%，推升单季合并营业利润创历史新高至 $280.76 亿（OPM 13.90%）。",
         sankey: {
-          caption: "2026 Q3 亚马逊七大产品收入 → 合并净销售额 → 营业利润 / 费用零差额桑基流向（单位：百万美元）",
+          caption: "2026 Q3 亚马逊七大产品收入 → 合并净销售额 → 营业利润 / 费用全景桑基流向（单位：百万美元）",
           nodes: [
-            { id: "online", label: "1P 线上自营", value: 68470, display: "$68.47B", sublabel: "33.9% · +2%（总额法流量底座）", column: 0, tone: "neutral" },
-            { id: "tp", label: "3P 卖家服务", value: 46492, display: "$46.49B", sublabel: "23.0% · +9%（净额法佣金+FBA）", column: 0, tone: "core" },
-            { id: "aws", label: "AWS 云计算", value: 45984, display: "$45.98B", sublabel: "22.8% · +39.3% · 营利率 38.65%", column: 0, tone: "profit" },
-            { id: "ads", label: "数字广告", value: 19637, display: "$19.64B", sublabel: "9.7% · 年化 ~$80B（估 55%+ OPM）", column: 0, tone: "profit" },
-            { id: "sub", label: "Prime 订阅", value: 14006, display: "$14.01B", sublabel: "6.9% · +11% · 高粘性会员锁客", column: 0, tone: "core" },
-            { id: "phys", label: "实体店及其他", value: 7355, display: "$7.36B", sublabel: "3.6% · Whole Foods $5.71B + 其他 $1.65B", column: 0, tone: "neutral" },
-            { id: "rev", label: "合并净销售额", value: 201944, display: "$201.94B", sublabel: "+12% YoY · 零差额 0.00", column: 1, tone: "core" },
-            { id: "op", label: "合并营业利润", value: 28076, display: "$28.08B", sublabel: "OPM 13.90% · AWS 占 63.3%", column: 2, tone: "profit" },
-            { id: "cogs", label: "营业成本", value: 94573, display: "$94.57B", sublabel: "46.83%", column: 2, tone: "cost" },
-            { id: "tech", label: "技术与基建", value: 34814, display: "$34.81B", sublabel: "17.24%（含 AI/服务器折旧）", column: 2, tone: "cost" },
-            { id: "fulfill", label: "履约与营销管理", value: 44481, display: "$44.48B", sublabel: "履约 $30.0B + 营销/G&A/其他 $14.5B", column: 2, tone: "cost" },
+            { id: "online", label: "1P 线上自营", value: 68470, display: "$684.7 亿", sublabel: "33.9% · +2%（总额法流量底座）", column: 0, tone: "neutral" },
+            { id: "tp", label: "3P 卖家服务", value: 46492, display: "$464.9 亿", sublabel: "23.0% · +9%（净额法佣金+FBA）", column: 0, tone: "core" },
+            { id: "aws", label: "AWS 云计算", value: 45984, display: "$459.8 亿", sublabel: "22.8% · +39.3% · 营利率 38.65%", column: 0, tone: "profit" },
+            { id: "ads", label: "数字广告", value: 19637, display: "$196.4 亿", sublabel: "9.7% · 年化 ~$800 亿（估 55%+ OPM）", column: 0, tone: "profit" },
+            { id: "sub", label: "Prime 订阅", value: 14006, display: "$140.1 亿", sublabel: "6.9% · +11% · 高粘性会员锁客", column: 0, tone: "core" },
+            { id: "phys", label: "实体店及其他", value: 7355, display: "$73.6 亿", sublabel: "3.6% · Whole Foods $57.1 亿 + 其他 $16.5 亿", column: 0, tone: "neutral" },
+            { id: "rev", label: "合并净销售额", value: 201944, display: "$2,019.4 亿", sublabel: "+12% 同比 · 全口径核对", column: 1, tone: "core" },
+            { id: "op", label: "合并营业利润", value: 28076, display: "$280.8 亿", sublabel: "OPM 13.90% · AWS 占 63.3%", column: 2, tone: "profit" },
+            { id: "cogs", label: "营业成本", value: 94573, display: "$945.7 亿", sublabel: "46.83%", column: 2, tone: "cost" },
+            { id: "tech", label: "技术与基建", value: 34814, display: "$348.1 亿", sublabel: "17.24%（含 AI/服务器折旧）", column: 2, tone: "cost" },
+            { id: "fulfill", label: "履约与营销管理", value: 44481, display: "$444.8 亿", sublabel: "履约 $300 亿 + 营销/G&A/其他 $145 亿", column: 2, tone: "cost" },
           ],
           links: [
             { from: "online", to: "rev", value: 68470, tone: "neutral" },
@@ -178,23 +230,23 @@ export const amazonBook: Book = {
             { from: "rev", to: "fulfill", value: 44481, tone: "cost" },
           ],
           callout: {
-            title: "三大报告分部同样 0.00 差额精确轧平",
-            body: "2026 Q3 北美营收 $112,852M（+6%，营利 $8,723M / OPM 7.73%）+ 国际 $43,108M（+5%，营利 $1,580M / OPM 3.67%）+ AWS $45,984M（+39.3%，营利 $17,773M / OPM 38.65%）= $201,944M 营收与 $28,076M 营业利润。AWS 9M 营业利润 $485.55 亿已超 2025 全年（$456 亿）。",
+            title: "三大报告分部相加与总营收完全吻合",
+            body: "2026 Q3 北美营收 $1,128.52 亿（+6%，营利 $87.23 亿 / OPM 7.73%）+ 国际 $431.08 亿（+5%，营利 $15.8 亿 / OPM 3.67%）+ AWS $459.84 亿（+39.3%，营利 $177.73 亿 / OPM 38.65%）= $2,019.44 亿 营收与 $280.76 亿 营业利润。AWS 9M 营业利润 $485.55 亿已超 2025 全年（$456 亿）。",
             tone: "tip",
           },
         },
         appendix: {
-          title: "展开核对：2026 9M 三大分部与合并利润表零差额明细（$M）",
-          intro: "依据 2026 Q3 Form 10-Q，三大分部与合并利润表从营收至净利润全部精确轧平（差额 0.00）：",
+          title: "展开核对：2026 9M 三大分部与合并利润表逐项核对明细（亿美元）",
+          intro: "依据 2026 Q3 Form 10-Q，三大分部与合并利润表从营收至净利润逐项严丝合缝核对：",
           items: [
-            { label: "9M 2026 三大分部营收", value: "$584,069M", note: "北美 $333,172M (57.04%) + 国际 $125,094M (21.42%) + AWS $125,803M (21.54%)，差额 0.00" },
-            { label: "9M 2026 三大分部营业利润", value: "$79,389M (13.59%)", note: "北美 $26,113M (7.84%) + 国际 $4,721M (3.77%) + AWS $48,555M (38.60%，占 61.16%)" },
-            { label: "Q3 营业利润 → 净利润", value: "$20,685M ($1.89/股)", note: "OP $28,076M + 利息收入 $1,187M − 利息费用 $1,691M − 其他净损 $703M = EBT $26,869M；减税 $6,180M (23%) − 权益法 $4M = $20,685M" },
-            { label: "9M 营业利润 → 净利润", value: "$113,589M (含浮盈)", note: "OP $79,389M + 利息净额 -$188M + 其他净收益 $68,359M（含 $62,853M Anthropic 优先股浮盈）= EBT $147,560M；减税 $33,939M − 权益法 $32M = $113,589M" },
+            { label: "9M 2026 三大分部营收", value: "$5,840.69 亿", note: "北美 $3,331.72 亿 (57.04%) + 国际 $1,250.94 亿 (21.42%) + AWS $1,258.03 亿 (21.54%)，差额 0.00" },
+            { label: "9M 2026 三大分部营业利润", value: "$793.89 亿 (13.59%)", note: "北美 $261.13 亿 (7.84%) + 国际 $47.21 亿 (3.77%) + AWS $485.55 亿 (38.60%，占 61.16%)" },
+            { label: "Q3 营业利润 → 净利润", value: "$206.85 亿 ($1.89/股)", note: "OP $280.76 亿 + 利息收入 $11.87 亿 − 利息费用 $16.91 亿 − 其他净损 $7.03 亿 = EBT $268.69 亿；减税 $61.8 亿 (23%) − 权益法 $400 万 = $206.85 亿" },
+            { label: "9M 营业利润 → 净利润", value: "$1,135.89 亿 (含浮盈)", note: "OP $793.89 亿 + 利息净额 -$1.88 亿 + 其他净收益 $683.59 亿（含 $628.53 亿 Anthropic 优先股浮盈）= EBT $1,475.6 亿；减税 $339.39 亿 − 权益法 $3,200 万 = $1,135.89 亿" },
           ],
         },
         footnotes: [
-          { id: "1", text: "履约与营销管理合计 $44,481M = 履约 $29,997M + 营销 $11,649M + G&A $2,701M + 其他营业费用净额 $134M；加 COGS $94,573M 与技术 $34,814M = $173,868M 总费用。" },
+          { id: "1", text: "履约与营销管理合计 $444.81 亿 = 履约 $299.97 亿 + 营销 $116.49 亿 + G&A $27.01 亿 + 其他营业费用净额 $1.34 亿；加 COGS $945.73 亿 与技术 $348.14 亿 = $1,738.68 亿 总费用。" },
           { id: "2", text: "服务类收入占比 = 1 − (1P 线上自营 33.91% + 实体店 2.83%) = 63.27%。" },
         ],
       },
@@ -277,7 +329,7 @@ export const amazonBook: Book = {
         },
         appendix: {
           title: "展开核对：2026 Q1–Q4E 盈利加速、折旧爬坡与 FCF 死亡谷全表",
-          intro: "单季 Gross CapEx（44,203 + 54,208 + 77,259 = 175,670M）与 OCF（26,032 + 45,387 + 42,422 = 113,841M）均与 9M 精确轧平：",
+          intro: "单季 Gross CapEx（44,203 + 54,208 + 77,259 = $1,756.7 亿）与 OCF（26,032 + 45,387 + 42,422 = $1,138.41 亿）均与前 9 个月累计严丝合缝：",
           items: [
             { label: "2026 Q1 → Q3 合并营收", value: "$1,815 → $2,006 → $2,019 亿", note: "9M 合计 $5,840.7 亿；Q4 官方指引 $2,400–$2,470 亿（+12%–16%）" },
             { label: "2026 Q1 → Q3 营业利润 / OPM", value: "13.14% → 13.69% → 13.90%", note: "Q1 $238.5 亿 → Q2 $274.6 亿 → Q3 $280.8 亿；Q4 指引 $285–$335 亿（去年 $250 亿）" },
@@ -285,6 +337,58 @@ export const amazonBook: Book = {
             { label: "AI 服务器折旧年限逆转", value: "6 年缩回 5 年（2025-01 起）", note: "9M 2026 全集团 D&A 达 $589.9 亿（年化 ~$800 亿），2027–2028 年折旧将跃升至 $1,150–$1,400 亿/年" },
           ],
         },
+      
+        deepDives: [
+          {
+            "tag": "现金流深谷",
+            "prompt": "一年狂砸 $2,200 亿建厂把自由现金流砸成 -$424 亿，这是大雷还是护城河？",
+            "summary": "核心结论：这不是乱烧钱的大雷，而是手握 $5,780 亿已签约云订单的“有单建厂”；但代价是 2027–2028 年折旧会跳到 $1,150–$1,400 亿/年，短期现金流必须熬过深谷。",
+            "points": [
+              {
+                "label": "冰火两重天：利润率创历史新高，现金流跌进深坑",
+                "value": "营业利润率 13.90% · TTM 自由现金流 -$424 亿",
+                "text": "前三季度经营现金流高达 $1,138.4 亿，但因为单季算力建厂支出飙到 $772.6 亿（前 9 月合计 $1,756.7 亿），把自由现金流砸成了大额负数。"
+              },
+              {
+                "label": "为什么不是盲目赌博：订单积压盖住 2.6 倍建厂钱",
+                "value": "AWS 已签未履约订单 $5,780 亿",
+                "text": "AWS 连续 6 季加速到 +39.3%，自研芯片 Trainium3 预售一空、Trainium4 直接兼容英伟达互联，先签下大客户长单再盖机房，确定性远高于空转烧钱。"
+              },
+              {
+                "label": "真正要熬的苦日子：折旧年限缩回 5 年",
+                "value": "年折旧将从 ~$800 亿飙至 $1,150–$1,400 亿",
+                "text": "亚马逊主动把 AI 服务器折旧从 6 年缩回 5 年，未来两年利润表要硬扛超千亿美元折旧，只有 AWS 增速保持 35% 以上才能轻松消化。"
+              }
+            ],
+            "more": {
+              "buttonLabel": "继续深挖：Q1–Q3 建厂支出与折旧爬坡账",
+              "title": "亚马逊 2026 资本开支与自由现金流深谷追踪",
+              "intro": "看清利润表和现金流量表为什么在 2026 年彻底劈叉：",
+              "items": [
+                {
+                  "label": "2026 Q1 → Q3 单季营业利润率",
+                  "value": "13.14% → 13.69% → 13.90%",
+                  "note": "Q3 营业利润 $280.8 亿，Q4 官方指引继续冲向 $285–$335 亿"
+                },
+                {
+                  "label": "2026 Q1 → Q3 单季总资本开支",
+                  "value": "$442 亿 → $542 亿 → $772.6 亿",
+                  "note": "前 9 月总支出 $1,756.7 亿（+90.3%），全年净支出指引 ~$2,200 亿"
+                },
+                {
+                  "label": "近 12 个月自由现金流轨迹",
+                  "value": "+$12 亿 → -$76 亿 → -$424 亿",
+                  "note": "建厂速度短期跑赢 $1,683 亿经营现金流，形成典型“自由现金流深谷”"
+                },
+                {
+                  "label": "2027–2028 年折旧压力测试",
+                  "value": "年折旧 $1,150–$1,400 亿",
+                  "note": "服务器折旧缩至 5 年，须盯紧 AWS 营业利润率能否守住 37%"
+                }
+              ]
+            }
+          }
+        ],
       },
       en: {
         title: "Fire & Ice: Record 13.9% OPM vs. $175.7B CapEx Cash Valley",
@@ -328,10 +432,10 @@ export const amazonBook: Book = {
         sheet: {
           caption: "2026 Q3 / 12 月初双坐标系横向对标（云巨头 + 零售/电商标杆，拉平总额法/净额法）",
           kpis: [
-            { label: "AWS 全球公有云地位", value: "#1 ($46.0B/季)", note: "+39.3% YoY · OPM 38.65%", tone: "good" },
+            { label: "AWS 全球公有云地位", value: "#1 ($460 亿/季)", note: "+39.3% 同比 · OPM 38.65%", tone: "good" },
             { label: "AMZN 2027E P/E", value: "23.9x", note: "低于微软 26x、远低于沃尔玛 40x", tone: "good" },
             { label: "2026 CapEx 指引", value: "$2,200 亿", note: "全球科技巨头之首", tone: "warn" },
-            { label: "零售+广告 vs 沃尔玛", value: "$10.3B vs $7.8B", note: "单季营利比 WMT 高 +33%", tone: "good" },
+            { label: "零售+广告 vs 沃尔玛", value: "$103 亿 vs $78 亿", note: "单季营利比 WMT 高 +33%", tone: "good" },
           ],
           headers: ["总市值", "27E P/E", "单季营收 / 云营收", "利润率 & 增速", "护城河与核心压制"],
           rows: [
@@ -341,11 +445,11 @@ export const amazonBook: Book = {
               badge: "焦点",
               tone: "info",
               cells: [
-                { text: "$2.79T", align: "right" },
+                { text: "$2.79 万亿", align: "right" },
                 { text: "23.9x", tone: "good", align: "right" },
-                { text: "$201.9B / AWS $46.0B", align: "right" },
+                { text: "$2,019 亿 / AWS $460 亿", align: "right" },
                 { text: "AWS 38.7% · +39.3%", tone: "good", status: "good" },
-                "Trainium3 售罄 + 百万机器人 + Anthropic；压制在 $220B CapEx",
+                "Trainium3 售罄 + 百万机器人 + Anthropic；压制在 $2,200 亿 CapEx",
               ],
             },
             {
@@ -354,11 +458,11 @@ export const amazonBook: Book = {
               badge: "云 #3",
               tone: "neutral",
               cells: [
-                { text: "~$3.50T", align: "right" },
+                { text: "~$3.5 万亿", align: "right" },
                 { text: "~19.4x", tone: "good", align: "right" },
-                { text: "$127.6B / GCP $30.7B", align: "right" },
+                { text: "$1,276 亿 / GCP $307 亿", align: "right" },
                 { text: "GCP 36.2% · +103%", tone: "good", status: "good" },
-                "TPU 商用外销最强 + Anthropic/SpaceX 股权；26 CapEx $200B",
+                "TPU 商用外销最强 + Anthropic/SpaceX 股权；26 CapEx $2,000 亿",
               ],
             },
             {
@@ -367,11 +471,11 @@ export const amazonBook: Book = {
               badge: "云 #2",
               tone: "neutral",
               cells: [
-                { text: "~$3.34–3.8T", align: "right" },
+                { text: "~$3.34–3.8 万亿", align: "right" },
                 { text: "~26–27x", align: "right" },
-                { text: "$92.3B / Azure ~$33.2B", align: "right" },
+                { text: "$923 亿 / Azure ~$332 亿", align: "right" },
                 { text: "集团 OPM 49.8% · +48%", tone: "good", status: "good" },
-                "OpenAI ~27% 权益；Maia 自研芯片进度偏慢，26 CapEx ~$173B",
+                "OpenAI ~27% 权益；Maia 自研芯片进度偏慢，26 CapEx ~$1,730 亿",
               ],
             },
             {
@@ -380,10 +484,10 @@ export const amazonBook: Book = {
               badge: "估值倒挂",
               tone: "warn",
               cells: [
-                { text: "~$1.01T", align: "right" },
+                { text: "~$1.01 万亿", align: "right" },
                 { text: "38x–43x", tone: "bad", align: "right" },
-                { text: "$188.8B (+5.2%)", align: "right" },
-                { text: "OPM 4.11% ($7.77B)", tone: "warn", status: "warn" },
+                { text: "$1,888 亿 (+5.2%)", align: "right" },
+                { text: "OPM 4.11% ($77.7 亿)", tone: "warn", status: "warn" },
                 "4,600 门店前置仓；单季营利比 AMZN 零售低 25% 却给 $1 万亿",
               ],
             },
@@ -393,10 +497,10 @@ export const amazonBook: Book = {
               badge: "异类标杆",
               tone: "neutral",
               cells: [
-                { text: "~$182B", align: "right" },
+                { text: "~$1,820 亿", align: "right" },
                 { text: "59x–74x", align: "right" },
-                { text: "$3.74B (+32%)", align: "right" },
-                { text: "OPM 15.2% ($0.57B)", status: "good" },
+                { text: "$37.4 亿 (+32%)", align: "right" },
+                { text: "OPM 15.2% ($5.7 亿)", status: "good" },
                 "轻资产独立站 OS、不抢商家流量；印证长尾需求但不撼动 Prime 心智",
               ],
             },
@@ -406,17 +510,17 @@ export const amazonBook: Book = {
               badge: "对手承压",
               tone: "neutral",
               cells: [
-                { text: "~$119B", align: "right" },
+                { text: "~$1,190 亿", align: "right" },
                 { text: "6.5x–7.0x", align: "right" },
-                { text: "~$16.1B (+0.1%)", align: "right" },
-                { text: "OPM 28.8% (~$4.6B)", status: "warn" },
+                { text: "~$161 亿 (+0.1%)", align: "right" },
+                { text: "OPM 28.8% (~$46 亿)", status: "warn" },
                 "美国取消 $800 小额免税后 Temu 转向本土备货，撞上 AMZN 机器人仓墙",
               ],
             },
           ],
           callout: {
             title: "跨境低价冲击终局已明：一旦进入“本土备货”，无人打得过百万机器人仓",
-            body: "2025–2026 年美国全面取消 $800 de minimis 免税待遇后，Temu 被迫涨价并转向美国本土半托管备货，PDD Q3 营收增速骤降至 +0.1% YoY；而亚马逊一边用 Amazon Haul 接住 $20 以下白牌小件，一边用当日达机器人网络与 Prime 锁死高毛利品牌复购。",
+            body: "2025–2026 年美国全面取消 $800 de minimis 免税待遇后，Temu 被迫涨价并转向美国本土半托管备货，PDD Q3 营收增速骤降至 +0.1% 同比；而亚马逊一边用 Amazon Haul 接住 $20 以下白牌小件，一边用当日达机器人网络与 Prime 锁死高毛利品牌复购。",
             tone: "info",
           },
         },
@@ -572,7 +676,7 @@ export const amazonBook: Book = {
               subtitle: "当期全额费用化，远期千亿级期权",
               tone: "risk",
               nodes: [
-                { title: "Amazon Leo 低轨卫星", badge: "百星在轨", metric: "$2B 制造基地", note: "原 Kuiper 更名，追加 $20 亿西雅图量产基地瞄准 2028，唯一能制衡 Starlink 的双寡头候补。" },
+                { title: "Amazon Leo 低轨卫星", badge: "百星在轨", metric: "$20 亿 制造基地", note: "原 Kuiper 更名，追加 $20 亿西雅图量产基地瞄准 2028，唯一能制衡 Starlink 的双寡头候补。" },
                 { title: "Zoox 原生无人车", badge: "拉斯维加斯收费", metric: "接入 Uber", note: "无方向盘原生双向车型获联邦安全豁免并开启公众付费载客，向旧金山/奥斯汀/迈阿密扩张。" },
               ],
             },
@@ -662,7 +766,7 @@ export const amazonBook: Book = {
         summary:
           "看亚马逊资产负债表必须做两道穿透：负债端不能只看“长期借款”，要把 10-Q Note 4 里藏在表外的 $1,649 亿未起租数据中心租约一并亮底；资产端则必须把进利润表的优先股（$925 亿）和藏在 AOCI 的可转债（$1,462 亿）合并还原真实家底。",
         bridge: {
-          caption: "截至 2026 Q3（+12 月新债）纯金融净负债零差额调节桥（单位：亿美元，exact 1,731 + 130 − 1,142 = 719）",
+          caption: "截至 2026 Q3（+12 月新债）纯金融净负债全口径调节桥（单位：亿美元，exact 1,731 + 130 − 1,142 = 719）",
           steps: [
             {
               label: "1. 表内长期有息债务",
@@ -690,13 +794,13 @@ export const amazonBook: Book = {
               value: 719,
               kind: "total",
               display: "$719 亿",
-              note: "精确轧平：1,731 + 130 − 1,142 = 719（0.43x TTM OCF），被 Anthropic 税后折价净值 $2,300 亿覆盖 3.2x！",
+              note: "四项核对：1,731 + 130 − 1,142 = 719（0.43x TTM OCF），被 Anthropic 税后折价净值 $2,300 亿覆盖 3.2x！",
             },
           ],
         },
         formula: {
           title: "9M 2026 主业去噪净利润 & Anthropic 影子股权折现公式",
-          expression: "9M 主业净利 = ($79,389M OP + $3,617M 息收 − $3,805M 息支) × (1 − 23%) = $60,985M (~$610 亿)",
+          expression: "9M 主业净利 = ($793.89 亿 OP + $36.17 亿 息收 − $38.05 亿 息支) × (1 − 23%) = $609.85 亿 (~$610 亿)",
           variables: [
             { symbol: "$683.6 亿", meaning: "9M 利润表 Other income 非经营项（含 $628.5 亿 Anthropic 优先股浮盈），估值必须 100% 剥离" },
             { symbol: "$1,403 亿", meaning: "藏在资产负债表 AOCI 的 Anthropic 可转债（AFS Debt，账面 $1,462 亿）未实现收益，未进利润表" },
@@ -793,8 +897,8 @@ export const amazonBook: Book = {
             lines: [
               "一股一权最优透明度：无双层超级投票权；Bezos 持股 ~8.2%–8.8%（>8.84 亿股）按 10b5-1 平滑减持资助 Blue Origin",
               "CEO 周期高度适配：Andy Jassy 2025 基本年薪仅 $36.5 万（总薪酬 ~$210 万），利益全绑长期 RSU；3 年把北美 OPM 拉至 7.84%",
-              "0.75% 2030 可转债套利：12 月发 $130 亿（最高 $150 亿），比同期限直债省息 350–400 bps（每年省现金利息 $4.5–5.0 亿）",
-              "$524.96 Capped Call 防稀释盾：斥资 $13.85 亿买封顶看涨期权，在股价翻倍至 $524.96（市值超 $5.7T）前几乎零股本稀释",
+              "0.75% 2030 可转债套利：12 月发 $130 亿（最高 $150 亿），比同期限直债省息 350–400 个基点（每年省现金利息 $4.5–5.0 亿）",
+              "$524.96 Capped Call 防稀释盾：斥资 $13.85 亿买封顶看涨期权，在股价翻倍至 $524.96（市值超 $5.7 万亿）前几乎零股本稀释",
             ],
           },
           right: {
@@ -852,8 +956,8 @@ export const amazonBook: Book = {
           caption: "左起三条核心冲击源分别作用于影子股权、AWS 利润率与零售 FBA 绑定机制，最终汇入估值倍数与自由现金流压力",
           code: `flowchart LR
   ANT["<b>Anthropic 解禁</b><br/>12/15 阶梯解禁"] -->|"既当金主又当房东"| DOUBLE["<b>戴维斯双杀</b><br/>股权跌 + RPO 放缓"]
-  CAP["<b>$220B+ CapEx</b><br/>折旧缩至 5 年"] -->|"27-28 D&A $115-140B"| CLIFF["<b>折旧墙压制</b><br/>27E EPS 回落"]
-  FTC["<b>FTC 反垄断大审</b><br/>2027-03-29 开庭"] -->|"55% 轻判 / 35% 限绑定"| FBA["<b>Buy Box / FBA</b><br/>零售 OPM -0~120bps"]
+  CAP["<b>$2,200 亿+ CapEx</b><br/>折旧缩至 5 年"] -->|"27-28 D&A $1,150-1,400 亿"| CLIFF["<b>折旧墙压制</b><br/>27E EPS 回落"]
+  FTC["<b>FTC 反垄断大审</b><br/>2027-03-29 开庭"] -->|"55% 轻判 / 35% 限绑定"| FBA["<b>Buy Box / FBA</b><br/>零售 OPM -0~120 个基点"]
   DOUBLE --> VAL(["<b>估值回撤 25-35%</b><br/>但利息覆盖 >14x"])
   CLIFF --> VAL
   FBA --> VAL
@@ -871,11 +975,11 @@ export const amazonBook: Book = {
           title: "展开核对：上游要素/利率/关税敏感性 & FTC 庭审三档情景",
           intro: "逐项量化外部成本要素冲击与 2027 年 3 月 FTC 反垄断判决概率分布：",
           items: [
-            { label: "AI 算力/电力成本 +10%", value: "-$45 亿至 -$60 亿税前利", note: "拖累 AWS OPM ~2.5pct；靠 Trainium3/4 + 核电 PPA + 紧缺定价权对冲" },
-            { label: "利率上行 +100 bps", value: "短期 -$5~10 亿 / 滚续 -$18 亿", note: "0.75% 可转债 + 多币种定息发债 + $1,142 亿现金利息收入提供缓冲" },
+            { label: "AI 算力/电力成本 +10%", value: "-$45 亿至 -$60 亿税前利", note: "拖累 AWS OPM ~2.5 个百分点；靠 Trainium3/4 + 核电 PPA + 紧缺定价权对冲" },
+            { label: "利率上行 +100 个基点", value: "短期 -$5~10 亿 / 滚续 -$18 亿", note: "0.75% 可转债 + 多币种定息发债 + $1,142 亿现金利息收入提供缓冲" },
             { label: "美国全面关税（成本 +15%）", value: "-$30 亿至 -$65 亿税前利", note: "3P 卖家承压为主且按 GMV 抽佣；取消 de minimis 反重创 Temu/Shein" },
             { label: "FTC 轻度情景（55% 概率）", value: "EPS 影响 < -2%", note: "参照 Google 搜索反垄断先例仅施以行为救济，靴子落地反成利好" },
-            { label: "FTC 中度 / 极端（35% / 10%）", value: "EPS -6%~-9% / 上诉拉锯", note: "中度限制 FBA-Prime 绑定（OPM -80~120bps）；极端结构性分拆将进入 2–4 年上诉" },
+            { label: "FTC 中度 / 极端（35% / 10%）", value: "EPS -6%~-9% / 上诉拉锯", note: "中度限制 FBA-Prime 绑定（OPM -80~120 个基点）；极端结构性分拆将进入 2–4 年上诉" },
           ],
         },
       },
@@ -945,7 +1049,7 @@ export const amazonBook: Book = {
           cards: [
             {
               tag: "乐观情景 Bull",
-              title: "AWS 45%+ 稳居 39% OPM，FTC 轻判 + ANT 稳居 $2T+",
+              title: "AWS 45%+ 稳居 39% OPM，FTC 轻判 + ANT 稳居 $2 万亿+",
               headline: "$383.20 / 股",
               tone: "bull",
               range: {
@@ -962,8 +1066,8 @@ export const amazonBook: Book = {
                 { label: "SOTP 目标市值", value: "$4.25 万亿" },
                 { label: "股价上行空间", value: "+50.1%" },
               ],
-              premise: "Trainium3/4 放量消化折旧，零售+广告 OPM 升至 7.8%，FTC 仅行为救济落地，ANT 稳住 $2.0T+。",
-              verdict: "盈利与估值双击，迈向 5–8 年 $6T–$8T 市值俱乐部。",
+              premise: "Trainium3/4 放量消化折旧，零售+广告 OPM 升至 7.8%，FTC 仅行为救济落地，ANT 稳住 $2 万亿+。",
+              verdict: "盈利与估值双击，迈向 5–8 年 $6 万亿–$8 万亿 市值俱乐部。",
             },
             {
               tag: "基准情景 Base",
@@ -1023,18 +1127,70 @@ export const amazonBook: Book = {
           },
         },
         appendix: {
-          title: "展开核对：伟大公司 6 大基因（52/60）、五大 Kill Switch、催化剂与 10x 雷达",
+          title: "展开核对：伟大公司 6 大基因（52/60）、五大止损红线、催化剂与 10x 雷达",
           intro: "B+ 类复利压舱石完整体检、无条件证伪红线与上下游 10x 候选线索：",
           items: [
-            { label: "伟大公司 6 大基因", value: "52 / 60（极高优）", note: "成本悬崖 8.5｜软硬生态锁死 9.5｜多幕 S 曲线 9.5｜极客执行力 8.5｜经营杠杆 8.5｜5–10 年赔率 7.5（受 $2.79T 体量约束）" },
-            { label: "Kill Switch 1：AWS 失速", value: "增速连 2 季 <25%", note: "或 AWS 营业利润率跌破 30.0%，说明 $2,200 亿重资产折旧开始反噬利润" },
-            { label: "Kill Switch 2：Anthropic 双杀", value: "ANT <$600B 且 RPO 负增", note: "股权资产大幅缩水叠加云订单积压环比转负，循环融资逻辑证伪" },
-            { label: "Kill Switch 3：稀释失控", value: "TTM FCF <-$80B + 裸增发", note: "或无 Capped Call 保护直接增发普通股、年度稀释股本增速突破 2.5%" },
-            { label: "Kill Switch 4 & 5：FTC & 广告", value: "北美 OPM <5% / 广告 <8%", note: "法院禁用核心 FBA-Prime 联动致北美 OPM 连 2 季 <5%，或广告增速 <8% 且 3P 转负" },
+            { label: "伟大公司 6 大基因", value: "52 / 60（极高优）", note: "成本悬崖 8.5｜软硬生态锁死 9.5｜多幕 S 曲线 9.5｜极客执行力 8.5｜经营杠杆 8.5｜5–10 年赔率 7.5（受 $2.79 万亿 体量约束）" },
+            { label: "止损红线 1：AWS 失速", value: "增速连 2 季 <25%", note: "或 AWS 营业利润率跌破 30.0%，说明 $2,200 亿重资产折旧开始反噬利润" },
+            { label: "止损红线 2：Anthropic 双杀", value: "ANT <$6,000 亿 且 RPO 负增", note: "股权资产大幅缩水叠加云订单积压环比转负，循环融资逻辑证伪" },
+            { label: "止损红线 3：稀释失控", value: "TTM FCF <-$800 亿 + 裸增发", note: "或无 Capped Call 保护直接增发普通股、年度稀释股本增速突破 2.5%" },
+            { label: "止损红线 4 & 5：FTC & 广告", value: "北美 OPM <5% / 广告 <8%", note: "法院禁用核心 FBA-Prime 联动致北美 OPM 连 2 季 <5%，或广告增速 <8% 且 3P 转负" },
             { label: "未来 12 个月催化剂日历", value: "2026.12 – 2027 Q3", note: "12/15 ANT 解禁承压测试 → 2027-02 Q4 财报与 2027 CapEx 指引 → 2027-03-29 FTC 开庭 → Q2–Q3 Trainium4/Leo/Zoox 放量" },
             { label: "产业链 10x 候选雷达", value: "MRVL/ALAB · SYM · RKLB", note: "① Marvell/Astera Labs（Trainium ASIC 与高速互连）；② Symbotic（倒逼非亚马逊零售商采购仓储机器人）；③ Rocket Lab（太空宽带发射运力瓶颈）" },
           ],
         },
+      
+        deepDives: [
+          {
+            "tag": "去重估值",
+            "prompt": "剔除 Anthropic 浮盈水分后，亚马逊基准目标价 $312.26 是怎么算的？",
+            "summary": "核心结论：抛弃失真的 2026 年账面市盈率，按 2027 年营业利润拆开给 AWS 23 倍、零售广告 22 倍，加上打折后的隐形股权并预留 $1,000 亿净债，算出基准价 $312.26（+22.3%）。",
+            "points": [
+              {
+                "label": "AWS 引擎：扛住高折旧仍值 $2.23 万亿",
+                "value": "2027E 营业利润 $970 亿 × 23 倍",
+                "text": "即便把 2027 年高折旧全算进去（营业利润率保守压到 37.0%），AWS 营收冲到 $2,620 亿（+42%），给 23 倍仍低于微软云和谷歌云。"
+              },
+              {
+                "label": "零售 + 广告引擎：比沃尔玛便宜一大截的 $1.10 万亿",
+                "value": "2027E 营业利润 $500 亿 × 22 倍",
+                "text": "零售加高毛利站内广告营收破 $7,030 亿、营业利润率 7.1%，按 22 倍估值远低于沃尔玛约 28 倍营业利润的估值水平。"
+              },
+              {
+                "label": "不玩虚的：加隐形股权、预留扩产新债、用远期稀释股本",
+                "value": "悲观 $205.60 · 基准 $312.26 · 乐观 $383.20",
+                "text": "直接按 110.9 亿远期稀释股本（含每年 1.5% 股票奖金稀释）并预留 $1,000 亿净负债缓冲，把低轨卫星和自动驾驶白送记 $0，向上赔率依然超过 22%。"
+              }
+            ],
+            "more": {
+              "buttonLabel": "继续深挖：去重分部估值与三档情景",
+              "title": "亚马逊 2027 年去重 SOTP 估值账本",
+              "intro": "锚定收盘价 $255.26，所有数字均按 110.9 亿远期稀释股本折算：",
+              "items": [
+                {
+                  "label": "AWS 云业务",
+                  "value": "$22,310 亿",
+                  "note": "2027E 营收 $2,620 亿 × 37% 营业利润率 = $970 亿 × 23 倍"
+                },
+                {
+                  "label": "北美+国际零售与广告",
+                  "value": "$11,000 亿",
+                  "note": "2027E 营收 $7,030 亿 × 7.1% 营业利润率 = $500 亿 × 22 倍"
+                },
+                {
+                  "label": "隐形股权 − 预留净金融负债",
+                  "value": "+$1,320 亿",
+                  "note": "Anthropic $2,300 亿 + Rivian $20 亿 − 预留净负债 $1,000 亿（Leo/Zoox 记 $0）"
+                },
+                {
+                  "label": "= 基准目标价（12–18 个月）",
+                  "value": "$312.26 / 股（+22.3%）",
+                  "note": "乐观 $383.20（+50.1%）/ 悲观 $205.60（-19.5%），赔率向上倾斜"
+                }
+              ]
+            }
+          }
+        ],
       },
       en: {
         title: "Deduplicated SOTP, Scenario Ruler & 6 Quarterly KPIs",

@@ -26,7 +26,7 @@ export const amdBook: Book = {
     title: "超威半导体：3.2 亿股权证迷雾与 AI 算力第二极核",
     stance: "以股换单不是骗局而是破壁 CUDA 的顶级阳谋，但估值必须强制按 19.95 亿全权证股本 + 扣 SBC 重算",
     blurb:
-      "基于 2026 Q3 10-Q、12 GW OpenAI/Meta 权证协议与 World Labs 交割：零差额多维利润表拆透 Q3 利润与递延税对冲，双轴呈现 Q1→Q4E 爆发与 FAD 四年杠杆，散点对标 AI 算力五巨头，硬刚 Helios vs. Vera Rubin，桥接 16.6→19.95 亿股本稀释，并给出价格击球区与三核配比。",
+      "基于 2026 Q3 10-Q、12 GW OpenAI/Meta 权证协议与 World Labs 交割：全口径多维利润表拆透 Q3 利润与递延税对冲，双轴呈现 Q1→Q4E 爆发与 FAD 四年杠杆，散点对标 AI 算力五巨头，硬刚 Helios vs. Vera Rubin，桥接 16.6→19.95 亿股本稀释，并给出价格击球区与三核配比。",
   },
   en: {
     title: "AMD: 320M Warrants & the #2 AI Compute Pole",
@@ -45,7 +45,7 @@ export const amdBook: Book = {
         title: "一页定调：破壁 CUDA 的阳谋，与必须重算的全权证估值账",
         stance: "A- 类处于经营杠杆临界点的 AI 算力第二极核：35% 深度回调至 $428.69 后泡沫已大部挤干，但必须严守全稀释 + 扣 SBC 纪律",
         summary:
-          "把 AMD 的 3.2 亿股绩效认股权证想象成“让两大顶级大厨（OpenAI/Meta）入股自家新开的重型厨房”——只有他们真买满 12 GW 算力且把股价干到 $600 才能全额拿股。截至 2026-12-07 收盘 $428.69，现实市值 $718.1B（16.75 亿股），穿透全部权证后隐含全稀释市值 $855.2B（19.95 亿股）。",
+          "把 AMD 的 3.2 亿股绩效认股权证想象成“让两大顶级大厨（OpenAI/Meta）入股自家新开的重型厨房”——只有他们真买满 12 GW 算力且把股价干到 $600 才能全额拿股。截至 2026-12-07 收盘 $428.69，现实市值 $7,181 亿（16.75 亿股），穿透全部权证后隐含全稀释市值 $8,552 亿（19.95 亿股）。",
         points: [
           {
             judge: "逆向分歧一：3.2 亿股权证不是“坏循环融资”，而是击穿 CUDA 的最顶级阳谋",
@@ -80,12 +80,12 @@ export const amdBook: Book = {
               rightLabel: "EPYC 服务器 CPU 营收市占（Venice 爆单）",
             },
             anchor:
-              "AI Agent 爆发把数据中心 CPU:GPU 配比从 1:8 拉回 1:1，2nm EPYC Venice 2027 出货直指 675 万颗（超 NVIDIA Vera）；叠加 Embedded 40.9% 营利率印钞机与 Q4 $170 亿（+66% YoY）强指引，S 曲线斜率已从 PPT 照进财报。",
+              "AI Agent 爆发把数据中心 CPU:GPU 配比从 1:8 拉回 1:1，2nm EPYC Venice 2027 出货直指 675 万颗（超 NVIDIA Vera）；叠加 Embedded 40.9% 营利率印钞机与 Q4 $170 亿（+66% 同比）强指引，S 曲线斜率已从 PPT 照进财报。",
             so: "在 $360–$430 恐慌区具备极佳 18–24 个月非对称赔率，但严禁在 $600+ 权证解锁情绪高潮追高。",
           },
         ],
         footnotes: [
-          { id: "1", text: "现实股本 16.75 亿股 = Q3 加权稀释 16.60 亿股 + 2026-11-13 全股收购 World Labs（~$8.2B）新发 ~0.15 亿股。" },
+          { id: "1", text: "现实股本 16.75 亿股 = Q3 加权稀释 16.60 亿股 + 2026-11-13 全股收购 World Labs（~$82 亿）新发 ~0.15 亿股。" },
           { id: "2", text: "管理层 FAD 3–5 年长期目标：数据中心营收破 $1,000 亿、Non-GAAP 毛利率 55%–58%、营利率 >35%、FCF 利润率 >25%、EPS >$20。" },
         ],
       },
@@ -146,17 +146,17 @@ export const amdBook: Book = {
       layout: "sheet",
       source: "AMD Q3 2026 Form 10-Q（截至 2026-09-26，分部营收/分部营利/GAAP 净利润全线 0.00 差额轧平）",
       zh: {
-        title: "零差额利润表：2026 Q3 $133.77 亿营收 → 权证与递延税全穿透",
+        title: "全口径利润表：2026 Q3 $133.77 亿营收 → 权证与递延税全穿透",
         stance: "实体经营强悍（数据中心营利率飙至 33.7%），但历史并购摊销、SBC 与 $10.97 亿权证重估撕裂了 GAAP 与 Non-GAAP",
         summary:
-          "AMD 是美股半导体中 GAAP 与 Non-GAAP 剪刀差最剧烈的标的：2026 Q3 三大分部精确加总至 $13,377M 营收（+45% YoY，差额 0.00），毛利 $7,210M 扣除研发、管销与无形资产摊销后录得 $2,832M GAAP 营业利润（Non-GAAP 达 $3,923M；扣 SBC 真实主业营业利润 $3,400M）。",
+          "AMD 是美股半导体中 GAAP 与 Non-GAAP 剪刀差最剧烈的标的：2026 Q3 三大分部精确加总至 $133.77 亿 营收（+45% 同比，差额 0.00），毛利 $72.1 亿 扣除研发、管销与无形资产摊销后录得 $28.32 亿 GAAP 营业利润（Non-GAAP 达 $39.23 亿；扣 SBC 真实主业营业利润 $34 亿）。",
         sheet: {
-          caption: "2026 Q3 AMD 利润表十行速览（从分部营收至 GAAP 净利润，0.00 差额）",
+          caption: "2026 Q3 AMD 利润表十行速览（从分部营收至 GAAP 净利润，逐项核对）",
           kpis: [
-            { label: "Q3 合并营收", value: "$13,377M", note: "+45% YoY · DC 占 63.9%", tone: "good" },
-            { label: "GAAP 营业利润", value: "$2,832M", note: "扣 SBC 真主业 $3,400M", tone: "good" },
-            { label: "权证重估亏损", value: "-$1,097M", note: "非现金 · 计入营业外", tone: "bad" },
-            { label: "GAAP 净利润", value: "$2,428M", note: "+$555M 税益缓冲半数亏损", tone: "warn" },
+            { label: "Q3 合并营收", value: "$133.77 亿", note: "+45% 同比 · DC 占 63.9%", tone: "good" },
+            { label: "GAAP 营业利润", value: "$28.32 亿", note: "扣 SBC 真主业 $34 亿", tone: "good" },
+            { label: "权证重估亏损", value: "-$10.97 亿", note: "非现金 · 计入营业外", tone: "bad" },
+            { label: "GAAP 净利润", value: "$24.28 亿", note: "+$5.55 亿 税益缓冲半数亏损", tone: "warn" },
           ],
           headers: ["Q3 金额", "占营收比", "一句话看懂"],
           rows: [
@@ -166,18 +166,18 @@ export const amdBook: Book = {
               tone: "good",
               indent: 1,
               cells: [
-                { text: "$8,546M", delta: "+97%", deltaTone: "good", tone: "good", align: "right" },
+                { text: "$85.46 亿", delta: "+97%", deltaTone: "good", tone: "good", align: "right" },
                 { text: "63.9%", progress: 64, align: "right" },
-                "营利 $2,882M（营利率 33.7%），绝对增长主力",
+                "营利 $28.82 亿（营利率 33.7%），绝对增长主力",
               ],
             },
             {
               label: "客户端与游戏",
               indent: 1,
               cells: [
-                { text: "$3,722M", delta: "-8%", deltaTone: "bad", align: "right" },
+                { text: "$37.22 亿", delta: "-8%", deltaTone: "bad", align: "right" },
                 { text: "27.8%", progress: 28, align: "right" },
-                "PC +7%（$2,949M）稳健，游戏主机（$773M）进入末期",
+                "PC +7%（$29.49 亿）稳健，游戏主机（$7.73 亿）进入末期",
               ],
             },
             {
@@ -186,47 +186,47 @@ export const amdBook: Book = {
               tone: "good",
               indent: 1,
               cells: [
-                { text: "$1,109M", delta: "+29%", deltaTone: "good", align: "right" },
+                { text: "$11.09 亿", delta: "+29%", deltaTone: "good", align: "right" },
                 { text: "8.3%", progress: 8, align: "right" },
-                "营利率高达 40.9%（$453M），走出库存周期",
+                "营利率高达 40.9%（$4.53 亿），走出库存周期",
               ],
             },
             {
               label: "= 合并总营收",
               rowKind: "subtotal",
               cells: [
-                { text: "$13,377M", delta: "+45%", deltaTone: "good", tone: "highlight", align: "right" },
+                { text: "$133.77 亿", delta: "+45%", deltaTone: "good", tone: "highlight", align: "right" },
                 { text: "100.0%", align: "right" },
-                "三大分部精确轧平（差额 0.00）",
+                "三大分部营收相加与总营收完全吻合",
               ],
             },
             {
               label: "− 营业成本 COGS",
               indent: 1,
               cells: [
-                { text: "-$6,167M", tone: "warn", align: "right" },
+                { text: "-$61.67 亿", tone: "warn", align: "right" },
                 { text: "46.1%", progress: 46, align: "right" },
-                "余下 GAAP 毛利 $7,210M（53.9% / Non-GAAP 56.0%）",
+                "余下 GAAP 毛利 $72.1 亿（53.9% / Non-GAAP 56.0%）",
               ],
             },
             {
               label: "− 研发、管销与摊销",
               indent: 1,
               cells: [
-                { text: "-$4,378M", align: "right" },
+                { text: "-$43.78 亿", align: "right" },
                 { text: "32.7%", progress: 33, align: "right" },
-                "研发 $2,803M + 管销 $1,298M + 历史并购摊销 $277M",
+                "研发 $28.03 亿 + 管销 $12.98 亿 + 历史并购摊销 $2.77 亿",
               ],
             },
             {
               label: "= GAAP 营业利润",
-              badge: "真主业 $3,400M",
+              badge: "真主业 $34 亿",
               tone: "good",
               rowKind: "subtotal",
               cells: [
-                { text: "$2,832M", delta: "+123%", deltaTone: "good", tone: "good", align: "right" },
+                { text: "$28.32 亿", delta: "+123%", deltaTone: "good", tone: "good", align: "right" },
                 { text: "21.2%", progress: 21, align: "right" },
-                "Non-GAAP $3,923M；扣 $523M SBC 后真营利 $3,400M",
+                "Non-GAAP $39.23 亿；扣 $5.23 亿 SBC 后真营利 $34 亿",
               ],
             },
             {
@@ -235,9 +235,9 @@ export const amdBook: Book = {
               tone: "bad",
               indent: 1,
               cells: [
-                { text: "-$964M", tone: "bad", status: "bad", align: "right" },
+                { text: "-$9.64 亿", tone: "bad", status: "bad", align: "right" },
                 { text: "-7.2%", align: "right" },
-                "含 -$1,097M 权证亏损 + 利息 -$62M + 其他 +$195M",
+                "含 -$10.97 亿 权证亏损 + 利息 -$6,200 万 + 其他 +$1.95 亿",
               ],
             },
             {
@@ -246,18 +246,18 @@ export const amdBook: Book = {
               tone: "good",
               indent: 1,
               cells: [
-                { text: "+$560M", tone: "good", status: "good", align: "right" },
+                { text: "+$5.6 亿", tone: "good", status: "good", align: "right" },
                 { text: "+4.2%", align: "right" },
-                "递延所得税收益 +$555M（-29.7% 税率）缓冲半数权证损",
+                "递延所得税收益 +$5.55 亿（-29.7% 税率）缓冲半数权证损",
               ],
             },
             {
               label: "= GAAP 归母净利润",
-              badge: "0.00 差额",
+              badge: "账目吻合",
               tone: "good",
               rowKind: "total",
               cells: [
-                { text: "$2,428M", delta: "+95%", deltaTone: "good", tone: "highlight", align: "right" },
+                { text: "$24.28 亿", delta: "+95%", deltaTone: "good", tone: "highlight", align: "right" },
                 { text: "18.2%", align: "right" },
                 "EPS $1.46 · Non-GAAP $2.09 · 扣 SBC 真实 ~$1.78",
               ],
@@ -265,7 +265,7 @@ export const amdBook: Book = {
           ],
           callout: {
             title: "一句话看懂三轨 EPS：$1.46 太低，$2.09 偏高，真实看 ~$1.78",
-            body: "GAAP $1.46 被营业外非现金权证重估压低；卖方 Non-GAAP $2.09 又忽略了每年 $20 亿的 SBC 稀释。加回历史摊销与权证噪音、保留 SBC 后的真实所有者盈利约 $2,950M（EPS ~$1.78），是最公允的估值尺子。",
+            body: "GAAP $1.46 被营业外非现金权证重估压低；卖方 Non-GAAP $2.09 又忽略了每年 $20 亿的 SBC 稀释。加回历史摊销与权证噪音、保留 SBC 后的真实所有者盈利约 $29.5 亿（EPS ~$1.78），是最公允的估值尺子。",
             tone: "tip",
           },
         },
@@ -273,10 +273,10 @@ export const amdBook: Book = {
           title: "展开核对：2026 Q3 & 9M 精确分部营业利润与真实所有者盈利调节（$M）",
           intro: "区分“可剔除的历史 Xilinx 摊销”与“绝不能剔除的真金白银 SBC”：",
           items: [
-            { label: "Q3 分部营利 → GAAP OP", value: "$3,908M − $1,076M = $2,832M", note: "DC $2,882M + C&G $573M + Embedded $453M = $3,908M；减 All Other（摊销 $534M + SBC $523M + 并购 $19M）= $2,832M" },
-            { label: "9M 2026 精确分部营收", value: "$35,166M（已超 FY25 全年）", note: "DC $21,039M (59.83%) + C&G $11,168M (31.76%) + Embedded $2,959M (8.41%)，差额 0.00" },
-            { label: "9M 2026 精确分部营利", value: "$9,491M − $3,193M = $6,298M", note: "DC $6,584M + C&G $1,730M + Embedded $1,177M − All Other $3,193M = GAAP OP $6,298M，差额 0.00" },
-            { label: "买方真实所有者盈利（Q3）", value: "OP $3,400M / NI ~$2,950M", note: "Non-GAAP OP $3,923M − SBC $523M = $3,400M；Non-GAAP NI $3,471M 直接扣税前 SBC（未计税盾偏保守）≈ $2,950M（EPS ~$1.78）" },
+            { label: "Q3 分部营利 → GAAP OP", value: "$39.08 亿 − $10.76 亿 = $28.32 亿", note: "DC $28.82 亿 + C&G $5.73 亿 + Embedded $4.53 亿 = $39.08 亿；减 All Other（摊销 $5.34 亿 + SBC $5.23 亿 + 并购 $1,900 万）= $28.32 亿" },
+            { label: "9M 2026 精确分部营收", value: "$351.66 亿（已超 FY25 全年）", note: "DC $210.39 亿 (59.83%) + C&G $111.68 亿 (31.76%) + Embedded $29.59 亿 (8.41%)，差额 0.00" },
+            { label: "9M 2026 精确分部营利", value: "$94.91 亿 − $31.93 亿 = $62.98 亿", note: "DC $65.84 亿 + C&G $17.3 亿 + Embedded $11.77 亿 − All Other $31.93 亿 = GAAP OP $62.98 亿，差额 0.00" },
+            { label: "买方真实所有者盈利（Q3）", value: "OP $34 亿 / NI ~$29.5 亿", note: "Non-GAAP OP $39.23 亿 − SBC $5.23 亿 = $34 亿；Non-GAAP NI $34.71 亿 直接扣税前 SBC（未计税盾偏保守）≈ $29.5 亿（EPS ~$1.78）" },
           ],
         },
       },
@@ -426,7 +426,7 @@ export const amdBook: Book = {
       source: "AMD 2026 Q1–Q3 10-Q、Q4 2026 官方指引（$17.0B ±3%）及 Financial Analyst Day（FAD）长期财务框架",
       zh: {
         title: "指数级放量拐点：Q1→Q4E 阶梯跳升与 2028 千亿数据中心推演",
-        stance: "Q4 单季营收跳向 $170 亿（+66% YoY）、数据中心环比暴增 ~50%，管理层 2027 展望 >80% 增速直奔 FAD 千亿大关",
+        stance: "Q4 单季营收跳向 $170 亿（+66% 同比）、数据中心环比暴增 ~50%，管理层 2027 展望 >80% 增速直奔 FAD 千亿大关",
         summary:
           "2026 年的 AMD 正跨过最暴力的经营杠杆临界点：前三季度营收已超 2025 全年，Q4 Helios 首批放量直接把数据中心单季拉到 ~$128 亿（年化破 $510 亿）；按基准模型推演，2027–2028 年总营收冲刺 $950 亿 → $1,280 亿，FCF 利润率将从 12.5% 井喷至 26.2%。",
         comboChart: {
@@ -443,10 +443,10 @@ export const amdBook: Book = {
           title: "展开核对：2025A–2028E 四年动态经营杠杆模型 vs. 管理层 FAD 目标",
           intro: "基准情景（Base Case）完整展示“2026 备货现金谷底 → 2027–2028 盈利与 FCF 双爆发”轨迹：",
           items: [
-            { label: "合并总营收（25A→28E）", value: "$34.6 → $52.2 → $95.0 → $128.0B", note: "2027E 同比 +82%（吻合管理层 >80% 展望）；FAD 长期 CAGR >35%" },
-            { label: "数据中心营收与占比", value: "$16.6 → $33.9 → $72.5 → $102.0B", note: "占比从 48.0% 跃升至 79.7%，2028 跨越 FAD >$100B 千亿里程碑" },
-            { label: "Non-GAAP 营利率 / 净利", value: "22.2% → 28.6% → 35.5% → 37.0%", note: "Non-GAAP 净利 $6.84 → $13.5 → $29.5 → $41.0B；扣 SBC 真实净利达 $26.8B (27E) / $37.8B (28E)" },
-            { label: "自由现金流 FCF（利润率）", value: "$4.6 → $6.5 → $21.5 → $33.5B", note: "备货正常化后 FCF 利润率从 12.5% 飙至 22.6% (27E) / 26.2% (28E，达标 FAD >25%)" },
+            { label: "合并总营收（25A→28E）", value: "$34.6 → $52.2 → $95.0 → $1,280 亿", note: "2027E 同比 +82%（吻合管理层 >80% 展望）；FAD 长期 CAGR >35%" },
+            { label: "数据中心营收与占比", value: "$16.6 → $33.9 → $72.5 → $1,020 亿", note: "占比从 48.0% 跃升至 79.7%，2028 跨越 FAD >$1,000 亿 千亿里程碑" },
+            { label: "Non-GAAP 营利率 / 净利", value: "22.2% → 28.6% → 35.5% → 37.0%", note: "Non-GAAP 净利 $6.84 → $13.5 → $29.5 → $410 亿；扣 SBC 真实净利达 $268 亿 (27E) / $378 亿 (28E)" },
+            { label: "自由现金流 FCF（利润率）", value: "$4.6 → $6.5 → $21.5 → $335 亿", note: "备货正常化后 FCF 利润率从 12.5% 飙至 22.6% (27E) / 26.2% (28E，达标 FAD >25%)" },
             { label: "双轨 EPS（表观 / 全权证 / 扣 SBC）", value: "27E: $17.61 / $15.40 / $13.99", note: "2028E 全稀释 Non-GAAP EPS 达 $20.55（穿透权证仍破 $20！），扣 SBC 真实 EPS $18.95（现价 22.6x）" },
           ],
         },
@@ -502,22 +502,22 @@ export const amdBook: Book = {
           yMid: 24,
           quadrants: ["高壁垒高溢价", "高弹性重估区", "低估值周期区", "垄断低估区"],
           points: [
-            { label: "NVIDIA (NVDA)", x: 74, y: 15, size: 100, note: "市值 ~$3.16T · DC 单季 $107.6B (+110%) · CUDA 垄断税" },
-            { label: "Broadcom (AVGO)", x: 77, y: 18.5, size: 68, note: "市值 ~$1.46T · AI ASIC 同比 +221% · TPU/MTIA 霸主" },
-            { label: "AMD (全权证)", x: 56, y: 29, size: 46, highlight: true, note: "全权证市值 $855B（现实 $718B）· 开放全栈第二极核 + EPYC 46%" },
-            { label: "Marvell (MRVL)", x: 61, y: 24, size: 22, note: "市值 ~$130B · AWS Trainium 定制 + 1.6T 光电 DSP" },
-            { label: "Intel (INTC)", x: 42.5, y: 35, size: 30, note: "市值 ~$321B · 代工亏损扭曲 P/E，服务器 CPU 持续失血" },
+            { label: "NVIDIA (NVDA)", x: 74, y: 15, size: 100, note: "市值 ~$3.16 万亿 · DC 单季 $1,076 亿 (+110%) · CUDA 垄断税" },
+            { label: "Broadcom (AVGO)", x: 77, y: 18.5, size: 68, note: "市值 ~$1.46 万亿 · AI ASIC 同比 +221% · TPU/MTIA 霸主" },
+            { label: "AMD (全权证)", x: 56, y: 29, size: 46, highlight: true, note: "全权证市值 $8,550 亿（现实 $7,180 亿）· 开放全栈第二极核 + EPYC 46%" },
+            { label: "Marvell (MRVL)", x: 61, y: 24, size: 22, note: "市值 ~$1,300 亿 · AWS Trainium 定制 + 1.6T 光电 DSP" },
+            { label: "Intel (INTC)", x: 42.5, y: 35, size: 30, note: "市值 ~$3,210 亿 · 代工亏损扭曲 P/E，服务器 CPU 持续失血" },
           ],
         },
         appendix: {
           title: "展开核对：为什么资金愿给 AMD 高于 NVIDIA 的倍数？五维拆解",
           intro: "客观认清 AMD 的进攻弹性与 55%–56% 开放硬件毛利率上限：",
           items: [
-            { label: "1. 市占率翻倍弹性", value: "8%–10% → 18%–22%", note: "NVIDIA 占 85%+ 份额基数高达 $4,300B/年；AMD 刚破 $50B/年，抢下第二供应源即自带 2x–3x 份额红利" },
+            { label: "1. 市占率翻倍弹性", value: "8%–10% → 18%–22%", note: "NVIDIA 占 85%+ 份额基数高达 $4.3 万亿/年；AMD 刚破 $500 亿/年，抢下第二供应源即自带 2x–3x 份额红利" },
             { label: "2. 反“英伟达税”刚需", value: "云巨头绝不容单一 90% 垄断", note: "自研 ASIC 周期长达 2–3 年难追新算子，AMD 是唯一可编程通用 GPU 机架级制衡者" },
             { label: "3. AI Agent 逆转 CPU 地位", value: "EPYC 46.2% 营收市占", note: "Agent 沙箱把 CPU:GPU 拉回 1:1；2nm Venice 2027 出货预计 675 万颗反超 NVIDIA Vera（575 万颗）" },
             { label: "4. 毛利率天花板清醒认知", value: "55%–56% vs. 74%–77%", note: "开放机架硬件难拿 CUDA 垄断税，盈利弹性靠费用率摊薄（DC 营利率已从 21.7% 飙至 33.7%）" },
-            { label: "5. ZT Systems 留脑去壳", value: "$44B 买进 / $30B 卖厂", note: "保留千名超大规模机架设计工程师、剥离低毛利制造给 Sanmina，保全 55% 毛利且提速 Helios 12–18 个月" },
+            { label: "5. ZT Systems 留脑去壳", value: "$440 亿 买进 / $300 亿 卖厂", note: "保留千名超大规模机架设计工程师、剥离低毛利制造给 Sanmina，保全 55% 毛利且提速 Helios 12–18 个月" },
           ],
         },
       },
@@ -590,6 +590,58 @@ export const amdBook: Book = {
             ],
           },
         },
+      
+        deepDives: [
+          {
+            "tag": "整机架对决",
+            "prompt": "AMD Helios 显存比英伟达大 50%，为什么还是有很多大厂不敢直接全换？",
+            "summary": "核心结论：Helios 像一辆货箱大了 50%、零件全开放的重卡，跑大模型推理极划算；但英伟达 Vera Rubin 像调校了 20 年的 F1 赛车，万卡联合训练和软件生态仍领先 1–2 年。",
+            "points": [
+              {
+                "label": "硬件反超：2 纳米抢跑 + 显存大一半",
+                "value": "单卡 432 GB 显存（+50%）",
+                "text": "MI455X 率先用上台积电 2 纳米，单卡显存和 23.3 TB/s 带宽双双反超 Vera Rubin（288 GB），非常适合装下超大参数模型做长文本推理。"
+              },
+              {
+                "label": "CPU 搭档：不用改代码直接升级",
+                "value": "256 核 EPYC Venice 无缝兼容",
+                "text": "服务器 CPU 本来就是 AMD 的强项，云大厂从老一代平滑升级到 2 纳米 EPYC 几乎零迁移成本，顺带拉动整机架捆绑出货。"
+              },
+              {
+                "label": "真正的短板：万卡训练软件还落后一截",
+                "value": "首代 UALink 晚熟 1–2 年",
+                "text": "英伟达 NVLink 6 与 CUDA 锁死了万卡级大模型从零训练的稳定性；AMD 现阶段更现实的切入点是“推理降本 + 云大厂扶二供降英伟达税”。"
+              }
+            ],
+            "more": {
+              "buttonLabel": "继续深挖：72 卡整机架硬指标对比",
+              "title": "AMD Helios vs. 英伟达 Vera Rubin 核心差距",
+              "intro": "AI 算力已经从比单卡算力变成比整柜液冷交付和软件稳定性：",
+              "items": [
+                {
+                  "label": "芯片制造工艺",
+                  "value": "Helios 2 纳米 vs. Rubin 3 纳米定制",
+                  "note": "AMD 首次在旗舰 AI 芯片制程上抢先一代"
+                },
+                {
+                  "label": "单卡 HBM4 显存",
+                  "value": "432 GB vs. 288 GB",
+                  "note": "AMD 多出 50%，推理吞吐和长上下文优势明显"
+                },
+                {
+                  "label": "卡间高速互联",
+                  "value": "首代 UALink vs. NVLink 6 (3.6 TB/s)",
+                  "note": "英伟达封闭互联在万卡集群训练中更稳定"
+                },
+                {
+                  "label": "软件与生态壁垒",
+                  "value": "开放 ROCm 7 vs. 20 年 CUDA",
+                  "note": "推理已可日零迁移，但超大规模预训练软件仍需追赶"
+                }
+              ]
+            }
+          }
+        ],
       },
       en: {
         title: "72-GPU Liquid-Cooled Rack Showdown: Helios vs. Vera Rubin",
@@ -631,23 +683,23 @@ export const amdBook: Book = {
         title: "股本稀释桥：16.60 亿 → 19.95 亿全权证阶梯与五大财报地雷",
         stance: "从 Q3 账面 16.60 亿股到满载 19.95 亿股存在 +20.2% 潜在扩张——估值分母不对齐，必中“假低估值”陷阱",
         summary:
-          "很多投资者直接拿卖方 16.60 亿股算 24.3x P/E，却漏掉了刚刚全股交割的 World Labs（+0.15 亿股）和 OpenAI/Meta 合计 3.20 亿股 $0.01 认股权证。下桥将四级股本阶梯精确相加至 19.95 亿股（0.00 差额），并在附注亮清商誉、权证负债与回购真相。",
+          "很多投资者直接拿卖方 16.60 亿股算 24.3x P/E，却漏掉了刚刚全股交割的 World Labs（+0.15 亿股）和 OpenAI/Meta 合计 3.20 亿股 $0.01 认股权证。下桥将四级股本阶梯精确相加至 19.95 亿股（严丝合缝），并在附注亮清商誉、权证负债与回购真相。",
         bridge: {
-          caption: "AMD 终局全权证稀释股本零差额阶梯桥（单位：百万股，exact 1,660 + 15 + 160 + 160 = 1,995）",
+          caption: "AMD 终局全权证稀释股本全口径阶梯桥（单位：百万股，exact 1,660 + 15 + 160 + 160 = 1,995）",
           steps: [
             {
               label: "1. Q3 2026 GAAP 稀释股本",
               value: 1660,
               kind: "base",
               display: "16.60 亿股",
-              note: "卖方默认分母（基础流通股 ~16.40 亿股），尚不含 World Labs 与任何未归属权证；对应现价市值 $711.6B。",
+              note: "卖方默认分母（基础流通股 ~16.40 亿股），尚不含 World Labs 与任何未归属权证；对应现价市值 $7,116 亿。",
             },
             {
               label: "2. + World Labs 全股交割",
               value: 15,
               kind: "add",
               display: "+0.15 亿股",
-              note: "2026-11-13 完成 ~$82 亿全股收购李飞飞 World Labs，已交割必须 100% 计入现时股本（16.75 亿股 / $718.1B）。",
+              note: "2026-11-13 完成 ~$82 亿全股收购李飞飞 World Labs，已交割必须 100% 计入现时股本（16.75 亿股 / $7,181 亿）。",
             },
             {
               label: "3. + OpenAI 6 GW 权证",
@@ -668,7 +720,7 @@ export const amdBook: Book = {
               value: 1995,
               kind: "total",
               display: "19.95 亿股",
-              note: "精确轧平：1,660 + 15 + 160 + 160 = 1,995（+20.2% 扩张），对应 $428.69 全稀释市值 $855.2B（Bull 必用分母）。",
+              note: "四级相加：1,660 + 15 + 160 + 160 = 1,995（+20.2% 扩张），对应 $428.69 全稀释市值 $8,552 亿（Bull 必用分母）。",
             },
           ],
         },
@@ -676,12 +728,64 @@ export const amdBook: Book = {
           title: "展开核对：认股权证双轨会计边界、商誉跃升与回购萎缩账本",
           intro: "逐项拆解 3.2 亿股权证会计分类、SBC 吞噬、商誉风险与 DEF 14A 治理核查：",
           items: [
-            { label: "权证负债与会计分类边界", value: "$1,197M 负债 / ~$4.5B 待确认", note: "负债分类工具的公允价值重估（Q3 -$1,097M）入 Other income/expense（不扣表观营收），且触发 +$555M 递延税收益；剩余 ~$4.5B 授予日公允价值随 12 GW 达标按 ASC 606 客户激励摊销" },
+            { label: "权证负债与会计分类边界", value: "$11.97 亿 负债 / ~$45 亿 待确认", note: "负债分类工具的公允价值重估（Q3 -$10.97 亿）入 Other income/expense（不扣表观营收），且触发 +$5.55 亿 递延税收益；剩余 ~$45 亿 授予日公允价值随 12 GW 达标按 ASC 606 客户激励摊销" },
             { label: "净缩股 → 净稀释全面逆转", value: "9M 回购仅 $2.21 亿 vs. $19.9 亿 SBC", note: "虽有 $92 亿剩余回购授权，但现金优先保备货；每年 $20 亿+ SBC 令真实所有者 EPS 比 Non-GAAP 低 14%–15%" },
             { label: "商誉跃升与 World Labs 赌注", value: "$254.7 亿 → ~$330 亿+", note: "李飞飞任 EVP 兼首席科学家卡位 Physical AI，但短期无规模营收，属 100% 股权换 3–5 年期权（9M 研发已增 +34% 至 $77.28 亿）" },
             { label: "治理与 13F 筹码锚点", value: "无双层投票权 / 贝莱德 ~9.3%", note: "苏姿丰 FY25 总薪酬 ~$5,520 万（2026 DEF 14A），按 10b5-1 常规减持但仍重仓数百万股；警惕 S-3 货架注册下权证达标后的套现抛压" },
           ],
         },
+      
+        deepDives: [
+          {
+            "tag": "股本稀释",
+            "prompt": "OpenAI 和 Meta 拿走的 3.2 亿股超低价权证，到底会怎么摊薄普通股东？",
+            "summary": "核心结论：别只拿账面 16.60 亿股算便宜估值！算上刚交割的 World Labs 和两家巨头的 3.2 亿股 $0.01 权证，终局股本会膨胀到 19.95 亿股（+20.2%）。",
+            "points": [
+              {
+                "label": "隐形增发：两家巨头各拿 1.60 亿股“白送期权”",
+                "value": "行权价仅 $0.01 · 共 3.20 亿股",
+                "text": "OpenAI 和 Meta 各自签了最高 6 GW 采购与 $600 股价门槛对赌；一旦全部达标行权，两家巨头将各占 AMD 约 8% 股份。"
+              },
+              {
+                "label": "并购摊薄 + 回购停滞：真实稀释超预期",
+                "value": "9 个月仅回购 $2.21 亿 vs. 股票奖金 $19.9 亿",
+                "text": "全股收购 World Labs 先加了 0.15 亿股，加上现金全拿去备货、几乎不回购，每年 $20 亿以上员工股票奖金让真实盈利比美化口径低 14%–15%。"
+              },
+              {
+                "label": "递延税与权证浮亏：别被单季账面利润吓到",
+                "value": "权证重估 -$10.97 亿 · 递延税对冲 +$5.55 亿",
+                "text": "权证按市价重估会制造非现金账面波动，既不代表主业变差，也不会直接从营收里扣光现金，估值必须用动态股本 19.15–19.95 亿股。"
+              }
+            ],
+            "more": {
+              "buttonLabel": "继续深挖：16.60 亿到 19.95 亿股本阶梯",
+              "title": "AMD 全权证稀释股本与四大财务暗账",
+              "intro": "所有估值倍数必须统一换算到同一分母，才不会落入“假低市盈率”陷阱：",
+              "items": [
+                {
+                  "label": "Q3 账面稀释股本",
+                  "value": "16.60 亿股",
+                  "note": "对应现价市值约 $7,116 亿，未含新并购与权证"
+                },
+                {
+                  "label": "+ World Labs 全股交割",
+                  "value": "+0.15 亿股（至 16.75 亿股）",
+                  "note": "约 $82 亿全股收购，已交割必须 100% 计入现时股本"
+                },
+                {
+                  "label": "+ OpenAI & Meta 权证",
+                  "value": "+3.20 亿股（各 1.60 亿股）",
+                  "note": "中性情景按 75% 归属计入（19.15 亿股），乐观满载 19.95 亿股"
+                },
+                {
+                  "label": "商誉与未确认激励",
+                  "value": "商誉升至 $330 亿+ · 待摊 ~$45 亿",
+                  "note": "随 12 GW 交付分期抵扣或摊销，需盯紧每季利润率波动"
+                }
+              ]
+            }
+          }
+        ],
       },
       en: {
         title: "Share Dilution Bridge: 1.66B → 1.995B Post-Warrant Ladder",
@@ -761,7 +865,7 @@ export const amdBook: Book = {
               badge: "物理硬约束",
               tone: "warn",
               bottleneck: "MI455X BOM 中 HBM4 占 45%–50%、TSMC N2+CoWoS 占 30%–35%，排队顺位紧随体量 12 倍的 NVIDIA 与苹果；FY25 末账外已签 $122 亿不可撤销采购承诺（2026 履约 $85 亿），正扩容至数百亿。",
-              catalyst: "若 2027 晶圆与 HBM4 综合涨价 +10%，即便仅向大客户传导一半，也仅压低综合毛利率 ~1.3–1.6 pct（EPS -$0.55~-$0.70 / ~3.5%）。",
+              catalyst: "若 2027 晶圆与 HBM4 综合涨价 +10%，即便仅向大客户传导一半，也仅压低综合毛利率 ~1.3–1.6 个百分点（EPS -$0.55~-$0.70 / ~3.5%）。",
               result: "涨价只是皮外伤，真正致命的是封装/HBM4 物理配额短缺导致 12 GW 交付延期与权证爬坡推迟。",
               metric: "$122 亿保底单 · +10% 涨价仅损 3.5% EPS",
             },
@@ -772,14 +876,14 @@ export const amdBook: Book = {
               bottleneck: "Q3 单季 FCF 骤降至 $5.54 亿（OCF $12.02 亿 − CapEx $6.48 亿），8 月发债 $47.5 亿补流（总债升至 $70.8 亿，净现金仍达 $87.0 亿）。",
               catalyst: "穿透资产负债表可见：Q3 单季存货飙升 $30 亿至 $114.6 亿（较年底 +44.7%），专为兑现 Q4 $170 亿营收（单季跳增 $36 亿）与 Helios 发货；9M 累计 FCF 仍大增 +36.1% 至 $46.78 亿。",
               result: "眼下属健康备货，但 $115 亿高价 HBM4 存货放大了尾部风险——必须用 Q4/27Q1 交付与 DIO 周转严密验证非良率积压。",
-              metric: "存货 $11.46B (+44.7%) · 9M FCF $4.68B",
+              metric: "存货 $114.6 亿 (+44.7%) · 9M FCF $46.8 亿",
             },
             {
               title: "阶段三：22.4% 中国敞口三档地缘压力测试",
               badge: "风险已大幅稀释",
               tone: "fast",
               bottleneck: "FY25 中国（含港）营收 $77.51 亿（占 22.4%），2025 年因 MI308 出口管制计提 $4.40 亿净存货跌价。",
-              catalyst: "2026–2027 北美五大云巨头爆发将中国占比自然稀释至 ~13%–15%（基准 $12B）。按边际净利率 28% 压测：-15% / -30% / -50% 分别拖累 2027E 全稀释 EPS -$0.26 / -$0.53 / -$0.88。",
+              catalyst: "2026–2027 北美五大云巨头爆发将中国占比自然稀释至 ~13%–15%（基准 $120 亿）。按边际净利率 28% 压测：-15% / -30% / -50% 分别拖累 2027E 全稀释 EPS -$0.26 / -$0.53 / -$0.88。",
               result: "即便中国区极端腰斩（-50%），对 2027E EPS 冲击仅 5%–6%，不动摇 Helios 主逻辑；真正尾部核弹是台海晶圆中断（全行业系统风险）。",
               metric: "中国 -50% 仅损 EPS $0.88 (~5–6%)",
             },
@@ -846,7 +950,7 @@ export const amdBook: Book = {
   HW --> RACK["Helios 72卡机架<br/>ZT设计 · Sanmina代工"]
   RACK -->|"3.2亿权证"| LABS["OpenAI + Meta<br/>12 GW 订单"]
   LABS --> ROCM["ROCm 7 破壁<br/>吸引云厂跟进"]
-  RACK --> WL["World Labs $8.2B<br/>物理 AI 入口"]
+  RACK --> WL["World Labs $82 亿<br/>物理 AI 入口"]
   WL --> ROCM
 
   class FAB,HW core
@@ -899,13 +1003,13 @@ export const amdBook: Book = {
         title: "双轨估值阶梯、价格击球区与每季必看 6 大 KPI",
         stance: "审慎去泡沫底座在 $377（已触现价安全垫），共识交付基准看 $508.20（+18.5%），满载乐观 $684；实操配 50/25/25 算力铁三角",
         summary:
-          "将 6.1 共识模型（$95B 营收 / $29.5B Non-GAAP 净利 / $26.8B 扣 SBC 真实净利）与 6.2 审慎 SOTP 底座（$86B 营收 / 19.15 亿动态股本 → $376.6）无缝串联：现价 $428.69 已落入 $360–$430 分批左侧建仓区，对应 2028E 全稀释 P/E 仅 20.9x。",
+          "将 6.1 共识模型（$950 亿 营收 / $295 亿 Non-GAAP 净利 / $268 亿 扣 SBC 真实净利）与 6.2 审慎 SOTP 底座（$860 亿 营收 / 19.15 亿动态股本 → $376.6）无缝串联：现价 $428.69 已落入 $360–$430 分批左侧建仓区，对应 2028E 全稀释 P/E 仅 20.9x。",
         formula: {
-          title: "审慎去泡沫底座（$86B 营收）vs. 共识基准（$95B 营收）双轨公式",
-          expression: "审慎底座 = (四大主业 $706.8B + World Labs $5.7B + 净现金 $8.7B) ÷ 19.15 亿股 = $376.6 / 股",
+          title: "审慎去泡沫底座（$860 亿 营收）vs. 共识基准（$950 亿 营收）双轨公式",
+          expression: "审慎底座 = (四大主业 $7,068 亿 + World Labs $57 亿 + 净现金 $87 亿) ÷ 19.15 亿股 = $376.6 / 股",
           variables: [
-            { symbol: "$706.8B", meaning: "四大主业分部合计：AI GPU $459.8B（38x）+ EPYC $169.0B（26x）+ 嵌入式 $42.0B（24x）+ 客户端/游戏 $36.0B（16x）" },
-            { symbol: "$508.20", meaning: "共识基准 Base：兑现 $95B 营收 / $29.5B Non-GAAP 净利 ÷ 19.15 亿股 × 33x（扣 SBC 真实净利 $26.8B）" },
+            { symbol: "$7,068 亿", meaning: "四大主业分部合计：AI GPU $4,598 亿（38x）+ EPYC $1,690 亿（26x）+ 嵌入式 $420 亿（24x）+ 客户端/游戏 $360 亿（16x）" },
+            { symbol: "$508.20", meaning: "共识基准 Base：兑现 $950 亿 营收 / $295 亿 Non-GAAP 净利 ÷ 19.15 亿股 × 33x（扣 SBC 真实净利 $268 亿）" },
             { symbol: "50 / 25 / 25", meaning: "AI 算力铁三角配比：NVIDIA 50%（15x 压舱）+ Broadcom 25%（19x ASIC）+ AMD 25%（份额翻倍弹性）" },
           ],
           note: "击球区纪律：<$350 黄金重仓；$360–$430 分批建仓；$480–$550 持有观察；>$620 逢高止盈（防范 $600 权证解锁抛压）。",
@@ -915,7 +1019,7 @@ export const amdBook: Book = {
           cards: [
             {
               tag: "乐观情景 Bull",
-              title: "12 GW 加速拉货 + Oracle/Azure 扩单，营收破 $112B",
+              title: "12 GW 加速拉货 + Oracle/Azure 扩单，营收破 $1,120 亿",
               headline: "$684.00 / 股",
               tone: "bull",
               range: {
@@ -927,17 +1031,17 @@ export const amdBook: Book = {
                 unit: "$",
               },
               metrics: [
-                { label: "27E Non-GAAP / 真净利", value: "$36.0B / $33.1B" },
+                { label: "27E Non-GAAP / 真净利", value: "$360 亿 / $331 亿" },
                 { label: "动态全权证股本", value: "20.00 亿股" },
                 { label: "目标全稀释 P/E", value: "38.0x (真 41.3x)" },
                 { label: "股价上行空间", value: "+59.6%" },
               ],
               premise: "OpenAI+Meta 加速提货叠加非权证云大厂跟进，ROCm 7 获广泛生态背书，3.2 亿股权证全额归属。",
-              verdict: "兑现 2028 千亿数据中心愿景，5–10 年冲刺 $2T–$3T 俱乐部。",
+              verdict: "兑现 2028 千亿数据中心愿景，5–10 年冲刺 $2 万亿–$3 万亿 俱乐部。",
             },
             {
               tag: "共识基准 Base",
-              title: "Helios 如期放量 + Venice 满产，营收对齐 $95B",
+              title: "Helios 如期放量 + Venice 满产，营收对齐 $950 亿",
               headline: "$508.20 / 股",
               tone: "base",
               range: {
@@ -949,12 +1053,12 @@ export const amdBook: Book = {
                 unit: "$",
               },
               metrics: [
-                { label: "27E Non-GAAP / 真净利", value: "$29.5B / $26.8B" },
+                { label: "27E Non-GAAP / 真净利", value: "$295 亿 / $268 亿" },
                 { label: "动态股本（75% 权证）", value: "19.15 亿股" },
                 { label: "目标全稀释 P/E", value: "33.0x (真 36.3x)" },
                 { label: "股价上行空间", value: "+18.5%" },
               ],
-              premise: "MI455X/Helios 良率零延误交付，EPYC Venice 满产；若仅做到 $86B 保守底座则回归 $376.6 支撑位。",
+              premise: "MI455X/Helios 良率零延误交付，EPYC Venice 满产；若仅做到 $860 亿 保守底座则回归 $376.6 支撑位。",
               verdict: "A- 类高弹性进攻仓，当前 $428.69 已处于 3 批金字塔左侧布局甜点区。",
             },
             {
@@ -971,19 +1075,19 @@ export const amdBook: Book = {
                 unit: "$",
               },
               metrics: [
-                { label: "27E Non-GAAP / 真净利", value: "$21.0B / $18.6B" },
+                { label: "27E Non-GAAP / 真净利", value: "$210 亿 / $186 亿" },
                 { label: "动态股本（少量归属）", value: "17.50 亿股" },
                 { label: "目标全稀释 P/E", value: "22.0x (真 24.8x)" },
                 { label: "潜在回撤空间", value: "-38.4%" },
               ],
-              premise: "2027 数据中心仅 ~$50B、Helios 良率跳票致权证难达标，市场剥离 AI 第二极核溢价。",
+              premise: "2027 数据中心仅 ~$500 亿、Helios 良率跳票致权证难达标，市场剥离 AI 第二极核溢价。",
               verdict: "单票波动极大，必须严格控仓并通过 NVIDIA+Broadcom 三核组合分散风险。",
             },
           ],
           gauges: {
             title: "买方每季必盯 6 项核心 KPI 清单",
             items: [
-              { index: "01", label: "数据中心营收与营利率", signal: "验证向 $13B→$18B/季 与 35%–40% 营利率冲刺（Q4 指引 ~$12.8B）" },
+              { index: "01", label: "数据中心营收与营利率", signal: "验证向 $130 亿→$180 亿/季 与 35%–40% 营利率冲刺（Q4 指引 ~$128 亿）" },
               { index: "02", label: "GW 发货与已归属权证", signal: "追踪 OpenAI/Meta 1 GW 验收节点，动态更新稀释分母与权证损益" },
               { index: "03", label: "存货与周转天数 DIO", signal: "盯紧 $114.6 亿高价 HBM4 存货能否顺利转化为 Q4/27Q1 营收与现金" },
               { index: "04", label: "单季 FCF 与现金转换", signal: "验证走出 Q3 $5.54 亿超级备货谷底，迈向 2027E 22%+ FCF 利润率" },
@@ -993,18 +1097,70 @@ export const amdBook: Book = {
           },
         },
         appendix: {
-          title: "展开核对：伟大公司 6 大基因（25.5/30）、五大 Kill Switch、催化剂与 10x 雷达",
+          title: "展开核对：伟大公司 6 大基因（25.5/30）、五大止损红线、催化剂与 10x 雷达",
           intro: "A- 类进攻型成长核心仓的退出红线与 Helios 产业链上下游高弹性线索：",
           items: [
             { label: "伟大公司 6 大基因", value: "25.5 / 30（A- 级）", note: "成本悬崖 4.0｜生态锁死 3.5｜多幕 S 曲线 4.8｜硬核 CEO 4.8｜经营杠杆临界点 4.8｜5–10 年赔率 3.6（起点市值偏大）" },
-            { label: "Kill Switch 1：交付跳票", value: "Q4 DC <$11.5B / 1GW 延 2Q", note: "Q4 大幅 Miss +50% 环比指引，或 27H1 OpenAI/Meta 首批 1 GW 延期超 2 季" },
-            { label: "Kill Switch 2：毛利失守", value: "GM <52% / DC OPM <28%", note: "Non-GAAP 毛利率连 2 季跌破 52% 或数据中心营利率跌破 28%" },
-            { label: "Kill Switch 3：存货与 FCF", value: "存货 >$15B 且 FCF 转负", note: "出现 MI455X 良率缺陷或客户退单引发的实质性存货减值" },
-            { label: "Kill Switch 4 & 5：CPU & 稀释", value: "EPYC <42% / 再发 >5% 权证", note: "服务器 CPU 份额连 2 季跌破 42%，或再次向第三方大举派发零成本权证" },
-            { label: "未来 12 个月催化剂", value: "2027.02 – 2027 H2", note: "2 月初 Q4 财报验 $17B 指引 → Q1–Q2 首批 1 GW 验收 → 年中 MI500/ROCm 8/World Labs 演示 → H2 Oracle 5 万卡上线" },
+            { label: "止损红线 1：交付跳票", value: "Q4 DC <$115 亿 / 1GW 延 2Q", note: "Q4 大幅 Miss +50% 环比指引，或 27H1 OpenAI/Meta 首批 1 GW 延期超 2 季" },
+            { label: "止损红线 2：毛利失守", value: "GM <52% / DC OPM <28%", note: "Non-GAAP 毛利率连 2 季跌破 52% 或数据中心营利率跌破 28%" },
+            { label: "止损红线 3：存货与 FCF", value: "存货 >$150 亿 且 FCF 转负", note: "出现 MI455X 良率缺陷或客户退单引发的实质性存货减值" },
+            { label: "止损红线 4 & 5：CPU & 稀释", value: "EPYC <42% / 再发 >5% 权证", note: "服务器 CPU 份额连 2 季跌破 42%，或再次向第三方大举派发零成本权证" },
+            { label: "未来 12 个月催化剂", value: "2027.02 – 2027 H2", note: "2 月初 Q4 财报验 $170 亿 指引 → Q1–Q2 首批 1 GW 验收 → 年中 MI500/ROCm 8/World Labs 演示 → H2 Oracle 5 万卡上线" },
             { label: "产业链 10x 候选雷达", value: "ALAB · COHR/CRDO · SANM", note: "① Astera Labs（UALink/PCIe 6.0 互连卖水人）；② Coherent/Credo（1.6T 光模块与 AEC 通吃三巨头）；③ Sanmina（接手 ZT 工厂的 Helios 整机架代工重估）" },
           ],
         },
+      
+        deepDives: [
+          {
+            "tag": "双轨估值",
+            "prompt": "扣除稀释后，AMD 的去泡沫安全底座 $377 和目标价 $508 是怎么算的？",
+            "summary": "核心结论：把四大业务拆开按去泡沫口径算，安全底座在 $376.6；若 2027 年营收兑现 $950 亿，按动态 19.15 亿股算基准目标值 $508.20（+18.5%）。",
+            "points": [
+              {
+                "label": "去泡沫底座：现价已踩在左脚安全垫上",
+                "value": "审慎分部估值 $376.6 / 股",
+                "text": "按 $860 亿保守营收算，四大主业值 $7,068 亿，加上 World Labs $57 亿和净现金 $87 亿，除以 19.15 亿股得 $376.6；$360–$430 适合分批左侧布局。"
+              },
+              {
+                "label": "2027 共识基准：扣完股票奖金再给 33 倍",
+                "value": "目标 $508.20 / 股（+18.5%）",
+                "text": "若 $950 亿营收落地、美化净利 $295 亿（老实扣完股票奖金为 $268 亿），除以 19.15 亿股给 33 倍估值就是 $508.20。"
+              },
+              {
+                "label": "上车纪律与 $600 止盈雷达",
+                "value": "50% 英伟达 + 25% 博通 + 25% AMD",
+                "text": "现价 $428.69 对应 2028 年全稀释市盈率约 20.9 倍；跌破 $350 重仓，涨过 $620 要防范 $600 权证解锁后的套现抛压。"
+              }
+            ],
+            "more": {
+              "buttonLabel": "继续深挖：三情景目标价与击球区",
+              "title": "AMD 12–18 个月全稀释三情景标尺",
+              "intro": "锚定收盘价 $428.69，均已把权证稀释算进分母：",
+              "items": [
+                {
+                  "label": "悲观情景（交付延期 / 权证未满）",
+                  "value": "$290 附近",
+                  "note": "若 UALink 或软件卡壳导致 12 GW 缩水，估值向 25 倍收缩"
+                },
+                {
+                  "label": "审慎去泡沫底座",
+                  "value": "$376.60 / 股",
+                  "note": "按 $860 亿营收 ÷ 19.15 亿股，是左侧分批买的核心参考锚"
+                },
+                {
+                  "label": "共识基准（$950 亿营收）",
+                  "value": "$508.20 / 股（+18.5%）",
+                  "note": "2027 年净利 $295 亿（扣 SBC 后 $268 亿）÷ 19.15 亿股"
+                },
+                {
+                  "label": "乐观情景（$1,120 亿营收）",
+                  "value": "$684.00 / 股（+59.6%）",
+                  "note": "3.2 亿股权证全额归属（20.00 亿股）× 38 倍目标市盈率"
+                }
+              ]
+            }
+          }
+        ],
       },
       en: {
         title: "Dual-Track Valuation Ladder, Strike Zones & 6 Quarterly KPIs",

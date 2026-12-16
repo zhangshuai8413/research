@@ -26,7 +26,7 @@ export const alibabaBook: Book = {
     title: "阿里巴巴（BABA / 9988）：电商止跌、AI 云猛涨 53%，腰斩后值不值 $132？",
     stance: "综合评分 79.2 分的“现金牛 + AI 算力龙头”：挤掉 870.7 亿投资账面浮盈、看清上半年砸 1,181.6 亿买芯片建机房后，电商回血与 AI 云利润翻倍支撑基准估值 $132.0（+50.7%）",
     blurb:
-      "基于 2026 年 12 月 11 日收盘价 $87.61 / HK$85.45 与 FY27 Q2 财报（截至 2026 年 9 月 30 日），用大白话拆清四笔明账：① 四大板块零差额算清 2,715.19 亿营收与 326.36 亿主业利润；② 戳穿账面 644.20 亿净利润背后 870.68 亿的投资重估水分；③ 看懂上半年 -791.4 亿自由现金流与 800 亿港元增发摊薄；④ 给出悲观 $70.6 / 基准 $132.0 / 乐观 $199.9 三档目标价。",
+      "基于 2026 年 12 月 11 日收盘价 $87.61 / HK$85.45 与 FY27 Q2 财报（截至 2026 年 9 月 30 日），用大白话拆清四笔明账：① 四大板块逐项算清 2,715.19 亿营收与 326.36 亿主业利润；② 戳穿账面 644.20 亿净利润背后 870.68 亿的投资重估水分；③ 看懂上半年 -791.4 亿自由现金流与 800 亿港元增发摊薄；④ 给出悲观 $70.6 / 基准 $132.0 / 乐观 $199.9 三档目标价。",
   },
   en: {
     title: "Alibaba (BABA / 9988): +53% AI Cloud Inflection, -¥79.1B FCF & $132 SOTP",
@@ -87,6 +87,25 @@ export const alibabaBook: Book = {
           { id: "1", text: "汇率基准：美元/人民币 6.6747、美元/港元 7.8285、人民币/港元 1.1728；总市值约 1.702 万亿港元 / 1.451 万亿元人民币 / 2,174–2,180 亿美元。" },
           { id: "2", text: "投资收益剔除：Q2 含参股公司按持股比例分来的利润 32.54 亿元（其中蚂蚁集团单季贡献 42.80 亿元）；把这块也扣掉后，纯自己干活赚的真实净利为 137.91 亿元。" },
         ],
+        deepDives: [
+          {
+            "tag": "财报三重还原",
+            "prompt": "阿里股价腰斩后，账面净利 644 亿、自由现金流 -791 亿，到底哪个数字是真的？",
+            "summary": "核心结论：账面 GAAP 净利 ¥644.20 亿被 ¥870.68 亿一次性投资收益严重注水，而自由现金流转负（-¥791.4 亿）则是上半年猛砸 ¥1,181.6 亿建 AI 算力所致——还原这两项干扰后，阿里主业 EBITA 大涨 260% 至 ¥326.36 亿，真实扣 SBC 净利为 ¥170.45 亿。",
+            "points": [
+              {
+                "label": "主业其实在加速回血：电商与 AI 云双双爆发",
+                "value": "电商 EBITA ¥388.51 亿 (+243%) / AI 云 ¥88.38 亿 (+121%)",
+                "text": "外部云收入大增 64%，证明百亿级 AI 资本开支正在快速转化为外部客户的真实算力订单，而不是自娱自乐。"
+              },
+              {
+                "label": "管理层真金白银兜底：8 月配售与高管增持",
+                "value": "马云 >HK$6 亿 / 蔡崇信与吴泳铭 >HK$2 亿",
+                "text": "尽管 HK$800 亿增发短期压制了股价（从 $181.10 回落 51.6% 至 $87.61），但核心创始人与掌舵人同步大额自掏腰包认购，传递了明确的底部信号。"
+              }
+            ]
+          }
+        ],
       },
       en: {
         title: "One-Page Verdict: -51.6% Mispricing on an E-Commerce Cash Cow + 53% AI Cloud",
@@ -144,17 +163,17 @@ export const alibabaBook: Book = {
       layout: "sheet",
       source: "阿里巴巴 FY27 Q2 财报（截至 2026-09-30，四分部零差额轧平表，单位：RMB 百万）",
       zh: {
-        title: "四大业务零差额拆账：电商扛大梁、AI 云利润翻倍、AI 实验室烧百亿",
+        title: "四大业务逐项拆账：电商扛大梁、AI 云利润翻倍、AI 实验室烧百亿",
         stance: "Q2 总营收 2,715.19 亿元（同比 +10%），经调整主业利润 326.36 亿元（+260%，利润率 12.02%），扣掉股权激励与摊销后财报原版营业利润 291.16 亿元",
         summary:
           "阿里重组后的四大板块谁赚钱、谁花钱一目了然：电商集团单季赚回 388.51 亿元（+243%），AI 云及算力靠 +53% 增速贡献 88.38 亿元（+121%），两大赚钱引擎硬生生扛住了 AI 实验室（亏 105.03 亿）和其他业务（亏 33.01 亿）合计 138 亿的投入，每一分钱都能精确对上账。",
         sheet: {
-          caption: "FY27 Q2 阿里巴巴四大业务收入与利润明细（单位：百万人民币 ¥M，分部合计零差额）",
+          caption: "FY27 Q2 阿里巴巴四大业务收入与利润明细（单位：人民币亿元，分部合计完全对齐）",
           kpis: [
-            { label: "Q2 合并总营收", value: "¥271,519M", note: "约 2,715 亿元 · 同比 +10%", tone: "good" },
-            { label: "经调整主业利润 (EBITA)", value: "¥32,636M", note: "同比 +260% · 利润率 12.02%", tone: "good" },
+            { label: "Q2 合并总营收", value: "¥2,715.19 亿", note: "约 2,715 亿元 · 同比 +10%", tone: "good" },
+            { label: "经调整主业利润 (EBITA)", value: "¥326.36 亿", note: "同比 +260% · 利润率 12.02%", tone: "good" },
             { label: "AI 云外部客户增速", value: "+64% 同比", note: "整体 +53% · AI 年化收入 >$100 亿", tone: "good" },
-            { label: "扣股权激励真实净利", value: "¥17,045M", note: "经调整净利 ¥19,909M (+92%)", tone: "good" },
+            { label: "扣股权激励真实净利", value: "¥170.45 亿", note: "经调整净利 ¥199.09 亿 (+92%)", tone: "good" },
           ],
           headers: ["Q2 营收 (百万元)", "经调整主业利润 (百万元)", "利润率与业务白话拆解"],
           rows: [
@@ -164,8 +183,8 @@ export const alibabaBook: Book = {
               tone: "good",
               indent: 1,
               cells: [
-                { text: "¥197,237M", delta: "+2%", deltaTone: "neutral", align: "right" },
-                { text: "+¥38,851M", delta: "+243%", deltaTone: "good", tone: "good", align: "right" },
+                { text: "¥1,972.37 亿", delta: "+2%", deltaTone: "neutral", align: "right" },
+                { text: "+¥388.51 亿", delta: "+243%", deltaTone: "good", tone: "good", align: "right" },
                 "利润率 19.70%｜电商广告佣金 (CMR) 750.33 亿 (-5% 账面/+1% 同口径) + 即时零售 587.57 亿 (+22%) + 海外电商 257.23 亿 (-8%) + 直营/菜鸟等 377.24 亿",
               ],
             },
@@ -175,8 +194,8 @@ export const alibabaBook: Book = {
               tone: "good",
               indent: 1,
               cells: [
-                { text: "¥60,973M", delta: "+53%", deltaTone: "good", tone: "good", align: "right" },
-                { text: "+¥8,838M", delta: "+121%", deltaTone: "good", tone: "good", align: "right" },
+                { text: "¥609.73 亿", delta: "+53%", deltaTone: "good", tone: "good", align: "right" },
+                { text: "+¥88.38 亿", delta: "+121%", deltaTone: "good", tone: "good", align: "right" },
                 "利润率 14.49%｜外部客户增速飙到 +64%，AI 产品年化收入破 100 亿美元，算力机房越满越赚钱",
               ],
             },
@@ -186,8 +205,8 @@ export const alibabaBook: Book = {
               tone: "warn",
               indent: 1,
               cells: [
-                { text: "¥4,435M", align: "right" },
-                { text: "-¥10,503M", tone: "warn", align: "right" },
+                { text: "¥44.35 亿", align: "right" },
+                { text: "-¥105.03 亿", tone: "warn", align: "right" },
                 "通义大模型研发与千问等面向普通用户的 AI 应用烧钱投入，算估值时单独当负值扣掉",
               ],
             },
@@ -195,8 +214,8 @@ export const alibabaBook: Book = {
               label: "所有其他业务（盒马、大文娱等）",
               indent: 1,
               cells: [
-                { text: "¥27,714M", align: "right" },
-                { text: "-¥3,301M", align: "right" },
+                { text: "¥277.14 亿", align: "right" },
+                { text: "-¥33.01 亿", align: "right" },
                 "盒马、优酷等非核心资产继续收缩亏损",
               ],
             },
@@ -204,8 +223,8 @@ export const alibabaBook: Book = {
               label: "总部未分配项 & 内部交易抵消",
               indent: 1,
               cells: [
-                { text: "¥542M / (¥19,382M)", align: "right" },
-                { text: "-¥1,249M", align: "right" },
+                { text: "¥5.42 亿 / (¥193.82 亿)", align: "right" },
+                { text: "-¥12.49 亿", align: "right" },
                 "未分配收入 +5.42 亿，扣掉集团内部互相算账的 -193.82 亿",
               ],
             },
@@ -213,9 +232,9 @@ export const alibabaBook: Book = {
               label: "= 合并总营收 / 经调整主业利润",
               rowKind: "subtotal",
               cells: [
-                { text: "¥271,519M", delta: "+10%", deltaTone: "good", tone: "highlight", align: "right" },
-                { text: "¥32,636M", delta: "+260%", deltaTone: "good", tone: "highlight", align: "right" },
-                "合并主业利润率 12.02%（四大板块加总精确零差额）",
+                { text: "¥2,715.19 亿", delta: "+10%", deltaTone: "good", tone: "highlight", align: "right" },
+                { text: "¥326.36 亿", delta: "+260%", deltaTone: "good", tone: "highlight", align: "right" },
+                "合并主业利润率 12.02%（四大板块加总完全对齐）",
               ],
             },
             {
@@ -223,7 +242,7 @@ export const alibabaBook: Book = {
               indent: 1,
               cells: [
                 { text: "—", align: "right" },
-                { text: "-¥3,520M", align: "right" },
+                { text: "-¥35.2 亿", align: "right" },
                 "发给员工的股票奖金 (SBC) 28.64 亿 + 无形资产摊销 6.56 亿",
               ],
             },
@@ -231,8 +250,8 @@ export const alibabaBook: Book = {
               label: "= 财报原版营业利润 (GAAP)",
               rowKind: "total",
               cells: [
-                { text: "¥271,519M", align: "right" },
-                { text: "¥29,116M", delta: "+443%", deltaTone: "good", tone: "good", align: "right" },
+                { text: "¥2,715.19 亿", align: "right" },
+                { text: "¥291.16 亿", delta: "+443%", deltaTone: "good", tone: "good", align: "right" },
                 "32,636 − 2,864 − 656 = 29,116（财报原版营业利润率 10.72%）",
               ],
             },
@@ -364,42 +383,42 @@ export const alibabaBook: Book = {
               label: "1. 电商集团（FY28 预计主业利润 1,550 亿 × 7.5 倍）",
               value: 1162.5,
               kind: "base",
-              display: "¥1,162.5B",
+              display: "¥11,625 亿",
               note: "只按保守的水电公用事业水平给 7.5 倍主业利润，充分考虑了即时零售和海外电商的竞争波动。",
             },
             {
               label: "2. + AI 云及算力（FY28 预计主业利润 520 亿 × 15 倍）",
               value: 780.0,
               kind: "add",
-              display: "+¥780.0B",
+              display: "+¥7,800 亿",
               note: "外部收入猛涨 +64%、利润率冲向 15%+ 的国内第一 AI 云基建，只给 15 倍仍远低于海外同行。",
             },
             {
               label: "3. − 扣掉 AI 实验室与其他亏损业务",
               value: -230.0,
               kind: "sub",
-              display: "-¥230.0B",
+              display: "-¥2,300 亿",
               note: "绝不粉饰：直接从总估值里扣掉 AI 实验室研发烧钱（-1,800 亿）和其他非核心业务（-500 亿）。",
             },
             {
               label: "4. + 账上自由净现金与现金流调节",
               value: 160.0,
               kind: "add",
-              display: "+¥160.0B",
+              display: "+¥1,600 亿",
               note: "以账面 2,207.2 亿净现金为底（4,879.3 亿现金不含 406.4 亿受限资金 − 2,672.1 亿债务），保守预留资本开支后计入 1,600 亿元。",
             },
             {
               label: "5. + 对外持股与蚂蚁集团（统一打 6 折）",
               value: 321.08,
               kind: "add",
-              display: "+¥321.08B",
+              display: "+¥3,210.8 亿",
               note: "扣掉 1,277.7 亿理财后剩 3,425.6 亿股权投资 + 1,925.6 亿蚂蚁等参股权益（蚂蚁 Q2 贡献 42.8 亿利润），按 60% 变现价计 3,210.8 亿元。",
             },
             {
               label: "= 拆业务基准总价值（$132.0/美股）",
               value: 2193.58,
               kind: "total",
-              display: "¥2,193.58B",
+              display: "¥21,935.8 亿",
               note: "除以 24.90 亿稀释美股存托股（ADS），合 $132.0 / HK$129.2，比现价（$87.61 / HK$85.45）高出 +50.7%。",
             },
           ],
@@ -412,6 +431,25 @@ export const alibabaBook: Book = {
             { label: "FY27 上半年烧钱建机房与现金流", value: "资本开支 1,181.6 亿 / 自由现金流 -791.4 亿", note: "半年资本开支逼近去年全年 1,260.6 亿；单季回购只占员工股权激励的 0.52 倍（2.21 亿美元/季）" },
           ],
         },
+        deepDives: [
+          {
+            "tag": "分部估值底牌",
+            "prompt": "扣掉受限资金和理财之后，阿里手里的净现金和股权投资到底能撑起多少保底市值？",
+            "summary": "核心结论：哪怕剔除 ¥406.4 亿受限资金和 ¥1,277.7 亿理财产品，阿里仍有 ¥2,207.2 亿洁净自由净现金，加上按 6 折保守计价的 ¥3,210.8 亿股权投资（含蚂蚁等），仅“现金+股权”就高达 ¥5,418 亿，叠加电商与 AI 云合计指向 ¥2.19 万亿（$132.0 / HK$129.2）。",
+            "points": [
+              {
+                "label": "洁净净现金：挤干水分后仍有两千多亿",
+                "value": "¥4,879.3 亿 − ¥2,672.1 亿负债 = ¥2,207.2 亿",
+                "text": "严格扣除受限资金与短期理财后，依然保有超两千亿自由净现金，足以支撑高强度 AI 资本开支而不至于伤筋动骨。"
+              },
+              {
+                "label": "FY28E 分部估值拼图：主业估值极度保守",
+                "value": "电商 ¥11,625 亿 (7.5x) + AI 云 ¥7,800 亿 (15x)",
+                "text": "电商按 ¥1,550 亿利润给 7.5 倍、AI 云按 ¥520 亿利润给 15 倍，加上现金与 6 折股权、扣除总部费用后，对应合理估值约 ¥2.19 万亿。"
+              }
+            ]
+          }
+        ],
       },
       en: {
         title: "Clean Balance Sheet & FY28E Deduplicated SOTP Bridge: $132.0 / HK$129.2",
@@ -511,7 +549,7 @@ export const alibabaBook: Book = {
               range: { min: 118, max: 145, scaleMax: 230, baseline: 87.61, baselineLabel: "现价 $87.61", unit: "$" },
               metrics: [
                 { label: "对应港股目标价", value: "HK$129.20" },
-                { label: "拆业务总估值", value: "¥2,193.58B" },
+                { label: "拆业务总估值", value: "¥21,935.8 亿" },
                 { label: "较现价上涨空间", value: "+50.7%" },
               ],
               premise: "即时零售继续减亏、AI 云外部收入保持 +40%–50% 增速，建机房开支见顶回落后自由现金流转正。",
