@@ -27,6 +27,135 @@ const COUNTRIES: Record<string, string> = {
   CN: "中国", HK: "中国香港", MO: "中国澳门", TW: "中国台湾",
   US: "美国", JP: "日本", SG: "新加坡", GB: "英国", CA: "加拿大",
   AU: "澳大利亚", DE: "德国", FR: "法国", KR: "韩国", MY: "马来西亚",
+  NL: "荷兰", IE: "爱尔兰", CH: "瑞士", SE: "瑞典", NZ: "新西兰",
+  IN: "印度", TH: "泰国", VN: "越南", ID: "印度尼西亚", PH: "菲律宾",
+};
+
+const GLOBAL_REGIONS: Record<string, string> = {
+  California: "加州",
+  "New York": "纽约州",
+  Texas: "得州",
+  Washington: "华盛顿州",
+  Virginia: "弗吉尼亚",
+  Oregon: "俄勒冈",
+  Illinois: "伊利诺伊",
+  Massachusetts: "马萨诸塞",
+  Florida: "佛罗里达",
+  Georgia: "佐治亚",
+  "New Jersey": "新泽西",
+  Pennsylvania: "宾州",
+  Ohio: "俄亥俄",
+  "North Carolina": "北卡",
+  Arizona: "亚利桑那",
+  Colorado: "科罗拉多",
+  Michigan: "密歇根",
+  Maryland: "马里兰",
+  Nevada: "内华达",
+  Utah: "犹他",
+  Minnesota: "明尼苏达",
+  Indiana: "印第安纳",
+  Iowa: "艾奥瓦",
+  "District of Columbia": "华盛顿特区",
+  Ontario: "安大略",
+  "British Columbia": "BC 省",
+  Quebec: "魁北克",
+  Alberta: "阿尔伯塔",
+  England: "英格兰",
+  Scotland: "苏格兰",
+  "New South Wales": "新南威尔士",
+  Victoria: "维多利亚",
+  Tokyo: "东京",
+  Osaka: "大阪",
+  Kanagawa: "神奈川",
+  Aichi: "爱知",
+  Fukuoka: "福冈",
+  Seoul: "首尔",
+  Gyeonggi: "京畿道",
+  Busan: "釜山",
+  Hesse: "黑森",
+  Bavaria: "巴伐利亚",
+  Berlin: "柏林",
+  "Île-de-France": "法兰西岛",
+  "North Holland": "北荷兰",
+};
+
+const GLOBAL_CITIES: Record<string, string> = {
+  "Los Angeles": "洛杉矶",
+  "San Jose": "圣何塞",
+  "San Francisco": "旧金山",
+  "Santa Clara": "圣克拉拉",
+  Fremont: "弗里蒙特",
+  "Palo Alto": "帕洛阿尔托",
+  "Mountain View": "山景城",
+  Sunnyvale: "桑尼维尔",
+  Cupertino: "库比蒂诺",
+  Irvine: "尔湾",
+  "San Diego": "圣地亚哥",
+  Sacramento: "萨克拉门托",
+  Seattle: "西雅图",
+  Bellevue: "贝尔维尤",
+  "New York": "纽约",
+  Brooklyn: "布鲁克林",
+  Newark: "纽瓦克",
+  "Jersey City": "泽西市",
+  Ashburn: "阿什本",
+  Reston: "雷斯顿",
+  Washington: "华盛顿",
+  Dallas: "达拉斯",
+  Austin: "奥斯汀",
+  Houston: "休斯顿",
+  Chicago: "芝加哥",
+  Boston: "波士顿",
+  Cambridge: "剑桥",
+  Miami: "迈阿密",
+  Atlanta: "亚特兰大",
+  Phoenix: "凤凰城",
+  Denver: "丹佛",
+  "Las Vegas": "拉斯维加斯",
+  Portland: "波特兰",
+  Hillsboro: "希尔斯伯勒",
+  Philadelphia: "费城",
+  Pittsburgh: "匹兹堡",
+  Detroit: "底特律",
+  Minneapolis: "明尼阿波利斯",
+  "Salt Lake City": "盐湖城",
+  Tokyo: "东京",
+  Osaka: "大阪",
+  Yokohama: "横滨",
+  Nagoya: "名古屋",
+  Fukuoka: "福冈",
+  Sapporo: "札幌",
+  Seoul: "首尔",
+  Incheon: "仁川",
+  Busan: "釜山",
+  London: "伦敦",
+  Manchester: "曼彻斯特",
+  Edinburgh: "爱丁堡",
+  Toronto: "多伦多",
+  Vancouver: "温哥华",
+  Montreal: "蒙特利尔",
+  Ottawa: "渥太华",
+  Calgary: "卡尔加里",
+  Sydney: "悉尼",
+  Melbourne: "墨尔本",
+  Brisbane: "布里斯班",
+  Perth: "珀斯",
+  Frankfurt: "法兰克福",
+  Munich: "慕尼黑",
+  Berlin: "柏林",
+  Paris: "巴黎",
+  Amsterdam: "阿姆斯特丹",
+  Dublin: "都柏林",
+  Zurich: "苏黎世",
+  "Kuala Lumpur": "吉隆坡",
+  Penang: "槟城",
+  Taipei: "台北",
+  "New Taipei": "新北",
+  Taichung: "台中",
+  Kaohsiung: "高雄",
+  Tainan: "台南",
+  Hsinchu: "新竹",
+  Taoyuan: "桃园",
 };
 
 export function maskIp(raw?: string | null): string {
@@ -48,18 +177,34 @@ export function formatLocation(
   cf?: { country?: string; region?: string; city?: string } | null,
   fallbackIp = "",
 ): string {
-  const country = cf && typeof cf.country === "string" ? cf.country : "";
+  const country = cf && typeof cf.country === "string" ? cf.country.trim().toUpperCase() : "";
+  const rawRegion = cf && typeof cf.region === "string" ? cf.region.trim() : "";
+  const rawCity = cf && typeof cf.city === "string" ? cf.city.trim() : "";
+
   if (country === "CN") {
-    const region = (cf && cf.region && PROVINCES[cf.region]) || (cf && cf.region) || "";
-    const city = (cf && cf.city && CITIES[cf.city]) || (cf && cf.city) || "";
+    const region = (rawRegion && PROVINCES[rawRegion]) || rawRegion;
+    const city = (rawCity && CITIES[rawCity]) || rawCity;
     if (region && city && region !== city) return `${region} · ${city}`;
     return region || city || "中国大陆";
   }
   if (country === "HK") return "中国香港";
   if (country === "MO") return "中国澳门";
-  if (country === "TW") return "中国台湾";
-  if (country && COUNTRIES[country]) return COUNTRIES[country];
-  if (country && country !== "XX" && country !== "T1") return country;
+  if (country === "SG") return "新加坡";
+  if (country === "TW") {
+    const city = (rawCity && GLOBAL_CITIES[rawCity]) || rawCity;
+    return city && city !== "台湾" ? `中国台湾 · ${city}` : "中国台湾";
+  }
+  if (country && country !== "XX" && country !== "T1") {
+    const countryLabel = COUNTRIES[country] || country;
+    const region = (rawRegion && GLOBAL_REGIONS[rawRegion]) || rawRegion;
+    const city = (rawCity && GLOBAL_CITIES[rawCity]) || rawCity;
+    const parts = [countryLabel];
+    if (region && region !== countryLabel) parts.push(region);
+    if (city && city !== region && city !== countryLabel && `${city}州` !== region) {
+      parts.push(city);
+    }
+    return parts.join(" · ");
+  }
   const ip = (fallbackIp || "").trim();
   if (ip === "127.0.0.1" || ip === "::1" || ip === "localhost" || ip.startsWith("192.168.") || ip.startsWith("10.")) {
     return "本地开发";
