@@ -121,6 +121,9 @@ const APP_LABELS: Record<string, string> = {
 const EVENT_LABELS: Record<string, string> = {
   scroll_depth: "阅读滚动深度",
   glossary_click: "术语解释点击",
+  deep_dive_open: "按需深挖展开",
+  deep_dive_more_open: "继续深挖账本弹窗",
+  deep_dive_toggle_all: "按需深挖全部展开/收起",
   chapter_vote: "章末看懂了赞/踩",
   feedback_submit: "提问反馈提交",
   copy_text: "划词复制金句",

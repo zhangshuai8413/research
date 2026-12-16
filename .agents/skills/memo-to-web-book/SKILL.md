@@ -11,6 +11,8 @@ description: >-
 
 # Memo-to-Web Book Conversion & Layout Extension Workflow
 
+> **最高第一性原理（让财报好解读）**：本网站的唯一目的是**让财报好解读，让从 X 引流来的普通人一眼看懂**。拆书时必须死守：**短文案、重图表、说人话**——用主视觉图表讲清“有几块业务、各自增长如何、关键驱动和风险是什么”，严禁堆砌长段落、内部黑话（如 `透镜 X`、`零差额精确轧平`）和未翻译的英文缩写，复杂会计明细全部折叠进 `appendix`。
+
 本 Skill 沉淀了明账（Clear Ledger）项目将 `content/memos/*.md` 深度研报（由上游 `company-earnings-research` Skill 产出并已通过财务零差额核验）高效、零缺陷转换为中英双语 Next.js 交互书册（`lib/books/<id>.ts`），并按飞书文档风格扩展高信息密度视觉组件的标准流程与避坑门禁。
 
 ## Step 1: 模块化拆书与 13 种排版选型

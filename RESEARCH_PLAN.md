@@ -153,13 +153,13 @@
 | 优先级 | 书籍 File (`lib/books/`) | 线上验收 | `zh` | `en` | `ja` | `ko` | 备注 / 出库记录 |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | P0 | `shosha.ts`（日本五大商社） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-14 Gemini Task 完成 `ja`/`ko` 出库（`tsc` 通过）；日本本土皇冠标的，X 日语引流首选 |
-| P0 | `tsmc.ts`（台积电 TSM） | **✅ 放行** | [x] | [x] | [ ] | [ ] | **下一批最优先**：12/14 定稿，日/韩半导体读者高共鸣 |
-| P0 | `nvda.ts`（英伟达 NVDA） | **✅ 放行** | [x] | [x] | [ ] | [ ] | **下一批最优先**：10-Q 补交后定稿，全球 AI 算力总锚 |
+| P0 | `tsmc.ts`（台积电 TSM） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-15 Gemini Task 完成 `ja`/`ko` 出库（`tsc` + 运行时 QA 通过）；日/韩半导体读者高共鸣 |
+| P0 | `nvda.ts`（英伟达 NVDA） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-15 Gemini Task 完成 `ja`/`ko` 出库（`tsc` + 运行时 QA 通过）；10-Q 补交后定稿，全球 AI 算力总锚 |
 | P0 | `micron.ts`（美光与 HBM4 三寡头） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-14 Gemini Task 完成 `ja`/`ko` 出库（`tsc` 通过）；含 SK 海力士/三星对比，X 韩语引流首选 |
 | P0 | `apple.ts`（苹果 AAPL） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-14 Gemini Task 完成 `ja`/`ko` 出库（`tsc` 通过）；v2 含巴芒体检，全球国民级标的 |
 | P1 | `broadcom.ts`（博通 AVGO） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-14 Gemini Task 完成 `ja`/`ko` 出库（`tsc` 通过）；12/13 红队补强版，AI ASIC 核心 |
 | P1 | `lilly.ts`（礼来 LLY） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-14 Gemini Task 完成 `ja`/`ko` 出库（`tsc` 通过）；全球基因评分第一，无 AI 相关压舱石 |
-| P1 | `tencent.ts`（腾讯控股） | **✅ 放行** | [x] | [x] | [ ] | [ ] | 12/14 定稿，中港现金牛旗舰（下一批补齐） |
+| P1 | `tencent.ts`（腾讯控股） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-15 Gemini Task 完成 `ja`/`ko` 出库（`tsc` + 运行时 QA 通过）；中港现金牛旗舰（首批 8 本 `✅ 放行` 全数收官） |
 | P1 | `alibaba.ts`（阿里巴巴） | 待同步 3.3 节 | [x] | [x] | [ ] | [ ] | 12/13 新增 3.3 节中国电商五强终局，待同步 Web Book 后放行 |
 | P1 | `microsoft.ts`（微软 MSFT） | 待上站 | [ ] | [ ] | [ ] | [ ] | Day 15 研报已定稿，待 Antigravity 转 Web Book 后入日/韩队列 |
 | P1 | `visa.ts`（Visa V） | 待上站 | [ ] | [ ] | [ ] | [ ] | Day 16 研报已定稿并通过 Review，待转 Web Book 后入日/韩队列 |
@@ -169,3 +169,86 @@
 ### T2 存量书库（13 本，均已中英双语稳定，列为第三批按需补齐 `ja`/`ko`）
 
 - 待按需出库：`amazon.ts`、`amd.ts`、`intel.ts`、`catl.ts`、`cnooc.ts`、`luxshare.ts`、`wuxi.ts`、`midea.ts`、`moutai.ts`、`baijiu.ts`、`hog.ts`、`pharma.ts`、`semiconductor.ts`（全部 `zh [x]`、`en [x]`、`ja [ ]`、`ko [ ]`）。
+
+---
+
+## 六、大众可读性改造 TODO 队列（供 Gemini Task 批量执行）
+
+> **改造目标（对齐 `agent.md` 第一性原理：让财报好解读）**：
+> 1. **中文单位化**：中文版（`zh`）全面替换 `$xxB / $xxM / bps / YoY / QoQ / pct` → **`亿 / 万亿 / 百万 / 个百分点 / 同比 / 环比`**（`en` 保留原英文习惯）；
+> 2. **清除内部黑话**：删掉正文中的 `透镜 X`、`北极星门禁`、`零差额精确轧平`、`Variant Perception`、`A/B 混合型基石` 等词；
+> 3. **补齐三层渐进式交互（`deepDives`）**：参照 `lib/books/nvda.ts` 第 1 章样板，在核心章加入「外层大白话提问钩子 → 原地展开拆解 → 底部 `<dialog>` 原始账本」，同步精简外层冗长文案；
+> 4. **补齐专业词典（`lib/glossary.ts`）**：把本书高频行业/财务缩写补入词典，确保前端自动带虚线下划线并支持点击弹大白话解释；
+> 5. **验收门禁**：每改完一批跑 `npx tsc --noEmit` 确认零报错。
+
+### P0 优先改造（8 本 · X 热门美股 + 英文单位重灾区）
+
+| 状态 | 书籍 (`lib/books/`) | 中文区 `M/B/YoY` | 内部黑话 | 必加 `deepDives` 的难懂章节与大白话拆解钩子 | 重点补充词典 (`lib/glossary.ts`) |
+| :---: | :--- | :---: | :---: | :--- | :--- |
+| [ ] | `nvda.ts`（英伟达） | **321 处** | 10 处 | ✅ 6 个核心章 `deepDives` 已全部做完样板！**仅剩**：清理其余章的 `$B/$M/YoY/bps` 与“零差额”等黑话 | ✅ 已补齐 16 词 |
+| [ ] | `apple.ts`（苹果） | **149 处** | 1 处 | `red-team-sheet`（为什么毛利最低却估值最贵？）、`capital-risks`（回购变慢+加税+换帅风险）、`valuation`（\$284.5 合理价怎么算） | `服务毛利`、`摊销`、`表外采购义务`（已有可复核） |
+| [ ] | `tsmc.ts`（台积电） | **141 处** | 3 处 | `margin-bridge`（海外建厂贵+涨电价为何毛利还稳 64.5%？）、`foundry-compare`（2 纳米+封装为何英特尔三星追不上？）、`overseas-sheet`（砸 800 亿美元扩产为何现金流反增？）、`valuation`（30% 台海折价怎么算） | `2 纳米`、`GAA`、`亚利桑那折旧`、`ADR 溢价` |
+| [ ] | `amd.ts`（AMD） | **132 处** | 5 处 | `verdict` / `warrant-bridge`（3.2 亿股绩效权证怎么稀释股东？）、`helios-vs-rubin`（AMD 显存更大为何估值贵两倍？）、`valuation`（29 倍全权证估值账） | `绩效权证`、`ROCm`、`MI455X`、`EPYC`、`递延税` |
+| [ ] | `broadcom.ts`（博通） | **116 处** | 1 处 | `pnl-sheet`（扣掉 83.3 亿股票奖金后真实利润多少？）、`tpu-moat`（定制芯片分单与担保风险边界）、`valuation`（拆业务估值怎么算） | `XPU`、`VMware`、`以太网交换芯片`、`Tomahawk` |
+| [ ] | `micron.ts`（美光/HBM） | **93 处** | 3 处 | `capex-cliff`（砸 580 亿扩厂后折旧暴涨 3 倍的周期陷阱）、`cash-bridge`（为何 682 亿现金扣掉客户押金只剩 362 亿？）、`triopoly-compare`（高端 HBM 暴利 vs 中低端竞争） | `HBM3e`、`折旧海啸`、`周期顶部低PE` |
+| [ ] | `lilly.ts`（礼来） | **93 处** | 0 处 | `three-track-pnl`（外购新药 IPR&D 为何让账面利润看着少一大块？）、`sotp-bridge`（三大业务如何加出 \$1,395？）、`valuation`（现价为何不算便宜？） | `Mounjaro`、`Zepbound`、`口服GLP-1`、`三期临床` |
+| [ ] | `amazon.ts`（亚马逊） | **89 处** | 10 处 | `capex-valley`（1,757 亿建厂砸出自由现金流深坑是雷还是护城河？）、`verdict`（2,300 亿影子家底与零售倒挂怎么算？）、`valuation` | `AWS`、`Trainium`、`影子家底`、`自由现金流深谷` |
+
+### P1 次优先改造（8 本 · 中度英文单位或黑话残留）
+
+| 状态 | 书籍 (`lib/books/`) | 中文区 `M/B/YoY` | 内部黑话 | 必加 `deepDives` 的难懂章节与大白话拆解钩子 |
+| :---: | :--- | :---: | :---: | :--- |
+| [ ] | `tencent.ts`（腾讯） | 51 处 | 8 处 | `verdict`（AI 资本开支休克为何砸出 8.5 倍错杀？）、`sotp-mermaid`（9,026 亿对外持股怎么去重算出 HK\$526？）、`valuation` |
+| [ ] | `vrt.ts`（Vertiv 液冷供电） | 39 处 | 4 处 | `tech-shift`（800 伏直流+液冷凭什么把单价推到 375 万美元？）、`uig-bridge`（收购 UIG 后净现金为何变净负债？）、`valuation` |
+| [ ] | `jpm.ts`（摩根大通） | 30 处 | 3 处 | `fortress-rates`（5.09 万亿资产+57% 贷存比如何扛 5% 高利率？）、`pnl-sheet`（银行利润表怎么看？）、`valuation` |
+| [ ] | `intel.ts`（英特尔） | 29 处 | 8 处 | `reconcile`（主业赚 53 亿为何代工亏 18.5 亿？）、`governance`（17% 股本稀释与政府补贴）、`nodes`（18A/14A 豪赌）、`crash`（闪崩复盘） |
+| [ ] | `us_h2.ts`（美股 H2 策略） | 12 处 | 0 处 | 核心策略章加 `deepDives`（5% 美债与 AI 见底五层信号大白话拆解） |
+| [ ] | `cnooc.ts`（中海油） | 11 处 | 8 处 | `segments`（拆穿“贸易占 78%”幻觉）、`sensitivity-sheet`（暴利税安全垫）、`aro-bridge`（扣光 1,210 亿海上弃置费真家底） |
+| [ ] | `wuxi.ts`（药明康德） | 10 处 | 8 处 | `profit-bridge`（剥离 31 亿套现与 9.5 亿暗汇损）、`dilution-fx`（股本扩张+汇兑暗雷）、`geopolitics`（北美敞口三档极压） |
+| [ ] | `meituan.ts`（美团） | 9 处 | 6 处 | `pnl-traps`（为什么纯经营利润实为 -3.71 亿？）、`cash-sotp-bridge`（真实自由净现金 392 亿怎么算出 HK\$99.1？） |
+
+### P2 轻度清洗（10 本 · 以去内部黑话 + 难懂章补 `deepDives` 为主）
+
+- [ ] `luxshare.ts`（立讯精密：12 处黑话；重点在铜缆/高速互联与果链利润拆解章加 `deepDives`）
+- [ ] `baijiu.ts`（白酒/汾酒：9 处黑话；重点在渠道库存/合同负债与分红压舱石章加 `deepDives`）
+- [ ] `catl.ts`（宁德时代：8 处黑话；重点在质保金/折旧/海外建厂章加 `deepDives`）
+- [ ] `zijin.ts`（紫金矿业：7 处黑话；重点在 21.75% 少数股东分流与分拆折价章加 `deepDives`）
+- [ ] `pharma.ts`（全球医药：6 处黑话；重点在支付天花板/BD 首付款里程碑章加 `deepDives`）
+- [ ] `moutai.ts`（贵州茅台出海：6 处黑话；重点在渠道收权与直营毛利章加 `deepDives`）
+- [ ] `midea.ts`（美的集团：5 处黑话；重点在 OBM 出海与真实自由现金流章加 `deepDives`）
+- [ ] `alibaba.ts`（阿里巴巴：5 处黑话，顺带同步 3.3 节；重点在自由现金流转负与 AI 云裂变章加 `deepDives`）
+- [ ] `hog.ts`（牧原/生猪：3 处黑话；重点在完全养殖成本与周期底部估值章加 `deepDives`）
+- [ ] `shosha.ts`（日本五大商社：6 处英文单位；重点在日元套利发债与巴菲特持股账本章加 `deepDives`）
+
+### 暂无需清洗（2 本）& 待新上站（2 本，直接按新标准一步到位）
+
+- 暂无需清洗：`roadmap2027.ts`、`semiconductor.ts`（0 处英文单位与黑话，按需补 `deepDives` 即可）。
+- 待新上站（直接按 `agent.md` 第一性原理 + `deepDives` 模板编写）：`microsoft.ts`（微软）、`visa.ts`（Visa）。
+
+---
+
+### 给 Gemini Task 的现成执行提示词（直接复制发送）
+
+#### 提示词 A：批量改造 P0 批次（建议每次发 2–3 本，质量最稳）
+```text
+请先阅读 agent.md（第 0 节第一性原理）、.agents/skills/book-readability-polish/SKILL.md 和 RESEARCH_PLAN.md 第六节，并参照 lib/books/nvda.ts 中的 deepDives 样板。
+
+本次请改造 P0 批次中的：<填入 2-3 本，如 nvda.ts、apple.ts、tsmc.ts>
+
+严格执行 4 件事（只改中文版 zh 及 lib/glossary.ts，严禁改动 en/ja/ko、components/、lib/types.ts 和图表数值字段）：
+1. 中文单位化：将中文区所有 $xxB / $xxM / bps / YoY / QoQ / pct 精确等值替换为 亿 / 万亿 / 百万 / 个百分点 / 同比 / 环比（绝不允许算错数量级）。
+2. 清除内部黑话：删掉正文和标题中的“透镜 X”“零差额精确轧平”“北极星门禁”“Variant Perception”等内部模板词。
+3. 补齐三层 deepDives：按 RESEARCH_PLAN.md 第六节标明的难懂章节，每章加 1–2 个大白话提问钩子（第 1 层 prompt+tag → 第 2 层 2–3 条通俗拆解 points → 第 3 层可选 more 原始账本弹窗），所有文案必须普通人一眼看懂。
+4. 补齐词典：把本书独有的高频专业词/缩写补充到 lib/glossary.ts（先检查不重复），让前端自动带虚线下划线点击弹窗。
+
+每改完一本后：
+- 运行 npx tsc --noEmit 确认零报错；
+- 随机抽检 10 处换算后的中文金额确认等值无误；
+- 在 RESEARCH_PLAN.md 第六节将对应书籍打勾 [x] 并简要汇报改动点。
+```
+
+#### 提示词 B：批量改造 P1 / P2 批次
+```text
+请按 .agents/skills/book-readability-polish/SKILL.md 与 RESEARCH_PLAN.md 第六节，参照 lib/books/nvda.ts 的 deepDives 样板，改造以下书籍：<填入 P1/P2 书名，每次 3-4 本>。
+要求：中文区全面去除 M/B/bps/YoY/QoQ 与“透镜 X/零差额”黑话；为第六节列出的难懂章节补齐三层 deepDives；补全 lib/glossary.ts 缺漏专业词；严禁改动 en/ja/ko 与图表数值。每改完一本跑 npx tsc --noEmit 校验并在 RESEARCH_PLAN.md 第六节打勾 [x]。
+```

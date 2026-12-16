@@ -308,6 +308,33 @@ export type MatrixRow = {
   cells: string[];
 };
 
+export type DeepDivePoint = {
+  label: string;
+  value?: string;
+  text: string;
+};
+
+export type DeepDiveMore = {
+  buttonLabel: string;
+  title: string;
+  intro?: string;
+  items?: { label: string; value: string; note?: string }[];
+  body?: string;
+};
+
+export type DeepDiveItem = {
+  /** Hook question shown on the collapsed disclosure pill (Layer 1 -> Layer 2). */
+  prompt: string;
+  /** Optional short badge next to the hook question (e.g. "深度拆解", "风险账本"). */
+  tag?: string;
+  /** Optional 1-line lead summary shown at top of Layer 2. */
+  summary?: string;
+  /** Structured plain-language breakdown items inside Layer 2. */
+  points: DeepDivePoint[];
+  /** Optional Layer 3 modal/bottom-sheet drawer with raw numbers & schedules. */
+  more?: DeepDiveMore;
+};
+
 export type ChapterCopy = {
   title: string;
   stance?: string;
@@ -333,6 +360,8 @@ export type ChapterCopy = {
   mermaid?: MermaidData;
   /** Optional valuation / financial formula card with variable definitions. */
   formula?: ChapterFormula;
+  /** Optional progressive disclosure cards: Layer 1 hook -> Layer 2 breakdown -> Layer 3 bottom-sheet raw schedule. */
+  deepDives?: DeepDiveItem[];
   /** Optional collapsible accounting reconciliation / raw schedule drawer at bottom of chapter. */
   appendix?: ChapterAppendix;
   /** Optional numbered editorial footnotes (matching Markdown [^1] references). */

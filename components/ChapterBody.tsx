@@ -1,4 +1,5 @@
 import { Chart, Sparkline } from "@/components/Chart";
+import { DeepDiveSection } from "@/components/DeepDiveSection";
 import { GlossaryText } from "@/components/GlossaryText";
 import { MermaidDiagramClient } from "@/components/MermaidDiagramClient";
 import { chartOf, layoutOf } from "@/lib/chapter";
@@ -297,6 +298,9 @@ export function ChapterBody({
   return (
     <>
       <ChapterBodyMain chapter={chapter} copy={copy} locale={locale} />
+      {copy.deepDives?.length ? (
+        <DeepDiveSection items={copy.deepDives} locale={locale} chapterId={chapter.id} />
+      ) : null}
       {!isPrimaryMermaid && copy.mermaid?.code ? (
         <MermaidDiagramClient data={copy.mermaid} locale={locale} supplementary />
       ) : null}
