@@ -444,11 +444,17 @@ export async function summarizeRange(appId: string, from: string, to: string): P
   }
 
   const topPaths: PathStat[] = [...pathViews.entries()]
-    .map(([pathName, views]) => ({
-      path: pathName,
-      views,
-      avgStaySec: Math.round(avg(pathStay.get(pathName) ?? []) / 1000),
-    }))
+    .map(([pathName, views]) => {
+      const cleanPath = pathName.split("?")[0] || "/";
+      const site = parseSiteRoute(cleanPath);
+      const workTitle = site.kind === "work" && site.workId ? workMap.get(site.workId)?.title : undefined;
+      return {
+        path: pathName,
+        title: workTitle,
+        views,
+        avgStaySec: Math.round(avg(pathStay.get(pathName) ?? []) / 1000),
+      };
+    })
     .sort((a, b) => b.views - a.views)
     .slice(0, 20);
 

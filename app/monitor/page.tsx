@@ -4,7 +4,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { isAnalyticsIgnored, setAnalyticsIgnored } from "@/lib/analytics/client";
 import { resolveBookTitle } from "@/lib/analytics/labels";
 
-type PathStat = { path: string; views: number; avgStaySec: number };
+type PathStat = { path: string; title?: string; views: number; avgStaySec: number };
 type BookStat = {
   bookId: string;
   title?: string;
@@ -170,13 +170,35 @@ function resolveVisitUrl(path: string, appId: string): string {
   return normalized;
 }
 
+const DESIGN_TYPE_LABELS: Record<string, string> = {
+  logo: "Logo 设计",
+  interior: "室内设计",
+  vi: "VI 品牌",
+  brand: "品牌设计",
+  branding: "品牌设计",
+  web: "网页设计",
+  ui: "UI 设计",
+  packaging: "包装设计",
+  poster: "海报设计",
+  illustration: "插画设计",
+  all: "全部作品",
+};
+
 function resolveVisitLabel(
   path: string,
   title: string | undefined,
   appId: string,
   workTitleByPath: Map<string, string>,
 ): string {
-  const cleanPath = path.split("?")[0] || "/";
+  const [rawClean, queryString = ""] = path.split("?");
+  const cleanPath = rawClean || "/";
+  if (appId === "logoDesign" && cleanPath === "/" && queryString) {
+    const params = new URLSearchParams(queryString);
+    const type = params.get("type")?.trim().toLowerCase();
+    if (type) {
+      return `首页 · ${DESIGN_TYPE_LABELS[type] ?? type}`;
+    }
+  }
   if (title && title.trim()) return title.trim();
   const mappedWork = workTitleByPath.get(cleanPath);
   if (mappedWork) return mappedWork;
@@ -1571,39 +1593,60 @@ export default function AdminAnalyticsPage() {
           </section>
 
           <section>
-            <h2>路径明细</h2>
-            <table className="matrix">
-              <thead>
-                <tr>
-                  <th>路径</th>
-                  <th>PV</th>
-                  <th>平均停留</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.topPaths.map((row) => (
-                  <tr key={row.path}>
-                    <td>
-                      {profile === "logoDesign" ? (
-                        <a
-                          href={`https://home.alan-design.win${row.path}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "2px" }}
-                          title={`在设计站打开：${row.path}`}
-                        >
-                          {row.path}
-                        </a>
-                      ) : (
-                        row.path
-                      )}
-                    </td>
-                    <td>{row.views}</td>
-                    <td>{formatStay(row.avgStaySec)}</td>
+            <h2>热门页面明细</h2>
+            <div className="sheet-table-scroll">
+              <table className="matrix">
+                <thead>
+                  <tr>
+                    <th>作品 / 页面</th>
+                    <th>PV</th>
+                    <th>平均停留</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {(() => {
+                    const workTitleByPath = new Map<string, string>();
+                    for (const w of data.works ?? []) {
+                      if (w.title) {
+                        workTitleByPath.set(w.path, w.title);
+                        workTitleByPath.set(`/works/${w.workId}`, w.title);
+                      }
+                    }
+                    return data.topPaths.map((row) => {
+                      const label = resolveVisitLabel(row.path, row.title, data.appId, workTitleByPath);
+                      const url = resolveVisitUrl(row.path, data.appId);
+                      return (
+                        <tr key={row.path}>
+                          <td>
+                            <a
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{
+                                fontWeight: 600,
+                                color: "inherit",
+                                textDecoration: "underline",
+                                textUnderlineOffset: "3px",
+                              }}
+                              title={`打开页面：${row.path}`}
+                            >
+                              {label} ↗
+                            </a>
+                            {label !== row.path ? (
+                              <div className="muted" style={{ fontSize: "12px", marginTop: "2px" }}>
+                                {row.path}
+                              </div>
+                            ) : null}
+                          </td>
+                          <td style={{ whiteSpace: "nowrap" }}>{row.views}</td>
+                          <td style={{ whiteSpace: "nowrap" }}>{formatStay(row.avgStaySec)}</td>
+                        </tr>
+                      );
+                    });
+                  })()}
+                </tbody>
+              </table>
+            </div>
           </section>
         </>
       ) : null}

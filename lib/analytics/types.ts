@@ -21,6 +21,7 @@ export type AnalyticsEvent = {
 
 export type PathStat = {
   path: string;
+  title?: string;
   views: number;
   avgStaySec: number;
 };
