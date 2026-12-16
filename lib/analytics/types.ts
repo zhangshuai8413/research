@@ -54,9 +54,18 @@ export type DaySummary = {
   topPaths: PathStat[];
 };
 
+export type RecentVisitPage = {
+  path: string;
+  title?: string;
+  ts: number;
+  staySec: number;
+  scrollPct?: number;
+};
+
 export type RecentVisit = {
   ts: number;
   path: string;
+  title?: string;
   location: string;
   ip: string;
   device: string;
@@ -73,6 +82,8 @@ export type RecentVisit = {
   last24hViews?: number;
   /** Most recently opened unique paths (latest first, up to 6). */
   recentPaths?: string[];
+  /** Detailed list of recently opened pages (latest first, up to 15) with Chinese titles & metrics. */
+  recentPages?: RecentVisitPage[];
 };
 
 export type EventInsights = {

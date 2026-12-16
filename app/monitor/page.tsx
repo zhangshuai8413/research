@@ -2,6 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { isAnalyticsIgnored, setAnalyticsIgnored } from "@/lib/analytics/client";
+import { resolveBookTitle } from "@/lib/analytics/labels";
 
 type PathStat = { path: string; views: number; avgStaySec: number };
 type BookStat = {
@@ -36,9 +37,17 @@ type DaySummary = {
   sessions: number;
   avgStaySec: number;
 };
+type RecentVisitPage = {
+  path: string;
+  title?: string;
+  ts: number;
+  staySec: number;
+  scrollPct?: number;
+};
 type RecentVisit = {
   ts: number;
   path: string;
+  title?: string;
   location: string;
   ip: string;
   device: string;
@@ -50,6 +59,7 @@ type RecentVisit = {
   last24hSessions?: number;
   last24hViews?: number;
   recentPaths?: string[];
+  recentPages?: RecentVisitPage[];
 };
 type EventInsights = {
   scrollCompletionRate: number;
@@ -152,6 +162,40 @@ function daysAgo(n: number) {
   return date.toISOString().slice(0, 10);
 }
 
+function resolveVisitUrl(path: string, appId: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (appId === "logoDesign") return `https://home.alan-design.win${normalized}`;
+  if (appId === "research") return `https://research.alan-design.win${normalized}`;
+  return normalized;
+}
+
+function resolveVisitLabel(
+  path: string,
+  title: string | undefined,
+  appId: string,
+  workTitleByPath: Map<string, string>,
+): string {
+  const cleanPath = path.split("?")[0] || "/";
+  if (title && title.trim()) return title.trim();
+  const mappedWork = workTitleByPath.get(cleanPath);
+  if (mappedWork) return mappedWork;
+  if (cleanPath === "/" || cleanPath === "/zh" || cleanPath === "/en") return "首页";
+  if (cleanPath === "/about" || cleanPath === "/zh/about" || cleanPath === "/en/about") return "关于本站";
+  if (appId === "research") {
+    const parts = cleanPath.split("/").filter(Boolean);
+    const offset = parts[0] === "zh" || parts[0] === "en" || parts[0] === "ja" || parts[0] === "ko" ? 1 : 0;
+    const bookId = parts[offset];
+    const chapterId = parts[offset + 1];
+    if (bookId) {
+      const bookTitle = resolveBookTitle(bookId);
+      const shortBook = bookTitle.split("：")[0];
+      return chapterId ? `${shortBook} · ${chapterId}` : shortBook;
+    }
+  }
+  return cleanPath;
+}
+
 function formatStay(sec: number) {
   if (sec < 60) return `${sec}s`;
   const m = Math.floor(sec / 60);
@@ -220,6 +264,7 @@ export default function AdminAnalyticsPage() {
   const [previewAttachment, setPreviewAttachment] = useState<FeedbackAttachment | null>(null);
   const [tab, setTab] = useState<"overview" | "visits" | "feedback">("overview");
   const [visitPage, setVisitPage] = useState(1);
+  const [activeVisitor, setActiveVisitor] = useState<RecentVisit | null>(null);
   const [ignoreSelf, setIgnoreSelf] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -895,6 +940,13 @@ export default function AdminAnalyticsPage() {
         const startIdx = (safePage - 1) * VISIT_PAGE_SIZE;
         const pagedVisits = allVisits.slice(startIdx, startIdx + VISIT_PAGE_SIZE);
         const rangeEnd = Math.min(startIdx + VISIT_PAGE_SIZE, totalVisits);
+        const workTitleByPath = new Map<string, string>();
+        for (const w of data.works ?? []) {
+          if (w.title) {
+            workTitleByPath.set(w.path, w.title);
+            workTitleByPath.set(`/works/${w.workId}`, w.title);
+          }
+        }
 
         return (
           <section>
@@ -950,16 +1002,30 @@ export default function AdminAnalyticsPage() {
                     <th>地域 · 脱敏 IP</th>
                     <th>设备 · 来源</th>
                     <th>近 24h / 时段频次</th>
-                    <th>最近打开的页面</th>
+                    <th>最近打开的作品 / 页面</th>
                     <th>总停留</th>
                     <th>最大滚动</th>
                   </tr>
                 </thead>
                 <tbody>
                   {pagedVisits.map((visit, idx) => {
-                    const paths = visit.recentPaths?.length ? visit.recentPaths : [visit.path];
-                    const latestPath = paths[0];
-                    const extraPaths = paths.slice(1);
+                    const pages = visit.recentPages?.length
+                      ? visit.recentPages
+                      : (visit.recentPaths?.length ? visit.recentPaths : [visit.path]).map((p) => ({
+                          path: p,
+                          title: p === visit.path ? visit.title : undefined,
+                          ts: visit.ts,
+                          staySec: visit.staySec,
+                          scrollPct: visit.scrollPct,
+                        }));
+                    const latestPage = pages[0];
+                    const latestLabel = resolveVisitLabel(
+                      latestPage.path,
+                      latestPage.title,
+                      data.appId,
+                      workTitleByPath,
+                    );
+                    const latestUrl = resolveVisitUrl(latestPage.path, data.appId);
                     const sessions24h = visit.last24hSessions ?? 0;
                     const views24h = visit.last24hViews ?? 0;
                     const totalViews = visit.visitCount ?? views24h;
@@ -998,33 +1064,32 @@ export default function AdminAnalyticsPage() {
                           )}
                         </td>
                         <td>
-                          <div style={{ fontWeight: 600 }}>{latestPath}</div>
-                          {extraPaths.length > 0 ? (
-                            <div
-                              className="muted"
+                          <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
+                            <a
+                              href={latestUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
                               style={{
-                                fontSize: "12px",
-                                marginTop: "4px",
-                                display: "flex",
-                                flexWrap: "wrap",
-                                gap: "4px 8px",
+                                fontWeight: 600,
+                                color: "var(--ink)",
+                                textDecoration: "underline",
+                                textUnderlineOffset: "3px",
                               }}
+                              title={`打开页面：${latestPage.path}`}
                             >
-                              {extraPaths.slice(0, 2).map((p) => (
-                                <span key={p}>↳ {p}</span>
-                              ))}
-                              {extraPaths.length > 2 ? (
-                                <details style={{ display: "inline-block" }}>
-                                  <summary style={{ cursor: "pointer", color: "var(--accent)" }}>
-                                    +{extraPaths.length - 2} 页
-                                  </summary>
-                                  <div style={{ display: "grid", gap: "2px", marginTop: "4px" }}>
-                                    {extraPaths.slice(2).map((p) => (
-                                      <span key={p}>↳ {p}</span>
-                                    ))}
-                                  </div>
-                                </details>
-                              ) : null}
+                              {latestLabel}
+                            </a>
+                            <button
+                              type="button"
+                              className="deep-dive-toggle-all"
+                              onClick={() => setActiveVisitor(visit)}
+                            >
+                              轨迹详情 ({pages.length} 页) ▸
+                            </button>
+                          </div>
+                          {latestLabel !== latestPage.path ? (
+                            <div className="muted" style={{ fontSize: "12px", marginTop: "3px" }}>
+                              {latestPage.path}
                             </div>
                           ) : null}
                         </td>
@@ -1078,6 +1143,104 @@ export default function AdminAnalyticsPage() {
                 </button>
               </div>
             ) : null}
+
+            {activeVisitor ? (() => {
+              const detailPages = activeVisitor.recentPages?.length
+                ? activeVisitor.recentPages
+                : (activeVisitor.recentPaths?.length ? activeVisitor.recentPaths : [activeVisitor.path]).map((p) => ({
+                    path: p,
+                    title: p === activeVisitor.path ? activeVisitor.title : undefined,
+                    ts: activeVisitor.ts,
+                    staySec: activeVisitor.staySec,
+                    scrollPct: activeVisitor.scrollPct,
+                  }));
+              const d24s = activeVisitor.last24hSessions ?? 0;
+              const d24v = activeVisitor.last24hViews ?? 0;
+              return (
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="访客最近阅读轨迹详情"
+                  onClick={(e) => {
+                    if (e.target === e.currentTarget) setActiveVisitor(null);
+                  }}
+                  style={{
+                    position: "fixed",
+                    inset: 0,
+                    zIndex: 1000,
+                    background: "rgba(15, 23, 42, 0.52)",
+                    backdropFilter: "blur(3px)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "16px",
+                  }}
+                >
+                  <div
+                    className="deep-dive-dialog"
+                    style={{
+                      display: "block",
+                      position: "static",
+                      margin: 0,
+                    }}
+                  >
+                    <div className="deep-dive-dialog-shell">
+                      <div className="deep-dive-dialog-head">
+                        <h3 className="deep-dive-dialog-title">
+                          访客轨迹 · {activeVisitor.location}（{activeVisitor.ip}）
+                        </h3>
+                        <button
+                          type="button"
+                          className="deep-dive-dialog-close"
+                          onClick={() => setActiveVisitor(null)}
+                        >
+                          关闭
+                        </button>
+                      </div>
+                      <div className="deep-dive-dialog-body">
+                        <p className="deep-dive-dialog-intro">
+                          {activeVisitor.device} · 来源：{activeVisitor.source} ·{" "}
+                          {d24v > 0
+                            ? `近 24h ${d24s} 次（${d24v} 页）`
+                            : `时段 ${activeVisitor.sessionCount ?? 1} 次（${activeVisitor.visitCount ?? detailPages.length} 页）`}{" "}
+                          · 总停留 {formatStay(activeVisitor.staySec)}
+                        </p>
+                        <dl className="deep-dive-dialog-list">
+                          {detailPages.map((pg, i) => {
+                            const label = resolveVisitLabel(pg.path, pg.title, data.appId, workTitleByPath);
+                            const url = resolveVisitUrl(pg.path, data.appId);
+                            return (
+                              <div key={`${pg.ts}-${pg.path}-${i}`} className="deep-dive-dialog-row">
+                                <dt>
+                                  {formatTime(pg.ts)} · 停留 {formatStay(pg.staySec)}
+                                  {typeof pg.scrollPct === "number" ? ` · 滚动 ${pg.scrollPct}%` : ""}
+                                </dt>
+                                <dd>
+                                  <a
+                                    href={url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={{
+                                      fontWeight: 700,
+                                      color: "var(--accent)",
+                                      textDecoration: "underline",
+                                      textUnderlineOffset: "3px",
+                                    }}
+                                  >
+                                    {label} ↗
+                                  </a>
+                                  <span className="deep-dive-dialog-note">{pg.path}</span>
+                                </dd>
+                              </div>
+                            );
+                          })}
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })() : null}
           </section>
         );
       })() : null}

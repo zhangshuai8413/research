@@ -1,7 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { parseDevice, parseSource } from "./geo";
-import type { AnalyticsEvent, BookStat, DaySummary, EventInsights, PathStat, RangeSummary, RecentVisit } from "./types";
+import type { AnalyticsEvent, BookStat, DaySummary, EventInsights, PathStat, RangeSummary, RecentVisit, RecentVisitPage } from "./types";
 
 type AnalyticsDatabase = {
   prepare(query: string): {
@@ -617,6 +617,29 @@ export async function summarizeRange(appId: string, from: string, to: string): P
   const nowMs = Date.now();
   const last24hCutoff = nowMs - 24 * 60 * 60 * 1000;
 
+  // Build path -> latest known clean title map (including resolved work titles)
+  const titleByPath = new Map<string, string>();
+  for (const [workId, work] of workMap.entries()) {
+    if (work.title) {
+      titleByPath.set(work.path, work.title);
+      titleByPath.set(`/works/${workId}`, work.title);
+    }
+  }
+  for (const event of sortedPageviews) {
+    const cleanPath = event.path.split("?")[0] || "/";
+    if (!titleByPath.has(cleanPath)) {
+      const cleaned = cleanWorkTitle(event.title);
+      if (cleaned) titleByPath.set(cleanPath, cleaned);
+    }
+  }
+
+  const resolveEventTitle = (event: AnalyticsEvent): string | undefined => {
+    const direct = cleanWorkTitle(event.title);
+    if (direct) return direct;
+    const cleanPath = event.path.split("?")[0] || "/";
+    return titleByPath.get(cleanPath);
+  };
+
   const visitorBuckets = new Map<
     string,
     {
@@ -627,6 +650,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
       last24hViews: number;
       recentPaths: string[];
       pathSet: Set<string>;
+      recentPages: RecentVisitPage[];
       totalStayMs: number;
       stayKeys: Set<string>;
       maxScrollPct?: number;
@@ -651,6 +675,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
         last24hViews: 0,
         recentPaths: [],
         pathSet: new Set<string>(),
+        recentPages: [],
         totalStayMs: 0,
         stayKeys: new Set<string>(),
       };
@@ -671,17 +696,29 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     }
 
     const key = `${event.sessionId}::${event.path}`;
+    const pageStaySec = Math.round((stayByKey.get(key) ?? 0) / 1000);
+    const pageScroll = scrollByKey.get(key);
+
+    if (bucket.recentPages.length < 15) {
+      bucket.recentPages.push({
+        path: event.path,
+        title: resolveEventTitle(event),
+        ts: event.ts,
+        staySec: pageStaySec,
+        scrollPct: pageScroll,
+      });
+    }
+
     if (!bucket.stayKeys.has(key)) {
       bucket.stayKeys.add(key);
       bucket.totalStayMs += stayByKey.get(key) ?? 0;
     }
 
-    const scroll = scrollByKey.get(key);
-    if (typeof scroll === "number") {
+    if (typeof pageScroll === "number") {
       bucket.maxScrollPct =
         typeof bucket.maxScrollPct === "number"
-          ? Math.max(bucket.maxScrollPct, scroll)
-          : scroll;
+          ? Math.max(bucket.maxScrollPct, pageScroll)
+          : pageScroll;
     }
 
     const src = parseSource(event.referrer, event.path, event.ua);
@@ -701,6 +738,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
       return {
         ts: event.ts,
         path: event.path,
+        title: resolveEventTitle(event),
         location: event.location || "未知地域",
         ip: event.ip || "—",
         device: parseDevice(event.ua),
@@ -715,6 +753,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
         last24hSessions: bucket.last24hSessions.size,
         last24hViews: bucket.last24hViews,
         recentPaths: bucket.recentPaths,
+        recentPages: bucket.recentPages,
       };
     });
 
