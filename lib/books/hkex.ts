@@ -21,6 +21,22 @@ export const hkexBook: Book = {
         "At HK$357 and a 3.91% dividend yield (90% payout), is it a buy? On a conservative HK$240B FY27E ADT base, our target is HK$428 (+19.9%, ~+24% with dividend)—already in the left-side value zone, with a heavy-hit band at HK$310–345.",
       ],
     },
+    ja: {
+      title: "香港取引所（0388.HK）を読み解く 3 つの問い",
+      points: [
+        "1. 9M26 純利益が HK$15.43B（YoY +15%）、IPO 調達額は世界 2 位なのに、なぜ株価は高値から約 -20% 下落したのか？ 10 月の 1 日平均売買代金（ADT）が一時 HK$180.7B へ落ち込んだこと（11 月は +25% 反発し HK$226.2B）と証拠金利息 -19% 減少を受け、PER が過去 10 年の下限帯（FY27E 22.5 倍）まで圧縮されたため。",
+        "2. 貸借対照表に HK$301.3B の現金・金融資産があるが、本当にキャッシュリッチなのか？ 注意が必要――うち HK$285.2B は 100% 制限付きの参加者証拠金・清算基金であり、本社買収残金等を控除した真の余剰フリーネットキャッシュは HK$18–20B（時価総額の約 4.0%–4.4%）に過ぎない。",
+        "3. 現値 HK$357・配当利回り 3.91%（配当性向 90%）は買いか？ 保守的な FY27E ADT HK$240B 前提で基本目標は HK$428（+19.9%、配当込約 +24%）。すでに割安仕込み圏にあり、HK$310–345 への押し目は絶好の主力買い場。",
+      ],
+    },
+    ko: {
+      title: "홍콩거래소(0388.HK)를 꿰뚫는 3가지 핵심 질문",
+      points: [
+        "1. 9M26 순이익 HK$15.43B(YoY +15%), IPO 조달 세계 2위인데 왜 주가는 고점 대비 약 -20% 하락했는가? 10월 일평균 거래대금(ADT)이 HK$180.7B로 주춤했던 점(11월 +25% 반등해 HK$226.2B)과 증거금 이자수익 -19% 감소가 겹쳐 P/E가 10년 하단(FY27E 22.5배)으로 압축됐기 때문이다.",
+        "2. 장부상 현금·금융자산이 HK$301.3B에 달하는데 진짜 현금 부자인가? 착시에 주의해야 한다 — 이 중 HK$285.2B는 100% 사용 제한 고객 증거금·청산기금이며, 본사 매입 잔금 등을 차감한 진짜 초과 순현금은 HK$18–20B(시총의 약 4.0%–4.4%)뿐이다.",
+        "3. 현주가 HK$357·배당수익률 3.91%(배당성향 90%)는 매수 적기인가? 보수적인 FY27E ADT HK$240B 기준 기본 목표가는 HK$428(+19.9%, 배당 포함 약 +24%) — 이미 좌측 저평가 매수 구간이며 HK$310–345는 강력 비중 확대 구간이다.",
+      ],
+    },
   },
   zh: {
     title: "香港交易所（0388.HK）：十年估值下沿的制度垄断收费站",
@@ -33,6 +49,18 @@ export const hkexBook: Book = {
     stance: "86.0/100 Gene Score franchise: 9M26 profit +15% (HK$15.43B) with a 90% payout (3.91% yield); even after stripping HK$285.2B restricted margin and NII compression, 22.5x FY27E P/E enters the left-side value zone (heavy buy HK$310–345)",
     blurb:
       "Anchored to Dec 11's HK$357.00 close and 9M26 results: full HK$24.57B → HK$15.43B profit Sankey, three red flags (restricted cash illusion, -19% margin NII & 80→50 bps fee cut, Elliott UK CAT claim), ADT vs. rate sensitivity matrix, and Bear HK$283 / Base HK$428 / Bull HK$594 valuation.",
+  },
+  ja: {
+    title: "香港取引所（0388.HK）：10 年バリュエーション下限の制度独占料金所",
+    stance: "総合スコア 86.0/100 の公式独占取引所：9M26 純利益 +15%（HK$15.43B）・配当性向 90%（利回り 3.91%）、HK$285.2B 制限現金と証拠金値下げを織り込んでも 22.5 倍は割安圏（主力買い場 HK$310–345）",
+    blurb:
+      "2026 年 12 月 11 日終値 HK$357.00 と 9M26 決算を基点に、① HK$24.57B 売上から HK$15.43B 純利益へのサンキー図、② 3 大リスク検証（制限付き現金錯覚・証拠金 NII -19% と 80→50 bps 値下げ・Elliott 英国 CAT 訴訟）、③ ADT・金利感応度表、④ 弱気 HK$283 / 基本 HK$428 / 強気 HK$594 目標株価を詳解。",
+  },
+  ko: {
+    title: "홍콩거래소(0388.HK): 10년 밸류에이션 하단의 제도적 독점 통행료 사업자",
+    stance: "종합 점수 86.0/100 독점 거래소: 9M26 순이익 +15%(HK$15.43B)·배당성향 90%(수익률 3.91%), HK$285.2B 제한 현금과 수수료 인하 반영 후에도 22.5배는 좌측 매수 구간(주력 매수대 HK$310–345)",
+    blurb:
+      "2026년 12월 11일 종가 HK$357.00과 9M26 실적 기준: ① HK$24.57B 매출에서 HK$15.43B 순이익으로 이어지는 생키, ② 3대 리스크(제한 현금 착시·증거금 NII -19% 및 80→50 bps 인하·Elliott 영국 CAT 소송), ③ 거래대금·금리 민감도, ④ 약세 HK$283 / 기본 HK$428 / 강세 HK$594 목표가.",
   },
   chapters: [
     {
@@ -136,6 +164,102 @@ export const hkexBook: Book = {
           { id: "2", text: "Growth rails: ETP ADT HK$48.0B (+27%), Swap Connect RMB 27.6B/day (+27%), T+1 settlement targeted for 2H 2028." },
         ],
       },
+      ja: {
+        title: "1 ページ結論：スコア 86.0 の制度独占料金所、10 年安値圏の押し目機会",
+        stance: "現値 HK$357 は FY27E PER 22.5 倍・配当利回り 3.91%（90% 配当性向）――基本目標 HK$428（配当込約 +24%）、すでに左脚仕込み圏",
+        summary:
+          "2026 年 12 月 11 日終値 HK$357.00（52 週高値 HK$444.80 比 -19.7%）ベースで時価総額は HK$452.6B（約 $57.8B、希薄化株数 1,267.6M 株）、TTM PER 22.9 倍・FY26E 23.1 倍・FY27E 基本 22.5 倍。配当性向 90% 方針により TTM 配当は HK$13.95（1H26 中間配 HK$7.43、+24%）、利回り 3.91% が強固な下値クッションを形成。",
+        points: [
+          {
+            judge: "核心判断①：現物・ストックコネクト・IPO・LME の 4 エンジンが同時点火",
+            contrast: {
+              left: "HK$15.43B（+15%）",
+              leftLabel: "9M26 親会社純利益（EBITDA 率 80.5%）",
+              right: "HK$410.3B（+57%）",
+              rightLabel: "11M26 IPO 調達額（130 件・世界 2 位）",
+            },
+            anchor:
+              "9M26 現物 ADT は HK$272.9B（+6%）、北向き売買は人民元 3,324 億（+61%）へ急伸しコネクト収入 +33%（HK$4.29B）。大型上場（中際旭創 HK$61.4B、立訊精密等、H 株 414→546 社）が復活し、LME も出来高 +16%（日次 80.9 万枚）と 3 年連続値上げで EBITDA +56% を記録。",
+            so: "香港株売買依存から脱皮し、中国資産の越境価格発見・オフショア国債先物（8 月開始）・国際金属価格の複合ハブへ進化。",
+          },
+          {
+            judge: "核心判断②：売買代金の利益レバレッジは利下げの金利逆風を軽々凌駕",
+            contrast: {
+              left: "+HK$1.3–1.4B 純利",
+              leftLabel: "通期 ADT +HK$20B ごとの増益効果",
+              right: "−HK$0.45–0.55B 税前",
+              rightLabel: "50 bps 利下げごとの利息減少",
+            },
+            anchor:
+              "通期 ADT が HK$20B 増えるごとに純利益が約 HK$1.3–1.4B（EPS +6.5%–7.0%）押し上げられ、50 bps 利下げによる NII 逆風を余裕で吸収する。",
+            so: "年約 4% の現金配当を受け取りながら、中国・香港資本市場の出来高回復コールオプションを保有する構造。",
+          },
+          {
+            judge: "核心判断③：22.5 倍は過去 10 年の下限圏――押し目分割買いが奏功",
+            contrast: {
+              left: "HK$428（+19.9%）",
+              leftLabel: "12 カ月基本目標（配当込約 +24%）",
+              right: "HK$310–345",
+              rightLabel: "主力買い場（20–22 倍）",
+            },
+            anchor:
+              "10 月 ADT の HK$180.7B への急減で悲観が先行したが、11 月は HK$226.2B（+25%）へ急回復。南向き資金保有残高は HK$6.048T を突破し出来高の底を構造的に切り上げている。",
+            so: "HK$350–360 で左脚の分割投資を開始し、閑散相場で HK$310–345 へ押す局面は果敢に増額。",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "株数・EPS：基本 1,264.5M 株 / 希薄化 1,267.6M 株、9M26 希薄化 EPS HK$12.17、Q3 単体純利 HK$4,859M（YoY -1%、QoQ -10%）。" },
+          { id: "2", text: "新規成長軸：ETP ADT HK$48.0B（+27%）、スワップコネクト日次人民元 276 億（+27%）、T+1 決済は 2028 年後半導入目標。" },
+        ],
+      },
+      ko: {
+        title: "한 페이지 결론: 점수 86.0 제도 독점 통행료 사업자, 10년 하단의 좌측 매수 기회",
+        stance: "현주가 HK$357은 FY27E P/E 22.5배·배당수익률 3.91%(90% 배당성향) — 기본 목표가 HK$428(배당 포함 ~+24%), 좌측 분할 매수 구간",
+        summary:
+          "2026년 12월 11일 종가 HK$357.00(52주 고점 HK$444.80 대비 -19.7%) 기준 시가총액 HK$452.6B(약 $57.8B, 희석 주식 수 1,267.6M주), TTM P/E 22.9배·FY26E 23.1배·FY27E 기본 22.5배. 배당성향 90% 정책으로 TTM DPS HK$13.95(1H26 중간배당 HK$7.43, +24%), 배당수익률 3.91%가 든든한 하방 쿠션을 제공한다.",
+        points: [
+          {
+            judge: "핵심 판단①: 현물·커넥트·IPO·LME 4대 엔진 동시 가동",
+            contrast: {
+              left: "HK$15.43B (+15%)",
+              leftLabel: "9M26 지배순이익 (EBITDA 마진 80.5%)",
+              right: "HK$410.3B (+57%)",
+              rightLabel: "11M26 IPO 조달액 (130건·세계 2위)",
+            },
+            anchor:
+              "9M26 일평균 거래대금(ADT) HK$272.9B(+6%), 북향 거래 RMB 332.4B(+61%) 급증으로 커넥트 매출 +33%(HK$4.29B). 대형 상장(중제욱창 HK$61.4B·입신정밀 등, H주 414→546사)이 살아났고 LME도 거래량 +16%(일 80.9만 계약)와 3년 연속 수수료 인상으로 EBITDA +56%를 기록했다.",
+            so: "홍콩 로컬 주식 의존을 넘어 중국 자산 크로스보더 가격 결정·역외 국채선물(8월 출시)·글로벌 금속 허브로 진화.",
+          },
+          {
+            judge: "핵심 판단②: 거래대금 레버리지가 금리 인하 이자 감소를 압도",
+            contrast: {
+              left: "+HK$1.3–1.4B 순익",
+              leftLabel: "연간 ADT +HK$20B 상승 시",
+              right: "−HK$0.45–0.55B 세전",
+              rightLabel: "금리 50 bps 인하 시 NII 감소",
+            },
+            anchor:
+              "연간 ADT가 HK$20B 늘어날 때마다 순이익이 약 HK$1.3–1.4B(EPS +6.5%–7.0%) 증가해 50 bps 금리 인하 타격을 가볍게 상쇄한다.",
+            so: "연 ~4% 현금배당을 받으며 중·홍 자본시장 거래 회복 콜옵션을 보유하는 구조다.",
+          },
+          {
+            judge: "핵심 판단③: 22.5배는 10년 밸류 하단 — 약세 시 분할 매집",
+            contrast: {
+              left: "HK$428 (+19.9%)",
+              leftLabel: "12개월 기본 목표가(배당 포함 ~+24%)",
+              right: "HK$310–345",
+              rightLabel: "주력 매수 구간(20–22배)",
+            },
+            anchor:
+              "10월 ADT가 HK$180.7B로 주춤했으나 11월 HK$226.2B(+25%)로 반등했고, 남향 자금 보유액 HK$6.048T 돌파가 거래 바닥을 구조적으로 끌어올렸다.",
+            so: "HK$350–360에서 좌측 분할 매수를 시작하고 비수기 조정으로 HK$310–345 진입 시 과감히 비중 확대.",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "주식수·EPS: 기본 1,264.5M주 / 희석 1,267.6M주, 9M26 희석 EPS HK$12.17, 3분기 단독 순익 HK$4,859M(YoY -1%, QoQ -10%)." },
+          { id: "2", text: "신성장 축: ETP ADT HK$48.0B(+27%), 스왑커넥트 일 RMB 27.6B(+27%), T+1 결제 2028년 하반기 도입 목표." },
+        ],
+      },
     },
 
     {
@@ -213,6 +337,80 @@ export const hkexBook: Book = {
           callout: {
             title: "Segment EBITDA Reconciliation (Total HK$19.61B)",
             body: "Cash HK$12.22B (92.0%) + Derivatives HK$3.88B (82.6%) + Commodities HK$1.96B (67.3%) + Data HK$1.49B (81.4%) + Corporate HK$0.06B = HK$19.61B.",
+            tone: "info",
+          },
+        },
+      },
+      ja: {
+        title: "9M26 損益サンキー：EBITDA 率 80.5%、HK$24.57B 売上が HK$15.43B 純利益へ",
+        stance: "現物市場がグループ EBITDA の 62.3%（利益率 92.0%）を稼ぎ、LME 商品部門が +56% 急伸",
+        summary:
+          "9M26 売上高は HK$24.57B（YoY +12%）：現物 HK$13.29B＋デリバティブ HK$4.89B＋商品（LME）HK$2.91B＋データ・接続 HK$1.84B＋コーポレート HK$1.64B。取引コスト HK$0.20B と営業費用 HK$4.76B（+7%）控除後の EBITDA は HK$19.61B（利益率 80.5%、+14%）、償却 HK$1.17B・税金 HK$2.93B（15.92%）・非支配持分 HK$0.04B 控除後の親会社純利益は HK$15.43B（+15%）。",
+        sankey: {
+          caption: "香港取引所 9M26 セグメント売上→親会社純利益フロー（単位：HK$B）",
+          nodes: [
+            { id: "cash", label: "現物市場", value: 132.93, display: "HK$13.29B", column: 0, tone: "core", sublabel: "EBITDA 率 92.0% (+21%)" },
+            { id: "deriv", label: "デリバティブ", value: 48.9, display: "HK$4.89B", column: 0, tone: "core", sublabel: "EBITDA -11% (NII 減)" },
+            { id: "lme", label: "商品 (LME)", value: 29.08, display: "HK$2.91B", column: 0, tone: "profit", sublabel: "EBITDA +56% · 値上げ増量" },
+            { id: "data", label: "データ＆接続", value: 18.35, display: "HK$1.84B", column: 0, tone: "profit", sublabel: "EBITDA 率 81.4% (+12%)" },
+            { id: "corp", label: "コーポレート", value: 16.43, display: "HK$1.64B", column: 0, tone: "neutral", sublabel: "一時評価益 HK$307M 込" },
+            { id: "rev", label: "グループ総売上", value: 245.69, display: "HK$24.57B", column: 1, tone: "core", sublabel: "YoY +12%" },
+            { id: "opex", label: "営業費用・取引費", value: 49.59, display: "HK$4.96B", column: 2, tone: "cost", sublabel: "OpEx 4.76B + 取引 0.20B" },
+            { id: "ebitda", label: "グループ EBITDA", value: 196.1, display: "HK$19.61B", column: 2, tone: "profit", sublabel: "利益率 80.5% (+14%)" },
+            { id: "deduct", label: "償却・税金・NCI", value: 41.83, display: "HK$4.18B", column: 3, tone: "cost", sublabel: "税 2.93B + 償却 1.17B" },
+            { id: "ni", label: "親会社純利益", value: 154.27, display: "HK$15.43B", column: 3, tone: "profit", sublabel: "+15% · EPS HK$12.17" },
+          ],
+          links: [
+            { from: "cash", to: "rev", value: 132.93, tone: "core" },
+            { from: "deriv", to: "rev", value: 48.9, tone: "core" },
+            { from: "lme", to: "rev", value: 29.08, tone: "profit" },
+            { from: "data", to: "rev", value: 18.35, tone: "profit" },
+            { from: "corp", to: "rev", value: 16.43, tone: "neutral" },
+            { from: "rev", to: "opex", value: 49.59, tone: "cost" },
+            { from: "rev", to: "ebitda", value: 196.1, tone: "profit" },
+            { from: "ebitda", to: "deduct", value: 41.83, tone: "cost" },
+            { from: "ebitda", to: "ni", value: 154.27, tone: "profit" },
+          ],
+          callout: {
+            title: "5 部門 EBITDA 完全整合（合計 HK$19.61B）",
+            body: "現物 HK$12.22B（92.0%）＋デリバティブ HK$3.88B（82.6%）＋商品 LME HK$1.96B（67.3%）＋データ HK$1.49B（81.4%）＋コーポレート HK$0.06B ＝ HK$19.61B。",
+            tone: "info",
+          },
+        },
+      },
+      ko: {
+        title: "9M26 손익 생키: EBITDA 마진 80.5%, HK$24.57B 매출이 HK$15.43B 순이익으로",
+        stance: "현물 부문이 그룹 EBITDA의 62.3%(마진 92.0%)를 차지하고 LME 상품 부문이 +56% 급증",
+        summary:
+          "9M26 매출액은 HK$24.57B(YoY +12%)로 현물 HK$13.29B + 파생 HK$4.89B + 상품(LME) HK$2.91B + 데이터·연결 HK$1.84B + 본사 HK$1.64B 구성이다. 거래비용 HK$0.20B와 영업비용 HK$4.76B(+7%) 차감 후 EBITDA HK$19.61B(80.5%, +14%), 상각 HK$1.17B·법인세 HK$2.93B(15.92%)·비지배지분 HK$0.04B 차감 후 지배순이익 HK$15.43B(+15%)를 기록했다.",
+        sankey: {
+          caption: "홍콩거래소 9M26 부문 매출 → 지배순이익 흐름 (단위: HK$B)",
+          nodes: [
+            { id: "cash", label: "현물 시장", value: 132.93, display: "HK$13.29B", column: 0, tone: "core", sublabel: "EBITDA 마진 92.0% (+21%)" },
+            { id: "deriv", label: "파생상품", value: 48.9, display: "HK$4.89B", column: 0, tone: "core", sublabel: "EBITDA -11% (NII 감소)" },
+            { id: "lme", label: "상품 (LME)", value: 29.08, display: "HK$2.91B", column: 0, tone: "profit", sublabel: "EBITDA +56% · 인상+증량" },
+            { id: "data", label: "데이터·연결", value: 18.35, display: "HK$1.84B", column: 0, tone: "profit", sublabel: "EBITDA 마진 81.4% (+12%)" },
+            { id: "corp", label: "본사 프로젝트", value: 16.43, display: "HK$1.64B", column: 0, tone: "neutral", sublabel: "일회성 평가익 HK$307M 포함" },
+            { id: "rev", label: "그룹 총매출", value: 245.69, display: "HK$24.57B", column: 1, tone: "core", sublabel: "YoY +12%" },
+            { id: "opex", label: "영업·거래비용", value: 49.59, display: "HK$4.96B", column: 2, tone: "cost", sublabel: "OpEx 4.76B + 거래 0.20B" },
+            { id: "ebitda", label: "그룹 EBITDA", value: 196.1, display: "HK$19.61B", column: 2, tone: "profit", sublabel: "마진 80.5% (+14%)" },
+            { id: "deduct", label: "상각·세금·NCI", value: 41.83, display: "HK$4.18B", column: 3, tone: "cost", sublabel: "세금 2.93B + 상각 1.17B" },
+            { id: "ni", label: "지배순이익", value: 154.27, display: "HK$15.43B", column: 3, tone: "profit", sublabel: "+15% · EPS HK$12.17" },
+          ],
+          links: [
+            { from: "cash", to: "rev", value: 132.93, tone: "core" },
+            { from: "deriv", to: "rev", value: 48.9, tone: "core" },
+            { from: "lme", to: "rev", value: 29.08, tone: "profit" },
+            { from: "data", to: "rev", value: 18.35, tone: "profit" },
+            { from: "corp", to: "rev", value: 16.43, tone: "neutral" },
+            { from: "rev", to: "opex", value: 49.59, tone: "cost" },
+            { from: "rev", to: "ebitda", value: 196.1, tone: "profit" },
+            { from: "ebitda", to: "deduct", value: 41.83, tone: "cost" },
+            { from: "ebitda", to: "ni", value: 154.27, tone: "profit" },
+          ],
+          callout: {
+            title: "5대 부문 EBITDA 완전 정합 (합계 HK$19.61B)",
+            body: "현물 HK$12.22B(92.0%) + 파생 HK$3.88B(82.6%) + 상품 LME HK$1.96B(67.3%) + 데이터 HK$1.49B(81.4%) + 본사 HK$0.06B = HK$19.61B.",
             tone: "info",
           },
         },
@@ -365,6 +563,182 @@ export const hkexBook: Book = {
           ],
         },
       },
+      ja: {
+        title: "貸借対照表の精査：HK$301B 現金錯覚を剥ぐと真の余剰キャッシュは HK$18–20B",
+        stance: "総資産 HK$474.1B のうち HK$285.2B は 100% 顧客預りの証拠金・清算基金――配当や自社株買いには一切使えない",
+        summary:
+          "表面の現金・金融資産 HK$301.3B から、制限付き参加者証拠金（HK$250.5B）、清算基金（HK$34.7B）、エクスチェンジ・スクエア永久本社買収の残金（総額 HK$6.3B のうち残 HK$1.15B）および規制資本留保を差し引くと、真の余剰フリーネットキャッシュは HK$18–20B（時価総額の 4.0%–4.4%）となる。",
+        bridge: {
+          caption: "香港取引所の現金実態ブリッジ：総金融資産から真の余剰ネットキャッシュへ（HK$B）",
+          steps: [
+            {
+              label: "総現金・金融資産",
+              value: 3012.8,
+              kind: "base",
+              display: "HK$301.28B",
+              note: "総資産 HK$474.09B の 63.5% を占めるが、大半は顧客資産。",
+            },
+            {
+              label: "− 参加者証拠金（100% 制限資金）",
+              value: 2505.1,
+              kind: "sub",
+              display: "−HK$250.51B",
+              note: "先物・清算参加者が預託する取引証拠金。流用厳禁。",
+            },
+            {
+              label: "− 清算所基金（100% デフォルト防護池）",
+              value: 347.0,
+              kind: "sub",
+              display: "−HK$34.70B",
+              note: "極端な市場デフォルトに備える法定隔離ファンド。",
+            },
+            {
+              label: "+ 自社資金ポートフォリオ集約（約 HK$37.9B）",
+              value: 218.3,
+              kind: "add",
+              display: "自社 ~HK$37.9B",
+              note: "実質無借金（借入 HK$151M＋リース HK$741M のみ）。",
+            },
+            {
+              label: "− 本社買収残金（HK$1.15B）＆規制運転留保",
+              value: 189.0,
+              kind: "sub",
+              display: "−HK$18.90B",
+              note: "HK$6.3B の永久本社買収残金と法定資本要件を控除。",
+            },
+            {
+              label: "= 真の余剰フリーネットキャッシュ",
+              value: 190.0,
+              kind: "total",
+              display: "HK$18–20B",
+              note: "時価総額の 4.0%–4.4%。健全だが HK$300B 現金割引の誤算は禁物。",
+            },
+          ],
+        },
+        deepDives: [
+          {
+            tag: "3 大リスク検証",
+            prompt: "現金錯覚以外に、証拠金 NII 減少と Elliott の英国新訴訟はどれほど深刻か？",
+            summary: "核心結論：証拠金利息は構造的に低下中（今後 3 年の値下げも予定）だが、Elliott 訴訟の最悪賠償額は時価総額の 0.8% 未満であり致命傷にはならない。",
+            points: [
+              {
+                label: "暗礁①：証拠金残高 +22.4% なのに純利息は -19% 減",
+                value: "利回り 1.46% → 0.97%",
+                text: "大口機関の資金維持のため顧客への返還利率を引き上げた結果、9M26 証拠金純利息は HK$2.595B から HK$2.104B へ縮小。",
+              },
+              {
+                label: "暗礁②：2026 年末から 3 年連続で現金証拠金手数料を引下げ",
+                value: "80 bps → 50 bps",
+                text: "2026/12/31 から 2028 年にかけて年 10 bps ずつ引き下げ予定。さらに 9M26 コーポレート収益には一時的な未上場株評価益 HK$307M を含む。",
+              },
+              {
+                label: "暗礁③：Elliott が英国 CAT に新たな反トラスト損害賠償提訴",
+                value: "最悪 $456M（時価総額の <0.8%）",
+                text: "2026 年 9 月提訴で引当未計上だが、仮に全額敗訴（HK$3.56B）しても 1 株当たり HK$2.8 未満で十分吸収可能。",
+              },
+            ],
+            more: {
+              buttonLabel: "さらに深掘り：3 大リスク定量一覧",
+              title: "香港取引所の財務・法務チェック明細",
+              intro: "各リスクを時価総額・1 株当たり影響へ換算：",
+              items: [
+                { label: "制限付き顧客資金控除", value: "HK$285.21B", note: "参加者証拠金 HK$250.51B＋清算基金 HK$34.70B" },
+                { label: "中環・永久本社買収", value: "総額 HK$6.3B（残 HK$1.15B）", note: "自社資金を一時的に消費" },
+                { label: "証拠金 NII 低下＆値下げ", value: "1.46%→0.97% · 80→50 bps", note: "2026/12/31〜2028 年の 3 段階引下げ" },
+                { label: "Elliott 英国 CAT 訴訟", value: "上限約 $456M（HK$3.56B）", note: "時価総額 0.8% 未満（<HK$2.8/株）、センチメント要因" },
+              ],
+            },
+          },
+        ],
+      },
+      ko: {
+        title: "재무상태표 검증: HK$301B 현금 착시를 걷어내면 진짜 잉여 순현금은 HK$18–20B",
+        stance: "총자산 HK$474.1B 중 HK$285.2B는 100% 고객 예탁 증거금·청산기금 — 배당이나 자사주 매입에 단 1원도 사용 불가",
+        summary:
+          "장부상 현금·금융자산 HK$301.3B에서 사용 제한 참가자 증거금(HK$250.5B), 청산기금(HK$34.7B), 익스체인지 스퀘어 본사 매입 잔금(총 HK$6.3B 중 잔액 HK$1.15B) 및 규제 자본을 빼면 진짜 초과 순현금은 HK$18–20B(시총의 4.0%–4.4%)다.",
+        bridge: {
+          caption: "홍콩거래소 현금 실체 브리지: 총금융자산 → 진짜 초과 순현금 (HK$B)",
+          steps: [
+            {
+              label: "총 현금 및 금융자산",
+              value: 3012.8,
+              kind: "base",
+              display: "HK$301.28B",
+              note: "총자산 HK$474.09B의 63.5%이나 대부분 고객 소유 자금.",
+            },
+            {
+              label: "− 참가자 증거금 (100% 사용 제한)",
+              value: 2505.1,
+              kind: "sub",
+              display: "−HK$250.51B",
+              note: "파생·청산 참가자가 예치한 거래 증거금. 유용 엄금.",
+            },
+            {
+              label: "− 청산소 기금 (100% 부도 방어 풀)",
+              value: 347.0,
+              kind: "sub",
+              display: "−HK$34.70B",
+              note: "극단적 시장 부도 방어용 법정 격리 풀.",
+            },
+            {
+              label: "+ 자체 법인 자금 집계 (약 HK$37.9B)",
+              value: 218.3,
+              kind: "add",
+              display: "자체 ~HK$37.9B",
+              note: "사실상 무차입(차입금 HK$151M + 리스 HK$741M).",
+            },
+            {
+              label: "− 본사 매입 잔금(HK$1.15B) 및 규제 유보",
+              value: 189.0,
+              kind: "sub",
+              display: "−HK$18.90B",
+              note: "HK$6.3B 본사 매입 잔액과 법정 자본 요건 차감.",
+            },
+            {
+              label: "= 진짜 사용 가능한 초과 순현금",
+              value: 190.0,
+              kind: "total",
+              display: "HK$18–20B",
+              note: "시총의 4.0%–4.4%. 탄탄하지만 HK$300B 현금 할인 착시는 금물.",
+            },
+          ],
+        },
+        deepDives: [
+          {
+            tag: "3대 리스크 검증",
+            prompt: "현금 착시 외에 증거금 이자 감소와 Elliott 신규 소송의 타격은 어느 정도인가?",
+            summary: "핵심 결론: 증거금 NII는 구조적으로 축소 중(향후 3년 수수료 인하 예정)이나, Elliott 영국 소송 최악 배상액은 시총의 0.8% 미만으로 감당 가능하다.",
+            points: [
+              {
+                label: "암초①: 증거금 규모 +22.4%인데 순이자수익은 -19% 감소",
+                value: "수익률 1.46% → 0.97%",
+                text: "대형 기관 유치를 위해 고객 이자 환급률을 높인 결과 9M26 증거금 NII가 HK$2.595B에서 HK$2.104B로 축소됐다.",
+              },
+              {
+                label: "암초②: 2026년 말부터 3년 연속 현금 증거금 수수료 인하",
+                value: "80 bps → 50 bps",
+                text: "2026/12/31부터 2028년까지 매년 10 bps씩 인하되며, 9M26 본사 수익에는 일회성 비상장 지분 평가익 HK$307M이 포함돼 있다.",
+              },
+              {
+                label: "암초③: 헤지펀드 Elliott 영국 CAT 신규 반독점 소송",
+                value: "최악 $456M (시총의 <0.8%)",
+                text: "2026년 9월 제기된 미충당 소송이나 전액 패소(HK$3.56B) 가정 시에도 주당 HK$2.8 미만으로 본업 훼손은 제한적이다.",
+              },
+            ],
+            more: {
+              buttonLabel: "더 깊이 보기: 3대 리스크 정량 원장",
+              title: "홍콩거래소 재무·법무 리스크 정량 요약",
+              intro: "각 리스크의 시총 및 주당 영향 환산:",
+              items: [
+                { label: "제한 고객자금 차감", value: "HK$285.21B", note: "참가자 증거금 HK$250.51B + 청산기금 HK$34.70B" },
+                { label: "센트럴 영구 본사 매입", value: "총 HK$6.3B (잔액 HK$1.15B)", note: "자체 현금 일시 소진" },
+                { label: "증거금 NII 하락·인하", value: "1.46%→0.97% · 80→50 bps", note: "2026/12/31~2028년 3단계 인하" },
+                { label: "Elliott 영국 CAT 소송", value: "상한 약 $456M (HK$3.56B)", note: "시총 0.8% 미만(<HK$2.8/주), 심리적 노이즈 수준" },
+              ],
+            },
+          },
+        ],
+      },
     },
 
     {
@@ -476,6 +850,114 @@ export const hkexBook: Book = {
           callout: {
             title: "Structural Turnover Floor Moving Higher",
             body: "HK$6.048T in Southbound holdings, 130 new listings in 11M26 (546 H-shares), and HK$48.0B ETP ADT (+27%) structurally lift HKEX's trough turnover floor.",
+            tone: "info",
+          },
+        },
+      },
+      ja: {
+        title: "ADT・金利感応度シート：香港取引所の利益を動かす最大レバレッジ",
+        stance: "FY27E 通期 ADT が HK$240B 以上を維持すれば、利下げと証拠金値下げを完全に吸収し配当利回り ~4.0% を確保",
+        summary:
+          "固定費率が極めて低い（営業費用は売上の 19.4%）ため、売買代金の増加分がほぼそのまま純利益へ直結する。以下は ADT 水準別の FY27E 利益・バリュエーション感応度。",
+        sheet: {
+          caption: "香港取引所 FY27E ADT 感応度および主要運営指標（現値 HK$357 基準）",
+          kpis: [
+            { label: "9M26 平均 ADT", value: "HK$272.9B", note: "YoY +6% · 南向き残高 HK$6.05T", tone: "good" },
+            { label: "11 月 ADT 反発", value: "HK$226.2B", note: "10 月 HK$180.7B から前月比 +25%", tone: "good" },
+            { label: "ADT 利益弾性", value: "+HK$1.3–1.4B", note: "ADT +HK$20B ごとに EPS +6.5%–7%", tone: "good" },
+            { label: "金利感応度", value: "−HK$0.45–0.55B", note: "50 bps 利下げごとの税前利益影響", tone: "warn" },
+          ],
+          headers: ["FY27E ADT 前提", "予想 EPS", "現値 PER", "予想配当利回り (90%)"],
+          rows: [
+            {
+              label: "弱気（閑散相場）",
+              tone: "bad",
+              cells: [
+                { text: "HK$180B", align: "right" },
+                { text: "HK$12.85", tone: "bad", align: "right" },
+                { text: "27.8x", tone: "warn", align: "right" },
+                { text: "3.24%", align: "right" },
+              ],
+            },
+            {
+              label: "基本（平準回復）",
+              badge: "基準アンカー",
+              tone: "info",
+              cells: [
+                { text: "HK$240B", align: "right" },
+                { text: "HK$15.85", tone: "good", align: "right" },
+                { text: "22.5x", tone: "good", align: "right" },
+                { text: "4.00%", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "強気（活況相場）",
+              tone: "good",
+              cells: [
+                { text: "HK$310B+", align: "right" },
+                { text: "HK$19.15", tone: "good", align: "right" },
+                { text: "18.6x", tone: "good", align: "right" },
+                { text: "4.83%", tone: "good", align: "right" },
+              ],
+            },
+          ],
+          callout: {
+            title: "構造的に切り上がる売買代金のボトム",
+            body: "南向き資金の香港株保有残高が HK$6.048T に達し、11M26 の新規上場 130 社（H 株 546 社）および ETP ADT HK$48.0B（+27%）が、閑散期でも売買代金の底を押し上げている。",
+            tone: "info",
+          },
+        },
+      },
+      ko: {
+        title: "거래대금·금리 민감도 시트: 홍콩거래소 이익을 좌우하는 핵심 레버리지",
+        stance: "FY27E 연간 ADT가 HK$240B 이상을 유지하면 금리 인하와 수수료 인하를 완전 상쇄하며 ~4.0% 배당수익률 확보",
+        summary:
+          "고정비 비중이 매우 낮아(영업비용 매출의 19.4%) 거래대금이 늘어날수록 증분 수수료가 곧장 순이익으로 직결된다. 아래는 ADT 시나리오별 FY27E 이익·밸류에이션 민감도다.",
+        sheet: {
+          caption: "홍콩거래소 FY27E ADT 민감도 및 핵심 운영 지표 (현주가 HK$357 기준)",
+          kpis: [
+            { label: "9M26 평균 ADT", value: "HK$272.9B", note: "YoY +6% · 남향 보유 HK$6.05T", tone: "good" },
+            { label: "11월 ADT 반등", value: "HK$226.2B", note: "10월 HK$180.7B 대비 전월비 +25%", tone: "good" },
+            { label: "ADT 이익 탄력", value: "+HK$1.3–1.4B", note: "ADT +HK$20B당 EPS +6.5%–7%", tone: "good" },
+            { label: "금리 민감도", value: "−HK$0.45–0.55B", note: "금리 50 bps 인하 시 세전이익 영향", tone: "warn" },
+          ],
+          headers: ["FY27E ADT 가정", "예상 EPS", "현주가 P/E", "예상 배당수익률 (90%)"],
+          rows: [
+            {
+              label: "약세 (거래 위축)",
+              tone: "bad",
+              cells: [
+                { text: "HK$180B", align: "right" },
+                { text: "HK$12.85", tone: "bad", align: "right" },
+                { text: "27.8x", tone: "warn", align: "right" },
+                { text: "3.24%", align: "right" },
+              ],
+            },
+            {
+              label: "기본 (완만한 정상화)",
+              badge: "핵심 기준",
+              tone: "info",
+              cells: [
+                { text: "HK$240B", align: "right" },
+                { text: "HK$15.85", tone: "good", align: "right" },
+                { text: "22.5x", tone: "good", align: "right" },
+                { text: "4.00%", tone: "good", align: "right" },
+              ],
+            },
+            {
+              label: "강세 (활황장)",
+              tone: "good",
+              cells: [
+                { text: "HK$310B+", align: "right" },
+                { text: "HK$19.15", tone: "good", align: "right" },
+                { text: "18.6x", tone: "good", align: "right" },
+                { text: "4.83%", tone: "good", align: "right" },
+              ],
+            },
+          ],
+          callout: {
+            title: "구조적으로 높아진 홍콩 증시 거래 바닥",
+            body: "남향 자금 홍콩주 보유액 HK$6.048T, 11M26 신규 상장 130건(H주 546사), ETP ADT HK$48.0B(+27%)가 비수기에도 거래대금 하단을 구조적으로 끌어올리고 있다.",
             tone: "info",
           },
         },
@@ -629,6 +1111,168 @@ export const hkexBook: Book = {
             ],
           },
         },
+      },
+      ja: {
+        title: "3 シナリオ目標株価（HK$283 / HK$428 / HK$594）と分割配分戦略",
+        stance: "非対称な損益構造：弱気 -20.7%（約 4% 配当で緩和）対 基本 +19.9%（配当込約 +24%）・強気 +66.4%",
+        summary:
+          "FY26E EPS HK$15.45・FY27E 基本 EPS HK$15.85（ADT HK$240B 前提）に基づき、HK$350–360 はすでに左脚バリュー圏。主力増額レンジは HK$310–345 に設定する。",
+        scenarios: {
+          caption: "香港取引所 12 カ月 3 シナリオ目標株価（2026-12-11 終値 HK$357.00 基準）",
+          cards: [
+            {
+              tag: "強気シナリオ",
+              title: "ADT HK$310B 超＋IPO ブーム＋強気圏 31 倍へ再評価",
+              headline: "HK$594.00 / 株",
+              tone: "bull",
+              range: { min: 560, max: 620, scaleMax: 650, baseline: 357, baselineLabel: "現値 HK$357", unit: "HK$" },
+              metrics: [
+                { label: "目標株価 / 上値", value: "HK$594 (+66.4%)" },
+                { label: "算定式", value: "FY27E HK$19.15 × 31 倍" },
+                { label: "ADT 前提", value: "HK$310B+" },
+              ],
+              premise: "中国・香港株への資金回帰で売買代金と大型 IPO が急増し、強気相場の 31 倍マルチプルを回復。",
+              verdict: "業績と PER のダブルクリックが炸裂する香港市場随一のベータ料金所。",
+            },
+            {
+              tag: "基本シナリオ",
+              title: "ADT HK$240B 定着＋LME・コネクト伸長＋27 倍へ回帰",
+              headline: "HK$428.00 / 株",
+              tone: "base",
+              range: { min: 405, max: 450, scaleMax: 650, baseline: 357, baselineLabel: "現値 HK$357", unit: "HK$" },
+              metrics: [
+                { label: "目標株価 / 上値", value: "HK$428 (+19.9%)" },
+                { label: "配当込リターン", value: "約 +24%（90% 配当）" },
+                { label: "算定式", value: "FY27E HK$15.85 × 27 倍" },
+              ],
+              premise: "HK$240B の平常 ADT と LME 値上げが証拠金 NII 減を相殺し、PER が適正中枢の 27 倍へ回復。",
+              verdict: "HK$350–360 で左脚バリュー圏入り、高配当クッション付きで攻守兼備。",
+            },
+            {
+              tag: "弱気シナリオ",
+              title: "ADT HK$180B へ再萎縮＋利下げ加速＋22 倍ボトム",
+              headline: "HK$283.00 / 株",
+              tone: "bear",
+              range: { min: 265, max: 300, scaleMax: 650, baseline: 357, baselineLabel: "現値 HK$357", unit: "HK$" },
+              metrics: [
+                { label: "目標株価 / 下値", value: "HK$283 (-20.7%)" },
+                { label: "算定式", value: "FY27E HK$12.85 × 22 倍" },
+                { label: "ADT 前提", value: "HK$180B" },
+              ],
+              premise: "出来高低迷が長引き利下げ・手数料引下げが重なれば、EPS HK$12.85・弱気下限 22 倍へ圧縮。",
+              verdict: "HK$310–345 への調整があれば、確信度の高い主力仕込み好機となる。",
+            },
+          ],
+          gauges: {
+            title: "今後 4 四半期で毎月点検すべき 4 指標",
+            items: [
+              { index: "01", label: "月次現物 ADT の推移", signal: "11 月の +25% 反発後に HK$220–240B 以上を維持できるか確認" },
+              { index: "02", label: "大型 IPO・A+H 上場パイプライン", signal: "テック・消費大手の二次上場および増資ペースを継続追跡" },
+              { index: "03", label: "証拠金純投資利回りの下げ止まり", signal: "2026/12/31 値下げ発効後、利回りが 0.85%–0.90% 超で安定するか監視" },
+              { index: "04", label: "主力増額レンジ（HK$310–345）到達", signal: "センチメント悪化で同レンジへ差し掛かれば果敢にウェイト引上げ" },
+            ],
+          },
+        },
+        deepDives: [
+          {
+            tag: "ポートフォリオ位置付け",
+            prompt: "香港株ポートフォリオでテンセント・美団と比べた香港取引所の役割は？",
+            summary: "核心結論：「香港市場全体の永久コールオプション＋約 4% 現金配当のバラスト」。どのネット企業が勝っても、資金が香港で売買・上場する限り確実に通行料を回収する。",
+            points: [
+              {
+                label: "技術陳腐化リスクゼロ：法制度で守られた独占ライセンス",
+                value: "EBITDA 率 80.5% · 配当性向 90%",
+                text: "AI 競争で巨額 CapEx を強いられるテック株と異なり、香港唯一の株式・先物取引所として重資産投資がほぼ不要。",
+              },
+              {
+                label: "極めて非対称な損益構造：下値限定・上値爆発",
+                value: "弱気 -20.7% vs 基本 +24%（配当込）vs 強気 +66.4%",
+                text: "10 年下限の 22.5 倍で買えば弱気相場は約 4% 配当が支え、活況相場では利益と PER が同時に跳ね上がる。",
+              },
+            ],
+          },
+        ],
+      },
+      ko: {
+        title: "3대 시나리오 목표주가(HK$283 / HK$428 / HK$594)와 분할 매집 전략",
+        stance: "비대칭 손익 구조: 약세 -20.7%(~4% 배당 방어) vs 기본 +19.9%(배당 포함 ~+24%)·강세 +66.4%",
+        summary:
+          "FY26E EPS HK$15.45·FY27E 기본 EPS HK$15.85(ADT HK$240B 기준) 산출 시 HK$350–360은 이미 좌측 밸류 구간이며, 주력 비중 확대 구간은 HK$310–345다.",
+        scenarios: {
+          caption: "홍콩거래소 12개월 3대 시나리오 목표주가 (2026-12-11 종가 HK$357.00 기준)",
+          cards: [
+            {
+              tag: "강세 시나리오",
+              title: "ADT HK$310B+ + IPO 호황 + 강세장 31배 리레이팅",
+              headline: "HK$594.00 / 주",
+              tone: "bull",
+              range: { min: 560, max: 620, scaleMax: 650, baseline: 357, baselineLabel: "현주가 HK$357", unit: "HK$" },
+              metrics: [
+                { label: "목표가 / 상승여력", value: "HK$594 (+66.4%)" },
+                { label: "산정식", value: "FY27E HK$19.15 × 31배" },
+                { label: "ADT 가정", value: "HK$310B+" },
+              ],
+              premise: "중·홍 위험선호 회복으로 거래대금과 대형 IPO가 급증하며 강세장 31배 멀티플 회복.",
+              verdict: "이익과 멀티플이 동반 상승하는 홍콩 증시 대표 베타 통행료 수혜주.",
+            },
+            {
+              tag: "기본 시나리오",
+              title: "ADT HK$240B 안착 + LME·커넥트 성장 + 27배 회복",
+              headline: "HK$428.00 / 주",
+              tone: "base",
+              range: { min: 405, max: 450, scaleMax: 650, baseline: 357, baselineLabel: "현주가 HK$357", unit: "HK$" },
+              metrics: [
+                { label: "목표가 / 상승여력", value: "HK$428 (+19.9%)" },
+                { label: "배당 포함 수익률", value: "약 +24% (90% 배당)" },
+                { label: "산정식", value: "FY27E HK$15.85 × 27배" },
+              ],
+              premise: "ADT HK$240B 유지와 LME 수수료 인상이 증거금 NII 감소를 상쇄해 적정 27배 복귀.",
+              verdict: "HK$350–360 좌측 저평가 구간 진입, 탄탄한 배당 쿠션으로 공수 겸비.",
+            },
+            {
+              tag: "약세 시나리오",
+              title: "ADT HK$180B 재위축 + 금리 인하 가속 + 22배 하단",
+              headline: "HK$283.00 / 주",
+              tone: "bear",
+              range: { min: 265, max: 300, scaleMax: 650, baseline: 357, baselineLabel: "현주가 HK$357", unit: "HK$" },
+              metrics: [
+                { label: "목표가 / 하락위험", value: "HK$283 (-20.7%)" },
+                { label: "산정식", value: "FY27E HK$12.85 × 22배" },
+                { label: "ADT 가정", value: "HK$180B" },
+              ],
+              premise: "거래 침체 장기화와 빠른 금리·수수료 인하로 EPS HK$12.85, 약세 하단 22배 적용.",
+              verdict: "HK$310–345 조정은 높은 확신으로 비중을 실을 수 있는 절호의 매수 기회.",
+            },
+          ],
+          gauges: {
+            title: "향후 4분기 매월 점검할 4대 지표",
+            items: [
+              { index: "01", label: "월간 현물 ADT 추이", signal: "11월 +25% 반등 이후 HK$220–240B 이상 안착 여부 확인" },
+              { index: "02", label: "대형 IPO·A+H 상장 파이프라인", signal: "테크·소비 대장주 2차 상장 및 증자 속도 추적" },
+              { index: "03", label: "증거금 순투자수익률 하방 안정", signal: "2026/12/31 수수료 인하 발효 후 0.85%–0.90% 이상 방어 여부" },
+              { index: "04", label: "주력 매수대(HK$310–345) 도달", signal: "투심 위축으로 해당 구간 진입 시 과감히 포트폴리오 비중 확대" },
+            ],
+          },
+        },
+        deepDives: [
+          {
+            tag: "포트폴리오 역할",
+            prompt: "홍콩주 포트폴리오에서 텐센트·메이퇀 대비 홍콩거래소의 역할은 무엇인가?",
+            summary: "핵심 결론: ‘홍콩 증시 전체에 대한 영구 콜옵션 + 연 ~4% 현금배당 밸러스트’. 어느 인터넷 기업이 이기든 자금이 홍콩에서 거래·상장되는 한 영구히 통행료를 받는다.",
+            points: [
+              {
+                label: "기술 파괴 리스크 제로: 제도적 독점 라이선스",
+                value: "EBITDA 마진 80.5% · 배당성향 90%",
+                text: "AI 경쟁에 막대한 CapEx를 투입해야 하는 테크주와 달리 홍콩 유일의 주식·선물 거래소로 중자산 부담이 거의 없다.",
+              },
+              {
+                label: "극도로 비대칭적인 손익비: 하방 제한·상방 폭발",
+                value: "약세 -20.7% vs 기본 +24%(배당 포함) vs 강세 +66.4%",
+                text: "10년 하단 22.5배에 매수하면 약세장엔 ~4% 배당이 받쳐주고 활황장엔 이익과 멀티플이 동시 급등한다.",
+              },
+            ],
+          },
+        ],
       },
     },
   ],

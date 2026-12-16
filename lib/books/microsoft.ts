@@ -21,6 +21,22 @@ export const microsoftBook: Book = {
         "Is 25.4x Core TTM P/E (22.6x FY27E) attractive? Backed by M365's cash cow, Maia 300 custom silicon, and a $5B Anthropic hedge, $439.91 enters the watch zone (Base $519, +18.0%), with an ideal heavy-entry band at $390–$415.",
       ],
     },
+    ja: {
+      title: "マイクロソフト（NASDAQ: MSFT）を読み解く 3 つの問い",
+      points: [
+        "1. 高値から -21.3% 下落は絶好の押し目か、それとも変調の兆しか？ FY27 Q1 売上高は $92.28B（YoY +18.8%）、初開示の Azure は $33.17B（+48.2%）と好調だが、そのうち $10.0B（Azure の 30.1%）が OpenAI 向けであり、同社の失速が直撃する構造にある。",
+        "2. なぜ「ネットキャッシュ巨人」から -$41.9B の純負債に転じたのか？ FY27 設備投資（CapEx）計画 $170B に加え、オンバランスのファイナンスリースが $71.0B、オフバランスの未開始データセンターリース契約が $364.6B に膨張し、今後減価償却費が粗利率を約 500 bps 圧迫する。",
+        "3. コア TTM PER 25.4 倍（FY27E 22.6 倍）は買いか？ M365 の高収益基盤、自社製チップ Maia 300、Anthropic への $5B 出資によるヘッジを背景に、現値 $439.91 は監視圏入り（基本目標 $519、+18.0%）。本格的な主力買い場は $390–$415。",
+      ],
+    },
+    ko: {
+      title: "마이크로소프트(NASDAQ: MSFT)를 꿰뚫는 3가지 핵심 질문",
+      points: [
+        "1. 고점 대비 -21.3% 조정은 저가 매수 기회인가, 펀더멘털 훼손인가? FY27 Q1 매출액 $92.28B(YoY +18.8%), 최초 단독 공개된 Azure 매출 $33.17B(+48.2%)로 견조하나, 이 중 $10.0B(Azure의 30.1%)가 OpenAI에 집중돼 있어 단일 고객 둔화 리스크가 크다.",
+        "2. 어떻게 ‘순현금 거인’에서 순부채 -$41.9B로 돌아섰는가? FY27 설비투자(CapEx) 가이던스 $170B와 함께 재무상태표 내 금융리스 $71.0B, 부외 미개시 데이터센터 리스 약정 $364.6B가 급증하며 향후 감가상각비가 매출총이익률을 약 500 bps 압박한다.",
+        "3. 코어 TTM P/E 25.4배(FY27E 22.6배)는 매력적인가? M365 현금창출원, 자체 칩 Maia 300, Anthropic $5B 지분 헤지를 바탕으로 현주가 $439.91은 관찰 구간 진입(기본 목표가 $519, +18.0%). 본격 비중 확대 구간은 $390–$415.",
+      ],
+    },
   },
   zh: {
     title: "微软（MSFT）：3.28 万亿美元云端帝国的 OpenAI 浓度与租赁冰山",
@@ -33,6 +49,18 @@ export const microsoftBook: Book = {
     stance: "80.0/100 Gene Score enterprise leader: Azure jumped +48.2% and Core FY27E P/E sits at 22.6x, yet 30.1% OpenAI Azure share and $364.6B off-BS leases demand discipline—watch zone now, heavy buy at $390–$415",
     blurb:
       "Anchored to Dec 11's $439.91 close and FY27 Q1 Form 10-Q (ended Sep 30, 2026): full $92.28B → $45.92B operating income Sankey, red-team audit of OpenAI concentration, $364.6B uncommenced leases, GAAP-to-Core EPS bridge, 5-peer matrix, and Bear $338 / Base $519 / Bull $649 valuation.",
+  },
+  ja: {
+    title: "マイクロソフト（MSFT）：$3.28T クラウド帝国が抱える OpenAI 集中と $365B リース氷山",
+    stance: "総合スコア 80.0/100 の法人クラウド覇者：Azure +48.2% 急伸・FY27E コア PER 22.6 倍だが、OpenAI 依存 30.1% と $364.6B ブック外リースを精査――現値は監視圏、本格買い場は $390–$415",
+    blurb:
+      "2026 年 12 月 11 日終値 $439.91 と FY27 Q1 Form 10-Q（2026 年 9 月末期）を基点に、① $92.28B 売上から $45.92B 営業利益へのサンキー図、② OpenAI 集中（Azure の 30.1%・売掛金 $7.2B）・$364.6B 未開始リース・株式評価益の剥落検証、③ クラウド 5 強比較、④ 弱気 $338 / 基本 $519 / 強気 $649 の目標株価と 4 つの撤退基準を詳解。",
+  },
+  ko: {
+    title: "마이크로소프트(MSFT): $3.28T 클라우드 제국의 OpenAI 편중과 $365B 리스 빙산",
+    stance: "종합 점수 80.0/100 엔터프라이즈 클라우드 패자: Azure +48.2% 급증·FY27E 코어 P/E 22.6배이나 OpenAI 비중 30.1%와 $364.6B 부외 리스 점검 필수 — 현주가 관찰 구간, 주력 매수대 $390–$415",
+    blurb:
+      "2026년 12월 11일 종가 $439.91과 FY27 Q1 Form 10-Q(2026-09-30 종료) 기준: ① $92.28B 매출에서 $45.92B 영업이익으로 이어지는 생키 흐름, ② OpenAI 집중도(Azure 30.1%·매출채권 $7.2B)·$364.6B 미개시 리스·지분 평가익 제거 검증, ③ 클라우드 5강 비교, ④ 약세 $338 / 기본 $519 / 강세 $649 목표주가와 4대 철수 기준.",
   },
   chapters: [
     {
@@ -136,6 +164,102 @@ export const microsoftBook: Book = {
           { id: "2", text: "Capital discipline: $0.98/qtr dividend ($3.92/yr, 0.89% yield); Q1 SBC $3.134B (3.40% of rev); diluted shares -0.27% YoY." },
         ],
       },
+      ja: {
+        title: "1 ページ結論：スコア 80.0 の法人ソフト王者、-21% 調整後は買い場か？",
+        stance: "現値 $439.91 は FY27E コア PER 22.6 倍・FY28E 20.0 倍――監視圏入り、本格投入は $390–$415 を待つ",
+        summary:
+          "2026 年 12 月 11 日終値 $439.91（52 週高値 $559.15 比 -21.3%）ベースで、希薄化後時価総額は $3.276T（希薄化株数 7,446M 株）、純負債 $41.9B を加えた EV は $3.318T。TTM GAAP PER は 23.0 倍（EPS $19.15）だが、OpenAI・Anthropic 等の株式評価益を除いたコア TTM PER は 25.4 倍（EPS $17.32）、SBC 控除後 TTM FCF（$47.5B）倍率は 68.9 倍に達する。",
+        points: [
+          {
+            judge: "核心判断①：Azure は YoY +48.2% 急伸も、売上の 30.1% を OpenAI 1 社に依存",
+            contrast: {
+              left: "$33.17B（+48.2%）",
+              leftLabel: "FY27 Q1 初独立開示 Azure 売上高",
+              right: "$10.0B（構成比 30.1%）",
+              rightLabel: "同期の OpenAI 関連売上高",
+            },
+            anchor:
+              "新セグメント体制下、Agents & Infra（$76.80B、83.2%）と Devices & Consumer（$15.48B、16.8%）の合計売上は $92.28B。Azure は Q2 も為替中立 +49%–50% を見込む一方、OpenAI 向け売上が $10.0B（全社 10.8%）、売掛金が $7.2B（全体の 11.6%）を占める。12 月 11–12 日の WSJ による OpenAI 11 月法人売上 42% 未達報道が売り材料となった。",
+            so: "表面の +48.2% 成長だけで判断してはならない――OpenAI を除くと商用残存履行義務（RPO）成長率は +84% から +25% へ急低下する。",
+          },
+          {
+            judge: "核心判断②：「軽量ソフト印紙機」から「重厚長大な AI 電力網」への構造転換",
+            contrast: {
+              left: "$170B",
+              leftLabel: "FY27 設備投資ガイダンス（リース込）",
+              right: "$364.6B",
+              rightLabel: "オフバランス未開始リース契約（前年比 3.43 倍）",
+            },
+            anchor:
+              "有形固定資産純額は FY22 の $74.4B から FY27 Q1 の $346.8B へ 4.66 倍に膨張。手元現金 $64.5B に対し有利子負債 $35.5B＋ファイナンスリース $71.0B で純負債 -$41.9B に転落し、Q1 減価償却費は YoY +44.2% の $11.74B（売上比 12.7%）へ急騰。今後は 15.5%–17.0% に上昇し粗利率を約 500 bps 圧迫する見通し。",
+            so: "TTM 営業 CF $195.9B の大半を現金 CapEx $135.9B が吸収し FCF は $60.0B に縮小――軽量ソフト時代の高マルチプルは維持しにくい。",
+          },
+          {
+            judge: "核心判断③：M365 現金基盤＋マルチモデル分散が下支え、主力買い場は $390–$415",
+            contrast: {
+              left: "$519（+18.0%）",
+              leftLabel: "12 カ月基本目標株価（FY28E コア 23 倍＋$12）",
+              right: "$390–$415",
+              rightLabel: "理想的な主力買い場（FY28E 18–19 倍）",
+            },
+            anchor:
+              "M365 クラウド（$27.78B、YoY +17.2%、有料 Copilot 3,000 万席超）、M365 E7＋Agent 365（稼働エージェント 5,000 万超）に加え、Anthropic への $5B 出資（$30B の Azure 利用確約）、自社 MAI モデル 7 種、Maia 300 チップ（ワット当たり性能 +40%）で単一依存を積極的に緩和している。",
+            so: "現値 $439.91 は打診買いの監視圏。OpenAI 関連の悪材料で $390–$415 へ押す局面があれば、安全域の厚い主力投入好機となる。",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "2026-12-11 終値 $439.91：基本株数 7,427M 株、希薄化株数 7,446M 株 → 時価総額 $3.276T、純負債 $41.9B、EV $3.318T。" },
+          { id: "2", text: "資本規律：四半期配当 $0.98（年 $3.92、利回り 0.89%）。Q1 SBC $3.134B（売上比 3.40%）、希薄化株数は YoY -0.27% 減少。" },
+        ],
+      },
+      ko: {
+        title: "한 페이지 결론: 점수 80.0 엔터프라이즈 소프트웨어 제왕, -21% 조정 후 매수 적기인가?",
+        stance: "현주가 $439.91은 FY27E 코어 P/E 22.6배·FY28E 20.0배 — 관찰 구간 진입, 본격 비중 확대는 $390–$415 대기",
+        summary:
+          "2026년 12월 11일 종가 $439.91(52주 고점 $559.15 대비 -21.3%) 기준 희석 시가총액은 $3.276T(희석 주식 수 7,446M주), 순부채 $41.9B를 합산한 EV는 $3.318T다. TTM GAAP P/E는 23.0배(EPS $19.15)이나 OpenAI·Anthropic 지분 평가익을 제외한 코어 TTM P/E는 25.4배(EPS $17.32), SBC 차감 TTM FCF($47.5B) 배수는 68.9배다.",
+        points: [
+          {
+            judge: "핵심 판단①: Azure는 YoY +48.2% 급증했으나 매출의 30.1%가 OpenAI에 편중",
+            contrast: {
+              left: "$33.17B (+48.2%)",
+              leftLabel: "FY27 Q1 최초 단독 공개 Azure 매출",
+              right: "$10.0B (비중 30.1%)",
+              rightLabel: "동기 OpenAI 관련 매출액",
+            },
+            anchor:
+              "신규 사업부 개편 후 Agents & Infra($76.80B, 83.2%)와 Devices & Consumer($15.48B, 16.8%) 합산 매출은 $92.28B다. Azure는 Q2에도 고정환율 +49%–50%를 제시했으나, OpenAI 매출이 $10.0B(전사 10.8%), 매출채권이 $7.2B(전체 11.6%)를 차지한다. 12월 11–12일 WSJ의 OpenAI 11월 기업 매출 42% 미달 보도가 투심을 냉각시켰다.",
+            so: "표면적 +48.2% 성장만 봐서는 안 된다 — OpenAI를 제외하면 상업용 잔여이행의무(RPO) 성장률은 +84%에서 +25%로 급락한다.",
+          },
+          {
+            judge: "핵심 판단②: ‘경자산 소프트웨어 현금 제조기’에서 ‘중자산 AI 전력 인프라’로의 전환",
+            contrast: {
+              left: "$170B",
+              leftLabel: "FY27 설비투자 가이던스(리스 포함)",
+              right: "$364.6B",
+              rightLabel: "부외 미개시 데이터센터 리스 약정(전년비 3.43배)",
+            },
+            anchor:
+              "순유형자산은 FY22 $74.4B에서 FY27 Q1 $346.8B로 4.66배 팽창했다. 현금 $64.5B 대비 차입금 $35.5B와 금융리스 $71.0B로 순부채 -$41.9B에 진입했으며, Q1 감가상각비는 YoY +44.2% 급증한 $11.74B(매출 대비 12.7%)로 향후 15.5%–17.0%까지 올라 매출총이익률을 약 500 bps 압박할 전망이다.",
+            so: "TTM 영업현금흐름 $195.9B 중 현금 CapEx가 $135.9B를 흡수해 FCF는 $60.0B로 축소 — 경자산 시절의 고밸류를 적용하기 어렵다.",
+          },
+          {
+            judge: "핵심 판단③: M365 현금창출원과 멀티모델 헤지가 하방 지지, 주력 매수대는 $390–$415",
+            contrast: {
+              left: "$519 (+18.0%)",
+              leftLabel: "12개월 기본 목표가(FY28E 코어 23배 + $12)",
+              right: "$390–$415",
+              rightLabel: "이상적 주력 매수 구간(FY28E 18–19배)",
+            },
+            anchor:
+              "M365 클라우드($27.78B, YoY +17.2%, 유료 Copilot 3,000만 좌석 돌파), M365 E7 + Agent 365(활성 에이전트 5,000만 개 초과)에 더해 Anthropic $5B 지분 투자($30B Azure 약정 확보), 자체 MAI 모델 7종, Maia 300 칩(와트당 성능 +40%)으로 단일 모델 리스크를 적극 분산 중이다.",
+            so: "현주가 $439.91은 관찰 비중 진입 구간이며, OpenAI 노이즈로 $390–$415까지 조정 시 높은 안전마진의 주력 매수 기회다.",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "2026-12-11 종가 $439.91: 기본 주식 수 7,427M주, 희석 7,446M주 → 시가총액 $3.276T, 순부채 $41.9B, EV $3.318T." },
+          { id: "2", text: "자본 규율: 분기 배당 $0.98(연 $3.92, 배당수익률 0.89%). Q1 SBC $3.134B(매출의 3.40%), 희석 주식 수 YoY -0.27% 감소." },
+        ],
+      },
     },
 
     {
@@ -201,6 +325,68 @@ export const microsoftBook: Book = {
           callout: {
             title: "Eight-Line Product Breakdown (Sums Exactly to $92,279M)",
             body: "Azure $33.17B (+48.2%, 35.9%) + M365 Cloud $27.78B (+17.2%, 30.1%) + Prod/Server Lic $8.41B (-3.1%) + Search & Ads $6.55B (+10.3%, ex-TAC +12%) + Xbox $5.38B (-2.3%) + Industry Solutions $5.34B (+9.1%) + Windows OEM/Devices $3.55B (-22.0%) + Frontier/Support $2.11B (+4.3%) = $92.28B.",
+            tone: "info",
+          },
+        },
+      },
+      ja: {
+        title: "FY27 Q1 損益サンキー：新セグメント体制で $92.28B の売上はどう $45.92B 営業利益に変わるか",
+        stance: "Agents & Infra が売上の 83.2%・営業利益の 88.3%（営業利益率 52.8%）を稼ぐ一方、インフラ原価 +34.9% 増が粗利率を 2.4 pt 押し下げ",
+        summary:
+          "FY27 Q1 連結売上高は $92.28B（YoY +18.8%）。内訳は Agents & Infra が $76.80B（+24.5%）、Devices & Consumer が $15.48B（-3.2%）。売上原価 $29.72B（+23.6%）を差し引いた売上総利益は $62.56B（粗利率 67.8%）、厳格に抑制された営業費用 $16.64B（+6.2%）を控除した営業利益は $45.92B（+21.0%、営業利益率 49.8%）に達した。",
+        sankey: {
+          caption: "マイクロソフト FY27 Q1 売上高→営業利益フロー（単位：$B・完全整合）",
+          nodes: [
+            { id: "agents", label: "エージェント＆インフラ", value: 767.95, display: "$76.80B", column: 0, tone: "core", sublabel: "+24.5% · 構成比 83.2%" },
+            { id: "devices", label: "デバイス＆個人向け", value: 154.84, display: "$15.48B", column: 0, tone: "neutral", sublabel: "-3.2% · 構成比 16.8%" },
+            { id: "rev", label: "連結売上高", value: 922.79, display: "$92.28B", column: 1, tone: "core", sublabel: "YoY +18.8%" },
+            { id: "cor", label: "売上原価", value: 297.2, display: "$29.72B", column: 2, tone: "cost", sublabel: "+23.6% · 償却費増" },
+            { id: "gp", label: "売上総利益", value: 625.59, display: "$62.56B", column: 2, tone: "profit", sublabel: "粗利率 67.8%" },
+            { id: "opex", label: "研究開発・販管費", value: 166.44, display: "$16.64B", column: 3, tone: "cost", sublabel: "+6.2% · 費用規律" },
+            { id: "oi", label: "連結営業利益", value: 459.15, display: "$45.92B", column: 3, tone: "profit", sublabel: "営業利益率 49.8% (+21%)" },
+          ],
+          links: [
+            { from: "agents", to: "rev", value: 767.95, tone: "core" },
+            { from: "devices", to: "rev", value: 154.84, tone: "neutral" },
+            { from: "rev", to: "cor", value: 297.2, tone: "cost" },
+            { from: "rev", to: "gp", value: 625.59, tone: "profit" },
+            { from: "gp", to: "opex", value: 166.44, tone: "cost" },
+            { from: "gp", to: "oi", value: 459.15, tone: "profit" },
+          ],
+          callout: {
+            title: "8 大製品ライン完全内訳（合計 $92,279M で完全一致）",
+            body: "Azure $33.17B（+48.2%、35.9%）＋M365 クラウド $27.78B（+17.2%、30.1%）＋オフィス・サーバーライセンス $8.41B（-3.1%）＋検索広告 $6.55B（+10.3%、TAC 除き +12%）＋Xbox $5.38B（-2.3%）＋業界別ソリューション $5.34B（+9.1%）＋Windows ハード $3.55B（-22.0%）＋先端・サポート $2.11B（+4.3%）＝ $92.28B。",
+            tone: "info",
+          },
+        },
+      },
+      ko: {
+        title: "FY27 Q1 손익 생키: 신규 사업부 체제에서 $92.28B 매출이 $45.92B 영업이익으로 흐르는 구조",
+        stance: "Agents & Infra가 매출의 83.2%·영업이익의 88.3%(OPM 52.8%)를 창출하나, 인프라 원가 +34.9% 급증이 부문 GPM을 2.4 pt 압박",
+        summary:
+          "FY27 Q1 연결 매출액은 $92.28B(YoY +18.8%)로 Agents & Infra($76.80B, +24.5%)와 Devices & Consumer($15.48B, -3.2%)로 나뉜다. 매출원가 $29.72B(+23.6%) 차감 후 매출총이익은 $62.56B(GPM 67.8%), 엄격히 통제된 영업비용 $16.64B(+6.2%)을 뺀 영업이익은 $45.92B(+21.0%, OPM 49.8%)를 기록했다.",
+        sankey: {
+          caption: "마이크로소프트 FY27 Q1 매출액 → 영업이익 흐름 (단위: $B, 완전 정합)",
+          nodes: [
+            { id: "agents", label: "에이전트 & 인프라", value: 767.95, display: "$76.80B", column: 0, tone: "core", sublabel: "+24.5% · 비중 83.2%" },
+            { id: "devices", label: "디바이스 & 소비자", value: 154.84, display: "$15.48B", column: 0, tone: "neutral", sublabel: "-3.2% · 비중 16.8%" },
+            { id: "rev", label: "연결 매출액", value: 922.79, display: "$92.28B", column: 1, tone: "core", sublabel: "YoY +18.8%" },
+            { id: "cor", label: "매출원가", value: 297.2, display: "$29.72B", column: 2, tone: "cost", sublabel: "+23.6% · 상각비 증가" },
+            { id: "gp", label: "매출총이익", value: 625.59, display: "$62.56B", column: 2, tone: "profit", sublabel: "GPM 67.8%" },
+            { id: "opex", label: "연구개발·판관비", value: 166.44, display: "$16.64B", column: 3, tone: "cost", sublabel: "+6.2% · 비용 통제" },
+            { id: "oi", label: "연결 영업이익", value: 459.15, display: "$45.92B", column: 3, tone: "profit", sublabel: "OPM 49.8% (+21%)" },
+          ],
+          links: [
+            { from: "agents", to: "rev", value: 767.95, tone: "core" },
+            { from: "devices", to: "rev", value: 154.84, tone: "neutral" },
+            { from: "rev", to: "cor", value: 297.2, tone: "cost" },
+            { from: "rev", to: "gp", value: 625.59, tone: "profit" },
+            { from: "gp", to: "opex", value: 166.44, tone: "cost" },
+            { from: "gp", to: "oi", value: 459.15, tone: "profit" },
+          ],
+          callout: {
+            title: "8대 제품군 완전 분해 (합계 $92,279M 정확 일치)",
+            body: "Azure $33.17B(+48.2%, 35.9%) + M365 클라우드 $27.78B(+17.2%, 30.1%) + 오피스·서버 라이선스 $8.41B(-3.1%) + 검색·광고 $6.55B(+10.3%, TAC 제외 +12%) + Xbox $5.38B(-2.3%) + 산업 솔루션 $5.34B(+9.1%) + Windows 하드웨어 $3.55B(-22.0%) + 프런티어·지원 $2.11B(+4.3%) = $92.28B.",
             tone: "info",
           },
         },
@@ -339,6 +525,168 @@ export const microsoftBook: Book = {
           ],
         },
       },
+      ja: {
+        title: "利益の質検証：FY26 GAAP EPS +31.6% 増の裏にある $12.8B 評価益を剥ぐ",
+        stance: "OpenAI 組織変更益 $6.53B、Anthropic 等の株式評価益 $4.39B、デリバティブ益 $1.87B が 1 株当たり利益を $1.39 かさ上げ",
+        summary:
+          "一般のスクリーナーに表示される TTM GAAP PER 23.0 倍には、FY26 に計上された $12.79B もの営業外投資益が混入している。本業のソフト・クラウドと無関係な評価益を控除すると、FY26 コア EPS は $16.56（YoY +17.1%）、TTM コア EPS は $17.32（コア PER 25.4 倍）となる。",
+        bridge: {
+          caption: "マイクロソフト FY26 EPS ブリッジ：表面 GAAP から実力ベース Core EPS へ（$/株）",
+          steps: [
+            {
+              label: "FY26 表面 GAAP EPS",
+              value: 17.95,
+              kind: "base",
+              display: "$17.95",
+              note: "表面上は YoY +31.6% 増だが、巨額の株式評価益を含む。",
+            },
+            {
+              label: "− OpenAI PBC 改組に伴う一時評価益",
+              value: 0.72,
+              kind: "sub",
+              display: "−$0.72",
+              note: "税前 $6.53B の一時的な会計評価益であり、営業キャッシュフローではない。",
+            },
+            {
+              label: "− Anthropic 等の株式公正価値評価益",
+              value: 0.47,
+              kind: "sub",
+              display: "−$0.47",
+              note: "税前 $4.39B（うち Anthropic $3.2B）。未上場バリュエーション次第で変動する。",
+            },
+            {
+              label: "− デリバティブ等その他営業外投資益",
+              value: 0.2,
+              kind: "sub",
+              display: "−$0.20",
+              note: "税前 $1.87B のデリバティブ益。恒常的ソフト利益として外挿不可。",
+            },
+            {
+              label: "= FY26 実力ベース Core EPS",
+              value: 16.56,
+              kind: "total",
+              display: "$16.56",
+              note: "真の本業成長率は YoY +17.1%。FY27 Q1 時点の TTM コア EPS は $17.32（25.4 倍）。",
+            },
+          ],
+        },
+        deepDives: [
+          {
+            tag: "利益精査",
+            prompt: "なぜ株価アプリの PER 23 倍をそのまま信じてはいけないのか？",
+            summary: "核心結論：OpenAI と Anthropic への初期投資が FY26 に $12.79B の営業外評価益を生み、見かけの PER を 2.4 倍低く見せている。",
+            points: [
+              {
+                label: "3 層の帳簿評価益：日常の営業キャッシュではない",
+                value: "税前合計 $12.79B",
+                text: "OpenAI 改組益 $6.53B、Anthropic（$3.2B）中心の株式評価益 $4.39B、デリバティブ益 $1.87B の合算。",
+              },
+              {
+                label: "実力成長率の復元：+31.6% の実態は +17.1%",
+                value: "Core EPS $16.56（TTM $17.32）",
+                text: "投資評価益を除いても本業は堅調な 10% 台後半成長だが、見かけの 3 割超成長ではない。",
+              },
+              {
+                label: "将来の税務係争リスク：$28.9B の IRS 移転価格争議",
+                value: "米国歳入庁（IRS）との係争継続",
+                text: "FY26 10-K でも $28.9B の歴史的税務争議が偶発債務として開示されており、潜在的なバランスシート減額要因となる。",
+              },
+            ],
+            more: {
+              buttonLabel: "さらに深掘り：3 基準 PER と IRS 税務明細",
+              title: "マイクロソフト利益基準の比較と税務リスク",
+              intro: "同業比較では投資評価益を完全に除外した Core EPS 基準を推奨する：",
+              items: [
+                { label: "TTM 表面 GAAP PER", value: "23.0 倍（EPS $19.15）", note: "全評価益を含み割安錯覚を生みやすい" },
+                { label: "TTM OpenAI 除外基準", value: "24.4 倍（EPS $18.04）", note: "その他株式・デリバティブ益がなお残存" },
+                { label: "TTM コア PER", value: "25.4 倍（EPS $17.32）", note: "営業外評価益を完全控除した実力基準" },
+                { label: "IRS 移転価格係争", value: "$28.9B", note: "FY26 10-K 偶発債務注記に継続計上" },
+              ],
+            },
+          },
+        ],
+      },
+      ko: {
+        title: "이익의 질 검증: FY26 GAAP EPS +31.6% 급등 속 $12.8B 평가익 제거",
+        stance: "OpenAI PBC 전환익 $6.53B, Anthropic 등 지분 평가익 $4.39B, 파생상품 이익 $1.87B가 주당순이익을 $1.39 부풀림",
+        summary:
+          "일반 차트 앱의 TTM GAAP P/E 23.0배에는 FY26 비영업 투자이익 $12.79B가 섞여 있다. 본업인 소프트웨어·클라우드와 무관한 평가익을 제거하면 FY26 코어 EPS는 $16.56(YoY +17.1%), TTM 코어 EPS는 $17.32(코어 P/E 25.4배)로 복원된다.",
+        bridge: {
+          caption: "마이크로소프트 FY26 EPS 브리지: 보고 GAAP → 정상화 코어 EPS ($/주)",
+          steps: [
+            {
+              label: "FY26 보고 GAAP EPS",
+              value: 17.95,
+              kind: "base",
+              display: "$17.95",
+              note: "표면 YoY +31.6% 급증이나 대규모 지분 재평가 이익 포함.",
+            },
+            {
+              label: "− OpenAI PBC 전환 일회성 이익",
+              value: 0.72,
+              kind: "sub",
+              display: "−$0.72",
+              note: "세전 $6.53B의 회계상 평가익으로 영업현금흐름이 아님.",
+            },
+            {
+              label: "− Anthropic 등 지분 공정가치 평가익",
+              value: 0.47,
+              kind: "sub",
+              display: "−$0.47",
+              note: "세전 $4.39B(Anthropic $3.2B 포함). 비상장 밸류에 따라 변동.",
+            },
+            {
+              label: "− 파생상품 및 기타 비핵심 투자이익",
+              value: 0.2,
+              kind: "sub",
+              display: "−$0.20",
+              note: "세전 $1.87B 파생이익. 경상 소프트웨어 이익으로 외삽 불가.",
+            },
+            {
+              label: "= FY26 정상화 코어 EPS (Core EPS)",
+              value: 16.56,
+              kind: "total",
+              display: "$16.56",
+              note: "실질 본업 성장률 YoY +17.1%. FY27 Q1 기준 TTM 코어 EPS $17.32(25.4배).",
+            },
+          ],
+        },
+        deepDives: [
+          {
+            tag: "이익 검증",
+            prompt: "왜 종목 앱에 뜨는 P/E 23배를 그대로 믿어선 안 되는가?",
+            summary: "핵심 결론: OpenAI와 Anthropic 초기 투자에서 FY26 비영업 평가익이 $12.79B 발생해 표면 P/E를 2.4배 낮춰 보이게 만들었다.",
+            points: [
+              {
+                label: "3중 장부 평가익: 일상 영업현금이 아님",
+                value: "세전 합계 $12.79B",
+                text: "OpenAI 전환익 $6.53B, Anthropic($3.2B) 중심 지분 평가익 $4.39B, 파생상품 이익 $1.87B 합산치다.",
+              },
+              {
+                label: "실질 성장률 복원: +31.6%가 아니라 +17.1%",
+                value: "Core EPS $16.56 (TTM $17.32)",
+                text: "투자 평가익을 걷어내도 본업은 탄탄한 10%대 후반 성장이지만, 표면의 30%대 폭주는 아니다.",
+              },
+              {
+                label: "잠재 세무 리스크: $28.9B IRS 이전가격 분쟁",
+                value: "미국 국세청(IRS) 분쟁 지속",
+                text: "FY26 10-K 우발부채 주석에 $28.9B 규모의 과거 세무 분쟁이 계속 계상돼 있어 잠재적 순자산 차감 요인이다.",
+              },
+            ],
+            more: {
+              buttonLabel: "더 깊이 보기: 3가지 P/E 기준 및 IRS 세무 내역",
+              title: "마이크로소프트 이익 기준 비교 및 세무 우발부채",
+              intro: "소프트웨어 동종업계 비교 시 비영업 평가익을 완전히 제거한 코어 EPS 기준을 적용해야 한다:",
+              items: [
+                { label: "TTM 보고 GAAP P/E", value: "23.0배 (EPS $19.15)", note: "모든 평가익 포함, 저평가 착시 유발" },
+                { label: "TTM OpenAI 제외 기준", value: "24.4배 (EPS $18.04)", note: "기타 지분·파생이익 잔존" },
+                { label: "TTM 정상화 코어 P/E", value: "25.4배 (EPS $17.32)", note: "비영업 이익 완전 제거, 동종 비교 최적" },
+                { label: "IRS 이전가격 세무 분쟁", value: "$28.9B", note: "FY26 10-K 우발부채 주석 지속 공시" },
+              ],
+            },
+          },
+        ],
+      },
     },
 
     {
@@ -458,6 +806,154 @@ export const microsoftBook: Book = {
             },
           ],
         },
+      },
+      ja: {
+        title: "3 つの暗礁と 4 重ヘッジ：OpenAI 失速・リース氷山と経営陣の布石",
+        stance: "OpenAI の Azure 30.1% 集中と $364.6B 未開始リースが重荷だが、Anthropic・自社モデル・Maia 300・従量課金で防波堤を構築",
+        summary:
+          "今後 2 年のマイクロソフトが「バリュエーション回復」に向かうか「マージン低下」に沈むかは、左側の OpenAI 失速・償却負担に対し、右側のマルチモデル分散と M365 エージェント収益化がどこまで上回れるかに懸かっている。",
+        flow: {
+          caption: "FY27 核心リスクの波及経路と経営陣のヘッジ戦略",
+          kickers: ["リスク源泉", "波及メカニズム", "マイクロソフトの対抗策"],
+          stages: [
+            {
+              title: "OpenAI 集中リスクと売掛金回収の監視",
+              badge: "最大リスク",
+              tone: "warn",
+              bottleneck: "FY27 Q1 の OpenAI 売上は $10.0B（Azure の 30.1%）、売掛金は $7.2B（回収日数約 65 日）。12 月には 11 月法人売上 42% 未達、ARR $50B 停滞、主要開発環境での GPT-6.2 Astra 利用 95% 急減が報じられた。",
+              catalyst: "商用 RPO 総額は $677B（YoY +73%）だが、OpenAI を除くと成長率は +84% から +25% へ急低下する。",
+              result: "Anthropic への $5B 出資（$30B の Azure 利用確約）と自社 MAI モデル 7 種の投入により、特定モデル依存を計画的に分散。",
+              metric: "Azure 構成比 30.1% · 売掛金 $7.2B · Anthropic $30B クラウド確約。",
+            },
+            {
+              title: "$364.6B オフバランスリース氷山と償却費の壁",
+              badge: "利益率試練",
+              tone: "warn",
+              bottleneck: "オンバランスのファイナンスリースが $71.0B に拡大（純負債 -$41.9B へ転落）、未開始データセンターリース契約は前年比 3.43 倍の $364.6B へ膨張。",
+              catalyst: "FY27 設備投資 $170B ガイダンスに伴い、Q1 減価償却費は +44.2% の $11.74B（売上比 12.7%）へ急増。15.5%–17.0% への上昇で約 500 bps の粗利率圧迫が見込まれる。",
+              result: "自社設計チップ Maia 300（ワット当たり性能 +40%）で外部 GPU 依存を軽減しつつ、販管・開発費の伸びを +6.2% に抑え込み営業利益率を防衛。",
+              metric: "ブック外リース $364.6B · 粗利率約 500 bps 圧迫 · Maia 300 電力効率 +40%。",
+            },
+            {
+              title: "「席数課金」から「エージェント従量課金」への転換",
+              badge: "モデル進化",
+              tone: "mid",
+              bottleneck: "AI による業務効率化でホワイトカラー人員が減れば、従来の 1 人当たり Office 課金（M365）の伸びが鈍化する懸念がある。",
+              catalyst: "法人 ID 基盤 Entra ID をてこに、高単価の M365 E7 パッケージと従量課金型の Agent 365 を投入。",
+              result: "M365 クラウドは YoY +17.2% の $27.78B と堅調、有料 Copilot は 3,000 万席超、稼働エージェントは 5,000 万超へ拡大し単価を引き上げ。",
+              metric: "M365 クラウド $27.78B (+17.2%) · Copilot 3,000 万席超 · Agent 5,000 万超。",
+            },
+          ],
+        },
+        deepDives: [
+          {
+            tag: "リース氷山",
+            prompt: "$364.6B の「オフバランス未開始リース」とは何か？ 財務を揺るがすか？",
+            summary: "核心結論：契約済みだが未竣工・未引渡しのデータセンター長期リース総額。倒産リスクはないが、今後 3–5 年の固定費・償却費として FCF の弾力性を縛る。",
+            points: [
+              {
+                label: "なぜ今は貸借対照表に載っていないのか？",
+                value: "引渡し前は注記開示のみ",
+                text: "会計基準上、建設中で使用開始前の施設は負債計上されない。稼働開始と同時に順次オンバランス化され、リース負債と償却費へ転化する。",
+              },
+              {
+                label: "バランスシート体質の歴史的変化",
+                value: "ネットキャッシュから純負債 -$41.9B へ",
+                text: "既に計上済みのファイナンスリース $71.0B と社債 $35.5B の合計が手元現金 $64.5B を上回り、軽量ソフト体質からインフラ体質へ移行した。",
+              },
+              {
+                label: "信用不安を過度に恐れる必要がない理由",
+                value: "TTM 営業 CF は約 $195.9B",
+                text: "M365 と法人 ID 基盤の現金創出力は極めて強固。影響するのは債務不履行ではなく、適正 PER の上限（35 倍から 22–25 倍への再定義）である。",
+              },
+            ],
+            more: {
+              buttonLabel: "さらに深掘り：重資産化・キャッシュフロー明細",
+              title: "マイクロソフト重資産化の主要データ（FY27 Q1 時点）",
+              intro: "軽量ソフトから重厚な AI インフラへの転換を示す 4 つの定量指標：",
+              items: [
+                { label: "有形固定資産純額の膨張", value: "$74.4B → $346.8B", note: "FY22 から FY27 Q1 にかけて 4.66 倍へ拡大" },
+                { label: "オンバランス現金と負債", value: "現金 $64.5B vs 負債 $35.5B＋リース $71.0B", note: "純負債 -$41.9B、ネットキャッシュ時代に終止符" },
+                { label: "未開始リース契約残高", value: "$364.6B（前年比 3.43 倍）", note: "引渡し後に順次計上され、複数年の償却カーブを固定" },
+                { label: "TTM キャッシュフロー", value: "OCF $195.9B − 現金 CapEx $135.9B = FCF $60.0B", note: "SBC 控除後 FCF は $47.5B（倍率 68.9 倍）" },
+              ],
+            },
+          },
+        ],
+      },
+      ko: {
+        title: "3대 암초와 4중 헤지: OpenAI 둔화·리스 빙산과 경영진의 대응",
+        stance: "OpenAI Azure 30.1% 편중과 $364.6B 부외 리스가 부담이나, Anthropic·자체 모델·Maia 300·종량제로 방어막 구축",
+        summary:
+          "향후 2년 마이크로소프트가 ‘밸류에이션 회복’으로 갈지 ‘마진 하락’에 빠질지는 좌측의 OpenAI 둔화·상각 압박을 우측의 멀티모델 분산과 M365 에이전트 수익화가 얼마나 상쇄하느냐에 달려 있다.",
+        flow: {
+          caption: "FY27 핵심 리스크 전이 경로와 경영진 헤지 전략",
+          kickers: ["리스크 원천", "전이 메커니즘", "마이크로소프트의 대응"],
+          stages: [
+            {
+              title: "OpenAI 집중도 및 매출채권 회수 점검",
+              badge: "최대 리스크",
+              tone: "warn",
+              bottleneck: "FY27 Q1 OpenAI 매출은 $10.0B(Azure의 30.1%), 매출채권은 $7.2B(회수기간 약 65일)다. 12월에는 11월 기업 매출 42% 미달, ARR $50B 정체, 주요 코딩 플랫폼 내 GPT-6.2 Astra 사용량 95% 급감이 보도됐다.",
+              catalyst: "상업용 RPO 총액은 $677B(YoY +73%)지만 OpenAI 제외 시 성장률은 +84%에서 +25%로 급락한다.",
+              result: "Anthropic $5B 지분 투자($30B Azure 사용 약정)와 자체 MAI 모델 7종 출시로 단일 모델 의존도를 선제 축소.",
+              metric: "Azure 비중 30.1% · 매출채권 $7.2B · Anthropic $30B 클라우드 약정.",
+            },
+            {
+              title: "$364.6B 부외 미개시 리스 빙산과 감가상각 절벽",
+              badge: "마진 시험대",
+              tone: "warn",
+              bottleneck: "재무상태표 내 금융리스가 $71.0B로 급증(순부채 -$41.9B 전환)했고, 부외 미개시 데이터센터 리스 약정은 전년비 3.43배인 $364.6B에 달한다.",
+              catalyst: "FY27 CapEx $170B 가이던스에 따라 Q1 감가상각비가 +44.2% 급증한 $11.74B(매출 대비 12.7%)를 기록했으며, 15.5%–17.0%로 올라 GPM을 약 500 bps 압박한다.",
+              result: "자체 칩 Maia 300(와트당 성능 +40%)으로 외산 GPU 비용을 낮추고, 영업비용 증가율을 +6.2%로 묶어 영업이익률을 방어.",
+              metric: "부외 리스 $364.6B · GPM 약 500 bps 압박 · Maia 300 전성비 +40%.",
+            },
+            {
+              title: "‘인당 좌석 과금’에서 ‘에이전트 종량제’로의 전환",
+              badge: "모델 진화",
+              tone: "mid",
+              bottleneck: "AI 생산성 향상으로 화이트칼라 인력이 줄면 기존 인당 과금(M365) 좌석 수가 위축될 우려가 있다.",
+              catalyst: "기업 ID 기반 Entra ID를 지렛대로 고단가 M365 E7과 종량제 Agent 365 플랫폼을 출시.",
+              result: "M365 클라우드는 YoY +17.2%($27.78B) 성장, 유료 Copilot 3,000만 좌석·활성 에이전트 5,000만 개를 돌파하며 ARPU를 끌어올림.",
+              metric: "M365 클라우드 $27.78B (+17.2%) · Copilot 3,000만+ · Agent 5,000만+.",
+            },
+          ],
+        },
+        deepDives: [
+          {
+            tag: "리스 빙산",
+            prompt: "$364.6B 규모의 ‘부외 미개시 리스’란 무엇이며 재무 건전성을 위협하는가?",
+            summary: "핵심 결론: 계약은 체결했으나 아직 완공·인도되지 않은 데이터센터 장기 임차 약정이다. 부도 위험은 없으나 향후 3–5년간 고정비와 감가상각으로 FCF 탄력을 제약한다.",
+            points: [
+              {
+                label: "왜 현재 재무상태표에 잡히지 않는가?",
+                value: "인도 전에는 주석에만 공시",
+                text: "회계 기준상 건설 중이며 사용 개시 전인 자산은 부채로 인식하지 않는다. 완공 인도 즉시 리스부채와 상각비로 전입된다.",
+              },
+              {
+                label: "재무구조의 질적 전환",
+                value: "순현금 → 순부채 -$41.9B",
+                text: "이미 계상된 금융리스 $71.0B와 회사채 $35.5B 합계가 보유 현금 $64.5B를 초과해 경자산 소프트웨어에서 중자산 인프라로 체질이 바뀌었다.",
+              },
+              {
+                label: "신용 위기를 과도하게 우려할 필요는 없는 이유",
+                value: "TTM 영업현금흐름 $195.9B",
+                text: "M365와 기업 ID 기반의 현금창출력은 압도적이다. 핵심 영향은 상환 능력이 아니라 적정 P/E 상단(35배 → 22–25배)의 재조정이다.",
+              },
+            ],
+            more: {
+              buttonLabel: "더 깊이 보기: 중자산 전환 및 현금흐름 원장",
+              title: "마이크로소프트 중자산 전환 핵심 지표 (FY27 Q1 기준)",
+              intro: "경자산 소프트웨어에서 AI 인프라로의 이동을 보여주는 4대 수치:",
+              items: [
+                { label: "순유형자산 팽창", value: "$74.4B → $346.8B", note: "FY22 대비 FY27 Q1 기준 4.66배 증가" },
+                { label: "장부 현금 vs 부채", value: "현금 $64.5B vs 차입 $35.5B + 리스 $71.0B", note: "순부채 -$41.9B, 순현금 시대 종료" },
+                { label: "부외 미개시 리스 약정", value: "$364.6B (전년비 3.43배)", note: "인도 시 순차 반영되어 다년간 상각 곡선 고정" },
+                { label: "TTM 현금흐름", value: "OCF $195.9B − 현금 CapEx $135.9B = FCF $60.0B", note: "SBC 차감 FCF $47.5B (배수 68.9배)" },
+              ],
+            },
+          },
+        ],
       },
     },
 
@@ -591,6 +1087,136 @@ export const microsoftBook: Book = {
                 { text: "14.6x", tone: "neutral", align: "right" },
                 { text: "77.7% GM", tone: "good", align: "right" },
                 { text: "Pure-play SaaS seat pressure highlights value of MSFT's cloud + identity stack", align: "left" },
+              ],
+            },
+          ],
+        },
+      },
+      ja: {
+        title: "クラウド＆ソフト 5 強比較：営業利益率 46.8% はどれだけのプレミアムに値するか",
+        stance: "Alphabet は割安（14.0 倍）、Amazon は規模首位だが、マイクロソフトは約 50% の営業利益率と健全な CapEx/OCF で最高峰の質を維持",
+        summary:
+          "2026 年 12 月 11 日終値で 5 強を並べると、マイクロソフトは CapEx が営業 CF を大きく超過（174.1%）し株価 -61.2% 暴落を招いた Oracle とは一線を画し、純 SaaS の席数圧縮に苦しむ Salesforce とも異なる優位性を持つ。",
+        sheet: {
+          caption: "2026-12-11 グローバル クラウド＆法人ソフト 5 強比較",
+          kpis: [
+            { label: "コア TTM PER", value: "25.4 倍", note: "GAAP 23.0 倍 · FY27E コア 22.6 倍", tone: "neutral" },
+            { label: "平常営業利益率", value: "46.8%", note: "FY27 Q1 は 49.8%、5 強トップ", tone: "good" },
+            { label: "CapEx / 営業 CF", value: "63.4%", note: "Oracle の 174.1% より遥かに健全", tone: "good" },
+            { label: "SBC 規律", value: "3.40%", note: "希薄化株数は YoY -0.27% 減少", tone: "good" },
+          ],
+          headers: ["現値 / 時価総額", "PER", "利益率", "特徴と比較ポイント"],
+          rows: [
+            {
+              label: "Microsoft (MSFT)",
+              badge: "分析対象",
+              tone: "info",
+              cells: [
+                { text: "$439.91 / $3.276T", align: "right" },
+                { text: "23.0x GAAP / 25.4x コア", tone: "neutral", align: "right" },
+                { text: "46.8% OPM", tone: "good", align: "right" },
+                { text: "収益性・費用規律トップ、CapEx/OCF 63.4%。OpenAI 集中が主たる割引要因", align: "left" },
+              ],
+            },
+            {
+              label: "Alphabet (GOOGL)",
+              cells: [
+                { text: "$268.85 / $3.412T", align: "right" },
+                { text: "14.0x", tone: "good", align: "right" },
+                { text: "32.0% OPM", tone: "good", align: "right" },
+                { text: "自社 TPU の垂直統合が強みで最割安（株式評価益の押上げ含む）", align: "left" },
+              ],
+            },
+            {
+              label: "Amazon (AMZN)",
+              cells: [
+                { text: "$252.39 / $2.813T", align: "right" },
+                { text: "20.4x", tone: "good", align: "right" },
+                { text: "11.2% OPM", tone: "neutral", align: "right" },
+                { text: "AWS 規模最大＋小売基盤だが、総 CapEx 投資額は首位", align: "left" },
+              ],
+            },
+            {
+              label: "Oracle (ORCL)",
+              cells: [
+                { text: "$97.18 (-61.2%)", align: "right" },
+                { text: "15.2x", tone: "warn", align: "right" },
+                { text: "高レバレッジ", tone: "bad", align: "right" },
+                { text: "CapEx/OCF 174.1% と過度な単一顧客投資で株価大幅調整", align: "left" },
+              ],
+            },
+            {
+              label: "Salesforce (CRM)",
+              cells: [
+                { text: "$164.55", align: "right" },
+                { text: "14.6x", tone: "neutral", align: "right" },
+                { text: "粗利率 77.7%", tone: "good", align: "right" },
+                { text: "純 SaaS の席数圧縮懸念で 14.6 倍、インフラ＋ID 基盤を持つ MSFT の強みが際立つ", align: "left" },
+              ],
+            },
+          ],
+        },
+      },
+      ko: {
+        title: "클라우드·소프트웨어 5강 비교: 영업이익률 46.8%의 프리미엄 근거",
+        stance: "Alphabet이 가장 저렴(14.0배)하고 Amazon이 규모 1위이나, 마이크로소프트는 50%에 육박하는 OPM과 안정적 CapEx/OCF로 품질 선두 유지",
+        summary:
+          "2026년 12월 11일 종가 기준 5강을 비교하면, 마이크로소프트는 CapEx/OCF 174.1% 과잉 투자로 -61.2% 급락한 Oracle과 선을 긋고 순수 SaaS 좌석 압박을 겪는 Salesforce와도 차별화된다.",
+        sheet: {
+          caption: "2026-12-11 글로벌 클라우드·엔터프라이즈 소프트웨어 5강 비교",
+          kpis: [
+            { label: "코어 TTM P/E", value: "25.4배", note: "GAAP 23.0배 · FY27E 코어 22.6배", tone: "neutral" },
+            { label: "경상 영업이익률", value: "46.8%", note: "FY27 Q1 49.8% — 5강 최고", tone: "good" },
+            { label: "CapEx / 영업CF", value: "63.4%", note: "Oracle(174.1%) 대비 압도적 건전성", tone: "good" },
+            { label: "SBC 규율", value: "3.40%", note: "희석 주식 수 YoY -0.27% 축소", tone: "good" },
+          ],
+          headers: ["현주가 / 시총", "P/E", "이익률", "핵심 차별화 포인트"],
+          rows: [
+            {
+              label: "Microsoft (MSFT)",
+              badge: "분석 대상",
+              tone: "info",
+              cells: [
+                { text: "$439.91 / $3.276T", align: "right" },
+                { text: "23.0x GAAP / 25.4x 코어", tone: "neutral", align: "right" },
+                { text: "46.8% OPM", tone: "good", align: "right" },
+                { text: "수익성·비용 통제 1위, CapEx/OCF 63.4%. OpenAI 편중이 주요 할인 요인", align: "left" },
+              ],
+            },
+            {
+              label: "Alphabet (GOOGL)",
+              cells: [
+                { text: "$268.85 / $3.412T", align: "right" },
+                { text: "14.0x", tone: "good", align: "right" },
+                { text: "32.0% OPM", tone: "good", align: "right" },
+                { text: "자체 TPU 풀스택 강점 및 최저 밸류(지분 평가익 영향 포함)", align: "left" },
+              ],
+            },
+            {
+              label: "Amazon (AMZN)",
+              cells: [
+                { text: "$252.39 / $2.813T", align: "right" },
+                { text: "20.4x", tone: "good", align: "right" },
+                { text: "11.2% OPM", tone: "neutral", align: "right" },
+                { text: "최대 AWS 규모 + 리테일 기반, 총 CapEx 지출은 빅테크 1위", align: "left" },
+              ],
+            },
+            {
+              label: "Oracle (ORCL)",
+              cells: [
+                { text: "$97.18 (-61.2%)", align: "right" },
+                { text: "15.2x", tone: "warn", align: "right" },
+                { text: "고레버리지", tone: "bad", align: "right" },
+                { text: "CapEx/OCF 174.1% 과투자 및 단일 고객 편중으로 주가 급락", align: "left" },
+              ],
+            },
+            {
+              label: "Salesforce (CRM)",
+              cells: [
+                { text: "$164.55", align: "right" },
+                { text: "14.6x", tone: "neutral", align: "right" },
+                { text: "GPM 77.7%", tone: "good", align: "right" },
+                { text: "순수 SaaS 좌석 압박으로 14.6배, 클라우드+ID 스택을 보유한 MSFT 우위 부각", align: "left" },
               ],
             },
           ],
@@ -761,6 +1387,200 @@ export const microsoftBook: Book = {
             ],
           },
         },
+      },
+      ja: {
+        title: "3 シナリオ目標株価（$338 / $519 / $649）と 4 つの撤退基準",
+        stance: "基本目標 $519（+18.0%）で現値は監視圏入り――OpenAI 悪材料で $390–$415 まで押せばリスクリワードは 2.5 倍超に改善",
+        summary:
+          "株式評価益を除いたコア EPS は FY27E $19.49（現値 22.6 倍）、FY28E $22.05（20.0 倍）と試算。本業に 23 倍を適用し、割引後の AI 投資持分 $12/株を加えた 12 カ月基本目標株価は $519（+18.0%）。",
+        scenarios: {
+          caption: "マイクロソフト 12 カ月 3 シナリオ目標株価（2026-12-11 終値 $439.91 基準）",
+          cards: [
+            {
+              tag: "強気シナリオ",
+              title: "Azure 45%+ 持続＋Agent 365 収益化＋PER 26 倍へ再評価",
+              headline: "$649.00 / 株",
+              tone: "bull",
+              range: { min: 610, max: 670, scaleMax: 700, baseline: 439.91, baselineLabel: "現値 $439.91", unit: "$" },
+              metrics: [
+                { label: "目標株価 / 上値", value: "$649 (+47.5%)" },
+                { label: "算定式", value: "$24.20 × 26 倍 + $20 持分" },
+                { label: "主カタリスト", value: "非 OpenAI クラウド需要急拡大" },
+              ],
+              premise: "Anthropic と法人 AI 案件が計算資源を埋め、Maia 300 で粗利率が安定、M365 E7 で単価上昇。",
+              verdict: "高品質テック複合成長株として 26 倍を奪還し上場来高値を更新。",
+            },
+            {
+              tag: "基本シナリオ",
+              title: "OpenAI 成長の緩やかな正常化＋M365 下支え＋コア 23 倍維持",
+              headline: "$519.00 / 株",
+              tone: "base",
+              range: { min: 495, max: 540, scaleMax: 700, baseline: 439.91, baselineLabel: "現値 $439.91", unit: "$" },
+              metrics: [
+                { label: "目標株価 / 上値", value: "$519 (+18.0%)" },
+                { label: "算定式", value: "$22.05 × 23 倍 + $12 持分" },
+                { label: "主力買い場", value: "$390–$415" },
+              ],
+              premise: "FY27E コア EPS $19.49・FY28E $22.05。Azure は 35%–40% へ軟着陸し、償却ピークでも営業利益率 45% 超を死守。",
+              verdict: "現値から堅実な二桁リターンが見込め、$390–$415 への押し目は積極配分圏。",
+            },
+            {
+              tag: "弱気シナリオ",
+              title: "OpenAI 変調で計算資源遊休＋償却負担で営業利益率 43% 割れ",
+              headline: "$338.00 / 株",
+              tone: "bear",
+              range: { min: 315, max: 360, scaleMax: 700, baseline: 439.91, baselineLabel: "現値 $439.91", unit: "$" },
+              metrics: [
+                { label: "目標株価 / 下値", value: "$338 (-23.2%)" },
+                { label: "算定式", value: "$18.80 × 18 倍 + $0 持分" },
+                { label: "最大リスク", value: "減損計上＋18 倍へ縮小" },
+              ],
+              premise: "OpenAI の支払遅延・減損と $364.6B リース償却が FCF を圧迫し、市場が投資持分をゼロ評価。",
+              verdict: "下記の 4 撤退基準に抵触した場合は迷わずポジションを縮小し、無制限のナンピンを禁じる。",
+            },
+          ],
+          gauges: {
+            title: "厳守すべき 4 つの撤退基準（前提崩壊シグナル）",
+            items: [
+              { index: "01", label: "Azure・RPO 失速ライン", signal: "Azure 為替中立成長が 35% 割れ、かつ OpenAI 除外 RPO 成長が 15% 割れ" },
+              { index: "02", label: "利益率・FCF 崩れ", signal: "連結営業利益率が 2 四半期連続で 43% 割れ、または FY27 通期 FCF 赤字転落" },
+              { index: "03", label: "OpenAI 信用・減損警報", signal: "OpenAI 売掛金回収日数が 90 日超、または関連資産の減損が $5B を超過" },
+              { index: "04", label: "M365 現金基盤の揺らぎ", signal: "M365 クラウド YoY 成長が 11% 割れ（エージェント課金が席数減を補えず）" },
+            ],
+          },
+        },
+        deepDives: [
+          {
+            tag: "バリュエーション規律",
+            prompt: "基本目標が $519（+18%）なのに、なぜ主力投入は $390–$415 まで待つのか？",
+            summary: "核心結論：弱気シナリオでは -23.2%（$338）の下振れ余地があり、現値 $439.91 の損益比は約 1 対 1.3。$390–$415 まで待てば損益比が 2.5 倍超に跳ね上がる。",
+            points: [
+              {
+                label: "現値の損益比：打診買いは可、一括全力は時期尚早",
+                value: "上値 +18.0% vs 下値 -23.2%",
+                text: "FY27E コア PER 22.6 倍は過去 5 年平均より割安だが、OpenAI 報道や償却費懸念が完全に織り込まれる過程で二番底があり得る。",
+              },
+              {
+                label: "なぜ $390–$415 が黄金の買い場なのか？",
+                value: "FY28E 17.7–18.8 倍相当",
+                text: "$400 前後では OpenAI 持分をゼロと見なしても本業だけで約 30% の回復余地が生まれ、弱気ライン $338 までの下値も約 15% に限定される。",
+              },
+              {
+                label: "保有規律：4 つの定量基準で前提崩れを即検知",
+                value: "Azure 35% / OPM 43% / 回収 90 日",
+                text: "非 OpenAI クラウドと M365（11%+）が崩れない限り調整は買い場。基準を割れば機械的に損切りする。",
+              },
+            ],
+            more: {
+              buttonLabel: "さらに深掘り：FY27E–FY28E 3 シナリオ算定表",
+              title: "マイクロソフト 12 カ月 3 シナリオ前提一覧",
+              intro: "すべて営業外投資評価益を除いた Core EPS ベースで算出：",
+              items: [
+                { label: "弱気（$338 / -23.2%）", value: "FY28E $18.80 × 18 倍 + $0", note: "OpenAI 変調で稼働率低下、投資持分ゼロ評価" },
+                { label: "基本（$519 / +18.0%）", value: "FY28E $22.05 × 23 倍 + $12", note: "償却費を消化しつつ AI 持分を $12/株で保守計上" },
+                { label: "強気（$649 / +47.5%）", value: "FY28E $24.20 × 26 倍 + $20", note: "Agent 365 とマルチモデル需要が共鳴し再評価" },
+                { label: "売買レンジ", value: "監視圏 $435–$445 / 主力圏 $390–$415", note: "4 つの撤退基準を厳格運用" },
+              ],
+            },
+          },
+        ],
+      },
+      ko: {
+        title: "3대 시나리오 목표주가($338 / $519 / $649)와 4대 철수 기준",
+        stance: "기본 목표가 $519(+18.0%)로 현주가는 관찰 구간 — OpenAI 노이즈로 $390–$415 진입 시 손익비 2.5배 이상 확보",
+        summary:
+          "지분 평가익을 제외한 코어 EPS는 FY27E $19.49(현주가 22.6배), FY28E $22.05(20.0배)로 추정한다. 본업에 23배를 적용하고 할인된 AI 지분 가치 $12/주를 더한 12개월 기본 목표가는 $519(+18.0%)다.",
+        scenarios: {
+          caption: "마이크로소프트 12개월 3대 시나리오 목표주가 (2026-12-11 종가 $439.91 기준)",
+          cards: [
+            {
+              tag: "강세 시나리오",
+              title: "Azure 45%+ 지속 + Agent 365 수익화 + P/E 26배 리레이팅",
+              headline: "$649.00 / 주",
+              tone: "bull",
+              range: { min: 610, max: 670, scaleMax: 700, baseline: 439.91, baselineLabel: "현주가 $439.91", unit: "$" },
+              metrics: [
+                { label: "목표가 / 상승여력", value: "$649 (+47.5%)" },
+                { label: "산정식", value: "$24.20 × 26배 + $20 지분" },
+                { label: "핵심 촉매", value: "비-OpenAI 클라우드 수요 폭발" },
+              ],
+              premise: "Anthropic과 기업 AI 워크로드가 연산 용량을 채우고 Maia 300이 GPM을 방어, M365 E7이 ARPU 상승 견인.",
+              verdict: "고품질 복합성장주 26배 멀티플을 회복하며 신고가 경신.",
+            },
+            {
+              tag: "기본 시나리오",
+              title: "OpenAI 완만한 정상화 + M365 하방 지지 + 코어 23배 유지",
+              headline: "$519.00 / 주",
+              tone: "base",
+              range: { min: 495, max: 540, scaleMax: 700, baseline: 439.91, baselineLabel: "현주가 $439.91", unit: "$" },
+              metrics: [
+                { label: "목표가 / 상승여력", value: "$519 (+18.0%)" },
+                { label: "산정식", value: "$22.05 × 23배 + $12 지분" },
+                { label: "주력 매수대", value: "$390–$415" },
+              ],
+              premise: "FY27E 코어 EPS $19.49·FY28E $22.05. Azure가 35%–40%로 연착륙하고 상각 정점기에도 OPM 45% 이상 사수.",
+              verdict: "현주가에서도 견조한 두 자릿수 수익률 기대, $390–$415 조정 시 적극 비중 확대.",
+            },
+            {
+              tag: "약세 시나리오",
+              title: "OpenAI 차질·연산 유휴화 + 상각 압박으로 OPM 43% 하회",
+              headline: "$338.00 / 주",
+              tone: "bear",
+              range: { min: 315, max: 360, scaleMax: 700, baseline: 439.91, baselineLabel: "현주가 $439.91", unit: "$" },
+              metrics: [
+                { label: "목표가 / 하락위험", value: "$338 (-23.2%)" },
+                { label: "산정식", value: "$18.80 × 18배 + $0 지분" },
+                { label: "핵심 충격", value: "손상차손 + 18배 디레이팅" },
+              ],
+              premise: "OpenAI 채무 불이행·자산 손상과 $364.6B 리스 상각이 FCF를 압박하며 지분 가치를 0으로 평가.",
+              verdict: "아래 4대 철수 기준이 촉발되면 무리한 물타기 대신 즉각 비중 축소.",
+            },
+          ],
+          gauges: {
+            title: "반드시 지켜야 할 4대 철수 기준 (논리 훼손 신호)",
+            items: [
+              { index: "01", label: "Azure·RPO 둔화선", signal: "Azure 고정환율 성장률 35% 하회 및 OpenAI 제외 RPO 성장률 15% 하회" },
+              { index: "02", label: "마진·FCF 이탈", signal: "연결 OPM 2분기 연속 43% 하회 또는 FY27 연간 FCF 적자 전환" },
+              { index: "03", label: "OpenAI 신용·손상 경보", signal: "OpenAI 매출채권 회수일수 90일 초과 또는 관련 자산 손상차손 $5B 초과" },
+              { index: "04", label: "M365 현금기반 흔들림", signal: "M365 클라우드 YoY 성장률 11% 하회(에이전트 과금이 좌석 감소 상쇄 실패)" },
+            ],
+          },
+        },
+        deepDives: [
+          {
+            tag: "밸류에이션 규율",
+            prompt: "기본 목표가가 $519(+18%)인데 왜 주력 매수는 $390–$415까지 기다리는가?",
+            summary: "핵심 결론: 약세 시나리오 하락폭이 -23.2%($338)여서 현주가 $439.91의 손익비는 약 1 대 1.3이다. $390–$415 구간에서는 손익비가 2.5배 이상으로 역전된다.",
+            points: [
+              {
+                label: "현주가 손익비: 정찰병 진입 적합, 일괄 집중투자는 이름",
+                value: "상승 +18.0% vs 하락 -23.2%",
+                text: "FY27E 코어 P/E 22.6배는 5년 평균보다 싸지만, OpenAI 뉴스와 감가상각 우려가 완전히 소화되기 전 2차 조정 가능성이 열려 있다.",
+              },
+              {
+                label: "왜 $390–$415가 황금 매수대인가?",
+                value: "FY28E 17.7–18.8배 수준",
+                text: "$400 부근에서는 OpenAI 지분을 0으로 쳐도 본업만으로 약 30% 반등 여력이 생기고, 약세선 $338까지 하방은 약 15%로 제한된다.",
+              },
+              {
+                label: "보유 규율: 4대 정량 지표로 전제 훼손 점검",
+                value: "Azure 35% / OPM 43% / 회수 90일",
+                text: "비-OpenAI 클라우드와 M365(11%+)가 견고하다면 투매는 기회이며, 기준선 이탈 시 기계적으로 대응한다.",
+              },
+            ],
+            more: {
+              buttonLabel: "더 깊이 보기: FY27E–FY28E 3대 시나리오 산출표",
+              title: "마이크로소프트 12개월 밸류에이션 시나리오 정리",
+              intro: "모든 시나리오는 일회성 지분 평가익을 제외한 코어 EPS 기준:",
+              items: [
+                { label: "약세 ($338 / -23.2%)", value: "FY28E $18.80 × 18배 + $0", note: "OpenAI 충격으로 가동률 하락, 지분가치 0 적용" },
+                { label: "기본 ($519 / +18.0%)", value: "FY28E $22.05 × 23배 + $12", note: "상각 부담 소화 및 AI 지분 $12/주 보수 반영" },
+                { label: "강세 ($649 / +47.5%)", value: "FY28E $24.20 × 26배 + $20", note: "Agent 365와 멀티모델 수요 동반 리레이팅" },
+                { label: "매매 구간", value: "관찰 $435–$445 / 주력 $390–$415", note: "4대 철수 기준 엄수" },
+              ],
+            },
+          },
+        ],
       },
     },
   ],

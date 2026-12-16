@@ -161,9 +161,9 @@
 | P1 | `lilly.ts`（礼来 LLY） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-14 Gemini Task 完成 `ja`/`ko` 出库（`tsc` 通过）；全球基因评分第一，无 AI 相关压舱石 |
 | P1 | `tencent.ts`（腾讯控股） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-15 Gemini Task 完成 `ja`/`ko` 出库（`tsc` + 运行时 QA 通过）；中港现金牛旗舰（首批 8 本 `✅ 放行` 全数收官） |
 | P1 | `alibaba.ts`（阿里巴巴） | 待同步 3.3 节 | [x] | [x] | [ ] | [ ] | 12/13 新增 3.3 节中国电商五强终局，待同步 Web Book 后放行 |
-| P1 | `microsoft.ts`（微软 MSFT） | 已上站（待日/韩） | [x] | [x] | [ ] | [ ] | 2026-12-16 已转中英双语 Web Book 并上站（含三层 deepDives），待入日/韩出库队列 |
-| P1 | `visa.ts`（Visa V） | 已上站（待日/韩） | [x] | [x] | [ ] | [ ] | 2026-12-16 已转中英双语 Web Book 并上站（含三层 deepDives），待入日/韩出库队列 |
-| P1 | `hkex.ts`（香港交易所 0388.HK） | 已上站（待日/韩） | [x] | [x] | [ ] | [ ] | 2026-12-16 已转中英双语 Web Book 并上站（含三层 deepDives），待入日/韩出库队列 |
+| P1 | `microsoft.ts`（微软 MSFT） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
+| P1 | `visa.ts`（Visa V） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
+| P1 | `hkex.ts`（香港交易所 0388.HK） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
 | P1 | `roadmap2027.ts`（2027 Q1 跨市场路线图） | 暂缓 | [x] | [x] | [ ] | [ ] | 全库总纲随新标的滚动更新，待 Sprint 4 完结后统一翻日/韩 |
 | P2 | `vrt.ts` / `jpm.ts` / `meituan.ts` / `zijin.ts` / `us_h2.ts` | 稳定待排期 | [x] | [x] | [ ] | [ ] | Sprint 1–3 其余 5 本均已稳定，列为第二批日/韩出库 |
 
