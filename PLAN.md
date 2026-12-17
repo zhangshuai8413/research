@@ -171,7 +171,7 @@
 5. [x] **产业链关联专题推荐（Related Books）**：新增 `pickRelatedBooks` 产业链聚类推荐，在全书读完区展示上下游/同赛道关联书单（如 `TSM ↔ NVDA ↔ AVGO ↔ VRT ↔ MU`）。
 6. [x] **更新日志与历史复盘页（Track Record / Changelog）**：新增 `app/[locale]/updates/page.tsx` 按日期倒序展示全站专题上架与修订档案，并在大厅页脚提供入口。
 7. [x] **`/monitor` 互动与订阅数据看板**：已扩展 `/api/analytics/summary` 与 `/monitor` 页面，实时展示活跃邮箱订阅、累计收藏、段落书签、喜欢/不喜欢及分作品互动排行。
-8. [ ] **RSS 订阅源（`/rss.xml`）**：输出最新上架专题与更新时间，服务海外及硬核阅读器用户。
+8. [x] **RSS 订阅源（`/rss.xml`）**：新增多语种 RSS 2.0 订阅源 `app/rss.xml/route.ts`（支持 `?locale=zh|en|ja|ko`）并在 `<head>` 自动声明 `alternate` 发现标签。
 
 ### P2 · 长期增强与后续商业化（达 1,000 名用户里程碑后再启动）
 
