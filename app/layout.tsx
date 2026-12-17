@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { isActiveLocale } from "@/lib/locales";
-import { isPublicSite } from "@/lib/env";
+import { appEnv, isPublicSite } from "@/lib/env";
 import {
   DEFAULT_THEME,
   TEXT_SIZE_STORAGE_KEY,
@@ -27,14 +27,24 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const headerLocale = (await headers()).get("x-locale") ?? "";
+  const hdrs = await headers();
+  const headerLocale = hdrs.get("x-locale") ?? "";
+  const host = (hdrs.get("x-forwarded-host") || hdrs.get("host") || "").split(":")[0].toLowerCase();
   const locale = isActiveLocale(headerLocale) ? headerLocale : "zh";
+  const showTestBanner = host.startsWith("test.") || appEnv() === "test";
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
+        {showTestBanner ? (
+          <div className="env-test-banner" role="status">
+            {locale === "zh"
+              ? "测试环境 · 仅用于内部预览（已启用 noindex，请勿对外分享此链接）"
+              : "Staging Environment · Internal preview only (noindex enabled)"}
+          </div>
+        ) : null}
         {children}
         <AnalyticsTracker />
       </body>

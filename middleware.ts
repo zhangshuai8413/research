@@ -144,6 +144,10 @@ export function middleware(request: NextRequest) {
     });
   }
 
+  if (host && host !== "research.alan-design.win") {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
   return response;
 }
 

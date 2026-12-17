@@ -8289,3 +8289,16 @@ html[data-text-size="large"] .gauges-title {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Staging / Test Environment Banner ── */
+.env-test-banner {
+  width: 100%;
+  padding: 6px 14px;
+  text-align: center;
+  background: var(--warn-bg);
+  border-bottom: 1px solid var(--warn-border);
+  color: var(--warn);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
