@@ -1,3 +1,4 @@
+import { GlobalSearchTrigger } from "@/components/GlobalSearchModal";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { LocaleAutoDetect } from "@/components/LocaleAutoDetect";
 import { SettingsMenu } from "@/components/SettingsMenu";
@@ -36,6 +37,7 @@ export default async function LocaleLayout({
             {copy.siteSub ? <span className="brand-sub">{copy.siteSub}</span> : null}
           </a>
           <div className="top-controls">
+            <GlobalSearchTrigger locale={locale} />
             <UserMenu locale={locale} bookTitles={bookTitles} />
             <SettingsMenu locale={locale} />
             <LanguageSwitch locale={locale} />
