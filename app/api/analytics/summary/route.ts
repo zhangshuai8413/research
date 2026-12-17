@@ -1,6 +1,8 @@
 import { isAdminRequest } from "@/lib/admin-auth";
 import { resolveBookTitle } from "@/lib/analytics/labels";
 import { allowedAppIds, isAllowedAppId, summarizeRange } from "@/lib/analytics/store";
+import { getLibraryEngagementSummary } from "@/lib/library-store";
+import { getActiveSubscriberCount } from "@/lib/subscribers-store";
 
 export const runtime = "nodejs";
 
@@ -22,7 +24,11 @@ export async function GET(request: Request) {
     return Response.json({ error: "invalid" }, { status: 400 });
   }
 
-  const summary = await summarizeRange(appId, from, to);
+  const [summary, libraryEngagement, activeSubscribers] = await Promise.all([
+    summarizeRange(appId, from, to),
+    appId === "research" ? getLibraryEngagementSummary().catch(() => null) : Promise.resolve(null),
+    appId === "research" ? getActiveSubscriberCount().catch(() => 0) : Promise.resolve(0),
+  ]);
   const books = summary.books.map((book) => ({
     ...book,
     title: resolveBookTitle(book.bookId),
@@ -31,11 +37,21 @@ export async function GET(request: Request) {
     ...chapter,
     bookTitle: resolveBookTitle(chapter.bookId),
   }));
+  const libraryStats = libraryEngagement
+    ? {
+        ...libraryEngagement,
+        activeSubscribers,
+        topBooks: libraryEngagement.topBooks.map((item) => ({
+          ...item,
+          title: resolveBookTitle(item.bookId),
+        })),
+      }
+    : undefined;
 
   return Response.json(
     {
       apps: allowedAppIds(),
-      summary: { ...summary, books, topChapters },
+      summary: { ...summary, books, topChapters, libraryStats },
     },
     { headers: { "Cache-Control": "no-store" } },
   );

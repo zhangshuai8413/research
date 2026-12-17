@@ -93,6 +93,21 @@ type Summary = {
   devices?: Array<{ name: string; views: number; sessions: number }>;
   events?: EventInsights;
   recentVisits?: RecentVisit[];
+  libraryStats?: {
+    totalFavorites: number;
+    totalLikes: number;
+    totalDislikes: number;
+    totalBookmarks: number;
+    activeSubscribers: number;
+    topBooks: Array<{
+      bookId: string;
+      title?: string;
+      favorites: number;
+      likes: number;
+      dislikes: number;
+      bookmarks: number;
+    }>;
+  };
 };
 
 type FeedbackStatus = "new" | "accepted" | "shipped" | "ignored";
@@ -1508,6 +1523,61 @@ export default function AdminAnalyticsPage() {
                   </table>
                 </div>
               </section>
+
+              {data.libraryStats ? (
+                <section>
+                  <h2>读者互动与邮箱订阅（收藏 · 点赞 · 段落书签）</h2>
+                  <div className="admin-cards admin-cards-6" style={{ marginBottom: 14 }}>
+                    <div className="admin-card">
+                      <span>邮箱订阅（活跃）</span>
+                      <strong>{data.libraryStats.activeSubscribers}</strong>
+                    </div>
+                    <div className="admin-card">
+                      <span>累计收藏</span>
+                      <strong>{data.libraryStats.totalFavorites}</strong>
+                    </div>
+                    <div className="admin-card">
+                      <span>段落书签</span>
+                      <strong>{data.libraryStats.totalBookmarks}</strong>
+                    </div>
+                    <div className="admin-card">
+                      <span>累计喜欢</span>
+                      <strong>{data.libraryStats.totalLikes}</strong>
+                    </div>
+                    <div className="admin-card">
+                      <span>累计不喜欢</span>
+                      <strong>{data.libraryStats.totalDislikes}</strong>
+                    </div>
+                  </div>
+                  <table className="matrix">
+                    <thead>
+                      <tr>
+                        <th>作品</th>
+                        <th>收藏</th>
+                        <th>段落书签</th>
+                        <th>喜欢</th>
+                        <th>不喜欢</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.libraryStats.topBooks.map((item) => (
+                        <tr key={item.bookId}>
+                          <td>{item.title || resolveBookTitle(item.bookId)}</td>
+                          <td>{item.favorites}</td>
+                          <td>{item.bookmarks}</td>
+                          <td>{item.likes}</td>
+                          <td>{item.dislikes}</td>
+                        </tr>
+                      ))}
+                      {!data.libraryStats.topBooks.length ? (
+                        <tr>
+                          <td colSpan={5}>暂无互动记录</td>
+                        </tr>
+                      ) : null}
+                    </tbody>
+                  </table>
+                </section>
+              ) : null}
 
               <section>
                 <h2>书</h2>

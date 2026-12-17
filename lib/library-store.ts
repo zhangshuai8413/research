@@ -837,3 +837,110 @@ export async function mergeUserLibraryData(
     await writeLocalStore(store);
   }
 }
+
+export type LibraryBookEngagement = {
+  bookId: string;
+  favorites: number;
+  likes: number;
+  dislikes: number;
+  bookmarks: number;
+};
+
+export type LibraryEngagementSummary = {
+  totalFavorites: number;
+  totalLikes: number;
+  totalDislikes: number;
+  totalBookmarks: number;
+  topBooks: LibraryBookEngagement[];
+};
+
+export async function getLibraryEngagementSummary(): Promise<LibraryEngagementSummary> {
+  const byBook = new Map<string, LibraryBookEngagement>();
+  const ensure = (bookId: string) => {
+    let entry = byBook.get(bookId);
+    if (!entry) {
+      entry = { bookId, favorites: 0, likes: 0, dislikes: 0, bookmarks: 0 };
+      byBook.set(bookId, entry);
+    }
+    return entry;
+  };
+
+  const db = await getD1();
+  if (db) {
+    await ensureLibraryTables(db);
+    const [favRows, reactRows, bmRows] = await Promise.all([
+      db
+        .prepare("SELECT book_id, COUNT(*) AS cnt FROM user_book_favorites GROUP BY book_id")
+        .all<{ book_id: string; cnt: number }>(),
+      db
+        .prepare(
+          `SELECT book_id,
+                  SUM(CASE WHEN reaction = 'like' THEN 1 ELSE 0 END) AS likes,
+                  SUM(CASE WHEN reaction = 'dislike' THEN 1 ELSE 0 END) AS dislikes
+           FROM user_book_reactions
+           GROUP BY book_id`,
+        )
+        .all<{ book_id: string; likes: number; dislikes: number }>(),
+      db
+        .prepare("SELECT book_id, COUNT(*) AS cnt FROM user_paragraph_bookmarks GROUP BY book_id")
+        .all<{ book_id: string; cnt: number }>(),
+    ]);
+
+    for (const row of favRows.results ?? []) {
+      ensure(row.book_id).favorites = Number(row.cnt) || 0;
+    }
+    for (const row of reactRows.results ?? []) {
+      const e = ensure(row.book_id);
+      e.likes = Number(row.likes) || 0;
+      e.dislikes = Number(row.dislikes) || 0;
+    }
+    for (const row of bmRows.results ?? []) {
+      ensure(row.book_id).bookmarks = Number(row.cnt) || 0;
+    }
+  } else {
+    const store = await readLocalStore();
+    for (const favMap of Object.values(store.favorites)) {
+      for (const bookId of Object.keys(favMap ?? {})) {
+        ensure(bookId).favorites += 1;
+      }
+    }
+    for (const reactMap of Object.values(store.reactions)) {
+      for (const [bookId, item] of Object.entries(reactMap ?? {})) {
+        if (item?.reaction === "like") ensure(bookId).likes += 1;
+        else if (item?.reaction === "dislike") ensure(bookId).dislikes += 1;
+      }
+    }
+    for (const bmMap of Object.values(store.bookmarks)) {
+      for (const item of Object.values(bmMap ?? {})) {
+        if (item?.bookId) ensure(item.bookId).bookmarks += 1;
+      }
+    }
+  }
+
+  const all = Array.from(byBook.values());
+  let totalFavorites = 0;
+  let totalLikes = 0;
+  let totalDislikes = 0;
+  let totalBookmarks = 0;
+  for (const item of all) {
+    totalFavorites += item.favorites;
+    totalLikes += item.likes;
+    totalDislikes += item.dislikes;
+    totalBookmarks += item.bookmarks;
+  }
+
+  const topBooks = all
+    .sort(
+      (a, b) =>
+        b.favorites + b.likes + b.bookmarks - (a.favorites + a.likes + a.bookmarks),
+    )
+    .slice(0, 15);
+
+  return {
+    totalFavorites,
+    totalLikes,
+    totalDislikes,
+    totalBookmarks,
+    topBooks,
+  };
+}

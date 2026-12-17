@@ -197,3 +197,17 @@ export async function unsubscribeEmail(email: string): Promise<void> {
     await writeLocalStore(store);
   }
 }
+
+export async function getActiveSubscriberCount(): Promise<number> {
+  const db = await getD1();
+  if (db) {
+    await ensureSubscriberTable(db);
+    const row = await db
+      .prepare("SELECT COUNT(*) AS total FROM email_subscribers WHERE status = 'active'")
+      .first<{ total: number }>();
+    return Number(row?.total) || 0;
+  }
+
+  const store = await readLocalStore();
+  return Object.values(store.subscribers).filter((item) => item.status === "active").length;
+}
