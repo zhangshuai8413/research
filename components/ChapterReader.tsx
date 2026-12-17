@@ -92,6 +92,7 @@ export function ChapterReader({
   initialChapterId,
   items,
   nextBook,
+  relatedBooks,
   overview,
 }: {
   locale: Locale;
@@ -101,6 +102,7 @@ export function ChapterReader({
   initialChapterId?: string;
   items: ReaderChapterItem[];
   nextBook?: ReaderNextBook;
+  relatedBooks?: ReaderNextBook[];
   overview?: ReaderOverview;
 }) {
   const ui = copyOf(locale);
@@ -1539,6 +1541,23 @@ export function ChapterReader({
                 →
               </span>
             </a>
+          ) : null}
+
+          {relatedBooks && relatedBooks.length > 0 ? (
+            <div className="related-books-section">
+              <div className="related-books-kicker">{ui.relatedBooksKicker}</div>
+              <ul className="related-books-grid">
+                {relatedBooks.map((rel) => (
+                  <li key={rel.id}>
+                    <a className="related-book-card" href={`/${locale}/${rel.id}`}>
+                      <span className="related-book-title">{rel.title}</span>
+                      <span className="related-book-stance">{rel.stance}</span>
+                      <span className="related-book-meta">{rel.metaText} →</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : null}
         </section>
       )}

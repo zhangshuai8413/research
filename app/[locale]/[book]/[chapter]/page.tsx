@@ -3,7 +3,7 @@ import {
   type ReaderChapterItem,
 } from "@/components/ChapterReader";
 import { bookCopy, books, chapterCopy, getReleasedChapter, visibleChapters } from "@/lib/content";
-import { pickNextBook } from "@/lib/next-book";
+import { pickNextBook, pickRelatedBooks } from "@/lib/next-book";
 import { copyOf, isLocale } from "@/lib/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -54,6 +54,9 @@ export default async function ChapterPage({
     books.map((b) => [b.id, bookCopy(b, locale).title]),
   );
 
+  const nextBook = pickNextBook(book, locale);
+  const relatedBooks = pickRelatedBooks(book, locale, nextBook?.id, 3);
+
   return (
     <ChapterReader
       locale={locale}
@@ -62,7 +65,8 @@ export default async function ChapterPage({
       bookTitles={bookTitles}
       initialChapterId={chapter.id}
       items={items}
-      nextBook={pickNextBook(book, locale)}
+      nextBook={nextBook}
+      relatedBooks={relatedBooks}
     />
   );
 }

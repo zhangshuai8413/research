@@ -10,7 +10,7 @@ import {
 import { GlossaryText } from "@/components/GlossaryText";
 import { chartOf, layoutOf } from "@/lib/chapter";
 import { bookCopy, bookFrame, books, chapterCopy, getBook, visibleChapters } from "@/lib/content";
-import { pickNextBook } from "@/lib/next-book";
+import { pickNextBook, pickRelatedBooks } from "@/lib/next-book";
 import { plainCardOf } from "@/lib/plain-cards";
 import { copyOf, isLocale, presentationLabel } from "@/lib/ui";
 import type { Metadata } from "next";
@@ -97,6 +97,9 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
       books.map((b) => [b.id, bookCopy(b, locale).title]),
     );
 
+    const nextBook = pickNextBook(book, locale);
+    const relatedBooks = pickRelatedBooks(book, locale, nextBook?.id, 3);
+
     return (
       <ChapterReader
         locale={locale}
@@ -104,7 +107,8 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
         bookTitle={text.title}
         bookTitles={bookTitles}
         items={items}
-        nextBook={pickNextBook(book, locale)}
+        nextBook={nextBook}
+        relatedBooks={relatedBooks}
         overview={overview}
       />
     );
