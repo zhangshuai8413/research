@@ -21,6 +21,22 @@ export const meituanBook: Book = {
         "Ex-free cash and 45%-discounted tech stakes (¥31.0B), Core EV is ¥292.8B ($43.9B)—just 9.9× 2028E owner profit. Is HK$67.80 a trap or a +46.2% Base setup to HK$99.1?",
       ],
     },
+    ja: {
+      title: "美団（03690.HK）を読み解く 3 つの問い",
+      points: [
+        "3Q26 売上高は ¥115,555.9M（+21.6%）・GAAP 純利益 ¥2,070.5M だが、FVTPL とその他収益を除いた純営業利益はなぜ -¥371.4M で、さらに OCI に -¥12.2B の評価損が潜んでいるのか？",
+        "表面のネットキャッシュ ¥68.8B からリース・加盟店/顧客預り金不足（¥19.28B）・叮咚買菜 $717M（¥4.8B）を差し引くと真のフリーキャッシュは ¥39.22B（-43%）に縮小――安全域は十分か？",
+        "フリー現金と 45% 割引後のテック持分（¥31.0B）を除いたコア EV は ¥292.8B（2028E SBC 込利益の 9.9 倍）。HK$67.80 は罠か、それとも HK$99.1（+46.2%）への反転起点か？",
+      ],
+    },
+    ko: {
+      title: "메이퇀(03690.HK)을 꿰뚫는 3가지 핵심 질문",
+      points: [
+        "3Q26 매출 ¥115,555.9M(+21.6%)·GAAP 순이익 ¥2,070.5M인데, FVTPL과 기타수익을 제외한 순영업이익이 왜 -¥371.4M이며 OCI에는 -¥12.2B 평가손이 숨어 있는가?",
+        "장부상 순현금 ¥68.8B에서 리스·가맹점/고객 예치금 부족분(¥19.28B)·딩동마이차이 $717M(¥4.8B)을 빼면 진짜 자유 순현금은 ¥39.22B(-43%)로 축소 — 안전마진은 충분한가?",
+        "자유 현금과 45% 할인된 하드테크 지분(¥31.0B)을 뺀 코어 EV는 ¥292.8B(2028E SBC 포함 이익의 9.9배). HK$67.80은 함정인가, HK$99.1(+46.2%) 반전 기점인가?",
+      ],
+    },
   },
   zh: {
     title: "美团（03690.HK）：9.9x 核心 EV、五大财报陷阱与 HK$99.1 反转标尺",
@@ -33,6 +49,18 @@ export const meituanBook: Book = {
     stance: "73.3/100 contrarian turnaround: 3Q26 delivery UE troughs at ¥0.08–0.15 as Keeta Saudi turns profitable—pricing Core EV at 9.9x 2028E owner profit vs. HK$99.1 Base (+46.2%)",
     blurb:
       "Anchored to Dec 9's HK$67.80 close and 3Q26 results (ended Sep 30, 2026): zero-diff ¥115,555.9M P&L tie-out, forensic unmasking of 5 accounting traps (FVTPL boost, -¥12.2B OCI loss, -43% free net cash cut to ¥39.22B), ¥0.15/order rider social-security math, Keeta Saudi profitability, and HK$47.5 / HK$99.1 / HK$147.7 scenarios.",
+  },
+  ja: {
+    title: "美団（03690.HK）：コア EV 9.9 倍、5 大会計罠と HK$99.1 反転シナリオ",
+    stance: "73.3 点の高リスクリワード逆張り案件：3Q26 配送 UE は ¥0.08–0.15 の底、サウジ Keeta が単季黒字化――コア EV は 2028E SBC 込利益の 9.9 倍、基本目標 HK$99.1（+46.2%）",
+    blurb:
+      "2026-12-09 終値 HK$67.80 と 3Q26 決算を基点に、¥115,555.9M 売上・¥2,740.6M 営業利益の完全照合、FVTPL かさ上げ・OCI -¥12.2B 損失・フリー現金 -43% 減（¥39.22B）の 5 大罠、配達員社保 ¥0.15/件コストと 3 シナリオ（HK$47.5 / HK$99.1 / HK$147.7）を詳解。",
+  },
+  ko: {
+    title: "메이퇀(03690.HK): 코어 EV 9.9배, 5대 회계 함정과 HK$99.1 반전 로드맵",
+    stance: "73.3점 고손익비 턴어라운드: 3Q26 배달 UE ¥0.08–0.15 바닥 통과·사우디 Keeta 첫 분기 흑자 — 코어 EV는 2028E SBC 포함 이익의 9.9배, 기본 목표가 HK$99.1(+46.2%)",
+    blurb:
+      "2026-12-09 종가 HK$67.80과 3Q26 실적 기준: ¥115,555.9M 손익 완전 정합, 5대 회계 함정(FVTPL 부풀리기·OCI -¥12.2B 손실·자유 순현금 -43% 축소 ¥39.22B), 라이더 사회보험 ¥0.15/건 원가 및 HK$47.5 / HK$99.1 / HK$147.7 시나리오 분석.",
   },
   chapters: [
     {
@@ -134,6 +162,102 @@ export const meituanBook: Book = {
         footnotes: [
           { id: "1", text: "Shares: 6.17B basic / 6.28B diluted; HK$425.8B / ¥363.1B / $54.4B cap at HK$67.80 (vs. DoorDash $76.7B)." },
           { id: "2", text: "Free net cash: ¥157.5B gross cash (¥104.1B + ¥53.4B) − ¥88.7B debt = ¥68.8B − ¥5.5B lease − ¥19.28B float shortfall (¥29.2B + ¥12.03B − ¥21.95B restricted) − ¥4.8B Dingdong = ¥39.22B." },
+        ],
+      },
+      ja: {
+        title: "1 ページ結論：最悪の補助金戦争を抜けるローカル首位、コア EV 9.9 倍",
+        stance: "現値 HK$67.80（時価総額 ¥363.1B）からフリー現金 ¥39.22B とテック持分 ¥31.0B を除けばコア EV は ¥292.8B（2028E 9.9 倍）――基本目標 HK$99.1（+46.2%）",
+        summary:
+          "美団は 2026 年の熾烈な補助金戦の底を抜けつつある。1 日約 8,400 万件・シェア 50:40:10（GTV 60% 超）を守り抜き、3Q26 配送 UE は ¥0.08–0.15 の極限低水準だったが、サウジ Keeta が単季黒字化、ブラジルも拡張停止で止血した。DoorDash（時価総額 $76.7B）対比でコア EV はわずか ¥292.8B（$43.9B）。",
+        points: [
+          {
+            judge: "核心判断①：5 つの会計罠を除去してから買えば踏み外さない",
+            contrast: {
+              left: "¥68.8B 表面ネット現金",
+              leftLabel: "総現金 ¥157.5B − 有利子負債 ¥88.7B",
+              right: "¥39.22B 真のフリー現金",
+              rightLabel: "預り金不足・リース・叮咚控除で -43%",
+            },
+            anchor:
+              "3Q26 GAAP 営業利益 ¥2,740.6M は FVTPL 益 +¥2,347.3M とその他収益 +¥1,015.9M に支えられ、純営業利益は -¥371.4M。さらに OCI に -¥12.2B 評価損があり、リース ¥5.5B・預り金不足 ¥19.28B・叮咚 ¥4.8B を引くと真のフリー現金は ¥39.22B となる。",
+            so: "SOTP は厳格に ¥39.22B のフリー現金を基準とし、制限資金の過大評価を避ける。",
+          },
+          {
+            judge: "核心判断②：配達員社保は織り込み済み、UE の ¥0.10→¥0.80–1.00 回復で 2028E ¥29.5B",
+            contrast: {
+              left: "¥0.08–0.15 (3Q26 UE)",
+              leftLabel: "社保実質コスト ¥0.15/件（年 ¥4.44B）吸収済み",
+              right: "¥0.65 → ¥0.80–1.00",
+              rightLabel: "2027E → 2028E の UE 正常化経路",
+            },
+            anchor:
+              "2026 年の配達員社保コスト ¥0.15/件（年 ¥4.44B）は既に底値コストへ計上済み。競合の補助金縮小に伴い 2027E UE ¥0.65、2028E ¥0.80–1.00 へ回復すれば 2028E SBC 込純利益は ¥29.5B に達する。",
+            so: "コア EV ¥292.8B は 2028E SBC 込利益のわずか 9.9 倍――稀に見る底値圏評価だ。",
+          },
+          {
+            judge: "核心判断③：45% 割引後のハードテック持分 ¥31.0B が上乗せ、3% 枠の逆張り枠",
+            contrast: {
+              left: "¥56.4B テック持分",
+              leftLabel: "Unitree ¥23.5B + Li Auto ¥9.7B + Zhipu ¥5.2B + 未上場 ¥18B",
+              right: "HK$99.1 基本 (+46.2%)",
+              rightLabel: "SOTP 総株主価値 ¥530.9B / 6.28B 株",
+            },
+            anchor:
+              "¥56.4B のテック持分を 45% 割引（¥31.0B）し、CLC 13.5 倍（¥487.1B）・新事業 ¥55B・本社/SBC 現価 -¥81.4B を合算しても基本目標は HK$99.1（+46.2%）。",
+            so: "SBC 年 ¥6B による純希薄化（年 +0.95%）を考慮し、3% ウェイトの逆張り枠として位置付ける。",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "株数：基本 6.17B 株 / 希薄化 6.28B 株、HK$67.80 時価総額 HK$425.8B / ¥363.1B / $54.4B（DoorDash $76.7B 対比）。" },
+          { id: "2", text: "フリー現金内訳：総現金 ¥157.5B − 負債 ¥88.7B = ¥68.8B − リース ¥5.5B − 預り金不足 ¥19.28B − 叮咚 ¥4.8B = ¥39.22B。" },
+        ],
+      },
+      ko: {
+        title: "한 페이지 결론: 최악의 보조금 전쟁을 통과 중인 로컬 1위, 코어 EV 9.9배",
+        stance: "현주가 HK$67.80(시총 ¥363.1B)에서 자유 순현금 ¥39.22B와 테크 지분 ¥31.0B를 빼면 코어 EV ¥292.8B(2028E 9.9배) — 기본 목표가 HK$99.1(+46.2%)",
+        summary:
+          "메이퇀은 2026년 최악의 보조금 전쟁 터널을 빠져나오고 있다. 일 ~8,400만 건·점유율 50:40:10(GTV 60%+)을 방어했고 3Q26 배달 UE가 ¥0.08–0.15 바닥을 찍는 가운데 사우디 Keeta가 첫 흑자 전환, 브라질 확장은 중단됐다. DoorDash(시총 $76.7B) 대비 코어 EV는 ¥292.8B($43.9B)에 불과하다.",
+        points: [
+          {
+            judge: "핵심 판단①: 5대 회계 함정을 걷어내고 진입해야 안전하다",
+            contrast: {
+              left: "¥68.8B 장부 순현금",
+              leftLabel: "총현금 ¥157.5B − 차입금 ¥88.7B",
+              right: "¥39.22B 진짜 자유 현금",
+              rightLabel: "예치금 부족·리스·딩동 차감 후 -43%",
+            },
+            anchor:
+              "3Q26 GAAP 영업이익 ¥2,740.6M은 FVTPL 이익 +¥2,347.3M과 기타수익 +¥1,015.9M 덕분이며 순영업이익은 -¥371.4M이다. 여기에 OCI -¥12.2B 평가손이 숨어 있고, 리스 ¥5.5B·예치금 부족 ¥19.28B·딩동 ¥4.8B를 빼면 자유 순현금은 ¥39.22B다.",
+            so: "SOTP는 반드시 보수적인 ¥39.22B 자유 순현금을 기준으로 산정해야 한다.",
+          },
+          {
+            judge: "핵심 판단②: 라이더 사회보험 반영 완료, UE ¥0.10→¥0.80–1.00 회복 시 2028E ¥29.5B",
+            contrast: {
+              left: "¥0.08–0.15 (3Q26 UE)",
+              leftLabel: "사회보험 원가 ¥0.15/건(연 ¥4.44B) 반영 완료",
+              right: "¥0.65 → ¥0.80–1.00",
+              rightLabel: "2027E → 2028E UE 정상화 경로",
+            },
+            anchor:
+              "2026년 라이더 사회보험 비용 ¥0.15/건(연 ¥4.44B)은 이미 원가에 흡수됐다. 경쟁사 보조금 축소로 UE가 2027E ¥0.65, 2028E ¥0.80–1.00으로 회복되면 2028E SBC 포함 지배순이익 ¥29.5B가 가시화된다.",
+            so: "코어 EV ¥292.8B는 2028E SBC 포함 이익의 9.9배로 드문 바닥 밸류에이션이다.",
+          },
+          {
+            judge: "핵심 판단③: 45% 할인한 하드테크 지분 ¥31.0B 포함 시 기본 HK$99.1(+46.2%)",
+            contrast: {
+              left: "¥56.4B 하드테크 지분",
+              leftLabel: "유니트리 ¥23.5B + 리오토 ¥9.7B + 즈푸 ¥5.2B + 비상장 ¥18B",
+              right: "HK$99.1 기본 (+46.2%)",
+              rightLabel: "SOTP 총지분가치 ¥530.9B / 6.28B주",
+            },
+            anchor:
+              "¥56.4B 테크 지분을 45% 할인(¥31.0B)하고 CLC 13.5배(¥487.1B)·신사업 ¥55B·본사/SBC 현재가치 -¥81.4B를 합산해도 기본 목표가는 HK$99.1(+46.2%)다.",
+            so: "SBC 연 ¥6B에 따른 순희석(+0.95%/년)을 감안해 3% 비중의 역발상 턴어라운드 옵션으로 배치한다.",
+          },
+        ],
+        footnotes: [
+          { id: "1", text: "주식수: 기본 6.17B주 / 희석 6.28B주, HK$67.80 기준 시총 HK$425.8B / ¥363.1B / $54.4B(DoorDash $76.7B 대비)." },
+          { id: "2", text: "자유 순현금: 총현금 ¥157.5B − 부채 ¥88.7B = ¥68.8B − 리스 ¥5.5B − 예치금 부족 ¥19.28B − 딩동 ¥4.8B = ¥39.22B." },
         ],
       },
     },
@@ -329,6 +453,210 @@ export const meituanBook: Book = {
           },
         },
       },
+      ja: {
+        title: "3Q26 完全照合損益＆会計精査：なぜ純営業利益は -¥371.4M だったのか？",
+        stance: "コアローカル商業（CLC）は +¥5,704.0M（7.29% OPM）を稼いだが、FVTPL +¥2,347.3M とその他収益 +¥1,015.9M を除くと純営業利益は -¥371.4M",
+        summary:
+          "3Q26 売上高は YoY +21.6% の ¥115,555.9M（商品小売 +75.8% が粗利率を希薄化）で GAAP 営業利益 ¥2,740.6M に完全一致。だが内訳を分解すると FVTPL 評価益とその他収益が黒字を演出しており、OCI には -¥12.2B の FVOCI 損失が隠れている。",
+        sheet: {
+          caption: "3Q26 美団 セグメント損益および純営業利益照合表（単位：RMB 百万）",
+          kpis: [
+            { label: "3Q26 連結売上高", value: "¥115,555.9M", note: "YoY +21.6%", tone: "good" },
+            { label: "CLC 営業利益", value: "+¥5,704.0M", note: "7.29% OPM · 補助金底", tone: "neutral" },
+            { label: "GAAP / Non-IFRS 純利", value: "¥2,070.5 / ¥1,850.3M", note: "Adj. EBITDA ¥4,580.6M", tone: "neutral" },
+            { label: "純営業利益 (ex-FVTPL)", value: "-¥371.4M", note: "FVTPL ¥2,347.3M 等除外", tone: "warn" },
+          ],
+          headers: ["3Q26 売上 (¥M)", "営業利益 (¥M)", "内訳と会計検証"],
+          rows: [
+            {
+              label: "コアローカル商業 (CLC)",
+              badge: "主力基盤",
+              tone: "good",
+              indent: 1,
+              cells: [
+                { text: "¥78,282.0M", delta: "+16.8%", deltaTone: "good", align: "right" },
+                { text: "+¥5,704.0M", align: "right" },
+                "7.29% OPM｜加盟店 ¥43,407M＋配送 ¥28,874M＋商品 ¥4,261M (+75.8%)＋他 ¥1,740M",
+              ],
+            },
+            {
+              label: "新事業 (New Initiatives)",
+              badge: "サウジ黒字",
+              tone: "neutral",
+              indent: 1,
+              cells: [
+                { text: "¥37,273.9M", delta: "+32.9%", deltaTone: "good", align: "right" },
+                { text: "-¥1,312.0M", align: "right" },
+                "-3.52% OPM｜Keeta サウジが 3Q26 単季黒字化、ブラジル停止、生鮮小売増で粗利希薄",
+              ],
+            },
+            {
+              label: "未配賦費用 (SBC 込)",
+              indent: 1,
+              cells: [
+                { text: "—", align: "right" },
+                { text: "-¥1,651.4M", align: "right" },
+                "本社管理費および全社 SBC（年約 ¥6B、年純希薄化 +0.95%）",
+              ],
+            },
+            {
+              label: "= 連結売上 / GAAP 営業利益",
+              rowKind: "subtotal",
+              cells: [
+                { text: "¥115,555.9M", delta: "+21.6%", deltaTone: "good", tone: "highlight", align: "right" },
+                { text: "¥2,740.6M", tone: "highlight", align: "right" },
+                "5,704.0 − 1,312.0 − 1,651.4 = 2,740.6（完全一致）、GAAP 純利益 ¥2,070.5M",
+              ],
+            },
+            {
+              label: "− FVTPL ＆ その他収益",
+              badge: "会計罠 #1",
+              tone: "warn",
+              indent: 1,
+              cells: [
+                { text: "—", align: "right" },
+                { text: "-¥3,363.2M", tone: "warn", align: "right" },
+                "FVTPL 評価益 ¥2,347.3M＋その他収益 ¥1,015.9M",
+              ],
+            },
+            {
+              label: "= 純営業利益 (投資益除外)",
+              rowKind: "total",
+              cells: [
+                { text: "—", align: "right" },
+                { text: "-¥371.4M", tone: "bad", align: "right" },
+                "補助金ピーク時の本業微赤字を実証。別途 OCI に -¥12.2B の FVOCI 評価損あり",
+              ],
+            },
+          ],
+          callout: {
+            title: "配達員社保の実コスト確定：¥0.15/件（年 ¥4.44B）",
+            body: "2026 年の実質カバー率に基づく配達員社保コスト ¥0.15/件（年 ¥4.44B）は既に Q3 の底値 UE ¥0.08–0.15 に織り込み済み。",
+            tone: "info",
+          },
+        },
+        deepDives: [
+          {
+            tag: "利益精査",
+            prompt: "3Q の GAAP 営業利益は ¥2.74B 黒字なのに、なぜ本業は -¥371M 赤字と言えるのか？",
+            summary: "核心結論：表面黒字は投資評価益（+¥2.35B）と補助金等のその他収益（+¥1.02B）に支えられており、これらを除くと補助金戦の底で本業は微赤字だった。",
+            points: [
+              {
+                label: "本業 CLC は黒字だが新事業・本社費用が吸収",
+                value: "CLC +¥5.70B · 新事業＋本社 -¥2.96B",
+                text: "補助金競争で CLC 営業利益率は 7.29% の底水準まで圧縮された。",
+              },
+              {
+                label: "2 つの非本業収益が表面黒字を演出",
+                value: "FVTPL +¥2.35B + その他 +¥1.02B",
+                text: "恒常利益でない評価益を除いて初めて真の収益底が見える。",
+              },
+            ],
+          },
+        ],
+      },
+      ko: {
+        title: "3Q26 완전 정합 손익 & 회계 검증: 왜 순영업이익은 -¥371.4M인가?",
+        stance: "핵심 로컬 커머스(CLC)가 +¥5,704.0M(OPM 7.29%)을 벌었으나 FVTPL +¥2,347.3M과 기타수익 +¥1,015.9M 제거 시 순영업이익은 -¥371.4M",
+        summary:
+          "3Q26 매출은 YoY +21.6% 증가한 ¥115,555.9M(상품 소매 +75.8%로 GPM 희석)이며 GAAP 영업이익 ¥2,740.6M과 정확히 일치한다. 단 내역을 뜯어보면 FVTPL 평가익과 기타수익이 흑자를 만들었고 OCI에는 -¥12.2B FVOCI 손실이 숨어 있다.",
+        sheet: {
+          caption: "3Q26 메이퇀 부문 손익 및 순영업이익 정합표 (단위: RMB 백만)",
+          kpis: [
+            { label: "3Q26 연결 매출", value: "¥115,555.9M", note: "YoY +21.6%", tone: "good" },
+            { label: "CLC 영업이익", value: "+¥5,704.0M", note: "7.29% OPM · 보조금 바닥", tone: "neutral" },
+            { label: "GAAP / Non-IFRS 순익", value: "¥2,070.5 / ¥1,850.3M", note: "Adj. EBITDA ¥4,580.6M", tone: "neutral" },
+            { label: "순영업이익 (ex-FVTPL)", value: "-¥371.4M", note: "FVTPL ¥2,347.3M 등 제외", tone: "warn" },
+          ],
+          headers: ["3Q26 매출 (¥M)", "영업이익 (¥M)", "구성 및 회계 분석"],
+          rows: [
+            {
+              label: "핵심 로컬 커머스 (CLC)",
+              badge: "핵심 기반",
+              tone: "good",
+              indent: 1,
+              cells: [
+                { text: "¥78,282.0M", delta: "+16.8%", deltaTone: "good", align: "right" },
+                { text: "+¥5,704.0M", align: "right" },
+                "7.29% OPM | 가맹점 ¥43,407M + 배달 ¥28,874M + 상품 ¥4,261M(+75.8%) + 기타 ¥1,740M",
+              ],
+            },
+            {
+              label: "신사업 (New Initiatives)",
+              badge: "사우디 흑자",
+              tone: "neutral",
+              indent: 1,
+              cells: [
+                { text: "¥37,273.9M", delta: "+32.9%", deltaTone: "good", align: "right" },
+                { text: "-¥1,312.0M", align: "right" },
+                "-3.52% OPM | Keeta 사우디 3Q26 첫 흑자, 브라질 중단, 신선소매 확대로 GPM 희석",
+              ],
+            },
+            {
+              label: "미배분 비용 (SBC 포함)",
+              indent: 1,
+              cells: [
+                { text: "—", align: "right" },
+                { text: "-¥1,651.4M", align: "right" },
+                "본사 관리비 및 전사 SBC(연 약 ¥6B, 연간 순희석 +0.95%)",
+              ],
+            },
+            {
+              label: "= 연결 매출 / GAAP 영업이익",
+              rowKind: "subtotal",
+              cells: [
+                { text: "¥115,555.9M", delta: "+21.6%", deltaTone: "good", tone: "highlight", align: "right" },
+                { text: "¥2,740.6M", tone: "highlight", align: "right" },
+                "5,704.0 − 1,312.0 − 1,651.4 = 2,740.6(완전 정합), GAAP 순이익 ¥2,070.5M",
+              ],
+            },
+            {
+              label: "− FVTPL & 기타수익",
+              badge: "회계 함정 #1",
+              tone: "warn",
+              indent: 1,
+              cells: [
+                { text: "—", align: "right" },
+                { text: "-¥3,363.2M", tone: "warn", align: "right" },
+                "FVTPL 평가익 ¥2,347.3M + 기타수익 ¥1,015.9M",
+              ],
+            },
+            {
+              label: "= 순영업이익 (투자이익 제외)",
+              rowKind: "total",
+              cells: [
+                { text: "—", align: "right" },
+                { text: "-¥371.4M", tone: "bad", align: "right" },
+                "보조금 정점기 본업 소폭 적자 확인. 별도 OCI에 -¥12.2B FVOCI 손실 잠재",
+              ],
+            },
+          ],
+          callout: {
+            title: "라이더 사회보험 원가 확정: ¥0.15/건 (연 ¥4.44B)",
+            body: "2026년 실질 적용 기준 라이더 사회보험 비용 ¥0.15/건(연 ¥4.44B)은 이미 3분기 바닥 UE ¥0.08–0.15에 완전히 흡수됐다.",
+            tone: "info",
+          },
+        },
+        deepDives: [
+          {
+            tag: "이익 검증",
+            prompt: "3분기 GAAP 영업이익이 ¥2.74B 흑자인데 왜 순본업은 -¥371M 적자라 하는가?",
+            summary: "핵심 결론: 장부 흑자는 투자 평가익(+¥2.35B)과 기타수익(+¥1.02B)에 기댄 것이며, 이를 걷어내면 치열한 보조금 전쟁 속에서 본업은 소폭 적자였다.",
+            points: [
+              {
+                label: "본업 CLC 흑자를 신사업·본사 비용이 상쇄",
+                value: "CLC +¥5.70B · 신사업+본사 -¥2.96B",
+                text: "보조금 경쟁으로 CLC 영업이익률이 7.29% 바닥까지 낮아졌다.",
+              },
+              {
+                label: "두 가지 비영업 이익이 장부 흑자 연출",
+                value: "FVTPL +¥2.35B + 기타 +¥1.02B",
+                text: "경상 이익이 아닌 평가익을 제거해야 진짜 바닥 수익성이 보인다.",
+              },
+            ],
+          },
+        ],
+      },
     },
 
     {
@@ -462,6 +790,150 @@ export const meituanBook: Book = {
           ],
         },
       },
+      ja: {
+        title: "重複排除 SOTP ブリッジ：フリー現金 ¥39.2B＋テック ¥31.0B → HK$99.1",
+        stance: "現金 -43% カット・テック 45% 割引・SBC/本社 -¥81.4B 控除の厳格試算でも SOTP は HK$99.1（+46.2%）",
+        summary:
+          "預り金不足 ¥19.28B と叮咚 ¥4.8B を控除したフリー現金 ¥39.22B に、Unitree・Li Auto・Zhipu・未上場計 ¥56.4B を 45% 割引した ¥31.0B を加算。CLC 13.5 倍（¥487.1B）・新事業 ¥55B・本社/SBC 現価 -¥81.4B を合算した SOTP は ¥530.9B（HK$99.1/株）。",
+        bridge: {
+          caption: "美団 重複排除 SOTP 基本ブリッジ（単位：RMB 10 億；487.1 + 55.0 − 81.4 + 39.2 + 31.0 = 530.9）",
+          steps: [
+            {
+              label: "1. コアローカル商業 (¥44B × 0.82 × 13.5 倍)",
+              value: 487.1,
+              kind: "base",
+              display: "¥487.1B",
+              note: "2028E UE ¥0.80–1.00 回復前提（税前 ¥44B × 税後 0.82 × 13.5 倍）。",
+            },
+            {
+              label: "2. + 新事業 (Keeta サウジ + 生鮮小売)",
+              value: 55.0,
+              kind: "add",
+              display: "+¥55.0B",
+              note: "サウジ Keeta が 3Q26 単季黒字化、ブラジルは停止。",
+            },
+            {
+              label: "3. − 本社費用＆年 ¥6B SBC の現在価値",
+              value: -81.4,
+              kind: "sub",
+              display: "-¥81.4B",
+              note: "未配賦本社費用と恒常 SBC を厳格に資本化控除。",
+            },
+            {
+              label: "4. + 精査済みフリーネットキャッシュ",
+              value: 39.2,
+              kind: "add",
+              display: "+¥39.2B",
+              note: "¥68.8B からリース ¥5.5B・預り金不足 ¥19.28B・叮咚 ¥4.8B を控除。",
+            },
+            {
+              label: "5. + ハードテック持分 (45% 割引)",
+              value: 31.0,
+              kind: "add",
+              display: "+¥31.0B",
+              note: "Unitree ¥23.5B＋Li Auto ¥9.7B＋Zhipu ¥5.2B＋未上場 ¥18B＝¥56.4B × 55%。",
+            },
+            {
+              label: "= 基本 SOTP 株主価値 (HK$99.1/株)",
+              value: 530.9,
+              kind: "total",
+              display: "¥530.9B",
+              note: "希薄化 6.28B 株で HK$99.1/株（現値 HK$67.80 比 +46.2%）。",
+            },
+          ],
+        },
+        deepDives: [
+          {
+            tag: "現金精査とテック持分",
+            prompt: "ネット現金を 43% も削ったのに、なぜ HK$99.1 もの価値が算出されるのか？",
+            summary: "核心結論：預り金不足（¥19.28B）や叮咚買収資金を正直に差し引いても、配送 UE の正常化と 45% 割引後のテック持分が +46.2% の上値を支える。",
+            points: [
+              {
+                label: "ネット現金の徹底精査：顧客資金は一切カウントしない",
+                value: "表面 ¥68.8B → フリー現金 ¥39.22B",
+                text: "リース ¥5.5B・預り金不足 ¥19.28B・叮咚 ¥4.8B を全額差し引いた保守基準。",
+              },
+              {
+                label: "隠れたテック資産：45% 割引後でも ¥31.0B",
+                value: "評価額 ¥56.4B × 55% = ¥31.0B",
+                text: "CLC 回復（¥487.1B）とサウジ黒字化を合わせ、SBC 現価 -¥81.4B を引いても HK$99.1 に到達。",
+              },
+            ],
+          },
+        ],
+      },
+      ko: {
+        title: "중복 제거 SOTP 브리지: 자유 현금 ¥39.2B + 테크 ¥31.0B → HK$99.1",
+        stance: "순현금 -43% 삭감·테크 지분 45% 할인·SBC/본사 -¥81.4B 차감 후에도 SOTP는 HK$99.1(+46.2%)",
+        summary:
+          "예치금 부족분 ¥19.28B와 딩동 ¥4.8B를 뺀 자유 순현금 ¥39.22B에 유니트리·리오토·즈푸·비상장 합계 ¥56.4B를 45% 할인한 ¥31.0B를 더했다. CLC 13.5배(¥487.1B)·신사업 ¥55B·본사/SBC 현재가치 -¥81.4B 합산 SOTP는 ¥530.9B(HK$99.1/주)다.",
+        bridge: {
+          caption: "메이퇀 중복 제거 SOTP 기본 브리지 (단위: RMB 10억; 487.1 + 55.0 − 81.4 + 39.2 + 31.0 = 530.9)",
+          steps: [
+            {
+              label: "1. 핵심 로컬 커머스 (¥44B × 0.82 × 13.5배)",
+              value: 487.1,
+              kind: "base",
+              display: "¥487.1B",
+              note: "2028E UE ¥0.80–1.00 회복 가정(세전 ¥44B × 세후 0.82 × 13.5배).",
+            },
+            {
+              label: "2. + 신사업 (Keeta 사우디 + 신선소매)",
+              value: 55.0,
+              kind: "add",
+              display: "+¥55.0B",
+              note: "Keeta 사우디 3Q26 첫 분기 흑자, 브라질 중단.",
+            },
+            {
+              label: "3. − 본사 비용 및 연 ¥6B SBC 현재가치",
+              value: -81.4,
+              kind: "sub",
+              display: "-¥81.4B",
+              note: "미배분 본사 비용과 경상 SBC 영구 자본화 차감.",
+            },
+            {
+              label: "4. + 검증 완료 자유 순현금",
+              value: 39.2,
+              kind: "add",
+              display: "+¥39.2B",
+              note: "¥68.8B에서 리스 ¥5.5B·예치금 부족 ¥19.28B·딩동 ¥4.8B 차감.",
+            },
+            {
+              label: "5. + 하드테크 지분 투자 (45% 할인)",
+              value: 31.0,
+              kind: "add",
+              display: "+¥31.0B",
+              note: "유니트리 ¥23.5B + 리오토 ¥9.7B + 즈푸 ¥5.2B + 비상장 ¥18B = ¥56.4B × 55%.",
+            },
+            {
+              label: "= 기본 SOTP 지분가치 (HK$99.1/주)",
+              value: 530.9,
+              kind: "total",
+              display: "¥530.9B",
+              note: "희석 6.28B주 기준 HK$99.1/주(현주가 HK$67.80 대비 +46.2%).",
+            },
+          ],
+        },
+        deepDives: [
+          {
+            tag: "현금 검증과 테크 지분",
+            prompt: "순현금을 43%나 깎았는데 어떻게 HK$99.1이 산출되는가?",
+            summary: "핵심 결론: 예치금 부족분(¥19.28B)과 딩동 인수자금을 정직하게 차감해도 본업 UE 회복과 45% 할인 테크 지분이 +46.2% 상승 여력을 지지한다.",
+            points: [
+              {
+                label: "순현금 거품 제거: 고객·가맹점 돈은 철저히 제외",
+                value: "장부 ¥68.8B → 자유 순현금 ¥39.22B",
+                text: "리스 ¥5.5B·예치금 부족 ¥19.28B·딩동 ¥4.8B를 전액 차감한 보수적 기준이다.",
+              },
+              {
+                label: "숨은 하드테크 자산: 45% 할인 후에도 ¥31.0B",
+                value: "원가치 ¥56.4B × 55% = ¥31.0B",
+                text: "CLC 회복(¥487.1B)과 사우디 흑자를 합산해 SBC 현재가치 -¥81.4B를 빼도 HK$99.1에 도달한다.",
+              },
+            ],
+          },
+        ],
+      },
     },
 
     {
@@ -589,6 +1061,130 @@ export const meituanBook: Book = {
               { index: "02", label: "Pure Operating Profit", signal: "Watch ex-FVTPL operating profit flip cleanly back into the black" },
               { index: "03", label: "Keeta & New Initiatives", signal: "Verify sustained Saudi profitability and group New Initiatives loss <¥1B" },
               { index: "04", label: "Tech Stakes & Buybacks", signal: "Monitor Unitree/Zhipu valuations and buybacks offsetting ¥6B/yr SBC" },
+            ],
+          },
+        },
+      },
+      ja: {
+        title: "3 シナリオ目標株価＆シェア・UE 監視指標",
+        stance: "弱気 HK$47.5 (-29.9%) / 基本 HK$99.1 (+46.2%) / 強気 HK$147.7 (+117.8%)――補助金収束で非対称な上値",
+        summary:
+          "コア EV は 2028E SBC 込利益の 9.9 倍。50% シェアを維持しつつ UE が ¥0.08–0.15 から ¥0.65（2027E）・¥0.80–1.00（2028E）へ回復すれば基本 HK$99.1（+46.2%）、価格戦再燃なら弱気 HK$47.5（-29.9%）。",
+        scenarios: {
+          caption: "12–18 カ月 美団（03690.HK）目標株価レンジ（2026-12-09 終値 HK$67.80 基準）",
+          cards: [
+            {
+              tag: "強気シナリオ (25%)",
+              title: "補助金戦終結（UE >¥1.10）＋テック持分の現金化",
+              headline: "HK$147.70 / 株",
+              tone: "bull",
+              range: { min: 132, max: 160, scaleMax: 170, baseline: 67.8, baselineLabel: "現値 HK$67.80", unit: "HK$" },
+              metrics: [
+                { label: "2028E 評価", value: "18x+ CLC" },
+                { label: "上値余地", value: "+117.8%" },
+                { label: "主カタリスト", value: "Keeta＋テック換金" },
+              ],
+              premise: "配送・来店利益率が全面回復し、Unitree/Zhipu 持分の高評価換金が還元を加速。",
+              verdict: "グローバル・ローカルプラットフォーム水準へ再評価。",
+            },
+            {
+              tag: "基本シナリオ (55%)",
+              title: "UE ¥0.80–1.00 正常化（SOTP ¥530.9B）",
+              headline: "HK$99.10 / 株",
+              tone: "base",
+              range: { min: 88, max: 110, scaleMax: 170, baseline: 67.8, baselineLabel: "現値 HK$67.80", unit: "HK$" },
+              metrics: [
+                { label: "Core EV/28E", value: "9.9x → 13.5x" },
+                { label: "上値余地", value: "+46.2%" },
+                { label: "SOTP 株主価値", value: "¥530.9B" },
+              ],
+              premise: "50:40:10 シェア防衛、2027E UE ¥0.65・2028E ¥0.80–1.00 達成。",
+              verdict: "中港キャッシュ枠 3% 配分の有力な逆張り候補。",
+            },
+            {
+              tag: "弱気シナリオ (20%)",
+              title: "価格戦長期化で UE <¥0.30 に固定",
+              headline: "HK$47.50 / 株",
+              tone: "bear",
+              range: { min: 42, max: 54, scaleMax: 170, baseline: 67.8, baselineLabel: "現値 HK$67.80", unit: "HK$" },
+              metrics: [
+                { label: "下値リスク", value: "-29.9%" },
+                { label: "底値支え", value: "¥39.2B フリー現金" },
+                { label: "希薄化負担", value: "年 +0.95%" },
+              ],
+              premise: "Alibaba/JD の補助金再激化で利益回復が頓挫。",
+              verdict: "注文シェア 45% 割れ、または新事業赤字が四半期 ¥3B 超へ再拡大なら損切り。",
+            },
+          ],
+          gauges: {
+            title: "毎四半期チェックすべき 4 指標",
+            items: [
+              { index: "01", label: "注文シェアと UE", signal: "日次約 8,400 万件・50% シェア防衛と UE ¥0.08–0.15→¥0.65 回復を追跡" },
+              { index: "02", label: "純営業利益の黒字転換", signal: "FVTPL 除外ベースの営業利益が -¥371.4M から確実に黒字化する時期" },
+              { index: "03", label: "Keeta・新事業赤字縮小", signal: "サウジ黒字の持続と新事業全体赤字の ¥1B 未満への収束" },
+              { index: "04", label: "テック持分と自社株買い", signal: "Unitree/Zhipu 評価推移と年 ¥6B SBC を相殺する自社株買い再開" },
+            ],
+          },
+        },
+      },
+      ko: {
+        title: "3대 시나리오 목표주가 & 점유율·UE 추적 지표",
+        stance: "약세 HK$47.5(-29.9%) / 기본 HK$99.1(+46.2%) / 강세 HK$147.7(+117.8%) — 보조금 완화 시 비대칭 상승",
+        summary:
+          "코어 EV는 2028E SBC 포함 이익의 9.9배다. 50% 점유율을 지키며 UE가 ¥0.08–0.15에서 2027E ¥0.65·2028E ¥0.80–1.00으로 회복되면 기본 HK$99.1(+46.2%), 출혈 경쟁 재점화 시 약세 HK$47.5(-29.9%)다.",
+        scenarios: {
+          caption: "12–18개월 메이퇀(03690.HK) 목표주가 구간 (2026-12-09 종가 HK$67.80 기준)",
+          cards: [
+            {
+              tag: "강세 시나리오 (25%)",
+              title: "보조금 휴전(UE >¥1.10) + 하드테크 지분 현금화",
+              headline: "HK$147.70 / 주",
+              tone: "bull",
+              range: { min: 132, max: 160, scaleMax: 170, baseline: 67.8, baselineLabel: "현주가 HK$67.80", unit: "HK$" },
+              metrics: [
+                { label: "2028E 적용", value: "18x+ CLC" },
+                { label: "상승여력", value: "+117.8%" },
+                { label: "핵심 촉매", value: "Keeta + 테크 회수" },
+              ],
+              premise: "배달·매장 마진 전면 회복과 유니트리·즈푸 고평가 현금화가 주주환원 촉발.",
+              verdict: "글로벌 로컬 커머스 플랫폼 밸류에이션으로 리레이팅.",
+            },
+            {
+              tag: "기본 시나리오 (55%)",
+              title: "UE ¥0.80–1.00 정상화 (SOTP ¥530.9B)",
+              headline: "HK$99.10 / 주",
+              tone: "base",
+              range: { min: 88, max: 110, scaleMax: 170, baseline: 67.8, baselineLabel: "현주가 HK$67.80", unit: "HK$" },
+              metrics: [
+                { label: "Core EV/28E", value: "9.9x → 13.5x" },
+                { label: "상승여력", value: "+46.2%" },
+                { label: "SOTP 지분가치", value: "¥530.9B" },
+              ],
+              premise: "50:40:10 점유율 사수, 2027E UE ¥0.65·2028E ¥0.80–1.00 달성.",
+              verdict: "중·홍 현금창출 바스켓 3% 비중의 역발상 회복주.",
+            },
+            {
+              tag: "약세 시나리오 (20%)",
+              title: "가격전쟁 장기화로 UE <¥0.30 고착",
+              headline: "HK$47.50 / 주",
+              tone: "bear",
+              range: { min: 42, max: 54, scaleMax: 170, baseline: 67.8, baselineLabel: "현주가 HK$67.80", unit: "HK$" },
+              metrics: [
+                { label: "하락위험", value: "-29.9%" },
+                { label: "하방 지지", value: "¥39.2B 자유 현금" },
+                { label: "희석 부담", value: "연 +0.95%" },
+              ],
+              premise: "알리바바·징둥의 무제한 보조금 재개로 핵심 마진 회복 실패.",
+              verdict: "주문 점유율 45% 하회 또는 신사업 분기 적자 ¥3B 재확대 시 손절.",
+            },
+          ],
+          gauges: {
+            title: "매 분기 필수 점검 KPI 4가지",
+            items: [
+              { index: "01", label: "주문 점유율 & UE", signal: "일 ~8,400만 건·50% 점유율 방어 및 UE ¥0.08–0.15→¥0.65 상승 추적" },
+              { index: "02", label: "순영업이익 흑자 전환", signal: "FVTPL 제외 영업이익이 -¥371.4M에서 흑자로 돌아서는 시점 확인" },
+              { index: "03", label: "Keeta·신사업 적자 축소", signal: "사우디 흑자 지속 및 신사업 전체 적자 ¥1B 이내 수렴" },
+              { index: "04", label: "테크 지분 & 자사주 매입", signal: "유니트리·즈푸 가치 추이 및 연 ¥6B SBC 상쇄 매입 재개 여부" },
             ],
           },
         },

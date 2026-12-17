@@ -165,7 +165,7 @@
 | P1 | `visa.ts`（Visa V） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
 | P1 | `hkex.ts`（香港交易所 0388.HK） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
 | P1 | `roadmap2027.ts`（2027 Q1 跨市场路线图） | 暂缓 | [x] | [x] | [ ] | [ ] | 全库总纲随新标的滚动更新，待 Sprint 4 完结后统一翻日/韩 |
-| P2 | `vrt.ts` / `jpm.ts` / `meituan.ts` / `zijin.ts` / `us_h2.ts` | 稳定待排期 | [x] | [x] | [ ] | [ ] | Sprint 1–3 其余 5 本均已稳定，列为第二批日/韩出库 |
+| P2 | `vrt.ts` / `jpm.ts` / `meituan.ts` / `zijin.ts` / `us_h2.ts` | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-17 Gemini Task 完成第二批 5 本 `ja`/`ko` 出库（含 `deepDives`，`tsc` + 四语结构/数值 QA 0 报错） |
 
 ### T2 存量书库（13 本，均已中英双语稳定，列为第三批按需补齐 `ja`/`ko`）
 
