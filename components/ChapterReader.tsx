@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
+import { BookActionBar, BookFavoriteButton } from "@/components/BookActionBar";
 import { BookCover } from "@/components/BookCover";
 import { ChapterBody } from "@/components/ChapterBody";
 import { ChapterSketch, LayoutGlyph } from "@/components/ChapterSketch";
 import { GlossaryText } from "@/components/GlossaryText";
 import { QuestionBox } from "@/components/QuestionBox";
+import { recordBookVisit } from "@/lib/book-interactions";
 import { chartOf, layoutOf } from "@/lib/chapter";
 import { getBookProgress, saveBookProgress } from "@/lib/reading-progress";
 import type { Chapter, ChapterCopy, ChapterLayout, ChartKind, Locale } from "@/lib/types";
@@ -111,6 +113,17 @@ export function ChapterReader({
   const pendingJumpIndexRef = useRef<number | null>(null);
   const suppressSpyUntilRef = useRef(0);
   const lastPrependAtRef = useRef(0);
+
+  // Record initial overview visit into browsing history (chapter visits are recorded by activeIndex effect)
+  useEffect(() => {
+    if (!hasOverview) return;
+    void recordBookVisit({
+      bookId,
+      chapterId: null,
+      chapterIndex: 0,
+      totalChapters: items.length,
+    });
+  }, [bookId, hasOverview, items.length]);
 
   // Load saved reading progress for overview resume CTA
   useEffect(() => {
@@ -459,6 +472,12 @@ export function ChapterReader({
         chapterIndex: activeIndex,
         totalChapters: items.length,
       });
+      void recordBookVisit({
+        bookId,
+        chapterId: activeItem.chapter.id,
+        chapterIndex: activeIndex,
+        totalChapters: items.length,
+      });
       if (hasOverview) {
         setResumeIndex(activeIndex > 0 ? activeIndex : null);
       }
@@ -579,6 +598,7 @@ export function ChapterReader({
               ) : (
                 <span className="book-nav-meta">{overview.metaText}</span>
               )}
+              <BookFavoriteButton bookId={bookId} locale={locale} variant="nav" />
               {resumeTargetChapter ? (
                 <a
                   className="reader-start-pill"
@@ -611,6 +631,8 @@ export function ChapterReader({
               >
                 {bookTitle}
               </a>
+
+              <BookFavoriteButton bookId={bookId} locale={locale} variant="nav" />
 
               <button
                 type="button"
@@ -742,6 +764,7 @@ export function ChapterReader({
                 {ui.startReading} ↓
               </a>
             ) : null}
+            <BookActionBar bookId={bookId} locale={locale} />
             <p className="muted">
               {overview.metaText} · {ui.updated} {overview.updated} · {ui.disclaimer}
             </p>
@@ -972,6 +995,8 @@ export function ChapterReader({
           <span className="book-complete-badge">{ui.bookFinishedBadge(items.length)}</span>
           <h2 className="book-complete-title">{ui.bookFinishedTitle}</h2>
           <p className="book-complete-lead">{ui.bookFinishedLead}</p>
+
+          <BookActionBar bookId={bookId} locale={locale} showPrompt />
 
           <div className="book-complete-actions">
             <a className="primary-cta" href={`/${locale}`}>

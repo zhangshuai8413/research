@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { BookFavoriteButton } from "@/components/BookActionBar";
+import { recordBookVisit } from "@/lib/book-interactions";
 import { getBookProgress } from "@/lib/reading-progress";
 import type { Locale } from "@/lib/types";
 import { copyOf } from "@/lib/ui";
@@ -38,6 +40,13 @@ export function BookStickyBar({
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    void recordBookVisit({
+      bookId,
+      totalChapters: releasedChapterIds.length,
+    });
+  }, [bookId, releasedChapterIds.length]);
 
   useEffect(() => {
     const saved = getBookProgress(bookId);
@@ -82,6 +91,7 @@ export function BookStickyBar({
             ) : (
               <span className="book-nav-meta">{metaText}</span>
             )}
+            <BookFavoriteButton bookId={bookId} locale={locale} variant="nav" />
             {targetChapterId ? (
               <a className="reader-start-pill" href={`/${locale}/${bookId}/${targetChapterId}`}>
                 {ctaLabel} →

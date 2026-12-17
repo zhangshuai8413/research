@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { refreshBookInteractions } from "@/lib/book-interactions";
 import type { Locale } from "@/lib/types";
 import type { PublicUser } from "@/lib/user-auth";
 
@@ -127,6 +128,7 @@ export function UserMenu({ locale }: { locale: Locale }) {
       }
       setUser(data.user);
       setGuestUuid(data.user.id);
+      void refreshBookInteractions();
     } catch {
       setError(isZh ? "网络异常，请稍后重试" : "Network error. Please try again.");
     } finally {
@@ -144,6 +146,7 @@ export function UserMenu({ locale }: { locale: Locale }) {
       });
       setUser(null);
       setOpen(false);
+      void refreshBookInteractions();
     } catch {
       setError(isZh ? "退出失败，请重试" : "Sign-out failed. Please try again.");
     } finally {

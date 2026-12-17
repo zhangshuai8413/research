@@ -1,8 +1,21 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  BookFavoriteButton,
+  ThumbDownIcon,
+  ThumbUpIcon,
+} from "@/components/BookActionBar";
 import { BookCover } from "@/components/BookCover";
+import {
+  clearAllBookHistory,
+  removeBookHistoryItem,
+  setBookReactionChoice,
+  useBookInteractions,
+  type BookHistoryEntry,
+} from "@/lib/book-interactions";
 import type { Locale, Shelf } from "@/lib/types";
+import { copyOf } from "@/lib/ui";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -31,6 +44,14 @@ export type HallShelfMeta = {
 export type HallLibraryLabels = {
   filterAll: string;
   filterBeginner: string;
+  filterFavorites: string;
+  filterHistory: string;
+  favoritesDesc: string;
+  historyDesc: string;
+  favoritesEmpty: string;
+  historyEmpty: string;
+  historyClearAll: string;
+  historyRemove: string;
   beginnerPick: string;
   newBadge: string;
   searchPlaceholder: string;
@@ -42,7 +63,24 @@ export type HallLibraryLabels = {
   hotTopics: readonly string[];
 };
 
-type FilterKey = "all" | Shelf | "beginner";
+type FilterKey = "all" | Shelf | "beginner" | "favorites" | "history";
+
+function formatRelativeViewed(timestamp: number, locale: Locale): string {
+  const ui = copyOf(locale);
+  const diffMs = Math.max(0, Date.now() - timestamp);
+  const minutes = Math.floor(diffMs / 60_000);
+  if (minutes < 1) return ui.viewedJustNow;
+  if (minutes < 60) return ui.viewedMinutesAgo(minutes);
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return ui.viewedHoursAgo(hours);
+  const days = Math.floor(hours / 24);
+  if (days < 30) return ui.viewedDaysAgo(days);
+  const date = new Date(timestamp);
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
 export function HallLibrary({
   locale,
@@ -55,6 +93,9 @@ export function HallLibrary({
   cards: HallBookCard[];
   labels: HallLibraryLabels;
 }) {
+  const ui = copyOf(locale);
+  const { favorites, favoriteSet, history, reactions, counts } = useBookInteractions();
+
   const [filter, setFilter] = useState<FilterKey>("all");
   const [query, setQuery] = useState("");
   const [isStuck, setIsStuck] = useState(false);
@@ -68,15 +109,48 @@ export function HallLibrary({
   const trimmedQuery = query.trim();
   const normalizedQuery = trimmedQuery.toLowerCase();
 
+  const cardById = useMemo(() => {
+    const map = new Map<string, HallBookCard>();
+    for (const card of cards) {
+      map.set(card.id, card);
+    }
+    return map;
+  }, [cards]);
+
   const queryMatched = useMemo(() => {
     if (!normalizedQuery) return cards;
     return cards.filter((card) => card.searchText.includes(normalizedQuery));
   }, [cards, normalizedQuery]);
 
+  const queryMatchedIdSet = useMemo(
+    () => new Set(queryMatched.map((card) => card.id)),
+    [queryMatched],
+  );
+
   const beginnerCount = useMemo(
     () => queryMatched.filter((c) => c.beginnerPick).length,
-    [queryMatched]
+    [queryMatched],
   );
+
+  const favoriteCards = useMemo(() => {
+    const ordered: HallBookCard[] = [];
+    for (const entry of favorites) {
+      if (!queryMatchedIdSet.has(entry.bookId)) continue;
+      const card = cardById.get(entry.bookId);
+      if (card) ordered.push(card);
+    }
+    return ordered;
+  }, [favorites, queryMatchedIdSet, cardById]);
+
+  const historyItems = useMemo(() => {
+    const ordered: Array<{ card: HallBookCard; entry: BookHistoryEntry }> = [];
+    for (const entry of history) {
+      if (!queryMatchedIdSet.has(entry.bookId)) continue;
+      const card = cardById.get(entry.bookId);
+      if (card) ordered.push({ card, entry });
+    }
+    return ordered;
+  }, [history, queryMatchedIdSet, cardById]);
 
   const shelfCounts = useMemo(() => {
     const map: Partial<Record<Shelf, number>> = {};
@@ -94,7 +168,7 @@ export function HallLibrary({
         if (!entry) return;
         setIsStuck(!entry.isIntersecting && entry.boundingClientRect.top < 0);
       },
-      { threshold: [0, 1] }
+      { threshold: [0, 1] },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -109,7 +183,7 @@ export function HallLibrary({
       const left = hasOverflow && nav.scrollLeft > 4;
       const right = hasOverflow && nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4;
       setTabsOverflow((prev) =>
-        prev.left === left && prev.right === right ? prev : { left, right }
+        prev.left === left && prev.right === right ? prev : { left, right },
       );
     };
 
@@ -120,7 +194,7 @@ export function HallLibrary({
       nav.removeEventListener("scroll", updateOverflow);
       window.removeEventListener("resize", updateOverflow);
     };
-  }, [trimmedQuery, isStuck]);
+  }, [trimmedQuery, isStuck, favoriteCards.length, historyItems.length]);
 
   useIsoLayoutEffect(() => {
     if (!shouldAlignScrollRef.current) return;
@@ -158,6 +232,7 @@ export function HallLibrary({
   }
 
   const filtered = useMemo(() => {
+    if (filter === "favorites" || filter === "history") return [];
     return queryMatched.filter((card) => {
       if (filter === "beginner" && !card.beginnerPick) return false;
       if (filter !== "all" && filter !== "beginner" && card.shelf !== filter) return false;
@@ -181,6 +256,136 @@ export function HallLibrary({
   ]
     .filter(Boolean)
     .join(" ");
+
+  function renderBookCard(book: HallBookCard, historyEntry?: BookHistoryEntry) {
+    const reaction = reactions[book.id] ?? null;
+    const bookCounts = counts[book.id] ?? { likes: 0, dislikes: 0 };
+    const isFavorited = favoriteSet.has(book.id);
+    const href =
+      historyEntry && historyEntry.lastChapterId
+        ? `/${locale}/${book.id}/${historyEntry.lastChapterId}`
+        : `/${locale}/${book.id}`;
+
+    const hasChapterProgress =
+      Boolean(historyEntry?.lastChapterId) &&
+      typeof historyEntry?.totalChapters === "number" &&
+      historyEntry.totalChapters > 0;
+
+    return (
+      <li key={book.id}>
+        <article
+          className={[
+            "book-card",
+            isFavorited ? "is-favorited" : "",
+            historyEntry ? "has-history-actions" : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
+          <div className="book-card-corner-actions">
+            <BookFavoriteButton bookId={book.id} locale={locale} variant="card" />
+            {historyEntry ? (
+              <button
+                type="button"
+                className="card-history-remove"
+                aria-label={labels.historyRemove}
+                title={labels.historyRemove}
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  void removeBookHistoryItem(book.id);
+                }}
+              >
+                ×
+              </button>
+            ) : null}
+          </div>
+
+          <div className="book-card-top">
+            <BookCover id={book.id} />
+            <div className="book-card-head">
+              <div className="kicker-row">
+                <span className="kicker">{book.metaText}</span>
+                {book.isNew ? <span className="badge is-new">{labels.newBadge}</span> : null}
+                {book.beginnerPick ? <span className="badge">{labels.beginnerPick}</span> : null}
+                {hasChapterProgress && historyEntry ? (
+                  <span className="badge is-progress">
+                    {ui.historyProgress(historyEntry.chapterIndex + 1, historyEntry.totalChapters)}
+                  </span>
+                ) : null}
+              </div>
+              <h3 className="book-card-title">
+                <a className="book-card-link" href={href}>
+                  {book.title}
+                </a>
+              </h3>
+            </div>
+          </div>
+
+          <p className="book-card-stance">{book.stance}</p>
+          <p className="book-card-summary">{book.summary}</p>
+
+          <div className="book-card-foot">
+            <span className="book-card-date">
+              {historyEntry
+                ? formatRelativeViewed(historyEntry.lastViewedAt, locale)
+                : `${labels.updated} ${book.updated}`}
+            </span>
+
+            <div className="book-card-foot-right">
+              <div
+                className="card-reactions"
+                role="group"
+                aria-label={ui.reactionPrompt}
+              >
+                <button
+                  type="button"
+                  aria-pressed={reaction === "like"}
+                  aria-label={ui.likeLabel}
+                  title={ui.likeLabel}
+                  className={
+                    reaction === "like"
+                      ? "card-react-btn is-like is-active"
+                      : "card-react-btn is-like"
+                  }
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    void setBookReactionChoice(book.id, "like");
+                  }}
+                >
+                  <ThumbUpIcon filled={reaction === "like"} />
+                  {bookCounts.likes > 0 ? <span>{bookCounts.likes}</span> : null}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={reaction === "dislike"}
+                  aria-label={ui.dislikeLabel}
+                  title={ui.dislikeLabel}
+                  className={
+                    reaction === "dislike"
+                      ? "card-react-btn is-dislike is-active"
+                      : "card-react-btn is-dislike"
+                  }
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    void setBookReactionChoice(book.id, "dislike");
+                  }}
+                >
+                  <ThumbDownIcon filled={reaction === "dislike"} />
+                  {bookCounts.dislikes > 0 ? <span>{bookCounts.dislikes}</span> : null}
+                </button>
+              </div>
+              <span className="book-card-cta" aria-hidden="true">
+                {labels.cardRead} →
+              </span>
+            </div>
+          </div>
+        </article>
+      </li>
+    );
+  }
 
   return (
     <section
@@ -223,6 +428,52 @@ export function HallLibrary({
               {labels.filterBeginner}
               <span className="hall-tab-count">{beginnerCount}</span>
             </button>
+            <button
+              type="button"
+              aria-pressed={filter === "favorites"}
+              className={
+                filter === "favorites"
+                  ? "hall-tab is-personal is-active"
+                  : "hall-tab is-personal"
+              }
+              onClick={(event) => handleSelectTab("favorites", event.currentTarget)}
+            >
+              <svg className="hall-tab-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                  d="M5.25 3.25h9.5a1 1 0 0 1 1 1v12.5L10 13.4l-5.75 3.35V4.25a1 1 0 0 1 1-1Z"
+                  fill={filter === "favorites" ? "currentColor" : "none"}
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>{labels.filterFavorites}</span>
+              <span className="hall-tab-count">{favoriteCards.length}</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={filter === "history"}
+              className={
+                filter === "history"
+                  ? "hall-tab is-personal is-active"
+                  : "hall-tab is-personal"
+              }
+              onClick={(event) => handleSelectTab("history", event.currentTarget)}
+            >
+              <svg className="hall-tab-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="6.75" fill="none" stroke="currentColor" strokeWidth="1.7" />
+                <path
+                  d="M10 6.5V10l2.4 1.6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>{labels.filterHistory}</span>
+              <span className="hall-tab-count">{historyItems.length}</span>
+            </button>
             {isStuck && trimmedQuery ? (
               <button
                 type="button"
@@ -242,7 +493,15 @@ export function HallLibrary({
         <div className="hall-search-wrap">
           <svg className="hall-search-icon" viewBox="0 0 20 20" aria-hidden="true">
             <circle cx="9" cy="9" r="5.8" fill="none" stroke="currentColor" strokeWidth="1.8" />
-            <line x1="13.4" y1="13.4" x2="17" y2="17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <line
+              x1="13.4"
+              y1="13.4"
+              x2="17"
+              y2="17"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
           </svg>
           <input
             type="search"
@@ -291,7 +550,74 @@ export function HallLibrary({
         ) : null}
       </div>
 
-      {visibleShelves.length === 0 ? (
+      {filter === "favorites" ? (
+        favoriteCards.length === 0 ? (
+          <div className="hall-empty">
+            <p>{trimmedQuery ? labels.searchEmpty : labels.favoritesEmpty}</p>
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => {
+                setFilter("all");
+                setQuery("");
+                tabsRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+              }}
+            >
+              {labels.filterAll}
+            </button>
+          </div>
+        ) : (
+          <section id="shelf-favorites" className="shelf-section">
+            <div className="shelf-head">
+              <div className="shelf-title-row">
+                <h2>{labels.filterFavorites}</h2>
+                <span className="shelf-pill">{favoriteCards.length}</span>
+              </div>
+              <p className="shelf-desc">{labels.favoritesDesc}</p>
+            </div>
+            <ul className="book-grid">{favoriteCards.map((book) => renderBookCard(book))}</ul>
+          </section>
+        )
+      ) : filter === "history" ? (
+        historyItems.length === 0 ? (
+          <div className="hall-empty">
+            <p>{trimmedQuery ? labels.searchEmpty : labels.historyEmpty}</p>
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => {
+                setFilter("all");
+                setQuery("");
+                tabsRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+              }}
+            >
+              {labels.filterAll}
+            </button>
+          </div>
+        ) : (
+          <section id="shelf-history" className="shelf-section">
+            <div className="shelf-head shelf-head-row">
+              <div>
+                <div className="shelf-title-row">
+                  <h2>{labels.filterHistory}</h2>
+                  <span className="shelf-pill">{historyItems.length}</span>
+                </div>
+                <p className="shelf-desc">{labels.historyDesc}</p>
+              </div>
+              <button
+                type="button"
+                className="history-clear-btn"
+                onClick={() => void clearAllBookHistory()}
+              >
+                {labels.historyClearAll}
+              </button>
+            </div>
+            <ul className="book-grid">
+              {historyItems.map(({ card, entry }) => renderBookCard(card, entry))}
+            </ul>
+          </section>
+        )
+      ) : visibleShelves.length === 0 ? (
         <div className="hall-empty">
           <p>{labels.searchEmpty}</p>
           <button
@@ -316,33 +642,7 @@ export function HallLibrary({
               </div>
               <p className="shelf-desc">{group.desc}</p>
             </div>
-            <ul className="book-grid">
-              {group.books.map((book) => (
-                <li key={book.id}>
-                  <a className="book-card" href={`/${locale}/${book.id}`}>
-                    <div className="book-card-top">
-                      <BookCover id={book.id} />
-                      <div className="book-card-head">
-                        <div className="kicker-row">
-                          <span className="kicker">{book.metaText}</span>
-                          {book.isNew ? <span className="badge is-new">{labels.newBadge}</span> : null}
-                          {book.beginnerPick ? <span className="badge">{labels.beginnerPick}</span> : null}
-                        </div>
-                        <h3 className="book-card-title">{book.title}</h3>
-                      </div>
-                    </div>
-                    <p className="book-card-stance">{book.stance}</p>
-                    <p className="book-card-summary">{book.summary}</p>
-                    <div className="book-card-foot">
-                      <span className="book-card-date">
-                        {labels.updated} {book.updated}
-                      </span>
-                      <span className="book-card-cta">{labels.cardRead} →</span>
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <ul className="book-grid">{group.books.map((book) => renderBookCard(book))}</ul>
           </section>
         ))
       )}

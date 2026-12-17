@@ -1,3 +1,4 @@
+import { BookActionBar } from "@/components/BookActionBar";
 import { BookCover } from "@/components/BookCover";
 import { BookStickyBar } from "@/components/BookStickyBar";
 import {
@@ -136,6 +137,7 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
         </section>
       ) : null}
       <div className="book-actions">
+        <BookActionBar bookId={book.id} locale={locale} />
         <p className="muted">
           {metaText} · {copy.updated} {book.updated} · {copy.disclaimer}
         </p>

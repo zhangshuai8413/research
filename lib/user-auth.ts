@@ -664,6 +664,28 @@ export async function revokeSessionFromRequest(request: Request): Promise<void> 
 }
 
 /**
+ * Returns true if the given UUID already belongs to a non-guest (formal) or
+ * inactive user account, meaning it must NEVER be reused via a raw guest cookie.
+ */
+export async function isNonGuestUserId(userId: string): Promise<boolean> {
+  if (!isValidUuid(userId)) return false;
+
+  const db = await getD1();
+  if (db) {
+    await ensureUserTables(db);
+    const existing = await db
+      .prepare(`SELECT is_guest, status FROM users WHERE id = ? LIMIT 1`)
+      .bind(userId)
+      .first<{ is_guest: number; status: string }>();
+    return Boolean(existing && (existing.is_guest !== 1 || existing.status !== "active"));
+  }
+
+  const store = await readLocalStore();
+  const existing = store.users[userId];
+  return Boolean(existing && (existing.is_guest !== 1 || existing.status !== "active"));
+}
+
+/**
  * Persist a guest user (lazy-created on explicit guest sign-in or persistent action)
  * and issue an authenticated session for that guest UUID.
  */
