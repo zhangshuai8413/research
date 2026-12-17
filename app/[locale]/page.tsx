@@ -208,11 +208,17 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
 
       <footer className="hall-footer">
         <p className="hall-colophon">{copy.colophon}</p>
-        <ul className="hall-tags" aria-hidden="true">
-          {copy.colophonTags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
+        <div className="hall-footer-links">
+          <ul className="hall-tags" aria-hidden="true">
+            {copy.colophonTags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+          <nav className="hall-meta-nav" aria-label={copy.updatesPageTitle}>
+            <a href={`/${locale}/updates`}>{copy.updatesNavLink} →</a>
+            <a href={`/rss.xml?locale=${locale}`}>RSS</a>
+          </nav>
+        </div>
       </footer>
     </main>
   );

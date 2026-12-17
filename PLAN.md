@@ -169,7 +169,7 @@
 ### P1 · 深读体验与信任背书
 
 5. [x] **产业链关联专题推荐（Related Books）**：新增 `pickRelatedBooks` 产业链聚类推荐，在全书读完区展示上下游/同赛道关联书单（如 `TSM ↔ NVDA ↔ AVGO ↔ VRT ↔ MU`）。
-6. [ ] **更新日志与历史复盘页（Track Record / Changelog）**：公开展示季报更新、口径修正与 Kill Switch 触发复盘，建立长期信任背书。
+6. [x] **更新日志与历史复盘页（Track Record / Changelog）**：新增 `app/[locale]/updates/page.tsx` 按日期倒序展示全站专题上架与修订档案，并在大厅页脚提供入口。
 7. [ ] **`/monitor` 互动与订阅数据看板**：将各作品的 UV、收藏数、喜欢/不喜欢数、热门书签段落与邮箱订阅数接入监控台。
 8. [ ] **RSS 订阅源（`/rss.xml`）**：输出最新上架专题与更新时间，服务海外及硬核阅读器用户。
 
