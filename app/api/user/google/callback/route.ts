@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { mergeUserLibraryData } from "@/lib/library-store";
 import {
   buildClearOAuthStateCookie,
   buildUserSessionCookie,
@@ -66,9 +67,19 @@ export async function GET(request: Request) {
       guestCookieUuid,
     });
 
-    // If switching from a different session (e.g., guest -> existing formal account), revoke old session
+    // If switching from a different session, revoke old session; only merge library data from guest identities
+    const sourceGuestIds = new Set<string>();
     if (currentUser && currentUser.id !== user.id) {
+      if (currentUser.isGuest) {
+        sourceGuestIds.add(currentUser.id);
+      }
       await revokeSessionFromRequest(request).catch(() => {});
+    }
+    if (guestCookieUuid && guestCookieUuid !== user.id && (!currentUser || currentUser.isGuest)) {
+      sourceGuestIds.add(guestCookieUuid);
+    }
+    for (const fromId of sourceGuestIds) {
+      await mergeUserLibraryData(fromId, user.id).catch(() => {});
     }
 
     const secure = isSecureRequest(request);

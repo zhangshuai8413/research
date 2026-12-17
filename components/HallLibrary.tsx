@@ -9,6 +9,7 @@ import {
 import { BookCover } from "@/components/BookCover";
 import {
   clearAllBookHistory,
+  deleteParagraphBookmark,
   removeBookHistoryItem,
   setBookReactionChoice,
   useBookInteractions,
@@ -46,10 +47,13 @@ export type HallLibraryLabels = {
   filterBeginner: string;
   filterFavorites: string;
   filterHistory: string;
+  filterBookmarks: string;
   favoritesDesc: string;
   historyDesc: string;
+  bookmarksDesc: string;
   favoritesEmpty: string;
   historyEmpty: string;
+  bookmarksEmpty: string;
   historyClearAll: string;
   historyRemove: string;
   beginnerPick: string;
@@ -63,7 +67,7 @@ export type HallLibraryLabels = {
   hotTopics: readonly string[];
 };
 
-type FilterKey = "all" | Shelf | "beginner" | "favorites" | "history";
+type FilterKey = "all" | Shelf | "beginner" | "favorites" | "history" | "bookmarks";
 
 function formatRelativeViewed(timestamp: number, locale: Locale): string {
   const ui = copyOf(locale);
@@ -94,7 +98,7 @@ export function HallLibrary({
   labels: HallLibraryLabels;
 }) {
   const ui = copyOf(locale);
-  const { favorites, favoriteSet, history, reactions, counts } = useBookInteractions();
+  const { favorites, favoriteSet, history, reactions, counts, bookmarks } = useBookInteractions();
 
   const [filter, setFilter] = useState<FilterKey>("all");
   const [query, setQuery] = useState("");
@@ -152,6 +156,17 @@ export function HallLibrary({
     return ordered;
   }, [history, queryMatchedIdSet, cardById]);
 
+  const bookmarkItems = useMemo(() => {
+    return bookmarks
+      .map((bm) => ({ bm, card: cardById.get(bm.bookId) }))
+      .filter(({ bm, card }) => {
+        if (!card) return false;
+        if (!normalizedQuery) return true;
+        const haystack = `${card.searchText} ${bm.chapterTitle} ${bm.excerpt} ${bm.note}`.toLowerCase();
+        return haystack.includes(normalizedQuery);
+      });
+  }, [bookmarks, cardById, normalizedQuery]);
+
   const shelfCounts = useMemo(() => {
     const map: Partial<Record<Shelf, number>> = {};
     for (const card of queryMatched) {
@@ -194,7 +209,7 @@ export function HallLibrary({
       nav.removeEventListener("scroll", updateOverflow);
       window.removeEventListener("resize", updateOverflow);
     };
-  }, [trimmedQuery, isStuck, favoriteCards.length, historyItems.length]);
+  }, [trimmedQuery, isStuck, favoriteCards.length, historyItems.length, bookmarkItems.length]);
 
   useIsoLayoutEffect(() => {
     if (!shouldAlignScrollRef.current) return;
@@ -232,7 +247,7 @@ export function HallLibrary({
   }
 
   const filtered = useMemo(() => {
-    if (filter === "favorites" || filter === "history") return [];
+    if (filter === "favorites" || filter === "history" || filter === "bookmarks") return [];
     return queryMatched.filter((card) => {
       if (filter === "beginner" && !card.beginnerPick) return false;
       if (filter !== "all" && filter !== "beginner" && card.shelf !== filter) return false;
@@ -474,6 +489,29 @@ export function HallLibrary({
               <span>{labels.filterHistory}</span>
               <span className="hall-tab-count">{historyItems.length}</span>
             </button>
+            <button
+              type="button"
+              aria-pressed={filter === "bookmarks"}
+              className={
+                filter === "bookmarks"
+                  ? "hall-tab is-personal is-active"
+                  : "hall-tab is-personal"
+              }
+              onClick={(event) => handleSelectTab("bookmarks", event.currentTarget)}
+            >
+              <svg className="hall-tab-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                  d="M4.5 3.75h11a1 1 0 0 1 1 1v11.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4.75a1 1 0 0 1 1-1ZM7 7.5h6M7 10.5h6M7 13.5h4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>{labels.filterBookmarks}</span>
+              <span className="hall-tab-count">{bookmarkItems.length}</span>
+            </button>
             {isStuck && trimmedQuery ? (
               <button
                 type="button"
@@ -614,6 +652,70 @@ export function HallLibrary({
             </div>
             <ul className="book-grid">
               {historyItems.map(({ card, entry }) => renderBookCard(card, entry))}
+            </ul>
+          </section>
+        )
+      ) : filter === "bookmarks" ? (
+        bookmarkItems.length === 0 ? (
+          <div className="hall-empty">
+            <p>{trimmedQuery ? labels.searchEmpty : labels.bookmarksEmpty}</p>
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => {
+                setFilter("all");
+                setQuery("");
+                tabsRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+              }}
+            >
+              {labels.filterAll}
+            </button>
+          </div>
+        ) : (
+          <section id="shelf-bookmarks" className="shelf-section">
+            <div className="shelf-head">
+              <div className="shelf-title-row">
+                <h2>{labels.filterBookmarks}</h2>
+                <span className="shelf-pill">{bookmarkItems.length}</span>
+              </div>
+              <p className="shelf-desc">{labels.bookmarksDesc}</p>
+            </div>
+            <ul className="hall-bm-grid">
+              {bookmarkItems.map(({ bm, card }) => (
+                <li key={bm.id} className="hall-bm-card">
+                  <button
+                    type="button"
+                    className="hall-bm-remove"
+                    aria-label={ui.bookmarkDelete}
+                    title={ui.bookmarkDelete}
+                    onClick={() => void deleteParagraphBookmark(bm.id)}
+                  >
+                    ×
+                  </button>
+                  <a
+                    className="hall-bm-link"
+                    href={`/${locale}/${bm.bookId}/${bm.chapterId}?bm=${encodeURIComponent(bm.id)}`}
+                  >
+                    <div className="hall-bm-meta">
+                      <span className="hall-bm-book">{card?.title ?? bm.bookId}</span>
+                      <span className="hall-bm-sep" aria-hidden="true">·</span>
+                      <span className="hall-bm-chapter">{bm.chapterTitle || bm.chapterId}</span>
+                    </div>
+                    <blockquote className="hall-bm-excerpt">“{bm.excerpt}”</blockquote>
+                    {bm.note ? (
+                      <p className="hall-bm-note">{bm.note}</p>
+                    ) : (
+                      <p className="hall-bm-note is-empty">{ui.bookmarkNoNote}</p>
+                    )}
+                    <div className="hall-bm-foot">
+                      <span className="hall-bm-time">
+                        {formatRelativeViewed(bm.updatedAt, locale)}
+                      </span>
+                      <span className="hall-bm-jump">{ui.bookmarkJump} →</span>
+                    </div>
+                  </a>
+                </li>
+              ))}
             </ul>
           </section>
         )

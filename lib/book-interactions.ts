@@ -7,6 +7,7 @@ import type {
   BookReaction,
   BookReactionCounts,
   LibrarySnapshot,
+  ParagraphBookmark,
 } from "@/lib/library-store";
 
 export type {
@@ -15,6 +16,7 @@ export type {
   BookReaction,
   BookReactionCounts,
   LibrarySnapshot,
+  ParagraphBookmark,
 };
 
 export type BookInteractionsState = LibrarySnapshot & {
@@ -32,6 +34,7 @@ const EMPTY_STATE: BookInteractionsState = {
   history: [],
   reactions: {},
   counts: {},
+  bookmarks: [],
 };
 
 let currentState: BookInteractionsState = EMPTY_STATE;
@@ -45,11 +48,13 @@ const listeners = new Set<() => void>();
 const inFlightMutatedFavs = new Set<string>();
 const inFlightMutatedReactions = new Set<string>();
 const inFlightMutatedHistory = new Set<string>();
+const inFlightMutatedBookmarks = new Set<string>();
 let inFlightHistoryCleared = false;
 
 // Per-book sequence counters to prevent stale out-of-order responses from overwriting newer clicks
 const favoriteSeqByBook = new Map<string, number>();
 const reactionSeqByBook = new Map<string, number>();
+const bookmarkSeqById = new Map<string, number>();
 
 function nextSeq(map: Map<string, number>, bookId: string): number {
   const next = (map.get(bookId) ?? 0) + 1;
@@ -71,16 +76,17 @@ function buildState(snapshot: LibrarySnapshot, hydrated: boolean): BookInteracti
     history: snapshot.history,
     reactions: snapshot.reactions,
     counts: snapshot.counts,
+    bookmarks: snapshot.bookmarks ?? [],
   };
 }
 
 function readLocalSnapshot(): LibrarySnapshot {
   if (typeof window === "undefined") {
-    return { favorites: [], history: [], reactions: {}, counts: {} };
+    return { favorites: [], history: [], reactions: {}, counts: {}, bookmarks: [] };
   }
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { favorites: [], history: [], reactions: {}, counts: {} };
+    if (!raw) return { favorites: [], history: [], reactions: {}, counts: {}, bookmarks: [] };
     const parsed = JSON.parse(raw) as Partial<LibrarySnapshot>;
     const favorites = Array.isArray(parsed.favorites)
       ? parsed.favorites
@@ -109,9 +115,17 @@ function readLocalSnapshot(): LibrarySnapshot {
         }
       }
     }
-    return { favorites, history, reactions, counts };
+    const bookmarks = Array.isArray(parsed.bookmarks)
+      ? parsed.bookmarks
+          .filter(
+            (item): item is ParagraphBookmark =>
+              Boolean(item && typeof item.id === "string" && typeof item.bookId === "string"),
+          )
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+      : [];
+    return { favorites, history, reactions, counts, bookmarks };
   } catch {
-    return { favorites: [], history: [], reactions: {}, counts: {} };
+    return { favorites: [], history: [], reactions: {}, counts: {}, bookmarks: [] };
   }
 }
 
@@ -123,6 +137,7 @@ function persistLocal(state: BookInteractionsState) {
       history: state.history,
       reactions: state.reactions,
       counts: state.counts,
+      bookmarks: state.bookmarks,
     };
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   } catch {
@@ -204,7 +219,22 @@ function reconcileRemoteSnapshot(
     }
   }
 
-  return { favorites, history, reactions, counts };
+  const currentBmMap = new Map((current.bookmarks ?? []).map((item) => [item.id, item]));
+  const bmMap = new Map<string, ParagraphBookmark>();
+  for (const item of remote.bookmarks ?? []) {
+    if (!inFlightMutatedBookmarks.has(item.id)) {
+      bmMap.set(item.id, item);
+    }
+  }
+  for (const id of inFlightMutatedBookmarks) {
+    const localBm = currentBmMap.get(id);
+    if (localBm) bmMap.set(id, localBm);
+  }
+  const bookmarks = Array.from(bmMap.values())
+    .sort((a, b) => b.updatedAt - a.updatedAt)
+    .slice(0, 200);
+
+  return { favorites, history, reactions, counts, bookmarks };
 }
 
 function ensureInitialized() {
@@ -329,6 +359,7 @@ export async function toggleBookFavorite(bookId: string): Promise<boolean> {
         history: currentState.history,
         reactions: currentState.reactions,
         counts: currentState.counts,
+        bookmarks: currentState.bookmarks,
       },
       true,
     ),
@@ -364,6 +395,7 @@ export async function toggleBookFavorite(bookId: string): Promise<boolean> {
             history: currentState.history,
             reactions: currentState.reactions,
             counts: currentState.counts,
+            bookmarks: currentState.bookmarks,
           },
           true,
         ),
@@ -414,6 +446,7 @@ export async function setBookReactionChoice(
         history: currentState.history,
         reactions: nextReactions,
         counts: nextCounts,
+        bookmarks: currentState.bookmarks,
       },
       true,
     ),
@@ -452,6 +485,7 @@ export async function setBookReactionChoice(
               ...currentState.counts,
               [data.bookId]: data.counts,
             },
+            bookmarks: currentState.bookmarks,
           },
           true,
         ),
@@ -503,6 +537,7 @@ export async function recordBookVisit(input: {
         history: nextHistory,
         reactions: currentState.reactions,
         counts: currentState.counts,
+        bookmarks: currentState.bookmarks,
       },
       true,
     ),
@@ -531,6 +566,7 @@ export async function removeBookHistoryItem(bookId: string): Promise<void> {
         history: nextHistory,
         reactions: currentState.reactions,
         counts: currentState.counts,
+        bookmarks: currentState.bookmarks,
       },
       true,
     ),
@@ -559,6 +595,7 @@ export async function clearAllBookHistory(): Promise<void> {
         history: [],
         reactions: currentState.reactions,
         counts: currentState.counts,
+        bookmarks: currentState.bookmarks,
       },
       true,
     ),
@@ -566,6 +603,127 @@ export async function clearAllBookHistory(): Promise<void> {
 
   try {
     await fetch("/api/library/history", {
+      method: "DELETE",
+      credentials: "same-origin",
+    });
+  } catch {
+    // ignore network error
+  }
+}
+
+function generateLocalId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `bm_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export async function saveParagraphBookmark(input: {
+  id?: string;
+  bookId: string;
+  chapterId: string;
+  chapterTitle: string;
+  paragraphIndex: number;
+  excerpt: string;
+  note: string;
+}): Promise<ParagraphBookmark> {
+  ensureInitialized();
+  const now = Date.now();
+  const id = input.id?.trim() || generateLocalId();
+  if (!initialSyncDone) inFlightMutatedBookmarks.add(id);
+  const seq = nextSeq(bookmarkSeqById, id);
+  const existing = currentState.bookmarks.find((item) => item.id === id);
+
+  const optimistic: ParagraphBookmark = {
+    id,
+    bookId: input.bookId,
+    chapterId: input.chapterId,
+    chapterTitle: input.chapterTitle.trim().slice(0, 200),
+    paragraphIndex: Math.max(0, Math.floor(input.paragraphIndex)),
+    excerpt: input.excerpt.trim().slice(0, 500),
+    note: input.note.trim().slice(0, 1500),
+    createdAt: existing ? existing.createdAt : now,
+    updatedAt: now,
+  };
+
+  const nextBookmarks = [
+    optimistic,
+    ...currentState.bookmarks.filter((item) => item.id !== id),
+  ].slice(0, 200);
+
+  setState(
+    buildState(
+      {
+        favorites: currentState.favorites,
+        history: currentState.history,
+        reactions: currentState.reactions,
+        counts: currentState.counts,
+        bookmarks: nextBookmarks,
+      },
+      true,
+    ),
+  );
+
+  try {
+    const res = await fetch("/api/library/bookmarks", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(optimistic),
+    });
+    if (res.ok) {
+      if (bookmarkSeqById.get(id) !== seq) {
+        return optimistic;
+      }
+      const data = (await res.json()) as { bookmark?: ParagraphBookmark };
+      if (data.bookmark) {
+        const synced = [
+          data.bookmark,
+          ...currentState.bookmarks.filter(
+            (item) => item.id !== id && item.id !== data.bookmark!.id,
+          ),
+        ].slice(0, 200);
+        setState(
+          buildState(
+            {
+              favorites: currentState.favorites,
+              history: currentState.history,
+              reactions: currentState.reactions,
+              counts: currentState.counts,
+              bookmarks: synced,
+            },
+            true,
+          ),
+        );
+        return data.bookmark;
+      }
+    }
+  } catch {
+    // keep optimistic local state
+  }
+  return optimistic;
+}
+
+export async function deleteParagraphBookmark(id: string): Promise<void> {
+  ensureInitialized();
+  if (!initialSyncDone) inFlightMutatedBookmarks.add(id);
+  nextSeq(bookmarkSeqById, id);
+  const nextBookmarks = currentState.bookmarks.filter((item) => item.id !== id);
+  setState(
+    buildState(
+      {
+        favorites: currentState.favorites,
+        history: currentState.history,
+        reactions: currentState.reactions,
+        counts: currentState.counts,
+        bookmarks: nextBookmarks,
+      },
+      true,
+    ),
+  );
+
+  try {
+    await fetch(`/api/library/bookmarks?id=${encodeURIComponent(id)}`, {
       method: "DELETE",
       credentials: "same-origin",
     });

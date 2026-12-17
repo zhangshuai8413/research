@@ -9,7 +9,7 @@ import {
 } from "@/components/ChapterReader";
 import { GlossaryText } from "@/components/GlossaryText";
 import { chartOf, layoutOf } from "@/lib/chapter";
-import { bookCopy, bookFrame, chapterCopy, getBook, visibleChapters } from "@/lib/content";
+import { bookCopy, bookFrame, books, chapterCopy, getBook, visibleChapters } from "@/lib/content";
 import { pickNextBook } from "@/lib/next-book";
 import { plainCardOf } from "@/lib/plain-cards";
 import { copyOf, isLocale, presentationLabel } from "@/lib/ui";
@@ -83,11 +83,16 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
       tocEntries,
     };
 
+    const bookTitles = Object.fromEntries(
+      books.map((b) => [b.id, bookCopy(b, locale).title]),
+    );
+
     return (
       <ChapterReader
         locale={locale}
         bookId={book.id}
         bookTitle={text.title}
+        bookTitles={bookTitles}
         items={items}
         nextBook={pickNextBook(book, locale)}
         overview={overview}

@@ -2,7 +2,7 @@ import {
   ChapterReader,
   type ReaderChapterItem,
 } from "@/components/ChapterReader";
-import { bookCopy, chapterCopy, getReleasedChapter, visibleChapters } from "@/lib/content";
+import { bookCopy, books, chapterCopy, getReleasedChapter, visibleChapters } from "@/lib/content";
 import { pickNextBook } from "@/lib/next-book";
 import { copyOf, isLocale } from "@/lib/ui";
 import type { Metadata } from "next";
@@ -40,11 +40,16 @@ export default async function ChapterPage({
     })
     .filter((entry): entry is ReaderChapterItem => entry !== null);
 
+  const bookTitles = Object.fromEntries(
+    books.map((b) => [b.id, bookCopy(b, locale).title]),
+  );
+
   return (
     <ChapterReader
       locale={locale}
       bookId={book.id}
       bookTitle={bookCopy(book, locale).title}
+      bookTitles={bookTitles}
       initialChapterId={chapter.id}
       items={items}
       nextBook={pickNextBook(book, locale)}
