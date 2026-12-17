@@ -1,6 +1,7 @@
 import { BookCover } from "@/components/BookCover";
 import { ContinueReadingBar } from "@/components/ContinueReadingBar";
 import { HallLibrary, type HallBookCard, type HallShelfMeta } from "@/components/HallLibrary";
+import { SubscribeBox } from "@/components/SubscribeBox";
 import { bookCopy, books, visibleChapters } from "@/lib/content";
 import { plainCardOf } from "@/lib/plain-cards";
 import { copyOf, isLocale } from "@/lib/ui";
@@ -11,7 +12,21 @@ import { notFound } from "next/navigation";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: copyOf(locale).site };
+  const copy = copyOf(locale);
+  return {
+    title: `${copy.site} · ${copy.heroTitle}`,
+    description: copy.heroLead,
+    openGraph: {
+      title: `${copy.site} · ${copy.heroTitle}`,
+      description: copy.heroLead,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${copy.site} · ${copy.heroTitle}`,
+      description: copy.heroLead,
+    },
+  };
 }
 
 export default async function HallPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -188,6 +203,8 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
           hotTopics: copy.hotTopics,
         }}
       />
+
+      <SubscribeBox locale={locale} variant="hall" />
 
       <footer className="hall-footer">
         <p className="hall-colophon">{copy.colophon}</p>

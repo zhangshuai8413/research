@@ -7615,3 +7615,403 @@ html[data-text-size="large"] .gauges-title {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── In-place Bookmark Chip, Selection Toolbar, Share & UserMenu Shelf ── */
+.bm-inline-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--copper-border);
+  background: var(--copper-soft-2);
+  color: var(--copper);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.bm-inline-chip:hover {
+  background: var(--copper);
+  color: var(--on-accent);
+  border-color: var(--copper);
+}
+
+.reader-share-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.reader-share-btn:hover {
+  border-color: var(--accent-border-strong);
+  background: var(--accent-soft-2);
+  color: var(--accent);
+}
+
+.bm-selection-toolbar {
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--featured-border);
+  background: var(--featured-bg-1);
+  color: var(--featured-ink);
+  box-shadow: 0 10px 24px -8px var(--shadow-ink-lg);
+}
+
+.bm-selection-action {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bm-selection-action:hover {
+  background: var(--featured-bg-2);
+}
+
+.bm-selection-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--featured-border);
+}
+
+.reader-share-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 75;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--featured-bg-1);
+  color: var(--featured-ink);
+  border: 1px solid var(--featured-border);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 550;
+  box-shadow: 0 12px 26px -10px var(--shadow-ink-lg);
+}
+
+/* UserMenu personal shelf summary */
+.user-shelf-box {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.user-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.user-shelf-title {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.user-shelf-export {
+  appearance: none;
+  border: 1px solid var(--accent-border-strong);
+  background: var(--accent-soft-2);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user-shelf-export:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.user-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.user-shelf-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line-subtle);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.user-shelf-stat:hover {
+  border-color: var(--accent-border-strong);
+  background: var(--accent-soft-2);
+}
+
+.user-shelf-stat strong {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.user-shelf-stat span {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ── Email Subscribe Box ── */
+.subscribe-box {
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 1px solid var(--accent-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.subscribe-box.is-reader {
+  margin: 18px 0;
+  padding: 18px 20px;
+  background: var(--surface);
+  grid-template-columns: 1fr;
+  gap: 14px;
+  text-align: left;
+}
+
+.subscribe-kicker {
+  display: inline-block;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.subscribe-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.subscribe-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.subscribe-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.subscribe-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13.5px;
+}
+
+.subscribe-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.subscribe-submit {
+  appearance: none;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.14s ease;
+}
+
+.subscribe-submit:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.subscribe-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.subscribe-error {
+  flex: 1 0 100%;
+  margin: 2px 0 0 6px;
+  font-size: 12.5px;
+  color: var(--copper);
+}
+
+.subscribe-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border-strong);
+  color: var(--accent);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.subscribe-done-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* ── Quote Share Card Modal ── */
+.quote-card-modal {
+  width: min(520px, 100%);
+  max-height: 90dvh;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 24px 50px -20px var(--shadow-ink-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.quote-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.quote-card-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  overflow: auto;
+  max-height: 56dvh;
+}
+
+.quote-card-canvas {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px -12px var(--shadow-ink-md);
+}
+
+.quote-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quote-card-themes {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.quote-theme-btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quote-theme-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .subscribe-box {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+}

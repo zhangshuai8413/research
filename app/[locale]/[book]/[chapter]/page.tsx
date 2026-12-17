@@ -16,7 +16,17 @@ export async function generateMetadata({
   const { locale, book, chapter } = await params;
   if (!isLocale(locale)) return {};
   const found = getReleasedChapter(book, chapter, locale);
-  return { title: found ? `${found.copy.title} · ${copyOf(locale).site}` : copyOf(locale).site };
+  const site = copyOf(locale).site;
+  if (!found) return { title: site };
+  const bCopy = bookCopy(found.book, locale);
+  const title = `${found.copy.title} · ${bCopy.title} · ${site}`;
+  const description = found.copy.stance || found.copy.summary || bCopy.stance;
+  return {
+    title,
+    description,
+    openGraph: { title, description, type: "article" },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 export default async function ChapterPage({

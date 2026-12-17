@@ -1,8 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { refreshBookInteractions } from "@/lib/book-interactions";
+import {
+  downloadBookmarksMarkdown,
+  refreshBookInteractions,
+  useBookInteractions,
+} from "@/lib/book-interactions";
 import type { Locale } from "@/lib/types";
+import { copyOf } from "@/lib/ui";
 import type { PublicUser } from "@/lib/user-auth";
 
 type UserMeResponse = {
@@ -36,8 +41,16 @@ function authErrorMessage(code: string, isZh: boolean): string {
   }
 }
 
-export function UserMenu({ locale }: { locale: Locale }) {
+export function UserMenu({
+  locale,
+  bookTitles,
+}: {
+  locale: Locale;
+  bookTitles?: Record<string, string>;
+}) {
   const isZh = locale === "zh";
+  const ui = copyOf(locale);
+  const { favorites, history, bookmarks } = useBookInteractions();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -253,6 +266,47 @@ export function UserMenu({ locale }: { locale: Locale }) {
 
           <div className="user-popover-body">
             {error ? <div className="user-error-banner">{error}</div> : null}
+
+            <div className="user-shelf-box">
+              <div className="user-shelf-head">
+                <span className="user-shelf-title">{ui.myShelfHeading}</span>
+                {bookmarks.length > 0 ? (
+                  <button
+                    type="button"
+                    className="user-shelf-export"
+                    onClick={() => downloadBookmarksMarkdown(bookmarks, bookTitles)}
+                  >
+                    {ui.bookmarkExportMd}
+                  </button>
+                ) : null}
+              </div>
+              <div className="user-shelf-grid">
+                <a
+                  className="user-shelf-stat"
+                  href={`/${locale}?tab=favorites#library-shelves`}
+                  onClick={() => setOpen(false)}
+                >
+                  <strong>{favorites.length}</strong>
+                  <span>{ui.filterFavorites}</span>
+                </a>
+                <a
+                  className="user-shelf-stat"
+                  href={`/${locale}?tab=bookmarks#library-shelves`}
+                  onClick={() => setOpen(false)}
+                >
+                  <strong>{bookmarks.length}</strong>
+                  <span>{ui.filterBookmarks}</span>
+                </a>
+                <a
+                  className="user-shelf-stat"
+                  href={`/${locale}?tab=history#library-shelves`}
+                  onClick={() => setOpen(false)}
+                >
+                  <strong>{history.length}</strong>
+                  <span>{ui.filterHistory}</span>
+                </a>
+              </div>
+            </div>
 
             {!user ? (
               <>

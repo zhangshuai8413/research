@@ -731,3 +731,53 @@ export async function deleteParagraphBookmark(id: string): Promise<void> {
     // ignore network error
   }
 }
+
+export function downloadBookmarksMarkdown(
+  bookmarks: ParagraphBookmark[],
+  bookTitles?: Record<string, string>,
+): void {
+  if (typeof window === "undefined" || bookmarks.length === 0) return;
+  const now = new Date();
+  const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+  const grouped = new Map<string, ParagraphBookmark[]>();
+  for (const bm of bookmarks) {
+    const list = grouped.get(bm.bookId) ?? [];
+    list.push(bm);
+    grouped.set(bm.bookId, list);
+  }
+
+  const lines: string[] = [
+    `# Clear Ledger · Bookmarks & Notes (${dateStr})`,
+    "",
+  ];
+
+  for (const [bookId, list] of grouped.entries()) {
+    const title = bookTitles?.[bookId] || bookId;
+    lines.push(`## ${title}`);
+    lines.push("");
+    for (const bm of list) {
+      const ch = bm.chapterTitle || bm.chapterId;
+      lines.push(`### ${ch}`);
+      lines.push("");
+      lines.push(`> ${bm.excerpt.replace(/\n+/g, " ")}`);
+      lines.push("");
+      if (bm.note) {
+        lines.push(bm.note);
+        lines.push("");
+      }
+      lines.push("---");
+      lines.push("");
+    }
+  }
+
+  const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = `clear-ledger-bookmarks-${dateStr}.md`;
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+  URL.revokeObjectURL(url);
+}

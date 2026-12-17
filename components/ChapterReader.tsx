@@ -9,13 +9,19 @@ import { ChapterSketch, LayoutGlyph } from "@/components/ChapterSketch";
 import { GlossaryText } from "@/components/GlossaryText";
 import { QuestionBox } from "@/components/QuestionBox";
 import {
+  QuoteShareCardModal,
+  type QuoteCardPayload,
+} from "@/components/QuoteShareCardModal";
+import {
   BookmarkEditorModal,
   BookmarkIcon,
+  extractCleanParagraphText,
   findBookmarkTargetElement,
   getBookmarkableParagraphs,
   ReaderBookmarkPopover,
   type BookmarkDraft,
 } from "@/components/ReaderBookmarks";
+import { SubscribeBox } from "@/components/SubscribeBox";
 import {
   recordBookVisit,
   useBookInteractions,
@@ -116,11 +122,13 @@ export function ChapterReader({
   const [bmPopoverOpen, setBmPopoverOpen] = useState(false);
   const [pickMode, setPickMode] = useState(false);
   const [bmDraft, setBmDraft] = useState<BookmarkDraft | null>(null);
+  const [quoteCard, setQuoteCard] = useState<QuoteCardPayload | null>(null);
   const [selectionPill, setSelectionPill] = useState<{
     top: number;
     left: number;
     draft: BookmarkDraft;
   } | null>(null);
+  const [shareToast, setShareToast] = useState<string | null>(null);
   const [openQuestions, setOpenQuestions] = useState<Record<string, boolean>>({});
   const [resumeIndex, setResumeIndex] = useState<number | null>(null);
 
@@ -142,6 +150,7 @@ export function ChapterReader({
   const pendingJumpIndexRef = useRef<number | null>(null);
   const pendingBookmarkJumpRef = useRef<ParagraphBookmark | null>(null);
   const highlightTimerRef = useRef<number | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
   const pendingQueryBmIdRef = useRef<string | null>(null);
   const suppressSpyUntilRef = useRef(0);
   const lastPrependAtRef = useRef(0);
@@ -288,14 +297,65 @@ export function ChapterReader({
     [bookId, endIndex, hasOverview, items, locale, scrollToBookmarkParagraph, startIndex],
   );
 
-  // Cleanup highlight timer on unmount
+  // Cleanup timers on unmount
   useEffect(() => {
     return () => {
       if (highlightTimerRef.current) {
         window.clearTimeout(highlightTimerRef.current);
       }
+      if (toastTimerRef.current) {
+        window.clearTimeout(toastTimerRef.current);
+      }
     };
   }, []);
+
+  const showShareToast = useCallback((message: string) => {
+    setShareToast(message);
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setShareToast(null);
+    }, 2000);
+  }, []);
+
+  const handleShareChapter = useCallback(async () => {
+    const activeItem = activeIndex >= 0 ? items[activeIndex] : null;
+    const path = activeItem ? `/${locale}/${bookId}/${activeItem.chapter.id}` : `/${locale}/${bookId}`;
+    const url = `${window.location.origin}${path}`;
+    const title = activeItem ? `${bookTitle} · ${activeItem.copy.title}` : bookTitle;
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        showShareToast(ui.shareCopied);
+        return;
+      }
+    } catch {
+      // fall through to Web Share if clipboard blocked
+    }
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title, url });
+      } catch {
+        // user cancelled share sheet
+      }
+    }
+  }, [activeIndex, bookId, bookTitle, items, locale, showShareToast, ui.shareCopied]);
+
+  const handleCopyQuote = useCallback(
+    async (draft: BookmarkDraft) => {
+      const url = `${window.location.origin}/${locale}/${bookId}/${draft.chapterId}`;
+      const formatted = `「${draft.excerpt}」\n——《${bookTitle} · ${draft.chapterTitle}》\n${url}`;
+      try {
+        await navigator.clipboard.writeText(formatted);
+        showShareToast(ui.quoteCopied);
+      } catch {
+        // ignore clipboard error
+      }
+    },
+    [bookId, bookTitle, locale, showShareToast, ui.quoteCopied],
+  );
 
   // Execute deferred paragraph jump once target chapter is mounted
   useEffect(() => {
@@ -334,23 +394,70 @@ export function ChapterReader({
     return () => window.clearTimeout(timer);
   }, [bookId, bookmarks, handleJumpToBookmark, interactionsHydrated]);
 
-  // Highlight bookmarked paragraphs in-place
+  // Highlight bookmarked paragraphs in-place and attach clickable inline note chips
   useEffect(() => {
     const stream = chapterStreamRef.current;
     if (!stream) return;
     stream.querySelectorAll(".has-paragraph-bookmark").forEach((node) => {
       node.classList.remove("has-paragraph-bookmark");
     });
+    stream.querySelectorAll(".bm-inline-chip").forEach((node) => node.remove());
 
+    const groupedByEl = new Map<HTMLElement, ParagraphBookmark[]>();
     for (const bm of bookBookmarks) {
       const articleEl = chapterRefs.current.get(bm.chapterId);
       if (!articleEl) continue;
       const target = findBookmarkTargetElement(articleEl, bm);
       if (target && target !== articleEl) {
         target.classList.add("has-paragraph-bookmark");
+        const list = groupedByEl.get(target) ?? [];
+        list.push(bm);
+        groupedByEl.set(target, list);
       }
     }
-  }, [bookBookmarks, startIndex, endIndex]);
+
+    const cleanups: Array<() => void> = [];
+    for (const [target, list] of groupedByEl.entries()) {
+      const primary = list[0];
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "bm-inline-chip";
+      chip.textContent =
+        list.length > 1 ? `${ui.bookmarkInlineChip} · ${list.length}` : ui.bookmarkInlineChip;
+      chip.title = primary.note ? primary.note.slice(0, 120) : ui.bookmarkNoNote;
+      chip.setAttribute("aria-label", ui.bookmarkEdit);
+
+      const onClick = (event: MouseEvent) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (list.length === 1) {
+          setBmDraft({
+            id: primary.id,
+            bookId: primary.bookId,
+            chapterId: primary.chapterId,
+            chapterTitle: primary.chapterTitle,
+            paragraphIndex: primary.paragraphIndex,
+            excerpt: primary.excerpt,
+            note: primary.note,
+          });
+        } else {
+          setTocOpen(false);
+          setBmPopoverOpen(true);
+        }
+      };
+
+      chip.addEventListener("click", onClick);
+      target.appendChild(chip);
+      cleanups.push(() => {
+        chip.removeEventListener("click", onClick);
+        chip.remove();
+      });
+    }
+
+    return () => {
+      for (const fn of cleanups) fn();
+    };
+  }, [bookBookmarks, startIndex, endIndex, ui.bookmarkEdit, ui.bookmarkInlineChip, ui.bookmarkNoNote]);
 
   // Exit pick mode on Escape
   useEffect(() => {
@@ -411,8 +518,12 @@ export function ChapterReader({
         return;
       }
 
-      const top = Math.max(64, rect.top - 44);
-      const left = Math.min(window.innerWidth - 90, Math.max(90, rect.left + rect.width / 2));
+      const top = Math.max(64, rect.top - 48);
+      const halfToolbar = Math.min(165, Math.floor(window.innerWidth / 2) - 12);
+      const left = Math.min(
+        window.innerWidth - halfToolbar,
+        Math.max(halfToolbar, rect.left + rect.width / 2),
+      );
 
       setSelectionPill({
         top,
@@ -466,7 +577,7 @@ export function ChapterReader({
     const paragraphEl = paragraphs[matchedIndex];
     const chapterId = articleEl.id.replace(/^chapter-/, "");
     const chapterItem = items.find((it) => it.chapter.id === chapterId);
-    const excerpt = (paragraphEl.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 260);
+    const excerpt = extractCleanParagraphText(paragraphEl).slice(0, 260);
     if (!excerpt) return;
 
     const existing = bookBookmarks.find(
@@ -961,6 +1072,25 @@ export function ChapterReader({
 
               <button
                 type="button"
+                className="reader-share-btn"
+                aria-label={ui.shareChapter}
+                title={ui.shareChapter}
+                onClick={() => void handleShareChapter()}
+              >
+                <svg className="bm-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path
+                    d="M10 3.25v9M6.75 6.5 10 3.25l3.25 3.25M4.5 11.25v3.5a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <button
+                type="button"
                 className={tocOpen ? "reader-toc-btn is-open" : "reader-toc-btn"}
                 aria-expanded={tocOpen}
                 onClick={() => {
@@ -1371,6 +1501,8 @@ export function ChapterReader({
 
           <BookActionBar bookId={bookId} locale={locale} showPrompt />
 
+          <SubscribeBox locale={locale} sourceBookId={bookId} variant="reader" />
+
           <div className="book-complete-actions">
             <a className="primary-cta" href={`/${locale}`}>
               ← {ui.backLibraryCta}
@@ -1411,24 +1543,65 @@ export function ChapterReader({
         </section>
       )}
       {selectionPill ? (
-        <button
-          type="button"
-          className="bm-selection-pill"
+        <div
+          className="bm-selection-toolbar"
           style={{ top: `${selectionPill.top}px`, left: `${selectionPill.left}px` }}
           onMouseDown={(event) => {
             event.preventDefault();
             event.stopPropagation();
           }}
-          onClick={() => {
-            const draft = selectionPill.draft;
-            setSelectionPill(null);
-            window.getSelection()?.removeAllRanges();
-            setBmDraft(draft);
-          }}
         >
-          <BookmarkIcon filled />
-          <span>{ui.bookmarkSelectionCta}</span>
-        </button>
+          <button
+            type="button"
+            className="bm-selection-action"
+            onClick={() => {
+              const draft = selectionPill.draft;
+              setSelectionPill(null);
+              window.getSelection()?.removeAllRanges();
+              setBmDraft(draft);
+            }}
+          >
+            <BookmarkIcon filled />
+            <span>{ui.bookmarkSelectionCta}</span>
+          </button>
+          <span className="bm-selection-sep" aria-hidden="true" />
+          <button
+            type="button"
+            className="bm-selection-action"
+            onClick={() => {
+              const draft = selectionPill.draft;
+              setSelectionPill(null);
+              window.getSelection()?.removeAllRanges();
+              setQuoteCard({
+                bookTitle,
+                chapterTitle: draft.chapterTitle,
+                quote: draft.excerpt,
+                url: `${window.location.origin}/${locale}/${bookId}/${draft.chapterId}`,
+              });
+            }}
+          >
+            <span>{ui.shareCardBtn}</span>
+          </button>
+          <span className="bm-selection-sep" aria-hidden="true" />
+          <button
+            type="button"
+            className="bm-selection-action"
+            onClick={() => {
+              const draft = selectionPill.draft;
+              setSelectionPill(null);
+              window.getSelection()?.removeAllRanges();
+              void handleCopyQuote(draft);
+            }}
+          >
+            <span>{ui.copyQuote}</span>
+          </button>
+        </div>
+      ) : null}
+
+      {shareToast ? (
+        <div className="reader-share-toast" role="status" aria-live="polite">
+          {shareToast}
+        </div>
       ) : null}
 
       {bmDraft ? (
@@ -1436,6 +1609,14 @@ export function ChapterReader({
           locale={locale}
           draft={bmDraft}
           onClose={() => setBmDraft(null)}
+        />
+      ) : null}
+
+      {quoteCard ? (
+        <QuoteShareCardModal
+          locale={locale}
+          payload={quoteCard}
+          onClose={() => setQuoteCard(null)}
         />
       ) : null}
     </main>

@@ -2,6 +2,7 @@ import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { LocaleAutoDetect } from "@/components/LocaleAutoDetect";
 import { SettingsMenu } from "@/components/SettingsMenu";
 import { UserMenu } from "@/components/UserMenu";
+import { bookCopy, books } from "@/lib/content";
 import { copyOf, isLocale } from "@/lib/ui";
 import { notFound } from "next/navigation";
 
@@ -15,6 +16,9 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const copy = copyOf(locale);
+  const bookTitles = Object.fromEntries(
+    books.map((b) => [b.id, bookCopy(b, locale).title]),
+  );
 
   return (
     <>
@@ -32,7 +36,7 @@ export default async function LocaleLayout({
             {copy.siteSub ? <span className="brand-sub">{copy.siteSub}</span> : null}
           </a>
           <div className="top-controls">
-            <UserMenu locale={locale} />
+            <UserMenu locale={locale} bookTitles={bookTitles} />
             <SettingsMenu locale={locale} />
             <LanguageSwitch locale={locale} />
           </div>

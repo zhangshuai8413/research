@@ -10,6 +10,7 @@ import { BookCover } from "@/components/BookCover";
 import {
   clearAllBookHistory,
   deleteParagraphBookmark,
+  downloadBookmarksMarkdown,
   removeBookHistoryItem,
   setBookReactionChoice,
   useBookInteractions,
@@ -104,6 +105,21 @@ export function HallLibrary({
   const [query, setQuery] = useState("");
   const [isStuck, setIsStuck] = useState(false);
   const [tabsOverflow, setTabsOverflow] = useState({ left: false, right: false });
+
+  // Support deep-linking directly to ?tab=favorites|history|bookmarks from UserMenu
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      const tab = url.searchParams.get("tab");
+      if (tab === "favorites" || tab === "history" || tab === "bookmarks" || tab === "beginner") {
+        setFilter(tab);
+        url.searchParams.delete("tab");
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    } catch {
+      // ignore URL errors
+    }
+  }, []);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
@@ -673,12 +689,28 @@ export function HallLibrary({
           </div>
         ) : (
           <section id="shelf-bookmarks" className="shelf-section">
-            <div className="shelf-head">
-              <div className="shelf-title-row">
-                <h2>{labels.filterBookmarks}</h2>
-                <span className="shelf-pill">{bookmarkItems.length}</span>
+            <div className="shelf-head shelf-head-row">
+              <div>
+                <div className="shelf-title-row">
+                  <h2>{labels.filterBookmarks}</h2>
+                  <span className="shelf-pill">{bookmarkItems.length}</span>
+                </div>
+                <p className="shelf-desc">{labels.bookmarksDesc}</p>
               </div>
-              <p className="shelf-desc">{labels.bookmarksDesc}</p>
+              <button
+                type="button"
+                className="history-clear-btn"
+                onClick={() => {
+                  const titleMap: Record<string, string> = {};
+                  for (const c of cards) titleMap[c.id] = c.title;
+                  downloadBookmarksMarkdown(
+                    bookmarkItems.map((item) => item.bm),
+                    titleMap,
+                  );
+                }}
+              >
+                {ui.bookmarkExportMd}
+              </button>
             </div>
             <ul className="hall-bm-grid">
               {bookmarkItems.map(({ bm, card }) => (

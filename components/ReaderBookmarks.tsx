@@ -31,13 +31,19 @@ const EXCLUDE_CLOSEST_SELECTOR = [
   "dialog",
 ].join(", ");
 
+export function extractCleanParagraphText(el: HTMLElement): string {
+  const clone = el.cloneNode(true) as HTMLElement;
+  clone.querySelectorAll(".bm-inline-chip").forEach((node) => node.remove());
+  return (clone.textContent ?? "").replace(/\s+/g, " ").trim();
+}
+
 export function getBookmarkableParagraphs(articleEl: HTMLElement): HTMLElement[] {
   const raw = Array.from(articleEl.querySelectorAll<HTMLElement>(CANDIDATE_SELECTOR));
   const filtered: HTMLElement[] = [];
 
   for (const el of raw) {
     if (el.closest(EXCLUDE_CLOSEST_SELECTOR)) continue;
-    const text = (el.textContent ?? "").replace(/\s+/g, " ").trim();
+    const text = extractCleanParagraphText(el);
     if (text.length < 6) continue;
     // If this element contains another matched <p> child, prefer the inner <p> blocks
     const hasInnerParagraph =
@@ -45,7 +51,7 @@ export function getBookmarkableParagraphs(articleEl: HTMLElement): HTMLElement[]
       Array.from(el.querySelectorAll<HTMLElement>("p")).some(
         (child) =>
           !child.closest(EXCLUDE_CLOSEST_SELECTOR) &&
-          (child.textContent ?? "").replace(/\s+/g, " ").trim().length >= 6,
+          extractCleanParagraphText(child).length >= 6,
       );
     if (hasInnerParagraph) continue;
     filtered.push(el);
