@@ -8495,3 +8495,305 @@ html[data-text-size="large"] .gauges-title {
   line-height: 1.5;
   color: var(--muted);
 }
+
+/* ── Desktop Floating Outline & Keyboard Shortcuts ── */
+.reader-floating-toc {
+  display: none;
+}
+
+@media (min-width: 1320px) {
+  .reader-floating-toc {
+    display: block;
+    position: fixed;
+    top: 86px;
+    left: max(18px, calc(50% - 620px));
+    width: 216px;
+    z-index: 26;
+    opacity: 0.72;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .reader-floating-toc:hover,
+  .reader-floating-toc:focus-within {
+    opacity: 1;
+  }
+
+  .reader-floating-toc.is-collapsed {
+    width: auto;
+  }
+}
+
+.reader-outline-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 14px -8px var(--shadow-ink-md);
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.reader-outline-expand:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.reader-outline-panel {
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 10px 10px;
+  box-shadow: 0 6px 22px -14px var(--shadow-ink-md);
+  max-height: calc(100vh - 124px);
+  display: flex;
+  flex-direction: column;
+}
+
+.reader-outline-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 6px 8px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.reader-outline-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reader-outline-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.reader-outline-eta {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.reader-outline-toggle {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reader-outline-toggle:hover {
+  color: var(--ink);
+  background: var(--paper-alt);
+}
+
+.reader-outline-overview {
+  margin-top: 6px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  text-align: left;
+  padding: 5px 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.reader-outline-overview:hover {
+  color: var(--accent);
+  background: var(--accent-soft-2);
+}
+
+.reader-outline-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reader-outline-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 6px 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.38;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.reader-outline-item:hover {
+  background: var(--paper-alt);
+  color: var(--ink);
+}
+
+.reader-outline-item.is-read {
+  color: var(--muted);
+}
+
+.reader-outline-item.is-active {
+  background: var(--accent-soft-2);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.reader-outline-num {
+  flex: 0 0 18px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  opacity: 0.72;
+  padding-top: 1px;
+}
+
+.reader-outline-item.is-active .reader-outline-num {
+  opacity: 1;
+}
+
+.reader-outline-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reader-outline-foot {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: flex-start;
+}
+
+.reader-outline-shortcuts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reader-outline-shortcuts:hover {
+  color: var(--accent);
+  background: var(--accent-soft-2);
+}
+
+.reader-outline-shortcuts kbd,
+.reader-shortcuts-list kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--paper-alt);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.reader-shortcuts-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(17, 20, 24, 0.48);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.reader-shortcuts-modal {
+  width: 100%;
+  max-width: 380px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.35);
+}
+
+.reader-shortcuts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.reader-shortcuts-head h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.reader-shortcuts-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.reader-shortcuts-close:hover {
+  color: var(--ink);
+  background: var(--paper-alt);
+}
+
+.reader-shortcuts-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reader-shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.reader-shortcut-row dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.reader-shortcut-row dd {
+  margin: 0;
+  color: var(--ink-soft);
+}

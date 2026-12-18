@@ -133,6 +133,8 @@ export function ChapterReader({
   const [shareToast, setShareToast] = useState<string | null>(null);
   const [openQuestions, setOpenQuestions] = useState<Record<string, boolean>>({});
   const [resumeIndex, setResumeIndex] = useState<number | null>(null);
+  const [outlineCollapsed, setOutlineCollapsed] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
   const { bookmarks, hydrated: interactionsHydrated } = useBookInteractions();
   const bookBookmarks = useMemo(
@@ -955,6 +957,112 @@ export function ChapterReader({
     setOpenQuestions((prev) => ({ ...prev, [chapterId]: !prev[chapterId] }));
   }
 
+  // Restore desktop outline collapsed preference
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("research-outline-collapsed") === "1") {
+        setOutlineCollapsed(true);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  function toggleOutlineCollapsed() {
+    setOutlineCollapsed((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem("research-outline-collapsed", next ? "1" : "0");
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }
+
+  // Keyboard shortcuts for desktop power readers
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (bmDraft || quoteCard) return;
+
+      if (event.key === "Escape") {
+        if (shortcutsOpen) {
+          event.preventDefault();
+          setShortcutsOpen(false);
+          return;
+        }
+        if (pickMode) {
+          event.preventDefault();
+          setPickMode(false);
+          return;
+        }
+        return;
+      }
+
+      if (event.key === "?") {
+        event.preventDefault();
+        setShortcutsOpen((prev) => !prev);
+        return;
+      }
+
+      if (shortcutsOpen) return;
+
+      if (event.key === "ArrowLeft" || event.key === "[") {
+        if (activeIndex > 0) {
+          event.preventDefault();
+          jumpToChapter(activeIndex - 1);
+        } else if (activeIndex === 0 && hasOverview) {
+          event.preventDefault();
+          scrollToOverview();
+        }
+        return;
+      }
+
+      if (event.key === "ArrowRight" || event.key === "]") {
+        if (activeIndex < 0 && items.length > 0) {
+          event.preventDefault();
+          jumpToChapter(0);
+        } else if (activeIndex >= 0 && activeIndex < items.length - 1) {
+          event.preventDefault();
+          jumpToChapter(activeIndex + 1);
+        }
+        return;
+      }
+
+      if (event.key === "t" || event.key === "T") {
+        if (!hasOverview || activeIndex >= 0) {
+          event.preventDefault();
+          setBmPopoverOpen(false);
+          setTocOpen((prev) => !prev);
+        }
+        return;
+      }
+
+      if (event.key === "b" || event.key === "B") {
+        if (!hasOverview || activeIndex >= 0) {
+          event.preventDefault();
+          setTocOpen(false);
+          setBmPopoverOpen(false);
+          setPickMode((prev) => !prev);
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeIndex, bmDraft, hasOverview, items.length, pickMode, quoteCard, shortcutsOpen]);
+
   const inOverview = hasOverview && activeIndex < 0;
   const initialRatio = !inOverview && items.length > 0 ? (activeIndex + 1) / items.length : 0;
   const prevHiddenItem = startIndex > 0 ? items[startIndex - 1] : null;
@@ -1637,6 +1745,168 @@ export function ChapterReader({
           payload={quoteCard}
           onClose={() => setQuoteCard(null)}
         />
+      ) : null}
+
+      {!inOverview && items.length > 1 ? (
+        <aside
+          className={
+            outlineCollapsed
+              ? "reader-floating-toc is-collapsed"
+              : "reader-floating-toc"
+          }
+          aria-label={ui.outlineTitle}
+        >
+          {outlineCollapsed ? (
+            <button
+              type="button"
+              className="reader-outline-expand"
+              onClick={toggleOutlineCollapsed}
+              title={ui.outlineShow}
+              aria-label={ui.outlineShow}
+            >
+              <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+                <path
+                  d="M4 5.5h12M4 10h9M4 14.5h12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span>{ui.outlineTitle}</span>
+            </button>
+          ) : (
+            <div className="reader-outline-panel">
+              <div className="reader-outline-head">
+                <div className="reader-outline-meta">
+                  <span className="reader-outline-title">{ui.outlineTitle}</span>
+                  <span className="reader-outline-eta">
+                    {ui.remainingMinutes(
+                      Math.max(1, (items.length - Math.max(0, activeIndex) - 1) * 2 + 1),
+                    )}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="reader-outline-toggle"
+                  onClick={toggleOutlineCollapsed}
+                  title={ui.outlineHide}
+                  aria-label={ui.outlineHide}
+                >
+                  ×
+                </button>
+              </div>
+              {hasOverview ? (
+                <button
+                  type="button"
+                  className="reader-outline-overview"
+                  onClick={scrollToOverview}
+                >
+                  ↑ {ui.bookOverview}
+                </button>
+              ) : null}
+              <ol className="reader-outline-list">
+                {items.map((entry, idx) => {
+                  const isActive = idx === activeIndex;
+                  const isRead = idx < activeIndex;
+                  return (
+                    <li key={entry.chapter.id}>
+                      <button
+                        type="button"
+                        className={[
+                          "reader-outline-item",
+                          isActive ? "is-active" : "",
+                          isRead ? "is-read" : "",
+                        ]
+                          .filter(Boolean)
+                          .join(" ")}
+                        aria-current={isActive ? "true" : undefined}
+                        onClick={() => jumpToChapter(idx)}
+                      >
+                        <span className="reader-outline-num">
+                          {isRead ? "✓" : String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="reader-outline-text">{entry.copy.title}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+              <div className="reader-outline-foot">
+                <button
+                  type="button"
+                  className="reader-outline-shortcuts"
+                  onClick={() => setShortcutsOpen(true)}
+                >
+                  <kbd>?</kbd>
+                  <span>{ui.shortcutsBtn}</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </aside>
+      ) : null}
+
+      {shortcutsOpen ? (
+        <div
+          className="reader-shortcuts-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={ui.shortcutsTitle}
+          onClick={() => setShortcutsOpen(false)}
+        >
+          <div className="reader-shortcuts-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="reader-shortcuts-head">
+              <h3>{ui.shortcutsTitle}</h3>
+              <button
+                type="button"
+                className="reader-shortcuts-close"
+                aria-label={ui.zoomClose}
+                onClick={() => setShortcutsOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+            <dl className="reader-shortcuts-list">
+              <div className="reader-shortcut-row">
+                <dt>
+                  <kbd>←</kbd> <kbd>→</kbd>
+                </dt>
+                <dd>{ui.shortcutPrevNext}</dd>
+              </div>
+              <div className="reader-shortcut-row">
+                <dt>
+                  <kbd>T</kbd>
+                </dt>
+                <dd>{ui.shortcutToc}</dd>
+              </div>
+              <div className="reader-shortcut-row">
+                <dt>
+                  <kbd>B</kbd>
+                </dt>
+                <dd>{ui.shortcutBookmark}</dd>
+              </div>
+              <div className="reader-shortcut-row">
+                <dt>
+                  <kbd>⌘K</kbd> / <kbd>/</kbd>
+                </dt>
+                <dd>{ui.shortcutSearch}</dd>
+              </div>
+              <div className="reader-shortcut-row">
+                <dt>
+                  <kbd>?</kbd>
+                </dt>
+                <dd>{ui.shortcutHelp}</dd>
+              </div>
+              <div className="reader-shortcut-row">
+                <dt>
+                  <kbd>Esc</kbd>
+                </dt>
+                <dd>{ui.shortcutEsc}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       ) : null}
     </main>
   );
