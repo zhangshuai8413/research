@@ -111,6 +111,18 @@ type Summary = {
 };
 
 type FeedbackStatus = "new" | "accepted" | "shipped" | "ignored";
+type SubscriberRow = {
+  email: string;
+  locale: string;
+  sourceBookId: string | null;
+  sourceBookTitle: string | null;
+  createdAt: number;
+};
+type SubscribersData = {
+  total: number;
+  byLocale: Record<string, number>;
+  subscribers: SubscriberRow[];
+};
 type FeedbackAttachment = {
   id: string;
   feedbackId: string;
@@ -297,6 +309,7 @@ export default function AdminAnalyticsPage() {
   const [from, setFrom] = useState(daysAgo(6));
   const [to, setTo] = useState(today());
   const [data, setData] = useState<Summary | null>(null);
+  const [subscribersData, setSubscribersData] = useState<SubscribersData | null>(null);
   const [feedback, setFeedback] = useState<FeedbackItem[]>([]);
   const [previewAttachment, setPreviewAttachment] = useState<FeedbackAttachment | null>(null);
   const [tab, setTab] = useState<"overview" | "visits" | "feedback">("overview");
@@ -339,6 +352,17 @@ export default function AdminAnalyticsPage() {
     return () => window.clearTimeout(timer);
   }, [codeCooldown]);
 
+  const loadSubscribers = useCallback(async () => {
+    try {
+      const res = await fetch("/api/analytics/subscribers", { credentials: "same-origin" });
+      if (!res.ok) return;
+      const json = (await res.json()) as SubscribersData;
+      setSubscribersData(json);
+    } catch {
+      // ignore
+    }
+  }, []);
+
   const loadFeedback = useCallback(async () => {
     try {
       const res = await fetch("/api/analytics/feedback", { credentials: "same-origin" });
@@ -354,7 +378,13 @@ export default function AdminAnalyticsPage() {
     async (nextAppId?: string) => {
       setLoading(true);
       setError("");
-      const params = new URLSearchParams({ from, to, appId: nextAppId || appId || "research" });
+      const targetApp = nextAppId || appId || "research";
+      const params = new URLSearchParams({ from, to, appId: targetApp });
+      if (targetApp === "research") {
+        void loadSubscribers();
+      } else {
+        setSubscribersData(null);
+      }
       const res = await fetch(`/api/analytics/summary?${params}`, {
         credentials: "same-origin",
       });
@@ -377,7 +407,7 @@ export default function AdminAnalyticsPage() {
       setVisitPage(1);
       void loadFeedback();
     },
-    [appId, from, to, loadFeedback],
+    [appId, from, to, loadFeedback, loadSubscribers],
   );
 
   useEffect(() => {
@@ -1576,6 +1606,76 @@ export default function AdminAnalyticsPage() {
                       ) : null}
                     </tbody>
                   </table>
+
+                  {subscribersData ? (
+                    <div style={{ marginTop: 20 }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: 12,
+                          flexWrap: "wrap",
+                          marginBottom: 10,
+                        }}
+                      >
+                        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                          <strong>邮箱订阅明细（共 {subscribersData.total}）</strong>
+                          {Object.entries(subscribersData.byLocale).map(([loc, cnt]) => (
+                            <span
+                              key={loc}
+                              style={{
+                                fontSize: 12,
+                                padding: "2px 8px",
+                                borderRadius: 999,
+                                background: "rgba(30,77,58,0.1)",
+                                color: "#1e4d3a",
+                              }}
+                            >
+                              {loc}: {cnt}
+                            </span>
+                          ))}
+                        </div>
+                        <a
+                          href="/api/analytics/subscribers?format=csv"
+                          download
+                          className="admin-tab"
+                          style={{ textDecoration: "none" }}
+                        >
+                          导出 CSV ↓
+                        </a>
+                      </div>
+                      <table className="matrix">
+                        <thead>
+                          <tr>
+                            <th>邮箱</th>
+                            <th>语种</th>
+                            <th>来源专题</th>
+                            <th>订阅时间</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {subscribersData.subscribers.map((sub) => (
+                            <tr key={sub.email}>
+                              <td>{sub.email}</td>
+                              <td>{sub.locale}</td>
+                              <td>{sub.sourceBookTitle || sub.sourceBookId || "大厅"}</td>
+                              <td>
+                                {sub.createdAt
+                                  ? new Date(sub.createdAt).toLocaleString("zh-CN")
+                                  : "-"}
+                              </td>
+                            </tr>
+                          ))}
+                          {!subscribersData.subscribers.length ? (
+                            <tr>
+                              <td colSpan={4}>暂无订阅者</td>
+                            </tr>
+                          ) : null}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
                 </section>
               ) : null}
 

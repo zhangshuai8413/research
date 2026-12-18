@@ -211,3 +211,45 @@ export async function getActiveSubscriberCount(): Promise<number> {
   const store = await readLocalStore();
   return Object.values(store.subscribers).filter((item) => item.status === "active").length;
 }
+
+export async function listActiveSubscribers(limit = 500): Promise<EmailSubscriberRecord[]> {
+  const safeLimit = Math.max(1, Math.min(2000, Math.floor(limit)));
+  const db = await getD1();
+  if (db) {
+    await ensureSubscriberTable(db);
+    const rows = await db
+      .prepare(
+        `SELECT email, locale, source_book_id, user_id, status, created_at, updated_at
+         FROM email_subscribers
+         WHERE status = 'active'
+         ORDER BY created_at DESC
+         LIMIT ?`,
+      )
+      .bind(safeLimit)
+      .all<{
+        email: string;
+        locale: string;
+        source_book_id: string | null;
+        user_id: string | null;
+        status: "active" | "unsubscribed";
+        created_at: number;
+        updated_at: number;
+      }>();
+
+    return (rows.results ?? []).map((row) => ({
+      email: row.email,
+      locale: row.locale || "zh",
+      sourceBookId: row.source_book_id ?? null,
+      userId: row.user_id ?? null,
+      status: row.status === "unsubscribed" ? "unsubscribed" : "active",
+      createdAt: Number(row.created_at) || 0,
+      updatedAt: Number(row.updated_at) || 0,
+    }));
+  }
+
+  const store = await readLocalStore();
+  return Object.values(store.subscribers)
+    .filter((item) => item.status === "active")
+    .sort((a, b) => b.createdAt - a.createdAt)
+    .slice(0, safeLimit);
+}
