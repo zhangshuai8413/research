@@ -54,7 +54,7 @@
 
 ---
 
-## 三、调研推进队列（6 个 Sprint · 共 31 个工作单元）
+## 三、调研推进队列（8 个 Sprint · 共 45 个工作单元）
 
 > 组合角色说明：**A 类** = 时代级颠覆 / 高赔率成长；**B 类** = 稳健复利现金牛；**C 类** = 周期资源 / 困境反转。
 
@@ -128,6 +128,34 @@
 | [ ] | Day 29 | **任天堂（Nintendo, 7974.T）** *(跨市场镜像：迪士尼)* | B+ 类 | 百年常青 IP 复利库（马里奥/宝可梦/塞尔达）的跨世代提价权、Switch 2 硬件换机周期与数字版软件毛利抬升、电影/主题乐园 IP 破圈与零负债巨额净现金安全垫 | 苹果、腾讯控股、日本五大商社 | `nintendo_7974_deep_research_report.md` | |
 | [ ] | Day 30 | **信越化学（Shin-Etsu Chemical, 4063.T）** | B+ 类 | 全球半导体硅片（30%+ 第一）+ 光刻胶 + 北美 PVC 双轮垄断、50 年穿越周期的极致成本纪律与长协锁价、日本半导体材料“不可替代极核”与现金回购节奏 | 台积电、SK 海力士、日本五大商社 | `shin_etsu_4063_deep_research_report.md` | |
 | [ ] | Day 31 | **三星生物（Samsung Biologics, 207940.KS）** *(跨市场镜像：药明康德 / Lonza)* | A/B 类 | 全球大分子生物药 CDMO 产能规模与交付良率壁垒、长单在手订单（Backlog）真实能见度、美国《生物安全法》转单红利与 5/6 号工厂重 CapEx 折旧节奏 | 药明康德、礼来、SK 海力士 | `samsung_biologics_207940_deep_research_report.md` | |
+
+---
+
+### Sprint 7：全球顶级收租型复利（填补 7 大空白行业 · Gemini 直研）
+
+| 进度 | Day | 标的（代码） | 角色 | 核心排雷抓手与必答问题 | 联动存量研报 | 目标 Memo 文件 | 核心结论打卡（完成后填） |
+| :---: | :---: | :--- | :---: | :--- | :--- | :--- | :--- |
+| [ ] | Day 32 | **GE Aerospace（GE）** *(附 TransDigm 对标)* | B+ 类 | 全球商用航发装机基数与 30 年售后维保（Aftermarket）“剃须刀+刀片”垄断、LEAP 发动机交付与供应链瓶颈、长单服务协议（CSA）会计确认与 FCF 转化；**沉淀航空航天与售后维保 Playbook** | GE Vernova、伯克希尔、福耀玻璃 | `ge_aerospace_ge_deep_research_report.md` | |
+| [ ] | Day 33 | **林德集团（Linde, LIN）** | B+ 类 | 工业气体全球霸主：15–20 年现场制气“照付不议（Take-or-Pay）”+ 能源成本自动转嫁条款、区域管道密度自然垄断、高 ROIC 下的在建项目积压（Backlog）与稳健回购；**沉淀工业气体自然垄断 Playbook** | 长江电力、中国神华、信越化学 | `linde_lin_deep_research_report.md` | |
+| [ ] | Day 34 | **新思科技（Synopsys, SNPS）** *(附 Cadence 对标)* | A/B 类 | 芯片设计 EDA 80%+ 毛利双寡头总闸门、Ansys 350 亿美元并购后的商誉/有息负债去杠杆节奏、AI 定制芯片（ASIC）浪潮下的订阅提价权与对华出口管制边界；**沉淀工业软件/EDA Playbook** | 台积电、英伟达、博通、北方华创 | `synopsys_snps_deep_research_report.md` | |
+| [ ] | Day 35 | **直觉外科（Intuitive Surgical, ISRG）** *(附丹纳赫 DHR 对标)* | A/B 类 | 达芬奇手术机器人（da Vinci 5）全球装机垄断与 ~80% 一次性高毛利耗材复购飞轮、GLP-1 减重药对减重手术量的真实冲击边界、医院资本开支周期与租赁占比变化；**沉淀高端医械装机+耗材 Playbook** | 礼来、迈瑞医疗、药明康德 | `intuitive_surgical_isrg_deep_research_report.md` | |
+| [ ] | Day 36 | **标普全球（S&P Global, SPGI）** *(附穆迪 MCO 对标)* | B+ 类 | 全球发债信用评级制度性双寡头（60%+ 营利率）+ 标普 500 指数被动资管 AUM 许可收租、高利率再融资墙（Maturity Wall）带来的发债周期弹性、并购 IHS Markit 后的整合与缩股效率；**沉淀金融基础设施与评级收租 Playbook** | Visa、港交所、摩根大通、伯克希尔 | `sp_global_spgi_deep_research_report.md` | |
+| [ ] | Day 37 | **Costco（COST）** *(附麦当劳 MCD / 爱马仕 RMS.PA 对标)* | B+ 类 | 会员费贡献 ~70% 营业利润的“规模经济共享”飞轮、14% 毛利硬上限与 90%+ 续费率护城河、Kirkland 自有品牌渗透与海外开店空间、50x+ 高估值是否透支未来五年复利；**沉淀会员制零售与特许品牌 Playbook** | 亚马逊、农夫山泉、贵州茅台 | `costco_cost_deep_research_report.md` | |
+| [ ] | Day 38 | **Booking Holdings（BKNG）** *(跨市场镜像：携程 9961.HK)* | B+ 类 | 全球轻资产 OTA 抽佣王者（欧洲单体酒店议价权）、直客 App 占比提升对冲 Google 获客税、替代住宿对抗 Airbnb 的真实增速、零库存负营运资金与高强度注销式缩股回购 | 携程集团、美团、Google、Visa | `booking_bkng_deep_research_report.md` | |
+
+---
+
+### Sprint 8：AI 终极卖水人与全球高流量科技/颠覆者（Gemini 直研）
+
+| 进度 | Day | 标的（代码） | 角色 | 核心排雷抓手与必答问题 | 联动存量研报 | 目标 Memo 文件 | 核心结论打卡（完成后填） |
+| :---: | :---: | :--- | :---: | :--- | :--- | :--- | :--- |
+| [ ] | Day 39 | **阿斯麦（ASML）** | A/B 类 | 全球唯一 EUV / High-NA EUV 光刻机绝对垄断、净新增订单（Net Bookings）季度剧烈波动穿透、台积电/英特尔/三星扩产节奏与对华 DUV 出口及维保限制压测、高毛利装机维保（IBM）压舱比例 | 台积电、英特尔、SK 海力士、北方华创 | `asml_deep_research_report.md` | |
+| [ ] | Day 40 | **GE Vernova（GEV）** | A/C+ 类 | AI 数据中心供电长久期总枢纽：重型燃气轮机（Gas Power）与高压电网设备（Electrification）3–7 年积压订单与定价权、海上风电亏损包袱出清进度、与 Vertiv 形成“长久期电网+短久期液冷”哑铃对冲 | Vertiv、长江电力、GE Aerospace | `ge_vernova_gev_deep_research_report.md` | |
+| [ ] | Day 41 | **安费诺（Amphenol, APH）** *(跨市场镜像：立讯精密)* | B+ 类 | AI 高速铜缆/背板连接器核心受益者 + 20 年 30 倍复利的极致去中心化并购机器（200+ 事业部）、通信/汽车/军工多下游抗周期结构、高强度并购下的 ROIC 与商誉质量核验 | 立讯精密、英伟达、博通、中际旭创 | `amphenol_aph_deep_research_report.md` | |
+| [ ] | Day 42 | **爱德万测试（Advantest, 6857.T）** | A/C+ 类 | AI GPU 与 HBM4 晶圆/芯片测试机台全球绝对霸主（单颗 AI 芯片测试时长成倍膨胀）、与泰瑞达（TER）双寡头格局、日股半导体高弹性周期水位与 X 日语区高传播引流 | 台积电、英伟达、SK 海力士、信越化学 | `advantest_6857_deep_research_report.md` | |
+| [ ] | Day 43 | **CrowdStrike（CRWD）** *(附 Palo Alto PANW 对标)* | A/B 类 | 企业级网络安全“数字安保税”与单代理平台整合（Falcon 平台模块渗透率）、2024 蓝屏宕机事件后的留存与法务尾险出清、高 SBC 稀释下的真实 FCF 与 GAAP 盈利拐点；**沉淀网络安全 SaaS Playbook** | 微软、Google、亚马逊 | `crowdstrike_crwd_deep_research_report.md` | |
+| [ ] | Day 44 | **Meta（META）** | A/B 类 | 全球最高效 AI 广告印钞机（Reels/Advantage+ 转化率）vs. 开源 Llama 与激进 AI CapEx 折旧斜率、Reality Labs 每年百亿美元级亏损黑洞边界、扎克伯格双层股权治理与真实扣 SBC 估值 | Google、腾讯控股、微软、英伟达 | `meta_deep_research_report.md` | |
+| [ ] | Day 45 | **Constellation Software（CSU.TO）** *(附 Palantir PLTR / Rocket Lab RKLB 雷达)* | B+ 类 | 垂直行业软件（VMS）永续小额并购百倍复利教科书：极度分散化资本配置、高留存零流失维护费现金流、分拆 Topicus/Lumine 后的资本再投资天花板与 ROIIC 衰减测试；**沉淀垂直软件并购复利 Playbook** | 微软、安费诺、伯克希尔 | `constellation_software_csu_deep_research_report.md` | |
 
 ---
 
