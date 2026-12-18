@@ -2,6 +2,7 @@ import { Chart, Sparkline } from "@/components/Chart";
 import { DeepDiveSection } from "@/components/DeepDiveSection";
 import { GlossaryText } from "@/components/GlossaryText";
 import { MermaidDiagramClient } from "@/components/MermaidDiagramClient";
+import { ZoomableBlock } from "@/components/ZoomableBlock";
 import { chartOf, layoutOf } from "@/lib/chapter";
 import type {
   Chapter,
@@ -405,30 +406,32 @@ function ChapterBodyMain({
 
   if (layout === "matrix" && copy.matrix) {
     return (
-      <div className="matrix-wrap">
-        <table className="matrix">
-          <thead>
-            <tr>
-              <th scope="col">{locale === "zh" ? "维度" : "Dimension"}</th>
-              {copy.matrix.headers.map((header) => (
-                <th key={header} scope="col">
-                  {header}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {copy.matrix.rows.map((row) => (
-              <tr key={row.label}>
-                <th scope="row">{row.label}</th>
-                {row.cells.map((cell, index) => (
-                  <td key={`${row.label}-${index}`}>{cell}</td>
+      <ZoomableBlock locale={locale} title={copy.title} swipeable>
+        <div className="matrix-wrap">
+          <table className="matrix">
+            <thead>
+              <tr>
+                <th scope="col">{locale === "zh" ? "维度" : "Dimension"}</th>
+                {copy.matrix.headers.map((header) => (
+                  <th key={header} scope="col">
+                    {header}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {copy.matrix.rows.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  {row.cells.map((cell, index) => (
+                    <td key={`${row.label}-${index}`}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </ZoomableBlock>
     );
   }
 
@@ -856,54 +859,56 @@ function ChapterBodyMain({
           </div>
         ) : null}
 
-        <div className="sheet-table-scroll">
-          <table className="sheet-table">
-            <thead>
-              <tr>
-                <th scope="col">{zh ? "项目 / 实体" : "Item / Entity"}</th>
-                {headers.map((header) => (
-                  <th key={header} scope="col">
-                    {header}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => {
-                const rowClasses = [
-                  row.rowKind && row.rowKind !== "normal" ? `is-${row.rowKind}` : "",
-                  row.indent ? `is-indent-${row.indent}` : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ");
-                return (
-                  <tr key={`${row.label}-${row.sublabel ?? ""}`} className={rowClasses || undefined}>
-                    <th scope="row" className="sheet-row-head">
-                      <div className="sheet-row-title">
-                        <span>{row.label}</span>
-                        {row.badge ? (
-                          <span className={`sheet-pill is-${row.tone ?? "neutral"}`}>{row.badge}</span>
-                        ) : null}
-                      </div>
-                      {row.sublabel ? <div className="sheet-row-sub">{row.sublabel}</div> : null}
+        <ZoomableBlock locale={locale} title={copy.title} swipeable>
+          <div className="sheet-table-scroll">
+            <table className="sheet-table">
+              <thead>
+                <tr>
+                  <th scope="col">{zh ? "项目 / 实体" : "Item / Entity"}</th>
+                  {headers.map((header) => (
+                    <th key={header} scope="col">
+                      {header}
                     </th>
-                    {row.cells.map((cell, index) => {
-                      const cellTone = typeof cell === "string" ? undefined : cell.tone;
-                      return (
-                        <td
-                          key={`${row.label}-${index}`}
-                          className={cellTone ? `sheet-cell is-tone-${cellTone}` : undefined}
-                        >
-                          {renderSheetCell(cell, locale)}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => {
+                  const rowClasses = [
+                    row.rowKind && row.rowKind !== "normal" ? `is-${row.rowKind}` : "",
+                    row.indent ? `is-indent-${row.indent}` : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ");
+                  return (
+                    <tr key={`${row.label}-${row.sublabel ?? ""}`} className={rowClasses || undefined}>
+                      <th scope="row" className="sheet-row-head">
+                        <div className="sheet-row-title">
+                          <span>{row.label}</span>
+                          {row.badge ? (
+                            <span className={`sheet-pill is-${row.tone ?? "neutral"}`}>{row.badge}</span>
+                          ) : null}
+                        </div>
+                        {row.sublabel ? <div className="sheet-row-sub">{row.sublabel}</div> : null}
+                      </th>
+                      {row.cells.map((cell, index) => {
+                        const cellTone = typeof cell === "string" ? undefined : cell.tone;
+                        return (
+                          <td
+                            key={`${row.label}-${index}`}
+                            className={cellTone ? `sheet-cell is-tone-${cellTone}` : undefined}
+                          >
+                            {renderSheetCell(cell, locale)}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </ZoomableBlock>
 
         {callout ? (
           <aside className={`feishu-callout is-${callout.tone ?? "info"}`}>
@@ -918,7 +923,11 @@ function ChapterBodyMain({
   }
 
   if (layout === "sankey" && copy.sankey) {
-    return <SankeyDiagram data={copy.sankey} locale={locale} fallbackTitle={copy.title} />;
+    return (
+      <ZoomableBlock locale={locale} title={copy.title} swipeable>
+        <SankeyDiagram data={copy.sankey} locale={locale} fallbackTitle={copy.title} />
+      </ZoomableBlock>
+    );
   }
 
   if (layout === "mermaid" && copy.mermaid?.code) {
@@ -926,15 +935,17 @@ function ChapterBodyMain({
   }
 
   return (
-    <Chart
-      kind={chartOf(chapter)}
-      categories={copy.categories ?? []}
-      values={chapter.values ?? []}
-      seriesName={copy.seriesName ?? copy.title}
-      suffix={copy.suffix ?? ""}
-      comboChart={copy.comboChart}
-      stackedChart={copy.stackedChart}
-      scatterChart={copy.scatterChart}
-    />
+    <ZoomableBlock locale={locale} title={copy.seriesName ?? copy.title}>
+      <Chart
+        kind={chartOf(chapter)}
+        categories={copy.categories ?? []}
+        values={chapter.values ?? []}
+        seriesName={copy.seriesName ?? copy.title}
+        suffix={copy.suffix ?? ""}
+        comboChart={copy.comboChart}
+        stackedChart={copy.stackedChart}
+        scatterChart={copy.scatterChart}
+      />
+    </ZoomableBlock>
   );
 }

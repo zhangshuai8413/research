@@ -136,6 +136,7 @@ export function ChapterReader({
   const [outlineCollapsed, setOutlineCollapsed] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [mobileChromeHidden, setMobileChromeHidden] = useState(false);
+  const [expandAllDeepDives, setExpandAllDeepDives] = useState(false);
 
   const { bookmarks, hydrated: interactionsHydrated } = useBookInteractions();
   const bookBookmarks = useMemo(
@@ -958,16 +959,33 @@ export function ChapterReader({
     setOpenQuestions((prev) => ({ ...prev, [chapterId]: !prev[chapterId] }));
   }
 
-  // Restore desktop outline collapsed preference
+  // Restore desktop outline collapsed & deep-dive density preference
   useEffect(() => {
     try {
       if (window.localStorage.getItem("research-outline-collapsed") === "1") {
         setOutlineCollapsed(true);
       }
+      if (window.localStorage.getItem("research-deepdive-mode") === "expanded") {
+        setExpandAllDeepDives(true);
+      }
     } catch {
       // ignore storage errors
     }
   }, []);
+
+  function toggleDeepDiveDensity() {
+    setExpandAllDeepDives((prev) => {
+      const next = !prev;
+      const mode = next ? "expanded" : "progressive";
+      try {
+        window.localStorage.setItem("research-deepdive-mode", mode);
+      } catch {
+        // ignore storage errors
+      }
+      window.dispatchEvent(new CustomEvent("research:density-change", { detail: { mode } }));
+      return next;
+    });
+  }
 
   function toggleOutlineCollapsed() {
     setOutlineCollapsed((prev) => {
@@ -1295,6 +1313,18 @@ export function ChapterReader({
                 <span>{ui.bookOverview}</span>
                 <span aria-hidden="true">{hasOverview ? "↑" : "→"}</span>
               </a>
+              <button
+                type="button"
+                className={
+                  expandAllDeepDives
+                    ? "reader-density-pill is-active"
+                    : "reader-density-pill"
+                }
+                aria-pressed={expandAllDeepDives}
+                onClick={toggleDeepDiveDensity}
+              >
+                {expandAllDeepDives ? ui.densityExpanded : ui.densityStandard}
+              </button>
             </div>
             <ol ref={tocListRef} className="reader-toc-list">
               {items.map((entry, idx) => {
@@ -1871,6 +1901,19 @@ export function ChapterReader({
                 })}
               </ol>
               <div className="reader-outline-foot">
+                <button
+                  type="button"
+                  className={
+                    expandAllDeepDives
+                      ? "reader-density-pill is-active"
+                      : "reader-density-pill"
+                  }
+                  aria-pressed={expandAllDeepDives}
+                  onClick={toggleDeepDiveDensity}
+                  title={ui.densityLabel}
+                >
+                  {expandAllDeepDives ? ui.densityExpanded : ui.densityStandard}
+                </button>
                 <button
                   type="button"
                   className="reader-outline-shortcuts"

@@ -64,6 +64,38 @@ export function DeepDiveSection({
   const [allExpanded, setAllExpanded] = useState(false);
   const [activeMore, setActiveMore] = useState<DeepDiveMore | null>(null);
 
+  // Sync with global reading density preference ("progressive" | "expanded")
+  useEffect(() => {
+    const applyMode = (expanded: boolean) => {
+      const root = sectionRef.current;
+      if (!root) return;
+      bulkTogglingRef.current = true;
+      const detailsList = root.querySelectorAll<HTMLDetailsElement>(":scope > details");
+      detailsList.forEach((el) => {
+        el.open = expanded;
+      });
+      setAllExpanded(expanded);
+      queueMicrotask(() => {
+        bulkTogglingRef.current = false;
+      });
+    };
+
+    try {
+      if (window.localStorage.getItem("research-deepdive-mode") === "expanded") {
+        applyMode(true);
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    const onDensityChange = (event: Event) => {
+      const detail = (event as CustomEvent<{ mode?: string }>).detail;
+      applyMode(detail?.mode === "expanded");
+    };
+    window.addEventListener("research:density-change", onDensityChange);
+    return () => window.removeEventListener("research:density-change", onDensityChange);
+  }, []);
+
   // Sync Layer 3 native modal <dialog> with showModal() and Safari light-dismiss fallback
   useEffect(() => {
     const dialog = dialogRef.current;
