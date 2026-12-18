@@ -142,6 +142,7 @@ export function ChapterReader({
   const [ttsChapterIdx, setTtsChapterIdx] = useState<number | null>(null);
   const ttsRunIdRef = useRef(0);
   const ttsActiveNodeRef = useRef<HTMLElement | null>(null);
+  const ttsNextTimerRef = useRef<number | null>(null);
 
   const { bookmarks, hydrated: interactionsHydrated } = useBookInteractions();
   const bookBookmarks = useMemo(
@@ -151,6 +152,7 @@ export function ChapterReader({
 
   const barSentinelRef = useRef<HTMLDivElement | null>(null);
   const stickyBarRef = useRef<HTMLDivElement | null>(null);
+  const mobileDockRef = useRef<HTMLElement | null>(null);
   const chapterStreamRef = useRef<HTMLDivElement | null>(null);
   const progressFillRef = useRef<HTMLDivElement | null>(null);
   const tocListRef = useRef<HTMLOListElement | null>(null);
@@ -227,8 +229,10 @@ export function ChapterReader({
   useEffect(() => {
     if (!tocOpen && !bmPopoverOpen) return;
     const onPointerDown = (event: MouseEvent | TouchEvent) => {
+      const targetNode = event.target as Node;
       const bar = stickyBarRef.current;
-      if (bar && !bar.contains(event.target as Node)) {
+      const dock = mobileDockRef.current;
+      if (bar && !bar.contains(targetNode) && !(dock && dock.contains(targetNode))) {
         setTocOpen(false);
         setBmPopoverOpen(false);
       }
@@ -327,6 +331,10 @@ export function ChapterReader({
 
   const stopTts = useCallback(() => {
     ttsRunIdRef.current += 1;
+    if (ttsNextTimerRef.current) {
+      window.clearTimeout(ttsNextTimerRef.current);
+      ttsNextTimerRef.current = null;
+    }
     clearTtsHighlight();
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
@@ -354,7 +362,7 @@ export function ChapterReader({
 
       const nodes = Array.from(
         articleEl.querySelectorAll<HTMLElement>(
-          "h1.chapter-heading, h2.chapter-heading, p.stance, .thesis-card p, .chapter-summary, p.lead, .compare-col li, .timeline-body, .flow-step-text, .scenario-body, .horizon-body",
+          "h1.chapter-heading, h2.chapter-heading, p.stance, .thesis-card p, .chapter-summary, p.lead, .feishu-callout-body, .compare-col li, .timeline-body, .flow-step-text, .scenario-body, .horizon-body",
         ),
       ).filter((el) => {
         const text = extractCleanParagraphText(el).trim();
@@ -389,7 +397,11 @@ export function ChapterReader({
           const nextIdx = targetIdx + 1;
           if (nextIdx < items.length) {
             jumpToChapter(nextIdx);
-            window.setTimeout(() => {
+            if (ttsNextTimerRef.current) {
+              window.clearTimeout(ttsNextTimerRef.current);
+            }
+            ttsNextTimerRef.current = window.setTimeout(() => {
+              ttsNextTimerRef.current = null;
               if (ttsRunIdRef.current === runId) {
                 startTtsFromChapter(nextIdx, speechRate);
               }
@@ -471,6 +483,10 @@ export function ChapterReader({
   useEffect(() => {
     return () => {
       ttsRunIdRef.current += 1;
+      if (ttsNextTimerRef.current) {
+        window.clearTimeout(ttsNextTimerRef.current);
+        ttsNextTimerRef.current = null;
+      }
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
@@ -1177,7 +1193,7 @@ export function ChapterReader({
       ) {
         return;
       }
-      if (bmDraft || quoteCard) return;
+      if (bmDraft || quoteCard || document.querySelector("dialog[open]")) return;
 
       if (event.key === "Escape") {
         if (shortcutsOpen) {
@@ -2146,6 +2162,7 @@ export function ChapterReader({
 
       {!inOverview && items.length > 0 ? (
         <nav
+          ref={mobileDockRef}
           className={
             mobileChromeHidden ? "reader-mobile-dock is-hidden" : "reader-mobile-dock"
           }

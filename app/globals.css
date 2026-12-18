@@ -9083,6 +9083,18 @@ html[data-text-size="large"] .gauges-title {
   max-width: 960px;
 }
 
+@media (min-width: 1320px) and (max-width: 1459px) {
+  :root[data-measure="wide"] .reader-floating-toc {
+    display: none;
+  }
+}
+
+@media (min-width: 1460px) {
+  :root[data-measure="wide"] .reader-floating-toc {
+    left: max(16px, calc(50% - 716px));
+  }
+}
+
 :root[data-font-style="sans"] .chapter-stream {
   font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif;
 }
