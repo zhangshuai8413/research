@@ -9612,3 +9612,14 @@ html[data-text-size="large"] .gauges-title {
   background: var(--accent);
   color: #fff;
 }
+
+/* Offscreen >=300px brand icon for WeChat / QQ in-app share card thumbnail fallback */
+.wx-share-thumb {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 320px;
+  height: 320px;
+  opacity: 0;
+  pointer-events: none;
+}

@@ -28,11 +28,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title,
     description,
+    alternates: { canonical: `/${locale}/${bookId}` },
     openGraph: {
       title,
       description,
+      siteName: site,
+      url: `/${locale}/${bookId}`,
+      locale,
       type: "article",
-      images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: title }],
+      images: [
+        { url: "/og-cover.png", width: 1200, height: 630, alt: title },
+        { url: "/icon-512.png", width: 512, height: 512, alt: site },
+      ],
     },
     twitter: {
       card: "summary_large_image",

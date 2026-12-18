@@ -29,7 +29,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description: "把百页财报与行业研报，拆成一本能读完的图解书。",
     robots: isPublicSite(host) ? undefined : { index: false, follow: false },
     icons: {
-      icon: "/icon-192.png",
+      icon: [
+        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      shortcut: "/icon-192.png",
       apple: "/apple-touch-icon.png",
     },
     appleWebApp: {
@@ -38,7 +42,11 @@ export async function generateMetadata(): Promise<Metadata> {
       statusBarStyle: "default",
     },
     openGraph: {
-      images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "明账 · Clear Ledger" }],
+      siteName: "明账 · Clear Ledger",
+      images: [
+        { url: "/og-cover.png", width: 1200, height: 630, alt: "明账 · Clear Ledger" },
+        { url: "/icon-512.png", width: 512, height: 512, alt: "明账 · Clear Ledger" },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -53,9 +61,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const host = (hdrs.get("x-forwarded-host") || hdrs.get("host") || "").split(":")[0].toLowerCase();
   const locale = isActiveLocale(headerLocale) ? headerLocale : "zh";
   const showTestBanner = host.startsWith("test.") || appEnv() === "test";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://research.alan-design.win";
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        <meta itemProp="image" content={`${siteUrl}/icon-512.png`} />
         <link
           rel="alternate"
           type="application/rss+xml"
@@ -65,6 +75,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
+        {/* Offscreen >=300px brand image for WeChat/QQ in-app share card thumbnail fallback */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/icon-512.png"
+          alt=""
+          width={320}
+          height={320}
+          aria-hidden="true"
+          className="wx-share-thumb"
+        />
         {showTestBanner ? (
           <div className="env-test-banner" role="status">
             {locale === "zh"

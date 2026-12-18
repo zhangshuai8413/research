@@ -13,18 +13,26 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const copy = copyOf(locale);
+  const title = `${copy.site} · ${copy.heroTitle}`;
   return {
-    title: `${copy.site} · ${copy.heroTitle}`,
+    title,
     description: copy.heroLead,
+    alternates: { canonical: `/${locale}` },
     openGraph: {
-      title: `${copy.site} · ${copy.heroTitle}`,
+      title,
       description: copy.heroLead,
+      siteName: copy.site,
+      url: `/${locale}`,
+      locale,
       type: "website",
-      images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: copy.site }],
+      images: [
+        { url: "/og-cover.png", width: 1200, height: 630, alt: copy.site },
+        { url: "/icon-512.png", width: 512, height: 512, alt: copy.site },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${copy.site} · ${copy.heroTitle}`,
+      title,
       description: copy.heroLead,
       images: ["/og-cover.png"],
     },
