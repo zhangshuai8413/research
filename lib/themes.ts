@@ -4,7 +4,10 @@ export type ThemeId = "paper" | "ft" | "sage" | "porcelain" | "slate";
 
 export const DEFAULT_THEME: ThemeId = "paper";
 export const THEME_STORAGE_KEY = "research-theme";
+export const THEME_AUTO_STORAGE_KEY = "research-theme-auto";
 export const TEXT_SIZE_STORAGE_KEY = "research-text-size";
+export const MEASURE_STORAGE_KEY = "research-measure";
+export const FONT_STYLE_STORAGE_KEY = "research-font-style";
 
 export interface ThemeOption {
   id: ThemeId;

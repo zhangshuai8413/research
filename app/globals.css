@@ -9076,3 +9076,118 @@ html[data-text-size="large"] .gauges-title {
     background: var(--paper-alt);
   }
 }
+
+/* ── Typography Preferences (Measure, Font Style, Auto Dark) & TTS Player ── */
+:root[data-measure="wide"] .reader-main,
+:root[data-measure="wide"] .book-main {
+  max-width: 960px;
+}
+
+:root[data-font-style="sans"] .chapter-stream {
+  font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}
+
+.settings-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.settings-label-row .settings-label {
+  margin-bottom: 0;
+}
+
+.settings-auto-btn {
+  border: 1px solid var(--line);
+  background: var(--paper-alt);
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.settings-auto-btn:hover,
+.settings-auto-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft-2);
+  color: var(--accent);
+}
+
+.reader-share-btn.is-tts-active {
+  border-color: var(--accent);
+  background: var(--accent-soft-2);
+  color: var(--accent);
+}
+
+.is-tts-speaking {
+  background: color-mix(in srgb, var(--accent-soft-2) 72%, transparent);
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.reader-tts-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  z-index: 48;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(92vw, 440px);
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+  .reader-tts-bar {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.reader-tts-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.reader-tts-btn {
+  border: 1px solid var(--line);
+  background: var(--paper-alt);
+  color: var(--ink);
+  border-radius: 999px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.reader-tts-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.reader-tts-btn.is-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}

@@ -137,6 +137,11 @@ export function ChapterReader({
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [mobileChromeHidden, setMobileChromeHidden] = useState(false);
   const [expandAllDeepDives, setExpandAllDeepDives] = useState(false);
+  const [ttsStatus, setTtsStatus] = useState<"idle" | "playing" | "paused">("idle");
+  const [ttsRate, setTtsRate] = useState<number>(1);
+  const [ttsChapterIdx, setTtsChapterIdx] = useState<number | null>(null);
+  const ttsRunIdRef = useRef(0);
+  const ttsActiveNodeRef = useRef<HTMLElement | null>(null);
 
   const { bookmarks, hydrated: interactionsHydrated } = useBookInteractions();
   const bookBookmarks = useMemo(
@@ -303,6 +308,175 @@ export function ChapterReader({
     [bookId, endIndex, hasOverview, items, locale, scrollToBookmarkParagraph, startIndex],
   );
 
+  const showShareToast = useCallback((message: string) => {
+    setShareToast(message);
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setShareToast(null);
+    }, 2000);
+  }, []);
+
+  const clearTtsHighlight = useCallback(() => {
+    if (ttsActiveNodeRef.current) {
+      ttsActiveNodeRef.current.classList.remove("is-tts-speaking");
+      ttsActiveNodeRef.current = null;
+    }
+  }, []);
+
+  const stopTts = useCallback(() => {
+    ttsRunIdRef.current += 1;
+    clearTtsHighlight();
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setTtsStatus("idle");
+    setTtsChapterIdx(null);
+  }, [clearTtsHighlight]);
+
+  const startTtsFromChapter = useCallback(
+    (targetIdx: number, rateOverride?: number) => {
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+        showShareToast(ui.ttsUnsupported);
+        return;
+      }
+      const entry = items[targetIdx];
+      if (!entry) {
+        stopTts();
+        return;
+      }
+      const articleEl = chapterRefs.current.get(entry.chapter.id);
+      if (!articleEl) {
+        stopTts();
+        return;
+      }
+
+      const nodes = Array.from(
+        articleEl.querySelectorAll<HTMLElement>(
+          "h1.chapter-heading, h2.chapter-heading, p.stance, .thesis-card p, .chapter-summary, p.lead, .compare-col li, .timeline-body, .flow-step-text, .scenario-body, .horizon-body",
+        ),
+      ).filter((el) => {
+        const text = extractCleanParagraphText(el).trim();
+        return text.length >= 4 && !el.closest("dialog");
+      });
+
+      const queue =
+        nodes.length > 0
+          ? nodes.map((el) => ({ el, text: extractCleanParagraphText(el) }))
+          : [{ el: articleEl, text: `${entry.copy.title}。${entry.copy.stance ?? ""}` }];
+
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      clearTtsHighlight();
+
+      const runId = ++ttsRunIdRef.current;
+      const langMap: Record<Locale, string> = {
+        zh: "zh-CN",
+        en: "en-US",
+        ja: "ja-JP",
+        ko: "ko-KR",
+      };
+      const speechRate = rateOverride ?? ttsRate;
+
+      setTtsChapterIdx(targetIdx);
+      setTtsStatus("playing");
+
+      const speakAt = (pos: number) => {
+        if (ttsRunIdRef.current !== runId) return;
+        if (pos >= queue.length) {
+          clearTtsHighlight();
+          const nextIdx = targetIdx + 1;
+          if (nextIdx < items.length) {
+            jumpToChapter(nextIdx);
+            window.setTimeout(() => {
+              if (ttsRunIdRef.current === runId) {
+                startTtsFromChapter(nextIdx, speechRate);
+              }
+            }, 420);
+          } else {
+            setTtsStatus("idle");
+            setTtsChapterIdx(null);
+          }
+          return;
+        }
+
+        const item = queue[pos];
+        clearTtsHighlight();
+        item.el.classList.add("is-tts-speaking");
+        ttsActiveNodeRef.current = item.el;
+        const rect = item.el.getBoundingClientRect();
+        if (rect.top < 80 || rect.bottom > window.innerHeight - 100) {
+          item.el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        const utterance = new SpeechSynthesisUtterance(item.text);
+        utterance.lang = langMap[locale] ?? "zh-CN";
+        utterance.rate = speechRate;
+        utterance.onend = () => {
+          if (ttsRunIdRef.current === runId) {
+            speakAt(pos + 1);
+          }
+        };
+        utterance.onerror = () => {
+          if (ttsRunIdRef.current === runId) {
+            clearTtsHighlight();
+            setTtsStatus("idle");
+            setTtsChapterIdx(null);
+          }
+        };
+        synth.speak(utterance);
+      };
+
+      speakAt(0);
+    },
+    [clearTtsHighlight, items, locale, showShareToast, stopTts, ttsRate, ui.ttsUnsupported],
+  );
+
+  const handleToggleTts = useCallback(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      showShareToast(ui.ttsUnsupported);
+      return;
+    }
+    const synth = window.speechSynthesis;
+    if (ttsStatus === "playing") {
+      synth.pause();
+      setTtsStatus("paused");
+      return;
+    }
+    if (ttsStatus === "paused") {
+      synth.resume();
+      setTtsStatus("playing");
+      return;
+    }
+    const startIdx = Math.max(0, activeIndex);
+    if (activeIndex < 0 && items.length > 0) {
+      jumpToChapter(0);
+      window.setTimeout(() => startTtsFromChapter(0), 260);
+      return;
+    }
+    startTtsFromChapter(startIdx);
+  }, [activeIndex, items.length, showShareToast, startTtsFromChapter, ttsStatus, ui.ttsUnsupported]);
+
+  const handleCycleTtsRate = useCallback(() => {
+    const rates = [1, 1.25, 1.5, 1.75];
+    const next = rates[(rates.indexOf(ttsRate) + 1) % rates.length] ?? 1;
+    setTtsRate(next);
+    if (ttsStatus !== "idle" && ttsChapterIdx !== null) {
+      startTtsFromChapter(ttsChapterIdx, next);
+    }
+  }, [startTtsFromChapter, ttsChapterIdx, ttsRate, ttsStatus]);
+
+  // Stop speech synthesis cleanly on unmount
+  useEffect(() => {
+    return () => {
+      ttsRunIdRef.current += 1;
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
   // Cleanup timers on unmount
   useEffect(() => {
     return () => {
@@ -313,16 +487,6 @@ export function ChapterReader({
         window.clearTimeout(toastTimerRef.current);
       }
     };
-  }, []);
-
-  const showShareToast = useCallback((message: string) => {
-    setShareToast(message);
-    if (toastTimerRef.current) {
-      window.clearTimeout(toastTimerRef.current);
-    }
-    toastTimerRef.current = window.setTimeout(() => {
-      setShareToast(null);
-    }, 2000);
   }, []);
 
   const handleShareChapter = useCallback(async () => {
@@ -1238,6 +1402,25 @@ export function ChapterReader({
 
               <button
                 type="button"
+                className={ttsStatus !== "idle" ? "reader-share-btn is-tts-active" : "reader-share-btn"}
+                aria-label={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
+                title={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
+                onClick={handleToggleTts}
+              >
+                <svg className="bm-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path
+                    d="M3.5 11.5v-1a6.5 6.5 0 0 1 13 0v1M4.5 11.5h1.5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1.5 1.5 0 0 1-1.5-1.5v-2a1.5 1.5 0 0 1 1-1.5Zm11 0H14a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1a1.5 1.5 0 0 0 1.5-1.5v-2a1.5 1.5 0 0 0-1-1.5Z"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <button
+                type="button"
                 className="reader-share-btn"
                 aria-label={ui.shareChapter}
                 title={ui.shareChapter}
@@ -1789,6 +1972,39 @@ export function ChapterReader({
             }}
           >
             <span>{ui.copyQuote}</span>
+          </button>
+        </div>
+      ) : null}
+
+      {ttsStatus !== "idle" && ttsChapterIdx !== null ? (
+        <div className="reader-tts-bar" role="region" aria-label={ui.ttsListen}>
+          <button
+            type="button"
+            className="reader-tts-btn is-primary"
+            onClick={handleToggleTts}
+            aria-label={ttsStatus === "playing" ? ui.ttsPause : ui.ttsResume}
+          >
+            {ttsStatus === "playing" ? "❚❚" : "▶"}
+          </button>
+          <span className="reader-tts-title">
+            {items[ttsChapterIdx]?.copy.title ?? bookTitle}
+          </span>
+          <button
+            type="button"
+            className="reader-tts-btn"
+            onClick={handleCycleTtsRate}
+            title={ui.ttsSpeed}
+          >
+            {ttsRate}x
+          </button>
+          <button
+            type="button"
+            className="reader-tts-btn"
+            onClick={stopTts}
+            aria-label={ui.ttsStop}
+            title={ui.ttsStop}
+          >
+            ✕
           </button>
         </div>
       ) : null}

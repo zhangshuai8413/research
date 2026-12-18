@@ -5,8 +5,11 @@ import { FeedbackModal } from "@/components/FeedbackModal";
 import type { Locale } from "@/lib/types";
 import {
   DEFAULT_THEME,
+  FONT_STYLE_STORAGE_KEY,
   isThemeId,
+  MEASURE_STORAGE_KEY,
   TEXT_SIZE_STORAGE_KEY,
+  THEME_AUTO_STORAGE_KEY,
   THEME_STORAGE_KEY,
   THEMES,
   type ThemeId,
@@ -16,24 +19,37 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME);
+  const [autoDark, setAutoDark] = useState(false);
   const [largeText, setLargeText] = useState(false);
+  const [wideMeasure, setWideMeasure] = useState(false);
+  const [sansFont, setSansFont] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     try {
+      const savedAuto = window.localStorage.getItem(THEME_AUTO_STORAGE_KEY) === "1";
+      setAutoDark(savedAuto);
+
       const domTheme = document.documentElement.dataset.theme;
       const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-      const resolvedTheme = isThemeId(domTheme)
-        ? domTheme
-        : isThemeId(savedTheme)
-          ? savedTheme
+      const resolvedTheme = isThemeId(savedTheme)
+        ? savedTheme
+        : isThemeId(domTheme)
+          ? domTheme
           : DEFAULT_THEME;
       setTheme(resolvedTheme);
-      if (resolvedTheme === DEFAULT_THEME) {
-        delete document.documentElement.dataset.theme;
-      } else {
-        document.documentElement.dataset.theme = resolvedTheme;
-      }
+
+      const applyResolvedTheme = (isDarkOs: boolean) => {
+        const effective = savedAuto && isDarkOs ? "slate" : resolvedTheme;
+        if (effective === DEFAULT_THEME) {
+          delete document.documentElement.dataset.theme;
+        } else {
+          document.documentElement.dataset.theme = effective;
+        }
+      };
+
+      const media = window.matchMedia?.("(prefers-color-scheme: dark)");
+      applyResolvedTheme(Boolean(media?.matches));
 
       const savedSize = window.localStorage.getItem(TEXT_SIZE_STORAGE_KEY);
       const isLarge =
@@ -42,10 +58,42 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
       if (isLarge) {
         document.documentElement.dataset.textSize = "large";
       }
+
+      const savedMeasure = window.localStorage.getItem(MEASURE_STORAGE_KEY);
+      const isWide =
+        document.documentElement.dataset.measure === "wide" || savedMeasure === "wide";
+      setWideMeasure(isWide);
+      if (isWide) {
+        document.documentElement.dataset.measure = "wide";
+      }
+
+      const savedFont = window.localStorage.getItem(FONT_STYLE_STORAGE_KEY);
+      const isSans =
+        document.documentElement.dataset.fontStyle === "sans" || savedFont === "sans";
+      setSansFont(isSans);
+      if (isSans) {
+        document.documentElement.dataset.fontStyle = "sans";
+      }
     } catch {
       // ignore storage errors
     }
   }, []);
+
+  useEffect(() => {
+    if (!autoDark || !window.matchMedia) return;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => {
+      const effective = media.matches ? "slate" : theme;
+      if (effective === DEFAULT_THEME) {
+        delete document.documentElement.dataset.theme;
+      } else {
+        document.documentElement.dataset.theme = effective;
+      }
+    };
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, [autoDark, theme]);
 
   useEffect(() => {
     if (!open) return;
@@ -69,6 +117,7 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
 
   function selectTheme(next: ThemeId) {
     setTheme(next);
+    setAutoDark(false);
     if (next === DEFAULT_THEME) {
       delete document.documentElement.dataset.theme;
     } else {
@@ -76,6 +125,54 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
     }
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      window.localStorage.setItem(THEME_AUTO_STORAGE_KEY, "0");
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function toggleAutoDark() {
+    setAutoDark((prev) => {
+      const next = !prev;
+      const prefersDark = Boolean(window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+      const effective = next && prefersDark ? "slate" : theme;
+      if (effective === DEFAULT_THEME) {
+        delete document.documentElement.dataset.theme;
+      } else {
+        document.documentElement.dataset.theme = effective;
+      }
+      try {
+        window.localStorage.setItem(THEME_AUTO_STORAGE_KEY, next ? "1" : "0");
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }
+
+  function selectMeasure(nextWide: boolean) {
+    setWideMeasure(nextWide);
+    if (nextWide) {
+      document.documentElement.dataset.measure = "wide";
+    } else {
+      delete document.documentElement.dataset.measure;
+    }
+    try {
+      window.localStorage.setItem(MEASURE_STORAGE_KEY, nextWide ? "wide" : "normal");
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function selectFontStyle(nextSans: boolean) {
+    setSansFont(nextSans);
+    if (nextSans) {
+      document.documentElement.dataset.fontStyle = "sans";
+    } else {
+      delete document.documentElement.dataset.fontStyle;
+    }
+    try {
+      window.localStorage.setItem(FONT_STYLE_STORAGE_KEY, nextSans ? "sans" : "serif");
     } catch {
       // ignore storage errors
     }
@@ -141,7 +238,17 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
           </div>
 
           <div className="settings-section">
-            <div className="settings-label">{isZh ? "阅读主题 · 财报护眼色板" : "Reading Theme"}</div>
+            <div className="settings-label-row">
+              <div className="settings-label">{isZh ? "阅读主题 · 财报护眼色板" : "Reading Theme"}</div>
+              <button
+                type="button"
+                className={autoDark ? "settings-auto-btn is-active" : "settings-auto-btn"}
+                aria-pressed={autoDark}
+                onClick={toggleAutoDark}
+              >
+                {isZh ? "跟随系统深色" : "Auto dark"}
+              </button>
+            </div>
             <div
               className="theme-list"
               role="radiogroup"
@@ -223,6 +330,55 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
               >
                 <span className="size-sample is-large">Aa</span>
                 <span>{isZh ? "大字版" : "Large"}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="settings-section is-divider">
+            <div className="settings-label">{isZh ? "版心宽度与字体" : "Layout & Typography"}</div>
+            <div className="size-segmented" role="radiogroup" aria-label={isZh ? "版心宽度" : "Reading width"}>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={!wideMeasure}
+                className={!wideMeasure ? "size-btn is-active" : "size-btn"}
+                onClick={() => selectMeasure(false)}
+              >
+                <span>{isZh ? "标准栏宽" : "Standard"}</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={wideMeasure}
+                className={wideMeasure ? "size-btn is-active" : "size-btn"}
+                onClick={() => selectMeasure(true)}
+              >
+                <span>{isZh ? "宽栏看表" : "Wide"}</span>
+              </button>
+            </div>
+            <div
+              className="size-segmented"
+              style={{ marginTop: "8px" }}
+              role="radiogroup"
+              aria-label={isZh ? "字体风格" : "Font style"}
+            >
+              <button
+                type="button"
+                role="radio"
+                aria-checked={!sansFont}
+                className={!sansFont ? "size-btn is-active" : "size-btn"}
+                onClick={() => selectFontStyle(false)}
+              >
+                <span>{isZh ? "书卷衬线" : "Serif"}</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={sansFont}
+                className={sansFont ? "size-btn is-active" : "size-btn"}
+                onClick={() => selectFontStyle(true)}
+              >
+                <span>{isZh ? "清晰无衬线" : "Sans"}</span>
               </button>
             </div>
           </div>

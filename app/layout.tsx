@@ -5,7 +5,10 @@ import { isActiveLocale } from "@/lib/locales";
 import { appEnv, isPublicSite } from "@/lib/env";
 import {
   DEFAULT_THEME,
+  FONT_STYLE_STORAGE_KEY,
+  MEASURE_STORAGE_KEY,
   TEXT_SIZE_STORAGE_KEY,
+  THEME_AUTO_STORAGE_KEY,
   THEME_STORAGE_KEY,
   THEMES,
 } from "@/lib/themes";
@@ -15,7 +18,7 @@ const NON_DEFAULT_THEMES = THEMES.map((t) => t.id)
   .filter((id) => id !== DEFAULT_THEME)
   .join("|");
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});if(t&&/^(?:${NON_DEFAULT_THEMES})$/.test(t)){document.documentElement.dataset.theme=t;}var s=localStorage.getItem(${JSON.stringify(TEXT_SIZE_STORAGE_KEY)});if(s==="large"){document.documentElement.dataset.textSize="large";}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var auto=localStorage.getItem(${JSON.stringify(THEME_AUTO_STORAGE_KEY)})==="1";var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});if(auto&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="slate";}else if(t&&/^(?:${NON_DEFAULT_THEMES})$/.test(t)){document.documentElement.dataset.theme=t;}var s=localStorage.getItem(${JSON.stringify(TEXT_SIZE_STORAGE_KEY)});if(s==="large"){document.documentElement.dataset.textSize="large";}var m=localStorage.getItem(${JSON.stringify(MEASURE_STORAGE_KEY)});if(m==="wide"){document.documentElement.dataset.measure="wide";}var f=localStorage.getItem(${JSON.stringify(FONT_STYLE_STORAGE_KEY)});if(f==="sans"){document.documentElement.dataset.fontStyle="sans";}}catch(e){}})();`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const host = (await headers()).get("host");
