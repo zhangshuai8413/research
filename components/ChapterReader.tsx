@@ -135,6 +135,7 @@ export function ChapterReader({
   const [resumeIndex, setResumeIndex] = useState<number | null>(null);
   const [outlineCollapsed, setOutlineCollapsed] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [mobileChromeHidden, setMobileChromeHidden] = useState(false);
 
   const { bookmarks, hydrated: interactionsHydrated } = useBookInteractions();
   const bookBookmarks = useMemo(
@@ -1074,10 +1075,47 @@ export function ChapterReader({
   const overviewCtaLabel =
     resumeIndex !== null ? ui.continueReading(resumeIndex + 1) : ui.startReading;
 
+  // Mobile auto-hide sticky top bar on downward scroll, reveal on upward scroll
+  useEffect(() => {
+    if (inOverview || tocOpen || bmPopoverOpen || pickMode) {
+      setMobileChromeHidden(false);
+      return;
+    }
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        if (window.innerWidth > 768) {
+          setMobileChromeHidden(false);
+          lastY = window.scrollY;
+          return;
+        }
+        const currentY = window.scrollY;
+        const delta = currentY - lastY;
+        if (currentY < 120) {
+          setMobileChromeHidden(false);
+        } else if (delta > 16) {
+          setMobileChromeHidden(true);
+        } else if (delta < -12) {
+          setMobileChromeHidden(false);
+        }
+        lastY = currentY;
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [bmPopoverOpen, inOverview, pickMode, tocOpen]);
+
   const stickyBarClass = [
     "reader-nav-sticky",
     inOverview ? "is-book-page" : "",
     isBarStuck ? "is-stuck" : "",
+    mobileChromeHidden ? "is-mobile-hidden" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -1845,6 +1883,78 @@ export function ChapterReader({
             </div>
           )}
         </aside>
+      ) : null}
+
+      {!inOverview && items.length > 0 ? (
+        <nav
+          className={
+            mobileChromeHidden ? "reader-mobile-dock is-hidden" : "reader-mobile-dock"
+          }
+          aria-label={ui.tocLabel}
+        >
+          <button
+            type="button"
+            className="reader-dock-btn"
+            disabled={activeIndex <= 0 && !hasOverview}
+            onClick={() => {
+              if (activeIndex > 0) {
+                jumpToChapter(activeIndex - 1);
+              } else if (activeIndex === 0 && hasOverview) {
+                scrollToOverview();
+              }
+            }}
+          >
+            <span className="reader-dock-icon" aria-hidden="true">←</span>
+            <span>{ui.mobileMenuPrev}</span>
+          </button>
+
+          <button
+            type="button"
+            className={tocOpen ? "reader-dock-btn is-active" : "reader-dock-btn"}
+            onClick={() => {
+              setMobileChromeHidden(false);
+              setBmPopoverOpen(false);
+              setTocOpen((prev) => !prev);
+            }}
+          >
+            <span className="reader-dock-num">
+              {Math.max(1, activeIndex + 1)}/{items.length}
+            </span>
+            <span>{ui.mobileMenuToc}</span>
+          </button>
+
+          <button
+            type="button"
+            className={bmPopoverOpen ? "reader-dock-btn is-active" : "reader-dock-btn"}
+            onClick={() => {
+              setMobileChromeHidden(false);
+              setTocOpen(false);
+              setBmPopoverOpen((prev) => !prev);
+            }}
+          >
+            <span className="reader-dock-icon-wrap">
+              <BookmarkIcon filled={bookBookmarks.length > 0} />
+              {bookBookmarks.length > 0 ? (
+                <span className="reader-dock-badge">{bookBookmarks.length}</span>
+              ) : null}
+            </span>
+            <span>{ui.mobileMenuBookmark}</span>
+          </button>
+
+          <button
+            type="button"
+            className="reader-dock-btn"
+            disabled={activeIndex >= items.length - 1}
+            onClick={() => {
+              if (activeIndex < items.length - 1) {
+                jumpToChapter(activeIndex + 1);
+              }
+            }}
+          >
+            <span className="reader-dock-icon" aria-hidden="true">→</span>
+            <span>{ui.mobileMenuNext}</span>
+          </button>
+        </nav>
       ) : null}
 
       {shortcutsOpen ? (
