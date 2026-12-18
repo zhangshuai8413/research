@@ -1,17 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { MouseEvent as ReactMouseEvent } from "react";
+import type { MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import { BookActionBar, BookFavoriteButton } from "@/components/BookActionBar";
-import { BookCover } from "@/components/BookCover";
 import { ChapterBody } from "@/components/ChapterBody";
-import { ChapterSketch, LayoutGlyph } from "@/components/ChapterSketch";
 import { GlossaryText } from "@/components/GlossaryText";
-import { QuestionBox } from "@/components/QuestionBox";
-import {
-  QuoteShareCardModal,
-  type QuoteCardPayload,
-} from "@/components/QuoteShareCardModal";
+import { LayoutGlyph } from "@/components/LayoutGlyph";
+import type { QuoteCardPayload } from "@/components/QuoteShareCardModal";
 import {
   BookmarkEditorModal,
   BookmarkIcon,
@@ -22,6 +18,15 @@ import {
   type BookmarkDraft,
 } from "@/components/ReaderBookmarks";
 import { SubscribeBox } from "@/components/SubscribeBox";
+
+const QuoteShareCardModal = dynamic(
+  () => import("@/components/QuoteShareCardModal").then((m) => m.QuoteShareCardModal),
+  { ssr: false }
+);
+const QuestionBox = dynamic(
+  () => import("@/components/QuestionBox").then((m) => m.QuestionBox),
+  { ssr: false }
+);
 import {
   recordBookVisit,
   useBookInteractions,
@@ -91,6 +96,9 @@ export function ChapterReader({
   bookTitles,
   initialChapterId,
   items,
+  bookCover,
+  nextBookCover,
+  chapterSketches,
   nextBook,
   relatedBooks,
   overview,
@@ -101,6 +109,9 @@ export function ChapterReader({
   bookTitles?: Record<string, string>;
   initialChapterId?: string;
   items: ReaderChapterItem[];
+  bookCover?: ReactNode;
+  nextBookCover?: ReactNode;
+  chapterSketches?: Record<string, ReactNode>;
   nextBook?: ReaderNextBook;
   relatedBooks?: ReaderNextBook[];
   overview?: ReaderOverview;
@@ -1596,7 +1607,7 @@ export function ChapterReader({
       {overview ? (
         <section className="book-overview-section" aria-label={ui.bookOverview}>
           <div className="book-head">
-            <BookCover id={bookId} />
+            {bookCover ?? null}
             <div>
               <h1>{bookTitle}</h1>
               <p className="stance">{overview.stance}</p>
@@ -1787,13 +1798,7 @@ export function ChapterReader({
 
               {sliceOffset === 0 ? <p className="glossary-tip">{ui.glossaryTip}</p> : null}
 
-              <ChapterSketch
-                bookId={bookId}
-                chapterId={chapter.id}
-                layout={layout}
-                chart={chapter.chart}
-                locale={locale}
-              />
+              {chapterSketches?.[chapter.id] ?? null}
 
               <ChapterBody chapter={chapter} copy={copy} locale={locale} />
 
@@ -1903,7 +1908,7 @@ export function ChapterReader({
 
           {nextBook ? (
             <a className="next-book-card" href={`/${locale}/${nextBook.id}`}>
-              <BookCover id={nextBook.id} />
+              {nextBookCover ?? null}
               <div className="next-book-body">
                 <div className="next-book-kicker">
                   <span>{ui.nextBookKicker}</span>

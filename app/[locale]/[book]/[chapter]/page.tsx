@@ -1,12 +1,18 @@
+import { BookCover } from "@/components/BookCover";
 import {
   ChapterReader,
   type ReaderChapterItem,
 } from "@/components/ChapterReader";
+import { ChapterSketch } from "@/components/ChapterSketch";
+import { layoutOf } from "@/lib/chapter";
 import { bookCopy, books, chapterCopy, getReleasedChapter, visibleChapters } from "@/lib/content";
 import { pickNextBook, pickRelatedBooks } from "@/lib/next-book";
 import { copyOf, isLocale } from "@/lib/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+
+export const dynamic = "force-static";
+export const revalidate = 3600;
 
 export async function generateMetadata({
   params,
@@ -73,6 +79,18 @@ export default async function ChapterPage({
 
   const nextBook = pickNextBook(book, locale);
   const relatedBooks = pickRelatedBooks(book, locale, nextBook?.id, 3);
+  const chapterSketches = Object.fromEntries(
+    items.map((item) => [
+      item.chapter.id,
+      <ChapterSketch
+        bookId={book.id}
+        chapterId={item.chapter.id}
+        layout={layoutOf(item.chapter)}
+        chart={item.chapter.chart}
+        locale={locale}
+      />,
+    ]),
+  );
 
   return (
     <ChapterReader
@@ -82,6 +100,8 @@ export default async function ChapterPage({
       bookTitles={bookTitles}
       initialChapterId={chapter.id}
       items={items}
+      nextBookCover={nextBook ? <BookCover id={nextBook.id} /> : undefined}
+      chapterSketches={chapterSketches}
       nextBook={nextBook}
       relatedBooks={relatedBooks}
     />

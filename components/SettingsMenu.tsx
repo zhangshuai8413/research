@@ -1,8 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { FeedbackModal } from "@/components/FeedbackModal";
 import type { Locale } from "@/lib/types";
+
+const FeedbackModal = dynamic(
+  () => import("@/components/FeedbackModal").then((m) => m.FeedbackModal),
+  { ssr: false }
+);
 import {
   DEFAULT_THEME,
   FONT_STYLE_STORAGE_KEY,
@@ -443,11 +448,13 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
         </div>
       ) : null}
 
-      <FeedbackModal
-        open={feedbackOpen}
-        locale={locale}
-        onClose={() => setFeedbackOpen(false)}
-      />
+      {feedbackOpen ? (
+        <FeedbackModal
+          open={feedbackOpen}
+          locale={locale}
+          onClose={() => setFeedbackOpen(false)}
+        />
+      ) : null}
     </div>
   );
 }

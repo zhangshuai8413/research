@@ -52,16 +52,31 @@ export function AnalyticsTracker() {
     pathRef.current = fullPath;
     tickAt.current = document.visibilityState === "visible" ? Date.now() : null;
 
-    sendAnalytics({
-      appId: ANALYTICS_APP_ID,
-      type: "pageview",
-      sessionId: getSessionId(),
-      visitorId: getVisitorId(),
-      path: fullPath,
-      title: document.title,
-      referrer: document.referrer || undefined,
-      ts: Date.now(),
-    });
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let pvIdleId: number | null = null;
+    let pvTimerId: number | null = null;
+    const sendPageview = () => {
+      pvIdleId = null;
+      pvTimerId = null;
+      sendAnalytics({
+        appId: ANALYTICS_APP_ID,
+        type: "pageview",
+        sessionId: getSessionId(),
+        visitorId: getVisitorId(),
+        path: fullPath,
+        title: document.title,
+        referrer: document.referrer || undefined,
+        ts: Date.now(),
+      });
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      pvIdleId = w.requestIdleCallback(sendPageview, { timeout: 1500 });
+    } else {
+      pvTimerId = window.setTimeout(sendPageview, 300);
+    }
 
     const firedDepths = new Set<number>();
     let scrollTimer: number | null = null;
@@ -149,6 +164,12 @@ export function AnalyticsTracker() {
     window.addEventListener("unhandledrejection", onRejection);
 
     return () => {
+      if (pvIdleId !== null && typeof w.cancelIdleCallback === "function") {
+        w.cancelIdleCallback(pvIdleId);
+      }
+      if (pvTimerId !== null) {
+        window.clearTimeout(pvTimerId);
+      }
       window.clearInterval(heartbeat);
       if (scrollTimer != null) window.clearTimeout(scrollTimer);
       document.removeEventListener("visibilitychange", onVisibility);

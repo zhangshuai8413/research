@@ -4,8 +4,13 @@ import { LocaleAutoDetect } from "@/components/LocaleAutoDetect";
 import { SettingsMenu } from "@/components/SettingsMenu";
 import { UserMenu } from "@/components/UserMenu";
 import { bookCopy, books } from "@/lib/content";
+import { ACTIVE_LOCALES } from "@/lib/locales";
 import { copyOf, isLocale } from "@/lib/ui";
 import { notFound } from "next/navigation";
+
+export function generateStaticParams() {
+  return ACTIVE_LOCALES.map((locale) => ({ locale }));
+}
 
 export default async function LocaleLayout({
   children,

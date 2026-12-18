@@ -40,9 +40,27 @@ const EMPTY_STATE: BookInteractionsState = {
 let currentState: BookInteractionsState = EMPTY_STATE;
 let localLoaded = false;
 let remoteFetchPromise: Promise<void> | null = null;
+let syncGeneration = 0;
+let deferredIdleId: number | null = null;
+let deferredTimerId: number | null = null;
 let initialSyncDone = false;
 let storageListenerAttached = false;
 const listeners = new Set<() => void>();
+
+function cancelDeferredRemoteFetch() {
+  if (typeof window === "undefined") return;
+  const w = window as Window & {
+    cancelIdleCallback?: (id: number) => void;
+  };
+  if (deferredIdleId !== null && typeof w.cancelIdleCallback === "function") {
+    w.cancelIdleCallback(deferredIdleId);
+  }
+  if (deferredTimerId !== null) {
+    window.clearTimeout(deferredTimerId);
+  }
+  deferredIdleId = null;
+  deferredTimerId = null;
+}
 
 // Track mutations made while the initial GET /api/library is still in-flight
 const inFlightMutatedFavs = new Set<string>();
@@ -257,25 +275,47 @@ function ensureInitialized() {
   }
 
   if (!remoteFetchPromise) {
-    remoteFetchPromise = fetch("/api/library", {
-      credentials: "same-origin",
-      cache: "no-store",
-    })
-      .then(async (res) => {
-        if (!res.ok) return;
-        const remote = (await res.json()) as LibrarySnapshot;
-        if (!remote || !Array.isArray(remote.favorites)) return;
-        const reconciled = reconcileRemoteSnapshot(currentState, remote);
-        initialSyncDone = true;
-        inFlightMutatedFavs.clear();
-        inFlightMutatedReactions.clear();
-        inFlightMutatedHistory.clear();
-        inFlightHistoryCleared = false;
-        setState(buildState(reconciled, true), true);
+    const gen = ++syncGeneration;
+    const startFetch = () =>
+      fetch("/api/library", {
+        credentials: "same-origin",
+        cache: "no-store",
       })
-      .catch(() => {
-        // keep local state if offline / network error
-      });
+        .then(async (res) => {
+          if (gen !== syncGeneration || !res.ok) return;
+          const remote = (await res.json()) as LibrarySnapshot;
+          if (gen !== syncGeneration || !remote || !Array.isArray(remote.favorites)) return;
+          const reconciled = reconcileRemoteSnapshot(currentState, remote);
+          initialSyncDone = true;
+          inFlightMutatedFavs.clear();
+          inFlightMutatedReactions.clear();
+          inFlightMutatedHistory.clear();
+          inFlightHistoryCleared = false;
+          setState(buildState(reconciled, true), true);
+        })
+        .catch(() => {
+          // keep local state if offline / network error
+        });
+
+    remoteFetchPromise = new Promise<void>((resolve) => {
+      const run = () => {
+        deferredIdleId = null;
+        deferredTimerId = null;
+        if (gen !== syncGeneration) {
+          resolve();
+          return;
+        }
+        startFetch().finally(resolve);
+      };
+      const w = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      };
+      if (typeof w.requestIdleCallback === "function") {
+        deferredIdleId = w.requestIdleCallback(run, { timeout: 1200 });
+      } else {
+        deferredTimerId = window.setTimeout(run, 300);
+      }
+    });
   }
 }
 
@@ -308,6 +348,8 @@ export function useBookInteractions(): BookInteractionsState {
  */
 export async function refreshBookInteractions(): Promise<void> {
   if (typeof window === "undefined") return;
+  cancelDeferredRemoteFetch();
+  const gen = ++syncGeneration;
   inFlightMutatedFavs.clear();
   inFlightMutatedReactions.clear();
   inFlightMutatedHistory.clear();
@@ -321,9 +363,9 @@ export async function refreshBookInteractions(): Promise<void> {
     cache: "no-store",
   })
     .then(async (res) => {
-      if (!res.ok) return;
+      if (gen !== syncGeneration || !res.ok) return;
       const remote = (await res.json()) as LibrarySnapshot;
-      if (!remote || !Array.isArray(remote.favorites)) return;
+      if (gen !== syncGeneration || !remote || !Array.isArray(remote.favorites)) return;
       const reconciled = reconcileRemoteSnapshot(currentState, remote);
       initialSyncDone = true;
       inFlightMutatedFavs.clear();

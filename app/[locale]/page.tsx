@@ -9,6 +9,8 @@ import type { Shelf } from "@/lib/types";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+export const revalidate = 3600;
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};

@@ -60,10 +60,34 @@ export function UserMenu({
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const loadMeStartedRef = useRef(false);
+  const flushLoadMeRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     let active = true;
+    loadMeStartedRef.current = false;
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleId: number | null = null;
+    let timerId: number | null = null;
+
+    function cancelScheduled() {
+      if (idleId !== null && typeof w.cancelIdleCallback === "function") {
+        w.cancelIdleCallback(idleId);
+      }
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+      }
+      idleId = null;
+      timerId = null;
+    }
+
     async function loadMe() {
+      if (loadMeStartedRef.current) return;
+      loadMeStartedRef.current = true;
+      cancelScheduled();
       try {
         const res = await fetch("/api/user/me", { credentials: "same-origin", cache: "no-store" });
         if (!res.ok) return;
@@ -78,7 +102,20 @@ export function UserMenu({
         if (active) setLoading(false);
       }
     }
-    loadMe();
+
+    flushLoadMeRef.current = () => {
+      void loadMe();
+    };
+
+    if (typeof w.requestIdleCallback === "function") {
+      idleId = w.requestIdleCallback(() => {
+        void loadMe();
+      }, { timeout: 1200 });
+    } else {
+      timerId = window.setTimeout(() => {
+        void loadMe();
+      }, 300);
+    }
 
     // Surface OAuth redirect errors if any and clean up the URL
     try {
@@ -87,6 +124,7 @@ export function UserMenu({
       if (errCode) {
         setError(authErrorMessage(errCode, isZh));
         setOpen(true);
+        void loadMe();
         url.searchParams.delete("auth_error");
         window.history.replaceState({}, "", url.pathname + url.search + url.hash);
       }
@@ -96,8 +134,16 @@ export function UserMenu({
 
     return () => {
       active = false;
+      flushLoadMeRef.current = null;
+      cancelScheduled();
     };
   }, [isZh]);
+
+  useEffect(() => {
+    if (open && loading) {
+      flushLoadMeRef.current?.();
+    }
+  }, [open, loading]);
 
   useEffect(() => {
     if (!open) return;
@@ -308,7 +354,11 @@ export function UserMenu({
               </div>
             </div>
 
-            {!user ? (
+            {loading && !user ? (
+              <p className="user-hint">
+                {isZh ? "正在检查登录状态…" : "Checking account status…"}
+              </p>
+            ) : !user ? (
               <>
                 <p className="user-hint">
                   {isZh

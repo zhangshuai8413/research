@@ -1,9 +1,16 @@
+"use client";
+
+import dynamic from "next/dynamic";
 import { Chart, Sparkline } from "@/components/Chart";
 import { DeepDiveSection } from "@/components/DeepDiveSection";
 import { GlossaryText } from "@/components/GlossaryText";
 import { MermaidDiagramClient } from "@/components/MermaidDiagramClient";
-import { SankeyDrilldown } from "@/components/SankeyDrilldown";
 import { ZoomableBlock } from "@/components/ZoomableBlock";
+
+const SankeyDrilldown = dynamic(
+  () => import("@/components/SankeyDrilldown").then((m) => m.SankeyDrilldown),
+  { ssr: false }
+);
 import { chartOf, layoutOf } from "@/lib/chapter";
 import type {
   Chapter,

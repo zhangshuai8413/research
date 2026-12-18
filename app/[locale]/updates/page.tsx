@@ -6,6 +6,8 @@ import { bookCopy, books, visibleChapters } from "@/lib/content";
 import { plainCardOf } from "@/lib/plain-cards";
 import { copyOf, isLocale } from "@/lib/ui";
 
+export const revalidate = 3600;
+
 export async function generateMetadata({
   params,
 }: {

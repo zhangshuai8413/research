@@ -7,14 +7,25 @@ import {
   type ReaderOverview,
   type ReaderOverviewTocEntry,
 } from "@/components/ChapterReader";
+import { ChapterSketch } from "@/components/ChapterSketch";
 import { GlossaryText } from "@/components/GlossaryText";
 import { chartOf, layoutOf } from "@/lib/chapter";
 import { bookCopy, bookFrame, books, chapterCopy, getBook, visibleChapters } from "@/lib/content";
+import { ACTIVE_LOCALES } from "@/lib/locales";
 import { pickNextBook, pickRelatedBooks } from "@/lib/next-book";
 import { plainCardOf } from "@/lib/plain-cards";
 import { copyOf, isLocale, presentationLabel } from "@/lib/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+
+export const dynamic = "force-static";
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return ACTIVE_LOCALES.flatMap((locale) =>
+    books.map((book) => ({ locale, book: book.id })),
+  );
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; book: string }> }): Promise<Metadata> {
   const { locale, book: bookId } = await params;
@@ -116,6 +127,18 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
 
     const nextBook = pickNextBook(book, locale);
     const relatedBooks = pickRelatedBooks(book, locale, nextBook?.id, 3);
+    const chapterSketches = Object.fromEntries(
+      items.map((item) => [
+        item.chapter.id,
+        <ChapterSketch
+          bookId={book.id}
+          chapterId={item.chapter.id}
+          layout={layoutOf(item.chapter)}
+          chart={item.chapter.chart}
+          locale={locale}
+        />,
+      ]),
+    );
 
     return (
       <ChapterReader
@@ -124,6 +147,9 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
         bookTitle={text.title}
         bookTitles={bookTitles}
         items={items}
+        bookCover={<BookCover id={book.id} />}
+        nextBookCover={nextBook ? <BookCover id={nextBook.id} /> : undefined}
+        chapterSketches={chapterSketches}
         nextBook={nextBook}
         relatedBooks={relatedBooks}
         overview={overview}

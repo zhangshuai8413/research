@@ -2,6 +2,8 @@ import { copyOf, isLocale } from "@/lib/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+export const revalidate = 3600;
+
 const CONTACT_EMAIL = "alanzhangshuai11@gmail.com";
 
 export async function generateMetadata({
