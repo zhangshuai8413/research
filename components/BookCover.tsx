@@ -460,6 +460,16 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "yangtze") {
+    return (
+      <Frame>
+        {/* Cascading 3-tier hydro dam steps + flowing water curves */}
+        <path d="M22 34 H40 V50 H58 V66 H74 V80 H22 Z" fill={green} opacity="0.9" />
+        <path d="M22 44 Q32 40 40 46 T58 62 T74 74" fill="none" stroke={paper} strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M26 24 H66" fill="none" stroke={copper} strokeWidth="2.5" strokeLinecap="round" strokeDasharray="4 4" />
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>

@@ -33,6 +33,7 @@ import { microsoftBook } from "./books/microsoft";
 import { visaBook } from "./books/visa";
 import { hkexBook } from "./books/hkex";
 import { hynixBook } from "./books/hynix";
+import { yangtzeBook } from "./books/yangtze";
 
 function draft(id: string, zh: string, en: string): Chapter {
   return { id, released: false, zh: { title: zh }, en: { title: en } };
@@ -2329,6 +2330,7 @@ export const books: Book[] = [
   visaBook,
   hkexBook,
   hynixBook,
+  yangtzeBook,
   alibabaBook,
   shoshaBook,
   amazonBook,

@@ -467,6 +467,22 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "2028 industry-wide fab depreciation colliding with commodity DRAM normalization, Samsung HBM4 catch-up, and ~40% SKHY ADR premium.",
     },
   },
+  yangtze: {
+    zh: {
+      oneLiner: "中国 10 年国债跌破 1.5% 时代，垄断长江六座世界级水电站、锁死 70%+ 分红的永续印钞机还贵不贵？",
+      what: "全球最大水电上市公司，手握三峡、白鹤滩、溪洛渡等六座巨型水电站，实现“一滴水发六次电”。",
+      money: "上游来水免费，发电边际成本近乎为零，靠每年 600 亿经营现金流不断还债省息 + 折旧到期释放利润。",
+      watch: "六座电站来水丰枯、每年财务费用降幅、资本开支是否守在 200 亿以内，以及股息率与 10 年国债的实时利差。",
+      risk: "当前 23 倍市盈率贴近五年上限赔率一般；中期需防外送市场化电价下行，以及抽水蓄能资本开支过大。",
+    },
+    en: {
+      oneLiner: "With China's 10Y bond yield at 1.50%, is this 71.8 GW hydro monopoly with a 70%+ payout floor still worth buying?",
+      what: "The world's largest listed hydropower operator running six mega-dams along the Yangtze River, including Three Gorges and Baihetan.",
+      money: "Near-zero marginal fuel cost generates ~CNY 60B annual operating cash flow, compounding via debt paydown and rolling depreciation roll-offs.",
+      watch: "Quarterly river inflows, interest expense savings, CapEx discipline under CNY 20B/year, and dividend yield spread over 10Y CGB.",
+      risk: "At 23x P/E near its 5-year ceiling, upside is modest; watch marketized power tariffs and pumped-storage CapEx creep.",
+    },
+  },
 };
 
 export function plainCardOf(bookId: string, locale: Locale): PlainCard | null {

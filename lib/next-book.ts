@@ -14,7 +14,7 @@ const INDUSTRY_CLUSTERS: readonly (readonly string[])[] = [
   ["microsoft", "amazon", "apple", "nvda", "broadcom", "us-h2"],
   ["tencent", "alibaba", "meituan", "hkex"],
   ["jpm", "visa", "hkex", "shosha", "us-h2", "roadmap2027"],
-  ["zijin", "cnooc", "catl", "midea", "luxshare", "shosha"],
+  ["zijin", "cnooc", "yangtze", "catl", "midea", "luxshare", "shosha"],
   ["lilly", "pharma", "wuxi", "moutai", "baijiu", "hog"],
 ];
 
