@@ -25,6 +25,15 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "明账 · Clear Ledger",
     description: "把百页财报与行业研报，拆成一本能读完的图解书。",
     robots: isPublicSite(host) ? undefined : { index: false, follow: false },
+    icons: {
+      icon: "/icon-192.png",
+      apple: "/apple-touch-icon.png",
+    },
+    appleWebApp: {
+      capable: true,
+      title: "明账",
+      statusBarStyle: "default",
+    },
     openGraph: {
       images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "明账 · Clear Ledger" }],
     },

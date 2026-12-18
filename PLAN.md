@@ -191,5 +191,5 @@
 4. [x] **大厅作品卡片阅读进度与「已读完」徽章**：在大厅卡片上直接透出当前读者进度（如 `已读 3/8 章` + 细进度条，或 `✓ 已读完` 徽章），提升回访续读体验。
 5. [x] **`/monitor` 订阅者明细与一键导出 CSV**：新增管理员鉴权接口 `/api/analytics/subscribers`（支持 JSON 与防公式注入 UTF-8 BOM CSV 导出），在 `/monitor` 展示语种分布、订阅者明细与一键导出按钮。
 6. [x] **社交转发大图封面（`og:image`）**：生成 1200×630 品牌封面 `public/og-cover.png`，配置 `metadataBase` 并在大厅、作品页与章节页补齐 `openGraph.images` / `twitter.images`。
-7. [ ] **PWA 主屏安装（`manifest.json` + 图标）**：支持手机端「添加到主屏幕」，类原生阅读 App 体验。
+7. [x] **PWA 主屏安装（`app/manifest.ts` + 图标）**：新增 `app/manifest.ts` 与 `icon-192.png` / `icon-512.png` / `apple-touch-icon.png`，支持手机端「添加到主屏幕」以类原生阅读 App 体验打开。
 8. [ ] **（可选）移动端底部快捷栏 / 浏览器原生 TTS 章节朗读** 与 **Sprint 5 Day 19 长江电力（`600900.SH`）深度调研**。
