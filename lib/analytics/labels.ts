@@ -41,6 +41,7 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   shosha: "日本五大商社：¥63.5 万亿巴菲特压舱石、161 日元顺风与丸红 Alpha",
   roadmap2027: "2027 Q1 跨市场配置路线图：5.01% 美债下的 24 股天梯与五桶策略",
   "us-h2": "美股 2026 H2 复盘与 AI 见底路线图：SOX -37% 后的五层出清信号",
+  hynix: "SK 海力士（000660.KS）：80% 营利率与 100 万亿回报，为何股价还腰斩？",
 };
 
 export function resolveBookTitle(bookId: string): string {

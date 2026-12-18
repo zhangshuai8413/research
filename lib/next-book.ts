@@ -10,7 +10,7 @@ export type NextBookSummary = {
 };
 
 const INDUSTRY_CLUSTERS: readonly (readonly string[])[] = [
-  ["nvda", "tsmc", "broadcom", "amd", "micron", "vrt", "intel", "semiconductor", "luxshare"],
+  ["nvda", "tsmc", "hynix", "micron", "broadcom", "amd", "vrt", "intel", "semiconductor", "luxshare"],
   ["microsoft", "amazon", "apple", "nvda", "broadcom", "us-h2"],
   ["tencent", "alibaba", "meituan", "hkex"],
   ["jpm", "visa", "hkex", "shosha", "us-h2", "roadmap2027"],

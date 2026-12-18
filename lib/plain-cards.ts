@@ -451,6 +451,22 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "Sudden macro surprises can break any roadmap; treat it as a reference, not a forecast.",
     },
   },
+  hynix: {
+    zh: {
+      oneLiner: "单季营收首破 104 万亿韩元、80% 营利率的 AI 显存霸主，为何股价还较年内高点腰斩近六成？",
+      what: "全球高带宽显存（HBM4）头号主供，英伟达 AI 芯片最核心的内存搭档，同时做企业级高速固态硬盘。",
+      money: "靠独家先进封装技术 + 牵手台积电稳拿 50%–70% 高端显存份额，顺带吃下服务器内存全行业涨价红利。",
+      watch: "HBM4 营收能否在四季度如期反超上一代、100 万亿韩元分红回购真落地了多少，以及 2027 年扩产预算有没有失控。",
+      risk: "2028 年全行业新厂投产撞上常规内存价格回落，以及三星在 HBM4 节点反扑抢单；买美股 SKHY 还要防 ~40% 跨市场溢价。",
+    },
+    en: {
+      oneLiner: "The AI memory king posting KRW 104.6T quarterly revenue and 80% operating margin—yet trading nearly 60% below its peak.",
+      what: "The #1 global supplier of HBM4 high-bandwidth AI memory for NVIDIA, plus enterprise SSDs for AI data centers.",
+      money: "Commands 50%–70% HBM4 share via MR-MUF packaging and TSMC base-die integration while capturing server DRAM pricing surges.",
+      watch: "HBM4 overtaking HBM3E in 4Q26, real execution of the KRW 100T buyback/dividend plan, and 2027 CapEx discipline.",
+      risk: "2028 industry-wide fab depreciation colliding with commodity DRAM normalization, Samsung HBM4 catch-up, and ~40% SKHY ADR premium.",
+    },
+  },
 };
 
 export function plainCardOf(bookId: string, locale: Locale): PlainCard | null {

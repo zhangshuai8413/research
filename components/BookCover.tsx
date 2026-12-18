@@ -447,6 +447,19 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "hynix") {
+    return (
+      <Frame>
+        {/* Stacked HBM4 memory layers with TSV interconnect pins */}
+        <rect x="24" y="68" width="48" height="10" rx="2.5" fill={ink} />
+        <rect x="24" y="54" width="48" height="10" rx="2.5" fill={green} />
+        <rect x="24" y="40" width="48" height="10" rx="2.5" fill={green} />
+        <rect x="24" y="26" width="48" height="10" rx="2.5" fill={copper} />
+        <line x1="36" y1="22" x2="36" y2="82" stroke={paper} strokeWidth="1.8" strokeDasharray="3 3" />
+        <line x1="60" y1="22" x2="60" y2="82" stroke={paper} strokeWidth="1.8" strokeDasharray="3 3" />
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>
