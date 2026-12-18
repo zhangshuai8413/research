@@ -2,6 +2,7 @@ import { Chart, Sparkline } from "@/components/Chart";
 import { DeepDiveSection } from "@/components/DeepDiveSection";
 import { GlossaryText } from "@/components/GlossaryText";
 import { MermaidDiagramClient } from "@/components/MermaidDiagramClient";
+import { SankeyDrilldown } from "@/components/SankeyDrilldown";
 import { ZoomableBlock } from "@/components/ZoomableBlock";
 import { chartOf, layoutOf } from "@/lib/chapter";
 import type {
@@ -11,7 +12,6 @@ import type {
   ChapterFootnote,
   ChapterFormula,
   Locale,
-  SankeyData,
   SheetCellValue,
 } from "@/lib/types";
 
@@ -147,142 +147,6 @@ function renderSheetCell(cell: SheetCellValue, locale: Locale) {
       ) : null}
       {cell.sparkline?.length ? <Sparkline values={cell.sparkline} /> : null}
     </div>
-  );
-}
-
-function SankeyDiagram({
-  data,
-  locale,
-  fallbackTitle,
-}: {
-  data: SankeyData;
-  locale: Locale;
-  fallbackTitle: string;
-}) {
-  const { caption, nodes, links, callout } = data;
-  const maxCol = Math.max(...nodes.map((n) => n.column), 1);
-  const colCount = maxCol + 1;
-  // Group nodes by column and compute proportional vertical positions
-  const cols = new Map<number, typeof nodes>();
-  for (const node of nodes) {
-    const arr = cols.get(node.column) ?? [];
-    arr.push(node);
-    cols.set(node.column, arr);
-  }
-
-  const maxNodesInCol = Math.max(...Array.from(cols.values()).map((a) => a.length), 1);
-  const width = Math.max(640, colCount * 205);
-  const height = Math.max(320, maxNodesInCol * 72);
-  const padX = 24;
-  const padY = 28;
-  const nodeW = 14;
-  const usableW = width - padX * 2 - nodeW;
-  const usableH = height - padY * 2;
-  const gap = 18;
-
-  let maxColSum = 1;
-  for (const arr of cols.values()) {
-    const s = arr.reduce((acc, n) => acc + Math.max(n.value, 0), 0);
-    if (s > maxColSum) maxColSum = s;
-  }
-
-  type PositionedNode = (typeof nodes)[number] & {
-    x: number;
-    y: number;
-    h: number;
-    outOffset: number;
-    inOffset: number;
-  };
-  const nodeMap = new Map<string, PositionedNode>();
-
-  for (const [col, arr] of cols.entries()) {
-    const colSum = arr.reduce((acc, n) => acc + Math.max(n.value, 0), 0) || 1;
-    const totalGaps = Math.max(arr.length - 1, 0) * gap;
-    const availH = Math.max(usableH - totalGaps, 60);
-    const scaleH = (colSum / maxColSum) * availH;
-    let cursorY = padY + (availH - scaleH) / 2;
-    const x = padX + (colCount <= 1 ? 0 : (col / (colCount - 1)) * usableW);
-
-    for (const n of arr) {
-      const h = Math.max((Math.max(n.value, 0) / colSum) * scaleH, 10);
-      nodeMap.set(n.id, { ...n, x, y: cursorY, h, outOffset: 0, inOffset: 0 });
-      cursorY += h + gap;
-    }
-  }
-
-  const toneFill = (tone?: string) => {
-    if (tone === "profit") return "var(--accent)";
-    if (tone === "cost") return "var(--copper)";
-    if (tone === "neutral") return "var(--muted)";
-    return "var(--ink)";
-  };
-
-  const ribbons = links
-    .map((link, idx) => {
-      const src = nodeMap.get(link.from);
-      const dst = nodeMap.get(link.to);
-      if (!src || !dst) return null;
-      const srcRatio = Math.min(Math.max(link.value, 0) / Math.max(src.value, 0.0001), 1);
-      const dstRatio = Math.min(Math.max(link.value, 0) / Math.max(dst.value, 0.0001), 1);
-      const h1 = Math.max(srcRatio * src.h, 2);
-      const h2 = Math.max(dstRatio * dst.h, 2);
-      const y1 = src.y + src.outOffset;
-      const y2 = dst.y + dst.inOffset;
-      src.outOffset += h1;
-      dst.inOffset += h2;
-
-      const x1 = src.x + nodeW;
-      const x2 = dst.x;
-      const mx = (x1 + x2) / 2;
-      const path = `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2} L ${x2} ${y2 + h2} C ${mx} ${y2 + h2}, ${mx} ${y1 + h1}, ${x1} ${y1 + h1} Z`;
-      return {
-        key: `${link.from}-${link.to}-${idx}`,
-        path,
-        fill: toneFill(link.tone ?? dst.tone),
-        title: `${src.label} → ${dst.label}: ${link.value}`,
-      };
-    })
-    .filter((r): r is NonNullable<typeof r> => r !== null);
-
-  return (
-    <section className="sankey-wrap" aria-label={caption ?? fallbackTitle}>
-      {caption ? <p className="sheet-caption">{caption}</p> : null}
-      <div className="sankey-scroll">
-        <svg viewBox={`0 0 ${width} ${height}`} className="sankey-svg" role="img">
-          {ribbons.map((r) => (
-            <path key={r.key} d={r.path} fill={r.fill} fillOpacity="0.24" className="sankey-ribbon">
-              <title>{r.title}</title>
-            </path>
-          ))}
-          {Array.from(nodeMap.values()).map((n) => {
-            const isLast = n.column === maxCol;
-            const labelX = isLast ? n.x - 8 : n.x + nodeW + 8;
-            const anchor = isLast ? "end" : "start";
-            const midY = n.y + n.h / 2;
-            return (
-              <g key={n.id}>
-                <rect x={n.x} y={n.y} width={nodeW} height={n.h} rx="3" fill={toneFill(n.tone)} />
-                <text x={labelX} y={midY - 2} textAnchor={anchor} className="sankey-node-label">
-                  {n.label}
-                </text>
-                <text x={labelX} y={midY + 12} textAnchor={anchor} className="sankey-node-val">
-                  {n.display}
-                  {n.sublabel ? ` · ${n.sublabel}` : ""}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-      {callout ? (
-        <aside className={`feishu-callout is-${callout.tone ?? "info"}`}>
-          <div className="feishu-callout-title">{callout.title}</div>
-          <p className="feishu-callout-body">
-            <GlossaryText text={callout.body} locale={locale} />
-          </p>
-        </aside>
-      ) : null}
-    </section>
   );
 }
 
@@ -925,7 +789,7 @@ function ChapterBodyMain({
   if (layout === "sankey" && copy.sankey) {
     return (
       <ZoomableBlock locale={locale} title={copy.title} swipeable>
-        <SankeyDiagram data={copy.sankey} locale={locale} fallbackTitle={copy.title} />
+        <SankeyDrilldown data={copy.sankey} locale={locale} fallbackTitle={copy.title} />
       </ZoomableBlock>
     );
   }
