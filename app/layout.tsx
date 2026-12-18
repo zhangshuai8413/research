@@ -19,10 +19,19 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem(${JSON.str
 
 export async function generateMetadata(): Promise<Metadata> {
   const host = (await headers()).get("host");
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://research.alan-design.win";
   return {
+    metadataBase: new URL(siteUrl),
     title: "明账 · Clear Ledger",
     description: "把百页财报与行业研报，拆成一本能读完的图解书。",
     robots: isPublicSite(host) ? undefined : { index: false, follow: false },
+    openGraph: {
+      images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "明账 · Clear Ledger" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: ["/og-cover.png"],
+    },
   };
 }
 
