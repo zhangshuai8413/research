@@ -18,7 +18,18 @@ export async function generateMetadata({
   return {
     title,
     description: copy.updatesPageLead,
-    openGraph: { title, description: copy.updatesPageLead, type: "website" },
+    openGraph: {
+      title,
+      description: copy.updatesPageLead,
+      type: "website",
+      images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: copy.updatesPageLead,
+      images: ["/og-cover.png"],
+    },
   };
 }
 

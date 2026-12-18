@@ -464,6 +464,7 @@ export default function AdminAnalyticsPage() {
     setCurrentUser("");
     setMaskedEmail("");
     setData(null);
+    setSubscribersData(null);
     setFeedback([]);
     setPreviewAttachment(null);
     setShowPwdPanel(false);

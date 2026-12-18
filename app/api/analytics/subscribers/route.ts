@@ -1,6 +1,6 @@
 import { isAdminRequest } from "@/lib/admin-auth";
 import { resolveBookTitle } from "@/lib/analytics/labels";
-import { listActiveSubscribers } from "@/lib/subscribers-store";
+import { getActiveSubscriberCount, listActiveSubscribers } from "@/lib/subscribers-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,7 +20,10 @@ export async function GET(request: Request) {
 
   const url = new URL(request.url);
   const format = (url.searchParams.get("format") ?? "json").toLowerCase();
-  const subscribers = await listActiveSubscribers(2000);
+  const [subscribers, total] = await Promise.all([
+    listActiveSubscribers(2000),
+    getActiveSubscriberCount(),
+  ]);
 
   if (format === "csv") {
     const header = ["email", "locale", "source_book_id", "source_book_title", "subscribed_at"].join(",");
@@ -52,7 +55,7 @@ export async function GET(request: Request) {
 
   return Response.json(
     {
-      total: subscribers.length,
+      total,
       byLocale,
       subscribers: subscribers.slice(0, 100).map((item) => ({
         email: item.email,
