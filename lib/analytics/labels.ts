@@ -43,6 +43,7 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   "us-h2": "美股 2026 H2 复盘与 AI 见底路线图：SOX -37% 后的五层出清信号",
   hynix: "SK 海力士（000660.KS）：80% 营利率与 100 万亿回报，为何股价还腰斩？",
   yangtze: "长江电力（600900.SH）：国债跌破 1.5% 时代，永续水电印钞机还贵不贵？",
+  fuyao: "福耀玻璃（600660.SH / 3606.HK）：38.56% 毛利新高却利润跌 15%，买 H 弃 A 的制造冠军",
 };
 
 export function resolveBookTitle(bookId: string): string {

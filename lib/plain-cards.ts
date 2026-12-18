@@ -483,6 +483,22 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "At 23x P/E near its 5-year ceiling, upside is modest; watch marketized power tariffs and pumped-storage CapEx creep.",
     },
   },
+  fuyao: {
+    zh: {
+      oneLiner: "全球汽玻 >34% 绝对垄断的制造冠军：毛利率冲到 38.56% 新高却利润跌 15%，七成是汇率假摔，港股比 A 股便宜 20%！",
+      what: "全球第一大汽车玻璃制造商，每三辆新车就有一辆用福耀玻璃，已在美国和欧洲建成深度本土化工厂。",
+      money: "靠硅砂矿到浮法原片全链自给（成本比日法对手低 15%–25%）+ 新能源全景天幕/HUD/调光玻璃把单车价值量翻倍。",
+      watch: "剔除汇兑后的主业利润增速、高附加值天幕/HUD 占比、福耀美国净利率（能否守住 10%+）及 A/H 溢价率。",
+      risk: "欧美车市放缓与欧盟反倾销税率扰动；若毛利率连续两季跌破 34% 或单车升级停滞需果断减仓。",
+    },
+    en: {
+      oneLiner: "The >34% global auto-glass monopoly hitting a record 38.56% gross margin—yet down 15% in headline profit mostly from FX noise, with H-shares 20% cheaper than A-shares.",
+      what: "The world's #1 automotive glass maker supplying 1 in 3 new cars globally, with profitable local factories in the U.S. and Europe.",
+      money: "Vertical integration from silica sand to float glass yields a 15%–25% cost edge, while smart panoramic roofs and HUD glass double value per vehicle.",
+      watch: "Ex-FX core profit growth, high-value glass mix (+8pct YoY), Fuyao America's >10% net margin, and A/H share discount.",
+      risk: "Auto demand slowdown in Europe/U.S., EU anti-dumping tariffs, or gross margin falling below 34%.",
+    },
+  },
 };
 
 export function plainCardOf(bookId: string, locale: Locale): PlainCard | null {

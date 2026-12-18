@@ -470,6 +470,18 @@ export function BookCover({ id }: { id: string }) {
       </Frame>
     );
   }
+  if (id === "fuyao") {
+    return (
+      <Frame>
+        {/* Sleek automotive panoramic windshield & HUD reflection lines */}
+        <path d="M22 64 L34 32 H62 L74 64 Z" fill="none" stroke={ink} strokeWidth="2.6" strokeLinejoin="round" />
+        <path d="M28 58 L37 38 H59 L68 58 Z" fill={green} opacity="0.22" />
+        <line x1="36" y1="54" x2="50" y2="40" stroke={copper} strokeWidth="2.4" strokeLinecap="round" />
+        <line x1="48" y1="56" x2="60" y2="44" stroke={green} strokeWidth="2" strokeLinecap="round" />
+        <line x1="22" y1="74" x2="74" y2="74" stroke={line} strokeWidth="2" strokeDasharray="3 3" />
+      </Frame>
+    );
+  }
   if (id === "h1") {
     return (
       <Frame>
