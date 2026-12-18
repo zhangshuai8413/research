@@ -172,6 +172,14 @@ export function HallLibrary({
     return ordered;
   }, [history, queryMatchedIdSet, cardById]);
 
+  const historyByBookId = useMemo(() => {
+    const map = new Map<string, BookHistoryEntry>();
+    for (const entry of history) {
+      map.set(entry.bookId, entry);
+    }
+    return map;
+  }, [history]);
+
   const bookmarkItems = useMemo(() => {
     return bookmarks
       .map((bm) => ({ bm, card: cardById.get(bm.bookId) }))
@@ -297,10 +305,23 @@ export function HallLibrary({
         ? `/${locale}/${book.id}/${historyEntry.lastChapterId}`
         : `/${locale}/${book.id}`;
 
+    const resolvedHistory = historyEntry ?? historyByBookId.get(book.id);
     const hasChapterProgress =
-      Boolean(historyEntry?.lastChapterId) &&
-      typeof historyEntry?.totalChapters === "number" &&
-      historyEntry.totalChapters > 0;
+      Boolean(resolvedHistory?.lastChapterId) &&
+      typeof resolvedHistory?.totalChapters === "number" &&
+      resolvedHistory.totalChapters > 0;
+    const currentChapterNum =
+      hasChapterProgress && resolvedHistory
+        ? Math.min(resolvedHistory.chapterIndex + 1, resolvedHistory.totalChapters)
+        : 0;
+    const isFinishedBook =
+      hasChapterProgress &&
+      resolvedHistory !== undefined &&
+      currentChapterNum >= resolvedHistory.totalChapters;
+    const progressPct =
+      hasChapterProgress && resolvedHistory
+        ? Math.min(100, Math.round((currentChapterNum / resolvedHistory.totalChapters) * 100))
+        : 0;
 
     return (
       <li key={book.id}>
@@ -339,10 +360,14 @@ export function HallLibrary({
                 <span className="kicker">{book.metaText}</span>
                 {book.isNew ? <span className="badge is-new">{labels.newBadge}</span> : null}
                 {book.beginnerPick ? <span className="badge">{labels.beginnerPick}</span> : null}
-                {hasChapterProgress && historyEntry ? (
-                  <span className="badge is-progress">
-                    {ui.historyProgress(historyEntry.chapterIndex + 1, historyEntry.totalChapters)}
-                  </span>
+                {hasChapterProgress && resolvedHistory ? (
+                  isFinishedBook ? (
+                    <span className="badge is-finished">✓ {ui.bookFinishedShort}</span>
+                  ) : (
+                    <span className="badge is-progress">
+                      {ui.historyProgress(currentChapterNum, resolvedHistory.totalChapters)}
+                    </span>
+                  )
                 ) : null}
               </div>
               <h3 className="book-card-title">
@@ -355,6 +380,11 @@ export function HallLibrary({
 
           <p className="book-card-stance">{book.stance}</p>
           <p className="book-card-summary">{book.summary}</p>
+          {hasChapterProgress && !isFinishedBook ? (
+            <div className="book-card-progress" aria-hidden="true">
+              <div className="book-card-progress-fill" style={{ width: `${progressPct}%` }} />
+            </div>
+          ) : null}
 
           <div className="book-card-foot">
             <span className="book-card-date">

@@ -6777,6 +6777,27 @@ html[data-text-size="large"] .gauges-title {
   border-color: var(--accent-border);
 }
 
+.badge.is-finished {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.book-card-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--line-track);
+  overflow: hidden;
+  margin: 0 0 10px;
+}
+
+.book-card-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
 .book-card-foot-right {
   display: inline-flex;
   align-items: center;
