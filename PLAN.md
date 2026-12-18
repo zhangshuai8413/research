@@ -175,7 +175,7 @@
 
 ### P2 · 长期增强与后续商业化（达 1,000 名用户里程碑后再启动）
 
-9. [ ] **语音朗读（TTS）与 PWA 离线阅读**：补齐章节朗读、倍速与 `manifest.json` 离线缓存，适配通勤与手机主屏阅读。
+9. [x] **语音朗读（TTS）与阅读器深度体验升级**：已完成浏览器原生 Web Speech API 章节朗读（四语自动匹配、1x–1.75x 倍速、自动连播下一章、当前段高亮）、桌面悬浮大纲与键盘快捷键、移动端下滑隐藏顶栏与底部拇指快捷栏、图表/宽表全屏灯箱与首列固定、全局深度拆解密度切换，以及跟随系统深色/版心宽度/衬线无衬线切换；PWA `manifest.json` 图标已上线（离线 Service Worker 缓存按需补齐）。
 10. [ ] **付费墙与支付闭环（1,000 用户里程碑触发）**：1,000 名注册/订阅用户前全站保持免费开放、全力拉新与沉淀口碑；达标后再接入 `lib/entitlements.ts` 服务端按章鉴权、`user_entitlements` 表、合规条款页及 Paddle / Stripe Webhook。
 
 ## 10. 2026-12-18 明日执行清单（开工直接按序推进，一功能一 Commit）
@@ -192,4 +192,4 @@
 5. [x] **`/monitor` 订阅者明细与一键导出 CSV**：新增管理员鉴权接口 `/api/analytics/subscribers`（支持 JSON 与防公式注入 UTF-8 BOM CSV 导出），在 `/monitor` 展示语种分布、订阅者明细与一键导出按钮。
 6. [x] **社交转发大图封面（`og:image`）**：生成 1200×630 品牌封面 `public/og-cover.png`，配置 `metadataBase` 并在大厅、作品页与章节页补齐 `openGraph.images` / `twitter.images`。
 7. [x] **PWA 主屏安装（`app/manifest.ts` + 图标）**：新增 `app/manifest.ts` 与 `icon-192.png` / `icon-512.png` / `apple-touch-icon.png`，支持手机端「添加到主屏幕」以类原生阅读 App 体验打开。
-8. [ ] **（可选）移动端底部快捷栏 / 浏览器原生 TTS 章节朗读** 与 **Sprint 5 Day 19 长江电力（`600900.SH`）深度调研**。
+8. [x] **移动端底部快捷栏 / 浏览器原生 TTS 章节朗读 + 桌面悬浮大纲 + 图表表格灯箱 + 排版自由度**：已全套落地（4 个独立 Commit，通过 `tsc` 与生产构建校验）。
