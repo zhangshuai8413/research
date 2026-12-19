@@ -54,7 +54,7 @@
 
 ---
 
-## 三、调研推进队列（8 个 Sprint · 共 45 个工作单元）
+## 三、调研推进队列（9 个 Sprint · 共 51 个工作单元）
 
 > 组合角色说明：**A 类** = 时代级颠覆 / 高赔率成长；**B 类** = 稳健复利现金牛；**C 类** = 周期资源 / 困境反转。
 
@@ -156,6 +156,19 @@
 | [ ] | Day 43 | **CrowdStrike（CRWD）** *(附 Palo Alto PANW 对标)* | A/B 类 | 企业级网络安全“数字安保税”与单代理平台整合（Falcon 平台模块渗透率）、2024 蓝屏宕机事件后的留存与法务尾险出清、高 SBC 稀释下的真实 FCF 与 GAAP 盈利拐点；**沉淀网络安全 SaaS Playbook** | 微软、Google、亚马逊 | `crowdstrike_crwd_deep_research_report.md` | |
 | [ ] | Day 44 | **Meta（META）** | A/B 类 | 全球最高效 AI 广告印钞机（Reels/Advantage+ 转化率）vs. 开源 Llama 与激进 AI CapEx 折旧斜率、Reality Labs 每年百亿美元级亏损黑洞边界、扎克伯格双层股权治理与真实扣 SBC 估值 | Google、腾讯控股、微软、英伟达 | `meta_deep_research_report.md` | |
 | [ ] | Day 45 | **Constellation Software（CSU.TO）** *(附 Palantir PLTR / Rocket Lab RKLB 雷达)* | B+ 类 | 垂直行业软件（VMS）永续小额并购百倍复利教科书：极度分散化资本配置、高留存零流失维护费现金流、分拆 Topicus/Lumine 后的资本再投资天花板与 ROIIC 衰减测试；**沉淀垂直软件并购复利 Playbook** | 微软、安费诺、伯克希尔 | `constellation_software_csu_deep_research_report.md` | |
+
+---
+
+### Sprint 9：A 股全球细分周期底部冠军（填补化工/轮胎/农化/面板/AIoT 空白 · Gemini 直研）
+
+| 进度 | Day | 标的（代码） | 角色 | 核心排雷抓手与必答问题 | 联动存量研报 | 目标 Memo 文件 | 核心结论打卡（完成后填） |
+| :---: | :---: | :--- | :---: | :--- | :--- | :--- | :--- |
+| [ ] | Day 46 | **万华化学（600309.SH）** *(附华鲁恒升 600426.SH 对标)* | C+ 类 | 全球 MDI 第一（>30% 份额）+ 欧洲化工高成本永久退出与国内“反内卷”、巨额 CapEx 转固后的折旧与有息负债压力、石化/乙烯板块拖累边界与电池材料新业务 ROI；**沉淀全球化工与周期成本曲线 Playbook** | 紫金矿业、中国海油、信越化学 | `wanhua_chemical_600309_deep_research_report.md` | |
+| [ ] | Day 47 | **赛轮轮胎（601058.SH）** | B/C+ 类 | 液体黄金技术壁垒 + 越/柬/印/墨海外多基地规避欧美双反关税、原材料（天然胶/合成胶）涨价斜率与盈利弹性、海外工厂净利率与应收质量，与福耀玻璃形成“中国汽车产业链出海双璧” | 福耀玻璃、美的集团、宁德时代 | `sailun_tire_601058_deep_research_report.md` | |
+| [ ] | Day 48 | **扬农化工（600486.SH）** | C 类 | 全球菊酯农药原药绝对龙头、2023–2025 全球农化漫长去库后的补库真实拐点、原药价格底部周期弹性、葫芦岛新基地转固折旧节奏与先正达体系协同 | ADM、万华化学、牧原股份 | `yangnong_chemical_600486_deep_research_report.md` | |
+| [ ] | Day 49 | **京东方 A（000725.SZ）** *(附 TCL 科技 000100.SZ 对标)* | C 类 | 日韩退出后中国 LCD 双寡头 >70% 份额与“按需生产”纪律、Q3 单季亏损情绪底穿透、LCD 折旧到期释放 vs. 8.6 代 OLED 高额 CapEx/折旧包袱剪刀差与真实 FCF | 美光科技、SK 海力士、苹果 | `boe_000725_deep_research_report.md` | |
+| [ ] | Day 50 | **海康威视（002415.SZ）** | B 类 | 全球安防与智能物联绝对第一、3 年政企去库周期反转（9M26 净利 +38.6% 却仅 17x P/E）、政企应收账款回款质量、创新业务（机器人/热成像/汽车电子）利润率与海外新兴市场增速 | 美的集团、立讯精密、基恩士 | `hikvision_002415_deep_research_report.md` | |
+| [ ] | Day 51 | **三一重工（600031.SH）** *(附恒立液压 601100.SH 对标)* | B/C 类 | 国内地产挖机周期彻底出清 + 海外（亚非拉/欧洲）高毛利占比 >60% 的全球替代、对标卡特彼勒（CAT）估值与盈利质量、海外应收/融资租赁表外担保排雷 | 紫金矿业、福耀玻璃、GE Vernova | `sany_heavy_600031_deep_research_report.md` | |
 
 ---
 
