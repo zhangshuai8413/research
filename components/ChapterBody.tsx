@@ -203,12 +203,12 @@ function ChapterBodyMain({
               <span className="thesis-index" aria-hidden="true">
                 {index + 1}
               </span>
-              <p className="thesis-judge">
+              <h3 className="thesis-judge">
                 <GlossaryText text={point.judge} locale={locale} />
-              </p>
+              </h3>
             </div>
             {point.contrast ? (
-              <div className="thesis-contrast" aria-hidden="true">
+              <div className="thesis-contrast">
                 <div className="contrast-side">
                   <div className="contrast-num">{point.contrast.left}</div>
                   <div className="contrast-label">{point.contrast.leftLabel}</div>

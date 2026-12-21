@@ -1,3 +1,4 @@
+import { brandNameOf, buildHreflangMap, formatMetaDescription, ogLocaleOf, toAbsoluteUrl } from "@/lib/seo";
 import { copyOf, isLocale } from "@/lib/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -13,13 +14,41 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const copy = copyOf(locale);
+  const contentLocale = locale === "zh" ? "zh" : "en";
+  const brand = brandNameOf(contentLocale);
+  const title =
+    contentLocale === "zh"
+      ? `关于明账：让普通人也能看懂公开财报与行业研报 | ${brand}`
+      : `About Clear Ledger: Making Public Filings & Equity Research Clear | ${brand}`;
+  const description = formatMetaDescription(
+    contentLocale === "zh"
+      ? "明账（Clear Ledger）持续拆解全球头部公司财报、招股书与核心产业链，剔除晦涩行话与一次性噪音，用一手数据与可视化图表帮你算清商业明账。"
+      : "Clear Ledger unpacks public filings, prospectuses, and industry chains into plain-language visual books—stripping one-off noise with sourced primary figures.",
+    contentLocale,
+  );
+  const canonicalUrl = toAbsoluteUrl(`/${contentLocale}/about`);
   return {
-    title: locale === "zh" ? `关于 · ${copy.site}` : `About · ${copy.site}`,
-    description:
-      locale === "zh"
-        ? "投资分享，让小白也能看明白财报，祝福大家早日财富自由。"
-        : "Plain-language investment sharing that makes financial reports easy to understand.",
+    title,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+      languages: buildHreflangMap(["zh", "en"], (loc) => `/${loc}/about`),
+    },
+    openGraph: {
+      title,
+      description,
+      siteName: brand,
+      url: canonicalUrl,
+      locale: ogLocaleOf(contentLocale),
+      type: "website",
+      images: [{ url: toAbsoluteUrl("/og-cover.png"), width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [toAbsoluteUrl("/og-cover.png")],
+    },
   };
 }
 

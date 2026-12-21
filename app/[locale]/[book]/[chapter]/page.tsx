@@ -7,6 +7,7 @@ import { ChapterSketch } from "@/components/ChapterSketch";
 import { layoutOf } from "@/lib/chapter";
 import { bookCopy, books, chapterCopy, getReleasedChapter, visibleChapters } from "@/lib/content";
 import { pickNextBook, pickRelatedBooks } from "@/lib/next-book";
+import { buildChapterJsonLd, buildChapterMetadata, serializeJsonLd } from "@/lib/seo";
 import { copyOf, isLocale } from "@/lib/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -22,34 +23,8 @@ export async function generateMetadata({
   const { locale, book, chapter } = await params;
   if (!isLocale(locale)) return {};
   const found = getReleasedChapter(book, chapter, locale);
-  const site = copyOf(locale).site;
-  if (!found) return { title: site };
-  const bCopy = bookCopy(found.book, locale);
-  const title = `${found.copy.title} · ${bCopy.title} · ${site}`;
-  const description = found.copy.stance || found.copy.summary || bCopy.stance;
-  return {
-    title,
-    description,
-    alternates: { canonical: `/${locale}/${book}/${chapter}` },
-    openGraph: {
-      title,
-      description,
-      siteName: site,
-      url: `/${locale}/${book}/${chapter}`,
-      locale,
-      type: "article",
-      images: [
-        { url: "/og-cover.png", width: 1200, height: 630, alt: title },
-        { url: "/icon-512.png", width: 512, height: 512, alt: site },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/og-cover.png"],
-    },
-  };
+  if (!found) return { title: copyOf(locale).site };
+  return buildChapterMetadata(found.book, found.chapter, locale);
 }
 
 export default async function ChapterPage({
@@ -92,18 +67,26 @@ export default async function ChapterPage({
     ]),
   );
 
+  const jsonLd = buildChapterJsonLd(book, chapter, locale);
+
   return (
-    <ChapterReader
-      locale={locale}
-      bookId={book.id}
-      bookTitle={bookCopy(book, locale).title}
-      bookTitles={bookTitles}
-      initialChapterId={chapter.id}
-      items={items}
-      nextBookCover={nextBook ? <BookCover id={nextBook.id} /> : undefined}
-      chapterSketches={chapterSketches}
-      nextBook={nextBook}
-      relatedBooks={relatedBooks}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
+      <ChapterReader
+        locale={locale}
+        bookId={book.id}
+        bookTitle={bookCopy(book, locale).title}
+        bookTitles={bookTitles}
+        initialChapterId={chapter.id}
+        items={items}
+        nextBookCover={nextBook ? <BookCover id={nextBook.id} /> : undefined}
+        chapterSketches={chapterSketches}
+        nextBook={nextBook}
+        relatedBooks={relatedBooks}
+      />
+    </>
   );
 }

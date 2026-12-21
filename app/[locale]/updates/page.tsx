@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { BookCover } from "@/components/BookCover";
 import { SubscribeBox } from "@/components/SubscribeBox";
 import { bookCopy, books, visibleChapters } from "@/lib/content";
+import { ACTIVE_LOCALES } from "@/lib/locales";
 import { plainCardOf } from "@/lib/plain-cards";
+import { brandNameOf, buildHreflangMap, formatMetaDescription, ogLocaleOf, toAbsoluteUrl } from "@/lib/seo";
 import { copyOf, isLocale } from "@/lib/ui";
 
 export const revalidate = 3600;
@@ -16,21 +18,31 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const copy = copyOf(locale);
-  const title = `${copy.updatesPageTitle} · ${copy.site}`;
+  const brand = brandNameOf(locale);
+  const title = `${copy.updatesPageTitle} | ${brand}`;
+  const description = formatMetaDescription(copy.updatesPageLead, locale);
+  const canonicalUrl = toAbsoluteUrl(`/${locale}/updates`);
   return {
     title,
-    description: copy.updatesPageLead,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+      languages: buildHreflangMap(ACTIVE_LOCALES, (loc) => `/${loc}/updates`),
+    },
     openGraph: {
       title,
-      description: copy.updatesPageLead,
+      description,
+      siteName: brand,
+      url: canonicalUrl,
+      locale: ogLocaleOf(locale),
       type: "website",
-      images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: title }],
+      images: [{ url: toAbsoluteUrl("/og-cover.png"), width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: copy.updatesPageLead,
-      images: ["/og-cover.png"],
+      description,
+      images: [toAbsoluteUrl("/og-cover.png")],
     },
   };
 }

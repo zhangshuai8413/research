@@ -14,6 +14,7 @@ import { bookCopy, bookFrame, books, chapterCopy, getBook, visibleChapters } fro
 import { ACTIVE_LOCALES } from "@/lib/locales";
 import { pickNextBook, pickRelatedBooks } from "@/lib/next-book";
 import { plainCardOf } from "@/lib/plain-cards";
+import { buildBookJsonLd, buildBookMetadata, serializeJsonLd } from "@/lib/seo";
 import { copyOf, isLocale, presentationLabel } from "@/lib/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -31,34 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, book: bookId } = await params;
   if (!isLocale(locale)) return {};
   const book = getBook(bookId);
-  const site = copyOf(locale).site;
-  if (!book) return { title: site };
-  const text = bookCopy(book, locale);
-  const title = `${text.title} · ${site}`;
-  const description = `${text.stance} ${text.blurb}`.trim();
-  return {
-    title,
-    description,
-    alternates: { canonical: `/${locale}/${bookId}` },
-    openGraph: {
-      title,
-      description,
-      siteName: site,
-      url: `/${locale}/${bookId}`,
-      locale,
-      type: "article",
-      images: [
-        { url: "/og-cover.png", width: 1200, height: 630, alt: title },
-        { url: "/icon-512.png", width: 512, height: 512, alt: site },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/og-cover.png"],
-    },
-  };
+  if (!book) return { title: copyOf(locale).site };
+  return buildBookMetadata(book, locale);
 }
 
 export default async function BookPage({ params }: { params: Promise<{ locale: string; book: string }> }) {
@@ -140,25 +115,39 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
       ]),
     );
 
+    const jsonLd = buildBookJsonLd(book, locale);
+
     return (
-      <ChapterReader
-        locale={locale}
-        bookId={book.id}
-        bookTitle={text.title}
-        bookTitles={bookTitles}
-        items={items}
-        bookCover={<BookCover id={book.id} />}
-        nextBookCover={nextBook ? <BookCover id={nextBook.id} /> : undefined}
-        chapterSketches={chapterSketches}
-        nextBook={nextBook}
-        relatedBooks={relatedBooks}
-        overview={overview}
-      />
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+        />
+        <ChapterReader
+          locale={locale}
+          bookId={book.id}
+          bookTitle={text.title}
+          bookTitles={bookTitles}
+          items={items}
+          bookCover={<BookCover id={book.id} />}
+          nextBookCover={nextBook ? <BookCover id={nextBook.id} /> : undefined}
+          chapterSketches={chapterSketches}
+          nextBook={nextBook}
+          relatedBooks={relatedBooks}
+          overview={overview}
+        />
+      </>
     );
   }
 
+  const jsonLd = buildBookJsonLd(book, locale);
+
   return (
     <main className="book-main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <BookStickyBar
         locale={locale}
         bookId={book.id}
