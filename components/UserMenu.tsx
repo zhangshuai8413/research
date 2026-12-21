@@ -297,8 +297,8 @@ export function UserMenu({
                     ? "读者账号"
                     : "Reader Account"
                 : isZh
-                  ? "登录明账"
-                  : "Sign in to Clear Ledger"}
+                  ? "登录剥壳财报"
+                  : "Sign in to Peelbook"}
             </span>
             <button
               type="button"

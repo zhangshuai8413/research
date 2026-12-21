@@ -18,12 +18,12 @@ export async function generateMetadata({
   const brand = brandNameOf(contentLocale);
   const title =
     contentLocale === "zh"
-      ? `关于明账：让普通人也能看懂公开财报与行业研报 | ${brand}`
-      : `About Clear Ledger: Making Public Filings & Equity Research Clear | ${brand}`;
+      ? `关于剥壳财报：让普通人也能看懂公开财报与行业研报 | ${brand}`
+      : `About Peelbook: Making Public Filings & Equity Research Clear | ${brand}`;
   const description = formatMetaDescription(
     contentLocale === "zh"
-      ? "明账（Clear Ledger）持续拆解全球头部公司财报、招股书与核心产业链，剔除晦涩行话与一次性噪音，用一手数据与可视化图表帮你算清商业明账。"
-      : "Clear Ledger unpacks public filings, prospectuses, and industry chains into plain-language visual books—stripping one-off noise with sourced primary figures.",
+      ? "剥壳财报（Peelbook）持续拆解全球头部公司财报、招股书与核心产业链，剔除晦涩行话与一次性噪音，用一手数据与可视化图表帮你剥开外壳看清商业本质。"
+      : "Peelbook unpacks public filings, prospectuses, and industry chains into plain-language visual books—stripping one-off noise with sourced primary figures.",
     contentLocale,
   );
   const canonicalUrl = toAbsoluteUrl(`/${contentLocale}/about`);
@@ -105,7 +105,7 @@ export default async function AboutPage({
 
         <article className="about-card">
           <span className="about-card-num">02</span>
-          <h2>{isZh ? "公开口径 · 算清明账" : "Verified Numbers Only"}</h2>
+          <h2>{isZh ? "公开口径 · 剥壳见真" : "Verified Numbers Only"}</h2>
           <p>
             {isZh
               ? "所有核心数字均核对公开财报、招股书与权威机构数据，标注来源与口径，剔除一次性噪音，只把真实的生意账本摊在桌面上。"

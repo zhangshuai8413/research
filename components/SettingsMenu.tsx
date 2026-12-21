@@ -435,7 +435,7 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
                 </span>
                 <span className="settings-feedback-main">
                   <span className="settings-feedback-title">
-                    {isZh ? "关于本站" : "About Clear Ledger"}
+                    {isZh ? "关于本站" : "About Peelbook"}
                   </span>
                   <span className="settings-feedback-hint">
                     {isZh ? "投资分享初心与联系邮箱" : "Mission, sharing & contact email"}

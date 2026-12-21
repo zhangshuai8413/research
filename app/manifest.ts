@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "明账 · Clear Ledger",
-    short_name: "明账",
+    name: "剥壳财报 · Peelbook",
+    short_name: "剥壳财报",
     description: "把百页财报与行业研报，拆成一本能读完的图解书。",
     start_url: "/",
     display: "standalone",

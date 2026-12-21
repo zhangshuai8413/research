@@ -3,9 +3,8 @@ import { ContinueReadingBar } from "@/components/ContinueReadingBar";
 import { HallLibrary, type HallBookCard, type HallShelfMeta } from "@/components/HallLibrary";
 import { SubscribeBox } from "@/components/SubscribeBox";
 import { bookCopy, books, visibleChapters } from "@/lib/content";
-import { ACTIVE_LOCALES } from "@/lib/locales";
 import { plainCardOf } from "@/lib/plain-cards";
-import { brandNameOf, buildHreflangMap, formatMetaDescription, ogLocaleOf, toAbsoluteUrl } from "@/lib/seo";
+import { buildHallJsonLd, buildHallMetadata, serializeJsonLd } from "@/lib/seo";
 import { copyOf, isLocale } from "@/lib/ui";
 import type { Shelf } from "@/lib/types";
 import type { Metadata } from "next";
@@ -16,37 +15,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const copy = copyOf(locale);
-  const brand = brandNameOf(locale);
-  const title = `${copy.heroTitle} | ${brand}`;
-  const description = formatMetaDescription(copy.heroLead, locale);
-  const canonicalUrl = toAbsoluteUrl(`/${locale}`);
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: buildHreflangMap(ACTIVE_LOCALES, (loc) => `/${loc}`),
-    },
-    openGraph: {
-      title,
-      description,
-      siteName: brand,
-      url: canonicalUrl,
-      locale: ogLocaleOf(locale),
-      type: "website",
-      images: [
-        { url: toAbsoluteUrl("/og-cover.png"), width: 1200, height: 630, alt: title },
-        { url: toAbsoluteUrl("/icon-512.png"), width: 512, height: 512, alt: brand },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [toAbsoluteUrl("/og-cover.png")],
-    },
-  };
+  return buildHallMetadata(locale);
 }
 
 export default async function HallPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -104,8 +73,14 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
     count: cards.filter((c) => c.shelf === item.shelf).length,
   }));
 
+  const hallJsonLd = buildHallJsonLd(locale);
+
   return (
     <main className="hall-main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(hallJsonLd) }}
+      />
       <section className="hall-hero">
         <div className="hero-top">
           <span className="hero-kicker">{copy.heroKicker}</span>

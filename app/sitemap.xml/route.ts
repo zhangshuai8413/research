@@ -9,7 +9,6 @@ import {
 import type { Locale } from "@/lib/types";
 
 export const dynamic = "force-static";
-export const revalidate = 3600;
 
 type SitemapEntry = {
   loc: string;
