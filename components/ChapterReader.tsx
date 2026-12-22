@@ -170,9 +170,13 @@ export function ChapterReader({
   const [ttsQueueTexts, setTtsQueueTexts] = useState<string[]>([]);
   const [ttsLineIdx, setTtsLineIdx] = useState<number>(0);
   const [ttsScriptOpen, setTtsScriptOpen] = useState(false);
+  const [isPageScrolling, setIsPageScrolling] = useState(false);
+  const [ttsHovered, setTtsHovered] = useState(false);
   const ttsRunIdRef = useRef(0);
   const ttsActiveNodeRef = useRef<HTMLElement | null>(null);
   const ttsNextTimerRef = useRef<number | null>(null);
+  const isPageScrollingRef = useRef(false);
+  const scrollStopTimerRef = useRef<number | null>(null);
 
   const hasAudioBriefing = useMemo(
     () => items.some((item) => Boolean(item.copy.audioScript && item.copy.audioScript.length > 0)),
@@ -509,6 +513,127 @@ export function ChapterReader({
     [clearTtsHighlight, items, locale, showShareToast, stopTts, ttsRate, ui.ttsUnsupported],
   );
 
+  const startTtsFromSelection = useCallback(
+    (draft: BookmarkDraft) => {
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+        showShareToast(ui.ttsUnsupported);
+        return;
+      }
+      const targetIdx = items.findIndex((it) => it.chapter.id === draft.chapterId);
+      if (targetIdx < 0) return;
+
+      const articleEl = chapterRefs.current.get(draft.chapterId);
+      let queue: Array<{ el: HTMLElement | null; text: string }> = [];
+
+      if (articleEl) {
+        const paragraphs = getBookmarkableParagraphs(articleEl).filter(
+          (el) => !el.closest("dialog") && !el.closest("table"),
+        );
+        const startParaIdx = Math.max(0, Math.min(draft.paragraphIndex, paragraphs.length - 1));
+        const remaining = paragraphs.slice(startParaIdx);
+        const needle = draft.excerpt.replace(/\s+/g, " ").trim();
+
+        queue = remaining
+          .map((el, idx) => {
+            let text = extractCleanParagraphText(el).replace(/\s+/g, " ").trim();
+            if (idx === 0 && needle.length >= 2) {
+              const offset = text.indexOf(needle);
+              if (offset > 0) {
+                text = text.slice(offset);
+              }
+            }
+            return { el, text };
+          })
+          .filter((item) => item.text.length >= 2);
+      }
+
+      if (queue.length === 0) {
+        queue = [{ el: null, text: draft.excerpt.trim() }];
+      }
+
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      clearTtsHighlight();
+
+      const runId = ++ttsRunIdRef.current;
+      const langMap: Record<Locale, string> = {
+        zh: "zh-CN",
+        en: "en-US",
+        ja: "ja-JP",
+        ko: "ko-KR",
+      };
+      const speechRate = ttsRate;
+
+      setTtsMode("fallback");
+      setTtsQueueTexts(queue.map((q) => q.text));
+      setTtsChapterIdx(targetIdx);
+      setTtsLineIdx(0);
+      setTtsStatus("playing");
+
+      const speakAt = (pos: number) => {
+        if (ttsRunIdRef.current !== runId) return;
+        if (pos >= queue.length) {
+          clearTtsHighlight();
+          const nextIdx = targetIdx + 1;
+          if (nextIdx < items.length) {
+            jumpToChapter(nextIdx);
+            if (ttsNextTimerRef.current) {
+              window.clearTimeout(ttsNextTimerRef.current);
+            }
+            ttsNextTimerRef.current = window.setTimeout(() => {
+              ttsNextTimerRef.current = null;
+              if (ttsRunIdRef.current === runId) {
+                startTtsFromChapter(nextIdx, speechRate, 0);
+              }
+            }, 420);
+          } else {
+            setTtsStatus("idle");
+            setTtsChapterIdx(null);
+            setTtsQueueTexts([]);
+            setTtsLineIdx(0);
+            setTtsScriptOpen(false);
+          }
+          return;
+        }
+
+        const item = queue[pos];
+        setTtsLineIdx(pos);
+        clearTtsHighlight();
+        if (item.el) {
+          item.el.classList.add("is-tts-speaking");
+          ttsActiveNodeRef.current = item.el;
+          const rect = item.el.getBoundingClientRect();
+          if (rect.top < 80 || rect.bottom > window.innerHeight - 100) {
+            item.el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+
+        const utterance = new SpeechSynthesisUtterance(item.text);
+        utterance.lang = langMap[locale] ?? "zh-CN";
+        utterance.rate = speechRate;
+        utterance.onend = () => {
+          if (ttsRunIdRef.current === runId) {
+            speakAt(pos + 1);
+          }
+        };
+        utterance.onerror = () => {
+          if (ttsRunIdRef.current === runId) {
+            clearTtsHighlight();
+            setTtsStatus("idle");
+            setTtsChapterIdx(null);
+            setTtsQueueTexts([]);
+            setTtsLineIdx(0);
+            setTtsScriptOpen(false);
+          }
+        };
+        synth.speak(utterance);
+      };
+
+      speakAt(0);
+    },
+    [clearTtsHighlight, items, locale, showShareToast, startTtsFromChapter, ttsRate, ui.ttsUnsupported],
+  );
+
   const handleToggleTts = useCallback(() => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
       showShareToast(ui.ttsUnsupported);
@@ -543,6 +668,32 @@ export function ChapterReader({
       startTtsFromChapter(ttsChapterIdx, next, ttsLineIdx);
     }
   }, [startTtsFromChapter, ttsChapterIdx, ttsLineIdx, ttsRate, ttsStatus]);
+
+  // Collapse floating TTS pill while scrolling; expand back once scrolling stops
+  useEffect(() => {
+    const onScroll = () => {
+      if (!isPageScrollingRef.current) {
+        isPageScrollingRef.current = true;
+        setIsPageScrolling(true);
+      }
+      if (scrollStopTimerRef.current) {
+        window.clearTimeout(scrollStopTimerRef.current);
+      }
+      scrollStopTimerRef.current = window.setTimeout(() => {
+        scrollStopTimerRef.current = null;
+        isPageScrollingRef.current = false;
+        setIsPageScrolling(false);
+      }, 420);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (scrollStopTimerRef.current) {
+        window.clearTimeout(scrollStopTimerRef.current);
+        scrollStopTimerRef.current = null;
+      }
+    };
+  }, []);
 
   // Stop speech synthesis cleanly on unmount
   useEffect(() => {
@@ -770,7 +921,7 @@ export function ChapterReader({
       }
 
       const top = Math.max(64, rect.top - 48);
-      const halfToolbar = Math.min(165, Math.floor(window.innerWidth / 2) - 12);
+      const halfToolbar = Math.min(205, Math.floor(window.innerWidth / 2) - 10);
       const left = Math.min(
         window.innerWidth - halfToolbar,
         Math.max(halfToolbar, rect.left + rect.width / 2),
@@ -2043,6 +2194,20 @@ export function ChapterReader({
               const draft = selectionPill.draft;
               setSelectionPill(null);
               window.getSelection()?.removeAllRanges();
+              startTtsFromSelection(draft);
+            }}
+          >
+            <HeadphonesIcon />
+            <span>{ui.ttsListenFromHere}</span>
+          </button>
+          <span className="bm-selection-sep" aria-hidden="true" />
+          <button
+            type="button"
+            className="bm-selection-action"
+            onClick={() => {
+              const draft = selectionPill.draft;
+              setSelectionPill(null);
+              window.getSelection()?.removeAllRanges();
               setBmDraft(draft);
             }}
           >
@@ -2083,108 +2248,141 @@ export function ChapterReader({
         </div>
       ) : null}
 
-      {ttsStatus !== "idle" && ttsChapterIdx !== null ? (
-        <div className="reader-tts-wrap" role="region" aria-label={ui.ttsListen}>
-          {ttsScriptOpen && ttsQueueTexts.length > 0 ? (
-            <div className="reader-tts-script-panel">
-              <div className="reader-tts-script-head">
-                <div className="reader-tts-script-meta">
-                  <span
-                    className={
-                      ttsMode === "briefing"
-                        ? "reader-tts-mode is-briefing"
-                        : "reader-tts-mode"
-                    }
-                  >
-                    {ttsMode === "briefing" ? ui.ttsBriefingTag : ui.ttsFallbackTag}
-                  </span>
-                  <span className="reader-tts-script-title">{ui.ttsTranscriptTitle}</span>
+      {items.length > 0 ? (
+        <div
+          className={
+            ttsStatus !== "idle"
+              ? isPageScrolling && !ttsScriptOpen && !ttsHovered
+                ? "reader-tts-wrap is-active is-scroll-collapsed"
+                : "reader-tts-wrap is-active"
+              : isPageScrolling && !ttsHovered
+                ? "reader-tts-wrap is-idle is-scroll-collapsed"
+                : "reader-tts-wrap is-idle"
+          }
+          role="region"
+          aria-label={ui.ttsListen}
+          onMouseEnter={() => setTtsHovered(true)}
+          onMouseLeave={() => setTtsHovered(false)}
+        >
+          {ttsStatus !== "idle" && ttsChapterIdx !== null ? (
+            <>
+              {ttsScriptOpen && ttsQueueTexts.length > 0 ? (
+                <div className="reader-tts-script-panel">
+                  <div className="reader-tts-script-head">
+                    <div className="reader-tts-script-meta">
+                      <span
+                        className={
+                          ttsMode === "briefing"
+                            ? "reader-tts-mode is-briefing"
+                            : "reader-tts-mode"
+                        }
+                      >
+                        {ttsMode === "briefing" ? ui.ttsBriefingTag : ui.ttsFallbackTag}
+                      </span>
+                      <span className="reader-tts-script-title">{ui.ttsTranscriptTitle}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="reader-tts-btn"
+                      onClick={() => setTtsScriptOpen(false)}
+                      aria-label={ui.zoomClose}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <ol className="reader-tts-script-list">
+                    {ttsQueueTexts.map((line, idx) => (
+                      <li key={idx}>
+                        <button
+                          type="button"
+                          className={
+                            idx === ttsLineIdx
+                              ? "reader-tts-script-item is-current"
+                              : "reader-tts-script-item"
+                          }
+                          onClick={() => startTtsFromChapter(ttsChapterIdx, ttsRate, idx)}
+                        >
+                          <span className="reader-tts-script-num">{idx + 1}</span>
+                          <span>{line}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
+              ) : null}
+              <div className="reader-tts-bar">
                 <button
                   type="button"
-                  className="reader-tts-btn"
-                  onClick={() => setTtsScriptOpen(false)}
-                  aria-label={ui.zoomClose}
+                  className="reader-tts-btn is-primary"
+                  onClick={handleToggleTts}
+                  aria-label={ttsStatus === "playing" ? ui.ttsPause : ui.ttsResume}
+                >
+                  {ttsStatus === "playing" ? "❚❚" : "▶"}
+                </button>
+                <span
+                  className={
+                    ttsMode === "briefing"
+                      ? "reader-tts-mode is-briefing reader-tts-collapsible"
+                      : "reader-tts-mode reader-tts-collapsible"
+                  }
+                >
+                  {ttsMode === "briefing" ? ui.ttsBriefingTag : ui.ttsFallbackTag}
+                </span>
+                <span className="reader-tts-title reader-tts-collapsible">
+                  {items[ttsChapterIdx]?.copy.title ?? bookTitle}
+                </span>
+                {ttsQueueTexts.length > 1 ? (
+                  <span className="reader-tts-progress">
+                    {ttsLineIdx + 1}/{ttsQueueTexts.length}
+                  </span>
+                ) : null}
+                {ttsQueueTexts.length > 0 ? (
+                  <button
+                    type="button"
+                    className={
+                      ttsScriptOpen
+                        ? "reader-tts-btn is-active reader-tts-collapsible"
+                        : "reader-tts-btn reader-tts-collapsible"
+                    }
+                    onClick={() => setTtsScriptOpen((prev) => !prev)}
+                    aria-expanded={ttsScriptOpen}
+                  >
+                    {ui.ttsTranscript}
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="reader-tts-btn reader-tts-collapsible"
+                  onClick={handleCycleTtsRate}
+                  title={ui.ttsSpeed}
+                >
+                  {ttsRate}x
+                </button>
+                <button
+                  type="button"
+                  className="reader-tts-btn reader-tts-collapsible"
+                  onClick={stopTts}
+                  aria-label={ui.ttsStop}
+                  title={ui.ttsStop}
                 >
                   ✕
                 </button>
               </div>
-              <ol className="reader-tts-script-list">
-                {ttsQueueTexts.map((line, idx) => (
-                  <li key={idx}>
-                    <button
-                      type="button"
-                      className={
-                        idx === ttsLineIdx
-                          ? "reader-tts-script-item is-current"
-                          : "reader-tts-script-item"
-                      }
-                      onClick={() => startTtsFromChapter(ttsChapterIdx, ttsRate, idx)}
-                    >
-                      <span className="reader-tts-script-num">{idx + 1}</span>
-                      <span>{line}</span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ) : null}
-          <div className="reader-tts-bar">
+            </>
+          ) : (
             <button
               type="button"
-              className="reader-tts-btn is-primary"
+              className="reader-tts-fab"
               onClick={handleToggleTts}
-              aria-label={ttsStatus === "playing" ? ui.ttsPause : ui.ttsResume}
+              aria-label={ui.ttsListenBook}
+              title={ui.ttsListenBook}
             >
-              {ttsStatus === "playing" ? "❚❚" : "▶"}
-            </button>
-            <span
-              className={
-                ttsMode === "briefing"
-                  ? "reader-tts-mode is-briefing"
-                  : "reader-tts-mode"
-              }
-            >
-              {ttsMode === "briefing" ? ui.ttsBriefingTag : ui.ttsFallbackTag}
-            </span>
-            <span className="reader-tts-title">
-              {items[ttsChapterIdx]?.copy.title ?? bookTitle}
-            </span>
-            {ttsQueueTexts.length > 1 ? (
-              <span className="reader-tts-progress">
-                {ttsLineIdx + 1}/{ttsQueueTexts.length}
+              <HeadphonesIcon strokeWidth={1.65} />
+              <span className="reader-tts-fab-label">
+                {hasAudioBriefing ? ui.ttsBriefingTag : ui.ttsListenBook}
               </span>
-            ) : null}
-            {ttsQueueTexts.length > 0 ? (
-              <button
-                type="button"
-                className={
-                  ttsScriptOpen ? "reader-tts-btn is-active" : "reader-tts-btn"
-                }
-                onClick={() => setTtsScriptOpen((prev) => !prev)}
-                aria-expanded={ttsScriptOpen}
-              >
-                {ui.ttsTranscript}
-              </button>
-            ) : null}
-            <button
-              type="button"
-              className="reader-tts-btn"
-              onClick={handleCycleTtsRate}
-              title={ui.ttsSpeed}
-            >
-              {ttsRate}x
             </button>
-            <button
-              type="button"
-              className="reader-tts-btn"
-              onClick={stopTts}
-              aria-label={ui.ttsStop}
-              title={ui.ttsStop}
-            >
-              ✕
-            </button>
-          </div>
+          )}
         </div>
       ) : null}
 
