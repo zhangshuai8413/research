@@ -9233,7 +9233,7 @@ html[data-text-size="large"] .gauges-title {
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     z-index: 42;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 4px;
     padding: 5px 6px;
     border-radius: 16px;
@@ -9539,10 +9539,69 @@ html[data-text-size="large"] .gauges-title {
   color: var(--accent);
 }
 
+.reader-tts-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper-alt);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.reader-tts-nav-btn:hover,
+.reader-tts-nav-btn.is-tts-active,
 .reader-share-btn.is-tts-active {
   border-color: var(--accent);
   background: var(--accent-soft-2);
   color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .reader-tts-nav-label {
+    display: none;
+  }
+  .reader-tts-nav-btn {
+    padding: 0 8px;
+  }
+}
+
+.secondary-listen-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--accent-soft-2) 55%, var(--paper));
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.secondary-listen-cta:hover,
+.secondary-listen-cta.is-playing {
+  border-color: var(--accent);
+  background: var(--accent-soft-2);
+  transform: translateY(-1px);
+}
+
+.listen-cta-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
 }
 
 .is-tts-speaking {
@@ -9551,16 +9610,128 @@ html[data-text-size="large"] .gauges-title {
   transition: background-color 0.2s ease;
 }
 
-.reader-tts-bar {
+.reader-tts-wrap {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
   bottom: 20px;
   z-index: 48;
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: min(94vw, 560px);
+  width: max-content;
+}
+
+@media (max-width: 768px) {
+  .reader-tts-wrap {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.reader-tts-script-panel {
+  width: min(92vw, 500px);
+  max-height: min(44vh, 340px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 97%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+}
+
+.reader-tts-script-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reader-tts-script-meta {
+  display: flex;
   align-items: center;
   gap: 8px;
-  max-width: min(92vw, 440px);
+  min-width: 0;
+}
+
+.reader-tts-script-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reader-tts-script-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reader-tts-script-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.reader-tts-script-item:hover {
+  background: var(--paper-alt);
+  color: var(--ink);
+}
+
+.reader-tts-script-item.is-current {
+  background: color-mix(in srgb, var(--accent-soft-2) 78%, var(--paper));
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.reader-tts-script-num {
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: var(--paper-alt);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reader-tts-script-item.is-current .reader-tts-script-num {
+  background: var(--accent);
+  color: #fff;
+}
+
+.reader-tts-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: min(94vw, 560px);
   padding: 7px 10px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -9569,20 +9740,53 @@ html[data-text-size="large"] .gauges-title {
   box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.3);
 }
 
-@media (max-width: 768px) {
-  .reader-tts-bar {
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-  }
+.reader-tts-mode {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--paper-alt);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.reader-tts-mode.is-briefing {
+  background: var(--accent-soft-2);
+  color: var(--accent);
 }
 
 .reader-tts-title {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 220px;
+  max-width: 180px;
+}
+
+@media (max-width: 480px) {
+  .reader-tts-bar {
+    width: min(94vw, 420px);
+    gap: 5px;
+    padding: 6px 8px;
+  }
+  .reader-tts-bar .reader-tts-mode {
+    display: none;
+  }
+  .reader-tts-title {
+    max-width: none;
+  }
+}
+
+.reader-tts-progress {
+  flex: none;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
 }
 
 .reader-tts-btn {
@@ -9596,15 +9800,18 @@ html[data-text-size="large"] .gauges-title {
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
 }
 
-.reader-tts-btn:hover {
+.reader-tts-btn:hover,
+.reader-tts-btn.is-active {
   border-color: var(--accent);
   color: var(--accent);
+  background: var(--accent-soft-2);
 }
 
 .reader-tts-btn.is-primary {

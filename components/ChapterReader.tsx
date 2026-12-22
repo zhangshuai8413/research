@@ -39,6 +39,21 @@ import { copyOf, presentationLabel } from "@/lib/ui";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
+function HeadphonesIcon({ strokeWidth = 1.5 }: { strokeWidth?: number }) {
+  return (
+    <svg className="bm-icon" viewBox="0 0 20 20" aria-hidden="true">
+      <path
+        d="M3.5 11.5v-1a6.5 6.5 0 0 1 13 0v1M4.5 11.5h1.5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1.5 1.5 0 0 1-1.5-1.5v-2a1.5 1.5 0 0 1 1-1.5Zm11 0H14a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1a1.5 1.5 0 0 0 1.5-1.5v-2a1.5 1.5 0 0 0-1-1.5Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export type ReaderChapterItem = {
   chapter: Chapter;
   copy: ChapterCopy;
@@ -151,9 +166,18 @@ export function ChapterReader({
   const [ttsStatus, setTtsStatus] = useState<"idle" | "playing" | "paused">("idle");
   const [ttsRate, setTtsRate] = useState<number>(1);
   const [ttsChapterIdx, setTtsChapterIdx] = useState<number | null>(null);
+  const [ttsMode, setTtsMode] = useState<"briefing" | "fallback">("fallback");
+  const [ttsQueueTexts, setTtsQueueTexts] = useState<string[]>([]);
+  const [ttsLineIdx, setTtsLineIdx] = useState<number>(0);
+  const [ttsScriptOpen, setTtsScriptOpen] = useState(false);
   const ttsRunIdRef = useRef(0);
   const ttsActiveNodeRef = useRef<HTMLElement | null>(null);
   const ttsNextTimerRef = useRef<number | null>(null);
+
+  const hasAudioBriefing = useMemo(
+    () => items.some((item) => Boolean(item.copy.audioScript && item.copy.audioScript.length > 0)),
+    [items],
+  );
 
   const { bookmarks, hydrated: interactionsHydrated } = useBookInteractions();
   const bookBookmarks = useMemo(
@@ -352,10 +376,13 @@ export function ChapterReader({
     }
     setTtsStatus("idle");
     setTtsChapterIdx(null);
+    setTtsQueueTexts([]);
+    setTtsLineIdx(0);
+    setTtsScriptOpen(false);
   }, [clearTtsHighlight]);
 
   const startTtsFromChapter = useCallback(
-    (targetIdx: number, rateOverride?: number) => {
+    (targetIdx: number, rateOverride?: number, startPos = 0) => {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) {
         showShareToast(ui.ttsUnsupported);
         return;
@@ -365,25 +392,38 @@ export function ChapterReader({
         stopTts();
         return;
       }
-      const articleEl = chapterRefs.current.get(entry.chapter.id);
-      if (!articleEl) {
-        stopTts();
-        return;
+
+      const customScript = entry.copy.audioScript?.filter((line) => line.trim().length > 0) ?? [];
+      let mode: "briefing" | "fallback" = "fallback";
+      let queue: Array<{ el: HTMLElement | null; text: string }> = [];
+
+      if (customScript.length > 0) {
+        mode = "briefing";
+        queue = customScript.map((text) => ({ el: null, text }));
+      } else {
+        const articleEl = chapterRefs.current.get(entry.chapter.id);
+        if (articleEl) {
+          const nodes = Array.from(
+            articleEl.querySelectorAll<HTMLElement>(
+              "h1.chapter-heading, h2.chapter-heading, p.stance, .chapter-summary, p.lead, .feishu-callout-body",
+            ),
+          ).filter((el) => {
+            const text = extractCleanParagraphText(el).trim();
+            return text.length >= 4 && !el.closest("dialog") && !el.closest("table");
+          });
+          queue =
+            nodes.length > 0
+              ? nodes.map((el) => ({ el, text: extractCleanParagraphText(el) }))
+              : [{ el: articleEl, text: `${entry.copy.title}。${entry.copy.stance ?? ""}` }];
+        } else {
+          queue = [
+            {
+              el: null,
+              text: `${entry.copy.title}。${entry.copy.stance ?? ""} ${entry.copy.summary ?? ""}`.trim(),
+            },
+          ];
+        }
       }
-
-      const nodes = Array.from(
-        articleEl.querySelectorAll<HTMLElement>(
-          "h1.chapter-heading, h2.chapter-heading, p.stance, .thesis-card p, .chapter-summary, p.lead, .feishu-callout-body, .compare-col li, .timeline-body, .flow-step-text, .scenario-body, .horizon-body",
-        ),
-      ).filter((el) => {
-        const text = extractCleanParagraphText(el).trim();
-        return text.length >= 4 && !el.closest("dialog");
-      });
-
-      const queue =
-        nodes.length > 0
-          ? nodes.map((el) => ({ el, text: extractCleanParagraphText(el) }))
-          : [{ el: articleEl, text: `${entry.copy.title}。${entry.copy.stance ?? ""}` }];
 
       const synth = window.speechSynthesis;
       synth.cancel();
@@ -397,8 +437,12 @@ export function ChapterReader({
         ko: "ko-KR",
       };
       const speechRate = rateOverride ?? ttsRate;
+      const safeStart = Math.max(0, Math.min(startPos, Math.max(0, queue.length - 1)));
 
+      setTtsMode(mode);
+      setTtsQueueTexts(queue.map((q) => q.text));
       setTtsChapterIdx(targetIdx);
+      setTtsLineIdx(safeStart);
       setTtsStatus("playing");
 
       const speakAt = (pos: number) => {
@@ -414,23 +458,29 @@ export function ChapterReader({
             ttsNextTimerRef.current = window.setTimeout(() => {
               ttsNextTimerRef.current = null;
               if (ttsRunIdRef.current === runId) {
-                startTtsFromChapter(nextIdx, speechRate);
+                startTtsFromChapter(nextIdx, speechRate, 0);
               }
             }, 420);
           } else {
             setTtsStatus("idle");
             setTtsChapterIdx(null);
+            setTtsQueueTexts([]);
+            setTtsLineIdx(0);
+            setTtsScriptOpen(false);
           }
           return;
         }
 
         const item = queue[pos];
+        setTtsLineIdx(pos);
         clearTtsHighlight();
-        item.el.classList.add("is-tts-speaking");
-        ttsActiveNodeRef.current = item.el;
-        const rect = item.el.getBoundingClientRect();
-        if (rect.top < 80 || rect.bottom > window.innerHeight - 100) {
-          item.el.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (item.el) {
+          item.el.classList.add("is-tts-speaking");
+          ttsActiveNodeRef.current = item.el;
+          const rect = item.el.getBoundingClientRect();
+          if (rect.top < 80 || rect.bottom > window.innerHeight - 100) {
+            item.el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
         }
 
         const utterance = new SpeechSynthesisUtterance(item.text);
@@ -446,12 +496,15 @@ export function ChapterReader({
             clearTtsHighlight();
             setTtsStatus("idle");
             setTtsChapterIdx(null);
+            setTtsQueueTexts([]);
+            setTtsLineIdx(0);
+            setTtsScriptOpen(false);
           }
         };
         synth.speak(utterance);
       };
 
-      speakAt(0);
+      speakAt(safeStart);
     },
     [clearTtsHighlight, items, locale, showShareToast, stopTts, ttsRate, ui.ttsUnsupported],
   );
@@ -475,10 +528,11 @@ export function ChapterReader({
     const startIdx = Math.max(0, activeIndex);
     if (activeIndex < 0 && items.length > 0) {
       jumpToChapter(0);
-      window.setTimeout(() => startTtsFromChapter(0), 260);
+      // Invoke speechSynthesis synchronously inside the click handler so iOS Safari preserves the user gesture.
+      startTtsFromChapter(0, undefined, 0);
       return;
     }
-    startTtsFromChapter(startIdx);
+    startTtsFromChapter(startIdx, undefined, 0);
   }, [activeIndex, items.length, showShareToast, startTtsFromChapter, ttsStatus, ui.ttsUnsupported]);
 
   const handleCycleTtsRate = useCallback(() => {
@@ -486,9 +540,9 @@ export function ChapterReader({
     const next = rates[(rates.indexOf(ttsRate) + 1) % rates.length] ?? 1;
     setTtsRate(next);
     if (ttsStatus !== "idle" && ttsChapterIdx !== null) {
-      startTtsFromChapter(ttsChapterIdx, next);
+      startTtsFromChapter(ttsChapterIdx, next, ttsLineIdx);
     }
-  }, [startTtsFromChapter, ttsChapterIdx, ttsRate, ttsStatus]);
+  }, [startTtsFromChapter, ttsChapterIdx, ttsLineIdx, ttsRate, ttsStatus]);
 
   // Stop speech synthesis cleanly on unmount
   useEffect(() => {
@@ -1212,6 +1266,11 @@ export function ChapterReader({
           setShortcutsOpen(false);
           return;
         }
+        if (ttsScriptOpen) {
+          event.preventDefault();
+          setTtsScriptOpen(false);
+          return;
+        }
         if (pickMode) {
           event.preventDefault();
           setPickMode(false);
@@ -1271,7 +1330,7 @@ export function ChapterReader({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeIndex, bmDraft, hasOverview, items.length, pickMode, quoteCard, shortcutsOpen]);
+  }, [activeIndex, bmDraft, hasOverview, items.length, pickMode, quoteCard, shortcutsOpen, ttsScriptOpen]);
 
   const inOverview = hasOverview && activeIndex < 0;
   const initialRatio = !inOverview && items.length > 0 ? (activeIndex + 1) / items.length : 0;
@@ -1375,6 +1434,20 @@ export function ChapterReader({
                 ) : null}
               </button>
               <BookFavoriteButton bookId={bookId} locale={locale} variant="nav" />
+              <button
+                type="button"
+                className={
+                  ttsStatus !== "idle"
+                    ? "reader-tts-nav-btn is-tts-active"
+                    : "reader-tts-nav-btn"
+                }
+                aria-label={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
+                title={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
+                onClick={handleToggleTts}
+              >
+                <HeadphonesIcon />
+                <span className="reader-tts-nav-label">{ui.ttsListen}</span>
+              </button>
               {resumeTargetChapter ? (
                 <a
                   className="reader-start-pill"
@@ -1429,21 +1502,17 @@ export function ChapterReader({
 
               <button
                 type="button"
-                className={ttsStatus !== "idle" ? "reader-share-btn is-tts-active" : "reader-share-btn"}
+                className={
+                  ttsStatus !== "idle"
+                    ? "reader-tts-nav-btn is-tts-active"
+                    : "reader-tts-nav-btn"
+                }
                 aria-label={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
                 title={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
                 onClick={handleToggleTts}
               >
-                <svg className="bm-icon" viewBox="0 0 20 20" aria-hidden="true">
-                  <path
-                    d="M3.5 11.5v-1a6.5 6.5 0 0 1 13 0v1M4.5 11.5h1.5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1.5 1.5 0 0 1-1.5-1.5v-2a1.5 1.5 0 0 1 1-1.5Zm11 0H14a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1a1.5 1.5 0 0 0 1.5-1.5v-2a1.5 1.5 0 0 0-1-1.5Z"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <HeadphonesIcon />
+                <span className="reader-tts-nav-label">{ui.ttsListen}</span>
               </button>
 
               <button
@@ -1650,6 +1719,23 @@ export function ChapterReader({
               >
                 {ui.startReading} ↓
               </a>
+            ) : null}
+            {items.length > 0 ? (
+              <button
+                type="button"
+                className={
+                  ttsStatus !== "idle"
+                    ? "secondary-listen-cta is-playing"
+                    : "secondary-listen-cta"
+                }
+                onClick={handleToggleTts}
+              >
+                <HeadphonesIcon strokeWidth={1.6} />
+                <span>{ttsStatus === "playing" ? ui.ttsPause : ui.ttsListenBook}</span>
+                {hasAudioBriefing ? (
+                  <span className="listen-cta-badge">{ui.ttsBriefingTag}</span>
+                ) : null}
+              </button>
             ) : null}
             <BookActionBar bookId={bookId} locale={locale} />
             <p className="muted">
@@ -1998,35 +2084,107 @@ export function ChapterReader({
       ) : null}
 
       {ttsStatus !== "idle" && ttsChapterIdx !== null ? (
-        <div className="reader-tts-bar" role="region" aria-label={ui.ttsListen}>
-          <button
-            type="button"
-            className="reader-tts-btn is-primary"
-            onClick={handleToggleTts}
-            aria-label={ttsStatus === "playing" ? ui.ttsPause : ui.ttsResume}
-          >
-            {ttsStatus === "playing" ? "❚❚" : "▶"}
-          </button>
-          <span className="reader-tts-title">
-            {items[ttsChapterIdx]?.copy.title ?? bookTitle}
-          </span>
-          <button
-            type="button"
-            className="reader-tts-btn"
-            onClick={handleCycleTtsRate}
-            title={ui.ttsSpeed}
-          >
-            {ttsRate}x
-          </button>
-          <button
-            type="button"
-            className="reader-tts-btn"
-            onClick={stopTts}
-            aria-label={ui.ttsStop}
-            title={ui.ttsStop}
-          >
-            ✕
-          </button>
+        <div className="reader-tts-wrap" role="region" aria-label={ui.ttsListen}>
+          {ttsScriptOpen && ttsQueueTexts.length > 0 ? (
+            <div className="reader-tts-script-panel">
+              <div className="reader-tts-script-head">
+                <div className="reader-tts-script-meta">
+                  <span
+                    className={
+                      ttsMode === "briefing"
+                        ? "reader-tts-mode is-briefing"
+                        : "reader-tts-mode"
+                    }
+                  >
+                    {ttsMode === "briefing" ? ui.ttsBriefingTag : ui.ttsFallbackTag}
+                  </span>
+                  <span className="reader-tts-script-title">{ui.ttsTranscriptTitle}</span>
+                </div>
+                <button
+                  type="button"
+                  className="reader-tts-btn"
+                  onClick={() => setTtsScriptOpen(false)}
+                  aria-label={ui.zoomClose}
+                >
+                  ✕
+                </button>
+              </div>
+              <ol className="reader-tts-script-list">
+                {ttsQueueTexts.map((line, idx) => (
+                  <li key={idx}>
+                    <button
+                      type="button"
+                      className={
+                        idx === ttsLineIdx
+                          ? "reader-tts-script-item is-current"
+                          : "reader-tts-script-item"
+                      }
+                      onClick={() => startTtsFromChapter(ttsChapterIdx, ttsRate, idx)}
+                    >
+                      <span className="reader-tts-script-num">{idx + 1}</span>
+                      <span>{line}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+          <div className="reader-tts-bar">
+            <button
+              type="button"
+              className="reader-tts-btn is-primary"
+              onClick={handleToggleTts}
+              aria-label={ttsStatus === "playing" ? ui.ttsPause : ui.ttsResume}
+            >
+              {ttsStatus === "playing" ? "❚❚" : "▶"}
+            </button>
+            <span
+              className={
+                ttsMode === "briefing"
+                  ? "reader-tts-mode is-briefing"
+                  : "reader-tts-mode"
+              }
+            >
+              {ttsMode === "briefing" ? ui.ttsBriefingTag : ui.ttsFallbackTag}
+            </span>
+            <span className="reader-tts-title">
+              {items[ttsChapterIdx]?.copy.title ?? bookTitle}
+            </span>
+            {ttsQueueTexts.length > 1 ? (
+              <span className="reader-tts-progress">
+                {ttsLineIdx + 1}/{ttsQueueTexts.length}
+              </span>
+            ) : null}
+            {ttsQueueTexts.length > 0 ? (
+              <button
+                type="button"
+                className={
+                  ttsScriptOpen ? "reader-tts-btn is-active" : "reader-tts-btn"
+                }
+                onClick={() => setTtsScriptOpen((prev) => !prev)}
+                aria-expanded={ttsScriptOpen}
+              >
+                {ui.ttsTranscript}
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="reader-tts-btn"
+              onClick={handleCycleTtsRate}
+              title={ui.ttsSpeed}
+            >
+              {ttsRate}x
+            </button>
+            <button
+              type="button"
+              className="reader-tts-btn"
+              onClick={stopTts}
+              aria-label={ui.ttsStop}
+              title={ui.ttsStop}
+            >
+              ✕
+            </button>
+          </div>
         </div>
       ) : null}
 
@@ -2202,6 +2360,19 @@ export function ChapterReader({
               {Math.max(1, activeIndex + 1)}/{items.length}
             </span>
             <span>{ui.mobileMenuToc}</span>
+          </button>
+
+          <button
+            type="button"
+            className={
+              ttsStatus !== "idle" ? "reader-dock-btn is-active" : "reader-dock-btn"
+            }
+            onClick={handleToggleTts}
+          >
+            <span className="reader-dock-icon-wrap">
+              <HeadphonesIcon />
+            </span>
+            <span>{ui.mobileMenuListen}</span>
           </button>
 
           <button

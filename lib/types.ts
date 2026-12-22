@@ -366,6 +366,8 @@ export type ChapterCopy = {
   appendix?: ChapterAppendix;
   /** Optional numbered editorial footnotes (matching Markdown [^1] references). */
   footnotes?: ChapterFootnote[];
+  /** Optional dedicated ear-first spoken commentary paragraphs for listen-while-reading mode (skips dense tables/charts). */
+  audioScript?: string[];
 };
 
 export type Chapter = {
