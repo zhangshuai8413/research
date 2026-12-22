@@ -175,6 +175,11 @@ export function ChapterReader({
   const ttsRunIdRef = useRef(0);
   const ttsActiveNodeRef = useRef<HTMLElement | null>(null);
   const ttsNextTimerRef = useRef<number | null>(null);
+  const ttsQueueRef = useRef<Array<{ el: HTMLElement | null; text: string }>>([]);
+  const ttsAutoScrollingUntilRef = useRef(0);
+  const startTtsFromChapterRef = useRef<
+    (targetIdx: number, rateOverride?: number, startPos?: number) => void
+  >(() => {});
   const isPageScrollingRef = useRef(false);
   const scrollStopTimerRef = useRef<number | null>(null);
 
@@ -378,6 +383,7 @@ export function ChapterReader({
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
+    ttsQueueRef.current = [];
     setTtsStatus("idle");
     setTtsChapterIdx(null);
     setTtsQueueTexts([]);
@@ -385,12 +391,114 @@ export function ChapterReader({
     setTtsScriptOpen(false);
   }, [clearTtsHighlight]);
 
-  const startTtsFromChapter = useCallback(
-    (targetIdx: number, rateOverride?: number, startPos = 0) => {
+  const playTtsQueue = useCallback(
+    (
+      targetIdx: number,
+      mode: "briefing" | "fallback",
+      queue: Array<{ el: HTMLElement | null; text: string }>,
+      rateOverride?: number,
+      startPos = 0,
+    ) => {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) {
         showShareToast(ui.ttsUnsupported);
         return;
       }
+      if (queue.length === 0) {
+        stopTts();
+        return;
+      }
+
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      clearTtsHighlight();
+
+      const runId = ++ttsRunIdRef.current;
+      const langMap: Record<Locale, string> = {
+        zh: "zh-CN",
+        en: "en-US",
+        ja: "ja-JP",
+        ko: "ko-KR",
+      };
+      const speechRate = rateOverride ?? ttsRate;
+      const safeStart = Math.max(0, Math.min(startPos, queue.length - 1));
+
+      ttsQueueRef.current = queue;
+      setTtsMode(mode);
+      setTtsQueueTexts(queue.map((q) => q.text));
+      setTtsChapterIdx(targetIdx);
+      setTtsLineIdx(safeStart);
+      setTtsStatus("playing");
+
+      const speakAt = (pos: number) => {
+        if (ttsRunIdRef.current !== runId) return;
+        if (pos >= queue.length) {
+          clearTtsHighlight();
+          const nextIdx = targetIdx + 1;
+          if (nextIdx < items.length) {
+            ttsAutoScrollingUntilRef.current = Date.now() + 700;
+            jumpToChapter(nextIdx);
+            if (ttsNextTimerRef.current) {
+              window.clearTimeout(ttsNextTimerRef.current);
+            }
+            ttsNextTimerRef.current = window.setTimeout(() => {
+              ttsNextTimerRef.current = null;
+              if (ttsRunIdRef.current === runId) {
+                startTtsFromChapterRef.current(nextIdx, speechRate, 0);
+              }
+            }, 420);
+          } else {
+            ttsQueueRef.current = [];
+            setTtsStatus("idle");
+            setTtsChapterIdx(null);
+            setTtsQueueTexts([]);
+            setTtsLineIdx(0);
+            setTtsScriptOpen(false);
+          }
+          return;
+        }
+
+        const item = queue[pos];
+        setTtsLineIdx(pos);
+        clearTtsHighlight();
+        if (item.el) {
+          item.el.classList.add("is-tts-speaking");
+          ttsActiveNodeRef.current = item.el;
+          const rect = item.el.getBoundingClientRect();
+          if (rect.top < 80 || rect.bottom > window.innerHeight - 100) {
+            ttsAutoScrollingUntilRef.current = Date.now() + 700;
+            item.el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+
+        const utterance = new SpeechSynthesisUtterance(item.text);
+        utterance.lang = langMap[locale] ?? "zh-CN";
+        utterance.rate = speechRate;
+        utterance.onend = () => {
+          if (ttsRunIdRef.current === runId) {
+            speakAt(pos + 1);
+          }
+        };
+        utterance.onerror = () => {
+          if (ttsRunIdRef.current === runId) {
+            clearTtsHighlight();
+            ttsQueueRef.current = [];
+            setTtsStatus("idle");
+            setTtsChapterIdx(null);
+            setTtsQueueTexts([]);
+            setTtsLineIdx(0);
+            setTtsScriptOpen(false);
+          }
+        };
+        synth.speak(utterance);
+      };
+
+      speakAt(safeStart);
+    },
+    [clearTtsHighlight, items.length, locale, showShareToast, stopTts, ttsRate, ui.ttsUnsupported],
+  );
+
+  const startTtsFromChapter = useCallback(
+    (targetIdx: number, rateOverride?: number, startPos = 0) => {
       const entry = items[targetIdx];
       if (!entry) {
         stopTts();
@@ -429,96 +537,15 @@ export function ChapterReader({
         }
       }
 
-      const synth = window.speechSynthesis;
-      synth.cancel();
-      clearTtsHighlight();
-
-      const runId = ++ttsRunIdRef.current;
-      const langMap: Record<Locale, string> = {
-        zh: "zh-CN",
-        en: "en-US",
-        ja: "ja-JP",
-        ko: "ko-KR",
-      };
-      const speechRate = rateOverride ?? ttsRate;
-      const safeStart = Math.max(0, Math.min(startPos, Math.max(0, queue.length - 1)));
-
-      setTtsMode(mode);
-      setTtsQueueTexts(queue.map((q) => q.text));
-      setTtsChapterIdx(targetIdx);
-      setTtsLineIdx(safeStart);
-      setTtsStatus("playing");
-
-      const speakAt = (pos: number) => {
-        if (ttsRunIdRef.current !== runId) return;
-        if (pos >= queue.length) {
-          clearTtsHighlight();
-          const nextIdx = targetIdx + 1;
-          if (nextIdx < items.length) {
-            jumpToChapter(nextIdx);
-            if (ttsNextTimerRef.current) {
-              window.clearTimeout(ttsNextTimerRef.current);
-            }
-            ttsNextTimerRef.current = window.setTimeout(() => {
-              ttsNextTimerRef.current = null;
-              if (ttsRunIdRef.current === runId) {
-                startTtsFromChapter(nextIdx, speechRate, 0);
-              }
-            }, 420);
-          } else {
-            setTtsStatus("idle");
-            setTtsChapterIdx(null);
-            setTtsQueueTexts([]);
-            setTtsLineIdx(0);
-            setTtsScriptOpen(false);
-          }
-          return;
-        }
-
-        const item = queue[pos];
-        setTtsLineIdx(pos);
-        clearTtsHighlight();
-        if (item.el) {
-          item.el.classList.add("is-tts-speaking");
-          ttsActiveNodeRef.current = item.el;
-          const rect = item.el.getBoundingClientRect();
-          if (rect.top < 80 || rect.bottom > window.innerHeight - 100) {
-            item.el.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
-        }
-
-        const utterance = new SpeechSynthesisUtterance(item.text);
-        utterance.lang = langMap[locale] ?? "zh-CN";
-        utterance.rate = speechRate;
-        utterance.onend = () => {
-          if (ttsRunIdRef.current === runId) {
-            speakAt(pos + 1);
-          }
-        };
-        utterance.onerror = () => {
-          if (ttsRunIdRef.current === runId) {
-            clearTtsHighlight();
-            setTtsStatus("idle");
-            setTtsChapterIdx(null);
-            setTtsQueueTexts([]);
-            setTtsLineIdx(0);
-            setTtsScriptOpen(false);
-          }
-        };
-        synth.speak(utterance);
-      };
-
-      speakAt(safeStart);
+      playTtsQueue(targetIdx, mode, queue, rateOverride, startPos);
     },
-    [clearTtsHighlight, items, locale, showShareToast, stopTts, ttsRate, ui.ttsUnsupported],
+    [items, playTtsQueue, stopTts],
   );
+
+  startTtsFromChapterRef.current = startTtsFromChapter;
 
   const startTtsFromSelection = useCallback(
     (draft: BookmarkDraft) => {
-      if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-        showShareToast(ui.ttsUnsupported);
-        return;
-      }
       const targetIdx = items.findIndex((it) => it.chapter.id === draft.chapterId);
       if (targetIdx < 0) return;
 
@@ -526,11 +553,12 @@ export function ChapterReader({
       let queue: Array<{ el: HTMLElement | null; text: string }> = [];
 
       if (articleEl) {
-        const paragraphs = getBookmarkableParagraphs(articleEl).filter(
-          (el) => !el.closest("dialog") && !el.closest("table"),
-        );
-        const startParaIdx = Math.max(0, Math.min(draft.paragraphIndex, paragraphs.length - 1));
-        const remaining = paragraphs.slice(startParaIdx);
+        // Slice using the unfiltered bookmarkable paragraph index first so tables/dialogs earlier in the chapter do not shift the offset.
+        const allParagraphs = getBookmarkableParagraphs(articleEl);
+        const startParaIdx = Math.max(0, Math.min(draft.paragraphIndex, allParagraphs.length - 1));
+        const remaining = allParagraphs
+          .slice(startParaIdx)
+          .filter((el) => !el.closest("dialog") && !el.closest("table"));
         const needle = draft.excerpt.replace(/\s+/g, " ").trim();
 
         queue = remaining
@@ -551,87 +579,9 @@ export function ChapterReader({
         queue = [{ el: null, text: draft.excerpt.trim() }];
       }
 
-      const synth = window.speechSynthesis;
-      synth.cancel();
-      clearTtsHighlight();
-
-      const runId = ++ttsRunIdRef.current;
-      const langMap: Record<Locale, string> = {
-        zh: "zh-CN",
-        en: "en-US",
-        ja: "ja-JP",
-        ko: "ko-KR",
-      };
-      const speechRate = ttsRate;
-
-      setTtsMode("fallback");
-      setTtsQueueTexts(queue.map((q) => q.text));
-      setTtsChapterIdx(targetIdx);
-      setTtsLineIdx(0);
-      setTtsStatus("playing");
-
-      const speakAt = (pos: number) => {
-        if (ttsRunIdRef.current !== runId) return;
-        if (pos >= queue.length) {
-          clearTtsHighlight();
-          const nextIdx = targetIdx + 1;
-          if (nextIdx < items.length) {
-            jumpToChapter(nextIdx);
-            if (ttsNextTimerRef.current) {
-              window.clearTimeout(ttsNextTimerRef.current);
-            }
-            ttsNextTimerRef.current = window.setTimeout(() => {
-              ttsNextTimerRef.current = null;
-              if (ttsRunIdRef.current === runId) {
-                startTtsFromChapter(nextIdx, speechRate, 0);
-              }
-            }, 420);
-          } else {
-            setTtsStatus("idle");
-            setTtsChapterIdx(null);
-            setTtsQueueTexts([]);
-            setTtsLineIdx(0);
-            setTtsScriptOpen(false);
-          }
-          return;
-        }
-
-        const item = queue[pos];
-        setTtsLineIdx(pos);
-        clearTtsHighlight();
-        if (item.el) {
-          item.el.classList.add("is-tts-speaking");
-          ttsActiveNodeRef.current = item.el;
-          const rect = item.el.getBoundingClientRect();
-          if (rect.top < 80 || rect.bottom > window.innerHeight - 100) {
-            item.el.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
-        }
-
-        const utterance = new SpeechSynthesisUtterance(item.text);
-        utterance.lang = langMap[locale] ?? "zh-CN";
-        utterance.rate = speechRate;
-        utterance.onend = () => {
-          if (ttsRunIdRef.current === runId) {
-            speakAt(pos + 1);
-          }
-        };
-        utterance.onerror = () => {
-          if (ttsRunIdRef.current === runId) {
-            clearTtsHighlight();
-            setTtsStatus("idle");
-            setTtsChapterIdx(null);
-            setTtsQueueTexts([]);
-            setTtsLineIdx(0);
-            setTtsScriptOpen(false);
-          }
-        };
-        synth.speak(utterance);
-      };
-
-      speakAt(0);
+      playTtsQueue(targetIdx, "fallback", queue, ttsRate, 0);
     },
-    [clearTtsHighlight, items, locale, showShareToast, startTtsFromChapter, ttsRate, ui.ttsUnsupported],
+    [items, playTtsQueue, ttsRate],
   );
 
   const handleToggleTts = useCallback(() => {
@@ -652,6 +602,7 @@ export function ChapterReader({
     }
     const startIdx = Math.max(0, activeIndex);
     if (activeIndex < 0 && items.length > 0) {
+      ttsAutoScrollingUntilRef.current = Date.now() + 700;
       jumpToChapter(0);
       // Invoke speechSynthesis synchronously inside the click handler so iOS Safari preserves the user gesture.
       startTtsFromChapter(0, undefined, 0);
@@ -665,13 +616,18 @@ export function ChapterReader({
     const next = rates[(rates.indexOf(ttsRate) + 1) % rates.length] ?? 1;
     setTtsRate(next);
     if (ttsStatus !== "idle" && ttsChapterIdx !== null) {
-      startTtsFromChapter(ttsChapterIdx, next, ttsLineIdx);
+      if (ttsQueueRef.current.length > 0) {
+        playTtsQueue(ttsChapterIdx, ttsMode, ttsQueueRef.current, next, ttsLineIdx);
+      } else {
+        startTtsFromChapter(ttsChapterIdx, next, ttsLineIdx);
+      }
     }
-  }, [startTtsFromChapter, ttsChapterIdx, ttsLineIdx, ttsRate, ttsStatus]);
+  }, [playTtsQueue, startTtsFromChapter, ttsChapterIdx, ttsLineIdx, ttsMode, ttsRate, ttsStatus]);
 
   // Collapse floating TTS pill while scrolling; expand back once scrolling stops
   useEffect(() => {
     const onScroll = () => {
+      if (Date.now() < ttsAutoScrollingUntilRef.current) return;
       if (!isPageScrollingRef.current) {
         isPageScrollingRef.current = true;
         setIsPageScrolling(true);
@@ -2261,8 +2217,12 @@ export function ChapterReader({
           }
           role="region"
           aria-label={ui.ttsListen}
-          onMouseEnter={() => setTtsHovered(true)}
-          onMouseLeave={() => setTtsHovered(false)}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setTtsHovered(true);
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType === "mouse") setTtsHovered(false);
+          }}
         >
           {ttsStatus !== "idle" && ttsChapterIdx !== null ? (
             <>
@@ -2300,7 +2260,13 @@ export function ChapterReader({
                               ? "reader-tts-script-item is-current"
                               : "reader-tts-script-item"
                           }
-                          onClick={() => startTtsFromChapter(ttsChapterIdx, ttsRate, idx)}
+                          onClick={() => {
+                        if (ttsQueueRef.current.length > 0) {
+                          playTtsQueue(ttsChapterIdx, ttsMode, ttsQueueRef.current, ttsRate, idx);
+                        } else {
+                          startTtsFromChapter(ttsChapterIdx, ttsRate, idx);
+                        }
+                      }}
                         >
                           <span className="reader-tts-script-num">{idx + 1}</span>
                           <span>{line}</span>
