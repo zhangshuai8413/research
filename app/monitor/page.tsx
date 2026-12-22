@@ -156,7 +156,7 @@ function formatFileSize(bytes: number): string {
 }
 
 const APP_LABELS: Record<string, string> = {
-  research: "剥壳财报",
+  research: "Alan 手撕财报",
   logoDesign: "设计站",
 };
 
@@ -569,7 +569,7 @@ export default function AdminAnalyticsPage() {
     [feedback, from, to],
   );
   const profile = data?.profile ?? (appId === "logoDesign" ? "logoDesign" : "research");
-  const title = profile === "logoDesign" ? "设计站访问监控" : profile === "research" ? "剥壳财报访问监控" : "访问监控";
+  const title = profile === "logoDesign" ? "设计站访问监控" : profile === "research" ? "Alan 手撕财报访问监控" : "访问监控";
   const lead =
     profile === "logoDesign"
       ? "看首页、关于我们、作品详情的客源地域、来源与停留。"
@@ -588,7 +588,7 @@ export default function AdminAnalyticsPage() {
     return (
       <main className="admin">
         <h1>访问监控</h1>
-        <p className="muted">剥壳财报（Peelbook）与设计站共用管理员账号，进门后按项目切换视图。</p>
+        <p className="muted">Alan 手撕财报（PeelLedger）与设计站共用管理员账号，进门后按项目切换视图。</p>
         <form className="admin-login" onSubmit={onLogin} style={{ flexWrap: "wrap" }}>
           <input
             type="text"

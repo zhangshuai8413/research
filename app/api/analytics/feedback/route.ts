@@ -1,4 +1,4 @@
-import { isAdminRequest, isSameOriginRequest } from "@/lib/admin-auth";
+import { isAdminRequest, isBearerTokenRequest, isSameOriginRequest } from "@/lib/admin-auth";
 import { listFeedback, updateFeedbackStatus } from "@/lib/analytics/feedback";
 import { resolveBookTitle } from "@/lib/analytics/labels";
 import type { FeedbackStatus } from "@/lib/analytics/types";
@@ -20,10 +20,11 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  if (!isSameOriginRequest(request)) {
+  const bearerAuthed = await isBearerTokenRequest(request);
+  if (!bearerAuthed && !isSameOriginRequest(request)) {
     return Response.json({ error: "forbidden" }, { status: 403 });
   }
-  if (!(await isAdminRequest(request))) {
+  if (!bearerAuthed && !(await isAdminRequest(request))) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
   const payload = await request.json().catch(() => null);

@@ -1,4 +1,4 @@
-# 明账（Clear Ledger）· Agent 工作约定
+# Alan 手撕财报（PeelLedger）· Agent 工作约定
 
 给后续 AI / 协作者看的项目要求摘要。细节以代码与 `content/memos/` 为准；本文件只记**稳定规则**和**内容蒸馏标准**。
 
@@ -56,6 +56,7 @@
 | `components/BookCover.tsx` | 大厅/目录书封 SVG |
 | `components/ChapterSketch.tsx` | 章节页示意图（按书+章或 layout） |
 | `app/monitor/` | 多 appId 埋点汇总 |
+| `scripts/mcp-server.mjs` | 本地 stdio MCP Server（查询统计、读者反馈、订阅与线上书目检索） |
 | `README.md` | 多语言开发节奏（先中英） |
 
 框架：Next.js App Router。路由：`/[locale]/[book]/[chapter]`。
@@ -276,14 +277,16 @@
 
 改内容前：
 
+- [ ] 优先调用 `research` MCP：`search_books` 核对线上已有书目/章节，`list_feedback` 拉取待处理的读者纠错与章节提问
 - [ ] 读对应 `content/memos/*.md` 的目录与关键表
-- [ ] 数据有限或表说不清时：先调研，先改 memo，再改 `content.ts`
+- [ ] 数据有限或表说不清时：先调研，先改 memo，再改 `content.ts` / `lib/books/*.ts`
 - [ ] 新数字写 source、口径和日期
 - [ ] 选定 layout，保证与书内其他章有差异
 - [ ] 表只留核心对照；每章一个生活例子，说明这一个产业问题
 - [ ] 中英同步；图、表、正文用同一组数字
 - [ ] `ChapterSketch` 把本章关键数字画出来，不用空占位图
 - [ ] 验证 `released` 章节 URL（zh + en）
+- [ ] 修订上线后，调用 MCP `update_feedback_status` 将对应读者反馈/提问流转为 `shipped`（采纳中标 `accepted`、无效标 `ignored`）
 
 改工程前：
 
@@ -414,4 +417,29 @@
 
 ---
 
-*最后同步意图：这是研究站，也是科普站。调研先落 memo，再蒸馏成页面；单家公司财报与深度研报按第 12 节执行，先保口径勾稽与财务排雷，再做高可读的交互式呈现；中英先完工；admin/monitor 严守第 13 节解耦边界。*
+## 14. MCP 工具协作与上书 / 改书边界
+
+本项目已内置零依赖本地 stdio MCP Server（`scripts/mcp-server.mjs`，启动命令 `npm run mcp`，鉴权依赖环境变量 `RESEARCH_MCP_TOKEN` / `MCP_API_TOKEN`）。**凡是 MCP 已覆盖的线上查询与运营操作，Agent 必须优先直接调用 `research` MCP 工具，不再手工开 `/monitor` 页面或手拼 `curl`。**
+
+### 14.1 明确分工：哪些走 MCP，哪些走代码仓部署
+
+| 操作类型 | 处理方式 | 说明 |
+| --- | --- | --- |
+| **查线上已发布书目与章节** | **走 MCP**（`search_books`） | 上新书或修订前，先查线上是否已存在对应书/章及四语（`zh`/`en`/`ja`/`ko`）现状 |
+| **拉取读者纠错与章节提问** | **走 MCP**（`list_feedback`） | 按 `kind`（`feedback` / `question`）和 `status`（`new` 等）筛选待处理反馈，作为改书/补章输入 |
+| **更新反馈/提问处理状态** | **走 MCP**（`update_feedback_status`） | 确认采纳时标 `accepted`，修订上线后标 `shipped`，无效反馈标 `ignored` |
+| **查全站流量、热门书与来源** | **走 MCP**（`get_analytics_summary`） | 支持 `research` 与 `logoDesign`，用于上线后效果复盘与选题优先级判断 |
+| **查邮件订阅人数与分布** | **走 MCP**（`list_subscribers`） | 查看活跃订阅总数、语种分布及最近订阅列表 |
+| **上传新书 / 修改书本与章节内容** | **走代码仓 + 部署** | 书库内容（`lib/books/*.ts`、`lib/content.ts`、`lib/plain-cards.ts`、`lib/glossary.ts`、`BookCover`/`ChapterSketch`）是静态编译进 Cloudflare Workers 的 TypeScript 数据，**目前不支持通过 MCP 直接写入线上**；必须按第 5 / 12 节在仓库内修改、过 `tsc` / QA 校验，再通过 `git push main` 或 `npm run deploy` 上线 |
+
+> **扩展说明**：如未来将书库或草稿存储迁移至 D1 / R2（类似动态 CMS），再在 `scripts/mcp-server.mjs` 中增补 `create_book` / `update_book` 等写工具并同步更新本节。
+
+### 14.2 上书 / 改书 + MCP 标准闭环
+
+1. **动工前（MCP 读）**：调用 `search_books` 核对线上书目现状；若是修订老书，调用 `list_feedback(status="new")` 检查读者是否已提出纠错或追问，一并纳入本次修改。
+2. **制作与修改（本地仓）**：按第 5 / 12 节及对应 Skill（`memo-to-web-book` / `quarterly-earnings-flash` / `book-readability-polish`）修改 `content/memos/*.md` 与 `lib/books/*.ts`，跑 `tsc --noEmit` 与页面验收。
+3. **上线与回写（部署 + MCP 写）**：部署上线后，调用 `update_feedback_status` 将本次已解决的读者反馈/提问标记为 `shipped`；后续定期用 `get_analytics_summary` 复盘新书/修订章节的阅读与留存数据。
+
+---
+
+*最后同步意图：这是研究站，也是科普站。调研先落 memo，再蒸馏成页面；单家公司财报与深度研报按第 12 节执行，先保口径勾稽与财务排雷，再做高可读的交互式呈现；中英先完工；admin/monitor 严守第 13 节解耦边界；线上查询、反馈流转与数据复盘按第 14 节优先走 `research` MCP。*

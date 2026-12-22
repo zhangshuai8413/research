@@ -23,7 +23,7 @@ const THEME_INIT_SCRIPT = `(function(){try{var lm=location.pathname.match(/^\\/(
 export function generateMetadata(): Metadata {
   return {
     metadataBase: new URL(SITE_URL),
-    title: "剥壳财报 · Peelbook",
+    title: "Alan 手撕财报 · PeelLedger",
     robots: appEnv() === "test" ? { index: false, follow: false } : undefined,
     icons: {
       icon: [
@@ -35,14 +35,14 @@ export function generateMetadata(): Metadata {
     },
     appleWebApp: {
       capable: true,
-      title: "剥壳财报",
+      title: "Alan 手撕财报",
       statusBarStyle: "default",
     },
     openGraph: {
-      siteName: "剥壳财报 · Peelbook",
+      siteName: "Alan 手撕财报 · PeelLedger",
       images: [
-        { url: `${SITE_URL}/og-cover.png`, width: 1200, height: 630, alt: "剥壳财报 · Peelbook" },
-        { url: `${SITE_URL}/icon-512.png`, width: 512, height: 512, alt: "剥壳财报 · Peelbook" },
+        { url: `${SITE_URL}/og-cover.png`, width: 1200, height: 630, alt: "Alan 手撕财报 · PeelLedger" },
+        { url: `${SITE_URL}/icon-512.png`, width: 512, height: 512, alt: "Alan 手撕财报 · PeelLedger" },
       ],
     },
     twitter: {
@@ -61,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link
           rel="alternate"
           type="application/rss+xml"
-          title="Peelbook RSS"
+          title="PeelLedger RSS"
           href="/rss.xml"
         />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

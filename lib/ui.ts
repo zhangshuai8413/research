@@ -4,8 +4,8 @@ import { isActiveLocale } from "./locales";
 
 export const ui = {
   zh: {
-    site: "剥壳财报",
-    siteSub: "Peelbook",
+    site: "Alan 手撕财报",
+    siteSub: "PeelLedger",
     heroKicker: "公开财报与行业图解 · 剥开财报外壳算清真账",
     heroTitle: "把百页财报与行业研报，拆成一本能读完的图解书。",
     heroLead:
@@ -84,7 +84,7 @@ export const ui = {
     myShelfHeading: "我的阅读记录",
     subscribeKicker: "新书与季报更新提醒",
     subscribeTitle: "每出新深度拆解，第一时间发到你邮箱",
-    subscribeDesc: "零广告、零垃圾邮件。只在有新专题上架或核心标的季报重算时发一封剥壳财报简报，随时一键退订。",
+    subscribeDesc: "零广告、零垃圾邮件。只在有新专题上架或核心标的季报重算时发一封 Alan 手撕财报简报，随时一键退订。",
     subscribePlaceholder: "输入你的邮箱地址（如 name@example.com）",
     subscribeCta: "免费订阅更新",
     subscribeSubmitting: "提交中…",
@@ -224,7 +224,7 @@ export const ui = {
     mobileMenuListen: "听书",
   },
   en: {
-    site: "Peelbook",
+    site: "PeelLedger",
     siteSub: "",
     heroKicker: "Primary Filings & Industry Charts · Plain-Language Business Ledger",
     heroTitle: "100-page filings & industry reports, unpacked into illustrated books you can finish.",
@@ -444,7 +444,7 @@ export const ui = {
     mobileMenuListen: "Listen",
   },
   ja: {
-    site: "Peelbook",
+    site: "PeelLedger",
     siteSub: "",
     heroKicker: "一次決算資料・業界図解 · わかりやすいビジネス帳簿",
     heroTitle: "百ページの決算書と業界レポートを、読み切れる図解ブックに。",
@@ -664,7 +664,7 @@ export const ui = {
     mobileMenuListen: "聴く",
   },
   ko: {
-    site: "Peelbook",
+    site: "PeelLedger",
     siteSub: "",
     heroKicker: "1차 공시·산업 도해 · 누구나 이해하는 비즈니스 장부",
     heroTitle: "수백 페이지 사업보고서와 산업 리포트를 끝까지 읽히는 도해 책으로.",

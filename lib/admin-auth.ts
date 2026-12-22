@@ -481,7 +481,26 @@ export async function getAdminSession(request: Request): Promise<AdminSession | 
   };
 }
 
+const MIN_MCP_TOKEN_LENGTH = 24;
+
+export function verifyBearerToken(authHeader: string | null, configuredToken: string): boolean {
+  const expected = typeof configuredToken === "string" ? configuredToken.trim() : "";
+  if (expected.length < MIN_MCP_TOKEN_LENGTH) return false;
+  if (typeof authHeader !== "string") return false;
+  const match = authHeader.match(/^Bearer\s+([^\s]+)$/i);
+  if (!match) return false;
+  return constantTimeEqual(match[1], expected);
+}
+
+export async function isBearerTokenRequest(request: Request): Promise<boolean> {
+  const expected = await getEnvString("MCP_API_TOKEN");
+  if (!expected) return false;
+  return verifyBearerToken(request.headers.get("authorization"), expected);
+}
+
 export async function isAdminRequest(request: Request): Promise<boolean> {
+  if (await isBearerTokenRequest(request)) return true;
+
   const session = await getAdminSession(request);
   if (session) return true;
 

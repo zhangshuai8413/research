@@ -73,7 +73,7 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
     count: cards.filter((c) => c.shelf === item.shelf).length,
   }));
 
-  const hallJsonLd = buildHallJsonLd(locale);
+  const hallJsonLd = buildHallJsonLd(locale, books);
 
   return (
     <main className="hall-main">

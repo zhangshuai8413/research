@@ -364,7 +364,7 @@ async function getWebhookUrl(): Promise<string> {
 async function notifyWebhook(item: FeedbackItem) {
   const url = await getWebhookUrl();
   if (!url) return;
-  const tag = item.kind === "feedback" ? "用户反馈" : "剥壳财报新反馈";
+  const tag = item.kind === "feedback" ? "用户反馈" : "Alan 手撕财报新反馈";
   const where = item.pagePath || `${item.bookId}/${item.chapterId}`;
   const attachHint = item.attachments?.length ? ` · ${item.attachments.length} 个附件` : "";
   const contactHint = item.contact ? `\n联系方式：${item.contact}` : "";
