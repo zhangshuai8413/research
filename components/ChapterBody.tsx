@@ -278,7 +278,12 @@ function ChapterBodyMain({
   if (layout === "matrix" && copy.matrix) {
     return (
       <ZoomableBlock locale={locale} title={copy.title} swipeable>
-        <div className="matrix-wrap">
+        <div
+          className="matrix-wrap"
+          tabIndex={0}
+          role="region"
+          aria-label={copy.title}
+        >
           <table className="matrix">
             <thead>
               <tr>
@@ -731,7 +736,12 @@ function ChapterBodyMain({
         ) : null}
 
         <ZoomableBlock locale={locale} title={copy.title} swipeable>
-          <div className="sheet-table-scroll">
+          <div
+            className="sheet-table-scroll"
+            tabIndex={0}
+            role="region"
+            aria-label={caption ?? copy.title}
+          >
             <table className="sheet-table">
               <thead>
                 <tr>

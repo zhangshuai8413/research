@@ -8,7 +8,8 @@
 .admin-top {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px 16px;
   align-items: flex-start;
 }
 
@@ -28,6 +29,7 @@
   background: var(--surface);
   color: var(--ink);
   min-height: 40px;
+  max-width: 100%;
 }
 
 .admin-filters {
@@ -78,7 +80,8 @@
 .day-meta {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   font-family: ui-sans-serif, system-ui, sans-serif;
   font-size: 13px;
   margin-bottom: 6px;
@@ -153,6 +156,7 @@
 
 .admin-presets {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   align-items: center;
 }
@@ -199,6 +203,14 @@
 @media (max-width: 640px) {
   .admin-cards-6 {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-card {
+    padding: 12px 13px;
+  }
+
+  .admin-num {
+    font-size: 22px;
   }
 }
 
@@ -319,4 +331,10 @@
   display: block;
   margin: auto;
   background: var(--paper);
+}
+
+@media (max-width: 640px) {
+  .admin-lightbox {
+    padding: 10px;
+  }
 }

@@ -336,6 +336,15 @@ html, body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+body {
+  overflow-wrap: break-word;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
 a { color: inherit; }
 
 button, input, textarea {
@@ -4104,7 +4113,7 @@ html[data-text-size="large"] .gauges-title {
 /* --- Architecture / Relationship Diagram --- */
 .diagram-arch-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
   gap: 14px;
 }
 
@@ -4328,7 +4337,7 @@ html[data-text-size="large"] .gauges-title {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
   gap: 10px;
 }
 
@@ -4417,7 +4426,7 @@ html[data-text-size="large"] .gauges-title {
 /* --- Feishu-style Rich Sheet (Multi-dimensional Table) --- */
 .sheet-kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
   gap: 10px;
 }
 
@@ -5147,6 +5156,7 @@ html[data-text-size="large"] .gauges-title {
 .about-email-card {
   display: inline-grid;
   gap: 2px;
+  max-width: 100%;
   padding: 12px 16px;
   border-radius: 12px;
   border: 1px solid var(--line-strong);
@@ -5172,6 +5182,7 @@ html[data-text-size="large"] .gauges-title {
   font-size: 15px;
   font-weight: 700;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .about-email-cta {
@@ -5469,7 +5480,7 @@ html[data-text-size="large"] .gauges-title {
   padding: 12px 0 0;
   border-top: 1px solid var(--line-subtle);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 10px 14px;
 }
 
@@ -5550,7 +5561,7 @@ html[data-text-size="large"] .gauges-title {
   padding: 10px 0 0;
   border-top: 1px solid var(--line-subtle);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
   gap: 8px 14px;
 }
 
@@ -6202,7 +6213,7 @@ html[data-text-size="large"] .gauges-title {
 .chapter-formula-vars {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
   gap: 6px 14px;
   font-size: 12.5px;
 }
@@ -6700,9 +6711,10 @@ html[data-text-size="large"] .gauges-title {
 .mermaid-lightbox-body {
   padding: 20px;
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--paper);
   display: flex;
-  justify-content: center;
+  justify-content: safe center;
 }
 
 .mermaid-lightbox-body svg {
@@ -7439,7 +7451,7 @@ html[data-text-size="large"] .gauges-title {
 .reader-bm-popover {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
+  right: 16px;
   width: min(400px, calc(100vw - 24px));
   max-height: min(68vh, 520px);
   display: flex;
@@ -9895,4 +9907,518 @@ html[data-text-size="large"] .gauges-title {
   height: 320px;
   opacity: 0;
   pointer-events: none;
+}
+
+/* ── Mobile Detail Reader Responsive Refinements ── */
+
+/* Prevent CSS Grid / Flex children from blowing out viewport width on mobile */
+.diagram-wrap > *,
+.sheet-wrap > *,
+.sankey-wrap > *,
+.chart > *,
+.chapter-formula > *,
+.zoomable-block,
+.book-head > div,
+.chapter-stream-item,
+.mermaid-card,
+.bridge-card,
+.scenario-card,
+.horizon-card,
+.thesis li,
+.compare-side,
+.diagram-group,
+.diagram-track,
+.donut-panel,
+.contrast-side,
+.about-hero,
+.about-card,
+.about-contact {
+  min-width: 0;
+}
+
+.chart-svg-scroll,
+.sheet-table-scroll,
+.matrix-wrap,
+.sankey-scroll,
+.mermaid-stage,
+.chapter-formula-expr {
+  max-width: 100%;
+  min-width: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.matrix-wrap:focus-visible,
+.sheet-table-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.deep-dive-point-head,
+.chapter-appendix-item dd {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Avoid duplicate idle TTS floating button when mobile thumb dock is visible */
+  .reader-main:has(.reader-mobile-dock) .reader-tts-wrap.is-idle {
+    display: none;
+  }
+
+  /* Overview page has no bottom dock: anchor idle TTS pill cleanly near bottom */
+  .reader-main:not(:has(.reader-mobile-dock)) .reader-tts-wrap {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* When bottom dock auto-hides while scrolling, lower active TTS bar smoothly */
+  .reader-main:has(.reader-mobile-dock.is-hidden) .reader-tts-wrap.is-active {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Keep toast clear of the mobile bottom dock */
+  .reader-share-toast {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 24px);
+    text-align: center;
+  }
+
+  /* Constrain sticky first column so data columns remain readable on phones */
+  .matrix th:first-child,
+  .sheet-table th:first-child {
+    min-width: 92px;
+    max-width: 122px;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .matrix tbody th {
+    white-space: normal;
+  }
+
+  .sheet-row-head {
+    min-width: 96px;
+  }
+
+  .sheet-table tbody tr.is-subtotal th:first-child {
+    background: var(--paper-alt);
+  }
+
+  .sheet-table tbody tr.is-total th:first-child {
+    background: var(--accent-soft-2);
+  }
+
+  .sheet-table tbody tr.is-section th:first-child {
+    background: var(--surface-soft);
+  }
+}
+
+@media (max-width: 640px) {
+  /* Reclaim horizontal reading space on narrow phones */
+  .wrap {
+    width: calc(100% - 24px);
+  }
+
+  .hall-tabs-sticky {
+    margin: 0 -12px;
+    padding: 10px 0;
+  }
+
+  .hall-tabs {
+    padding: 0 12px;
+  }
+
+  .hall-hero,
+  .featured-lead,
+  .featured-sub,
+  .book-card,
+  .hall-footer {
+    padding: 16px 14px;
+  }
+
+  .book-card-top {
+    gap: 10px;
+  }
+
+  .book-card-top .cover {
+    width: 52px;
+    height: 61px;
+  }
+
+  .hall-resume {
+    padding: 8px 10px 8px 12px;
+  }
+
+  .hall-resume-title {
+    max-width: 100%;
+  }
+
+  .about-hero,
+  .about-card,
+  .about-contact {
+    padding: 16px 14px;
+  }
+
+  .about-contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about-contact-actions .primary-cta {
+    justify-content: center;
+  }
+
+  .updates-nav {
+    margin-top: 8px;
+  }
+
+  .updates-card {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+
+  .updates-card .cover {
+    width: 48px;
+    height: 57px;
+  }
+
+  header.top {
+    padding: 12px 0 10px;
+    gap: 8px 10px;
+  }
+
+  .top-controls {
+    gap: 6px;
+  }
+
+  .top-controls .settings-trigger,
+  .top-controls .langs-trigger,
+  .top-controls .font-toggle {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+
+  /* Sticky reader nav: match .wrap 12px bleed & prevent button overflow */
+  .reader-nav-sticky {
+    margin: 0 -12px 14px;
+    padding: 8px 12px 0;
+  }
+
+  .reader-nav-inner {
+    gap: 6px;
+    padding-bottom: 8px;
+  }
+
+  .reader-nav-right {
+    gap: 5px;
+  }
+
+  .hall-back-btn {
+    min-height: 34px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    gap: 4px;
+  }
+
+  .reader-toc-btn {
+    min-height: 34px;
+    padding: 5px 9px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  html[data-text-size="large"] .hall-back-btn,
+  html[data-text-size="large"] .reader-toc-btn {
+    font-size: 13px;
+  }
+
+  html[data-text-size="large"] .matrix {
+    font-size: 14px;
+  }
+
+  .reader-toc-num {
+    font-size: 11px;
+    padding: 1px 6px;
+  }
+
+  .reader-share-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .reader-fav-btn,
+  .reader-bm-btn,
+  .reader-tts-nav-btn {
+    min-height: 32px;
+    height: 32px;
+    padding: 4px 8px;
+  }
+
+  .reader-start-pill {
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  /* In chapter view, bookmark & listen live in the bottom dock — declutter top bar */
+  .reader-nav-sticky:not(.is-book-page) .reader-bm-btn,
+  .reader-nav-sticky:not(.is-book-page) .reader-tts-nav-btn {
+    display: none;
+  }
+
+  /* In overview sticky bar, hide redundant book title & meta on phones */
+  .reader-nav-sticky.is-book-page .reader-book-title,
+  .reader-nav-sticky.is-book-page .book-nav-meta {
+    display: none;
+  }
+
+  /* Align TOC & Bookmark popovers neatly within viewport */
+  .reader-toc-popover,
+  .reader-bm-popover {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: min(65dvh, 460px);
+  }
+
+  .reader-bm-head {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .reader-toc-item {
+    padding: 9px 10px;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  /* Chapter divider pill & typography */
+  .chapter-stream-divider {
+    margin: 34px 0 18px;
+    gap: 8px;
+  }
+
+  .chapter-divider-pill {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+    font-size: 11.5px;
+    padding: 4px 10px;
+  }
+
+  .stance {
+    font-size: 17px;
+    line-height: 1.48;
+  }
+
+  .lead {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .chapter-summary {
+    font-size: 16px;
+    line-height: 1.72;
+  }
+
+  /* Tighter card padding to maximize content width */
+  .chart,
+  .bridge-card,
+  .flow-card,
+  .scenario-card,
+  .horizon-card,
+  .plain-card,
+  .mermaid-card,
+  .gauges-card,
+  .chapter-formula {
+    padding: 13px 14px;
+  }
+
+  .book-complete-card {
+    padding: 18px 14px;
+  }
+
+  .thesis li {
+    padding: 13px 14px;
+  }
+
+  .timeline {
+    padding: 14px 12px 4px 20px;
+  }
+
+  .timeline li {
+    padding: 0 0 14px 14px;
+  }
+
+  .deep-dive-summary {
+    padding: 11px 12px;
+  }
+
+  .deep-dive-body {
+    padding: 0 12px 12px;
+  }
+
+  /* Tables: compact cells & reasonable min-width on phones */
+  .matrix {
+    min-width: 440px;
+    font-size: 12.5px;
+  }
+
+  .matrix th,
+  .matrix td {
+    padding: 8px 9px;
+  }
+
+  .sheet-table {
+    min-width: 460px;
+    font-size: 12.5px;
+  }
+
+  .sheet-table thead th,
+  .sheet-table td,
+  .sheet-row-head {
+    padding: 8px 9px;
+  }
+
+  .sheet-table tbody tr.is-indent-1 .sheet-row-head {
+    padding-left: 16px;
+  }
+
+  .sheet-table tbody tr.is-indent-2 .sheet-row-head {
+    padding-left: 24px;
+  }
+
+  /* Contrast numbers & scenario range baseline pin */
+  .thesis-contrast {
+    gap: 8px;
+    padding: 10px 8px;
+  }
+
+  .contrast-num {
+    font-size: 20px;
+    word-break: break-word;
+  }
+
+  .contrast-side.is-heavy .contrast-num {
+    font-size: 22px;
+  }
+
+  .range-labels {
+    padding-top: 18px;
+    font-size: 11.5px;
+  }
+
+  .range-baseline-pin {
+    max-width: 72%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 11px;
+  }
+
+  /* Selection toolbar: never clip past viewport edges */
+  .bm-selection-toolbar {
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .bm-selection-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bm-selection-action {
+    padding: 5px 9px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  /* Mermaid & Zoomable lightboxes on mobile */
+  .mermaid-tool-btn {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+
+  .mermaid-lightbox {
+    padding: 8px;
+  }
+
+  .mermaid-lightbox-body {
+    padding: 12px;
+  }
+
+  .zoomable-dialog {
+    width: calc(100vw - 12px);
+    max-width: calc(100vw - 12px);
+    max-height: 92dvh;
+    border-radius: 14px;
+  }
+
+  .zoomable-dialog-shell {
+    max-height: 92dvh;
+  }
+
+  .zoomable-dialog-head {
+    padding: 10px 12px;
+  }
+
+  .zoomable-dialog-body {
+    padding: 12px;
+  }
+
+  /* TOC list items wrap gracefully */
+  .toc-link {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .settings-popover {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .user-popover {
+    width: auto;
+  }
+
+  .langs-menu {
+    position: fixed;
+    top: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    right: 12px;
+    min-width: 0;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .book-head {
+    gap: 12px;
+  }
+
+  .book-head .cover {
+    width: 58px;
+    height: 68px;
+    flex-shrink: 0;
+  }
+
+  .reader-book-title {
+    display: none;
+  }
+
+  .reader-toc-item .layout-tag {
+    font-size: 11px;
+  }
+
+  .reader-tts-bar {
+    width: auto;
+    max-width: calc(100vw - 20px);
+  }
 }
