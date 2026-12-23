@@ -20,6 +20,8 @@ const NON_DEFAULT_THEMES = THEMES.map((t) => t.id)
 
 const THEME_INIT_SCRIPT = `(function(){try{var lm=location.pathname.match(/^\\/(zh|en|ja|ko)(?:\\/|$)/);if(lm){document.documentElement.lang=lm[1];}var auto=localStorage.getItem(${JSON.stringify(THEME_AUTO_STORAGE_KEY)})==="1";var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});if(auto&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="slate";}else if(t&&/^(?:${NON_DEFAULT_THEMES})$/.test(t)){document.documentElement.dataset.theme=t;}var s=localStorage.getItem(${JSON.stringify(TEXT_SIZE_STORAGE_KEY)});if(s==="large"){document.documentElement.dataset.textSize="large";}var m=localStorage.getItem(${JSON.stringify(MEASURE_STORAGE_KEY)});if(m==="wide"){document.documentElement.dataset.measure="wide";}var f=localStorage.getItem(${JSON.stringify(FONT_STYLE_STORAGE_KEY)});if(f==="sans"){document.documentElement.dataset.fontStyle="sans";}}catch(e){}})();`;
 
+const CHUNK_RECOVERY_SCRIPT = `(function(){try{var KEY="pl_chunk_reload:"+location.pathname;function tryReload(){try{var now=Date.now();var prev=Number(sessionStorage.getItem(KEY)||"0");if(prev&&now-prev<30000)return;sessionStorage.setItem(KEY,String(now));location.reload();}catch(e){}}function isChunkErr(msg){return /ChunkLoadError|Loading chunk|Loading CSS chunk|Failed to fetch dynamically imported module|Importing a module script failed/i.test(String(msg||""));}window.addEventListener("error",function(ev){var t=ev&&ev.target;if(t&&(t.tagName==="SCRIPT"||t.tagName==="LINK")){var src=t.src||t.href||"";if(src.indexOf("/_next/static/")!==-1){tryReload();return;}}if(ev&&isChunkErr(ev.message||(ev.error&&ev.error.message))){tryReload();}},true);window.addEventListener("unhandledrejection",function(ev){var r=ev&&ev.reason;if(isChunkErr((r&&r.name)+" "+(r&&r.message)+" "+r)){tryReload();}});}catch(e){}})();`;
+
 export function generateMetadata(): Metadata {
   return {
     metadataBase: new URL(SITE_URL),
@@ -65,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="/rss.xml"
         />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: CHUNK_RECOVERY_SCRIPT }} />
       </head>
       <body>
         {/* Offscreen >=300px brand image for WeChat/QQ in-app share card thumbnail fallback */}

@@ -66,6 +66,21 @@ function redirectWithLocaleHeaders(
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // On Cloudflare Workers, existing /_next/static/* files are served directly by ASSETS
+  // before hitting the Worker. A request reaching here with a cf-ray header means the
+  // asset does not exist (e.g. an old chunk hash from a previous deployment): short-circuit
+  // with a lightweight 404 instead of importing the full Next.js SSR handler (~200-460ms CPU).
+  if (pathname.startsWith("/_next/static/")) {
+    if (request.headers.has("cf-ray")) {
+      return new NextResponse("Not Found", {
+        status: 404,
+        headers: { "Cache-Control": "no-store" },
+      });
+    }
+    return NextResponse.next();
+  }
+
   const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || "")
     .split(":")[0]
     .toLowerCase();
@@ -148,11 +163,19 @@ export function middleware(request: NextRequest) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
 
+  // Prevent browsers and edge caches from serving stale HTML referencing deleted chunk hashes
+  // after a new Cloudflare Workers deployment.
+  if (isUserNav) {
+    response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+    response.headers.set("CDN-Cache-Control", "no-store");
+  }
+
   return response;
 }
 
 export const config = {
   matcher: [
+    "/_next/static/:path*",
     "/((?!api|_next|favicon\\.ico|icon|apple-icon|opengraph-image|twitter-image|.*\\..*).*)",
   ],
 };
