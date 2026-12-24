@@ -1091,6 +1091,33 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
 
   if (bookId === "hog") {
     const zh = locale === "zh";
+    if (chapterId === "ai") {
+      return (
+        <Frame>
+          <rect x="14" y="18" width="88" height="52" rx="8" fill={green} />
+          <text x="58" y="38" textAnchor="middle" fill={paper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "智能硬件底座" : "In-House IoT"}
+          </text>
+          <text x="58" y="56" textAnchor="middle" fill={paper} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "330万套" : "3.3M Units"}
+          </text>
+          <rect x="116" y="18" width="88" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
+          <text x="160" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "养猪大模型 1.0" : "Hog AI 1.0"}
+          </text>
+          <text x="160" y="56" textAnchor="middle" fill={green} fontSize="10.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "通义+猪小牧" : "Qwen + Agent"}
+          </text>
+          <rect x="218" y="18" width="88" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="262" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "标杆场成本" : "Top Farm Cost"}
+          </text>
+          <text x="262" y="56" textAnchor="middle" fill={copper} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "<11.0元/kg" : "<RMB 11.0"}
+          </text>
+        </Frame>
+      );
+    }
     if (chapterId === "snapshot" || chapterId === "cycle" || chapterId === "cost") {
       return (
         <Frame>

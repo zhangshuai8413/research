@@ -3,7 +3,7 @@ import type { Book } from "../types";
 export const hogBook: Book = {
   id: "hog",
   shelf: "company",
-  updated: "2026-12-03",
+  updated: "2026-12-24",
   frame: {
     zh: {
       title: "读牧原与猪周期先抓这三问（2026Q3 买方版）",
@@ -25,12 +25,12 @@ export const hogBook: Book = {
   zh: {
     title: "牧原股份：深渊出清与 A/H 折价",
     stance: "C 类周期成本霸主 · 2027H2 反转窗口与 17.7% 港股折价",
-    blurb: "10 章全量升级：-458 亿养殖屠宰内部抵消勾稽、11.4 元成本曲线、短债 0.46x 压测、后秦英林时代治理、「猪价×成本」二维估值与止损红线。",
+    blurb: "11 章全量升级：-458 亿养殖屠宰内部抵消勾稽、11.4 元成本曲线、养猪大模型 1.0 与智能化调研、短债 0.46x 压测、后秦英林时代治理与止损红线。",
   },
   en: {
     title: "Muyuan Foods: Trough Capitulation & 17.7% H-Share Discount",
     stance: "Class-C Cycle Cost King · 2H27 Inflection & CapEx Pivot",
-    blurb: "10 upgraded chapters: −RMB 45.8B intersegment bridge, RMB 11.4/kg cost curve, 0.46x short-debt audit, post-Qin governance, hog-price × cost matrix & Kill Switch.",
+    blurb: "11 upgraded chapters: −RMB 45.8B intersegment bridge, RMB 11.4/kg cost curve, Hog AI Model 1.0 & smart farming audit, 0.46x short-debt test, post-Qin governance & Kill Switch.",
   },
   chapters: [
     {
@@ -523,6 +523,225 @@ export const hogBook: Book = {
             { symbol: "RMB 11.4/kg", meaning: "Muyuan cost floor (each −RMB 0.5/kg adds ~RMB 4B annual profit)" },
             { symbol: "7.1x P/E", meaning: "WH Group mature valuation anchor—avoid paying growth multiples at cycle peaks" },
           ],
+        },
+      },
+    },
+    {
+      id: "ai",
+      released: true,
+      layout: "diagram",
+      source: "2026.12.20 牧原养猪大模型 1.0 发布会、2025 年报研发披露及行业智能化调研",
+      zh: {
+        title: "智能化与养猪大模型 1.0：真护城河还是讲故事？",
+        stance: "算法是通义底座垂直微调，真正壁垒在 330 万套硬件与数据闭环——严禁给 AI 科技股估值",
+        summary:
+          "2026 年 12 月 20 日牧原正式发布“养猪大模型 1.0”及“猪小牧”助手。它不是从零训练的通用大模型，而是用 330 万套自研硬件和每日 20 亿条现场数据，把顶尖场长经验复制给后进场线，专门治传统养猪的“规模不经济”。",
+        diagram: {
+          mode: "architecture",
+          caption: "牧原“硬件感知 → 养猪大模型 1.0 → 降本闭环与三大排雷”三层全景架构",
+          groups: [
+            {
+              title: "① 物理感知与全栈硬件底座（同行最难抄）",
+              subtitle: "2025 研发 16.48 亿 · 6,000–7,000 人数智团队 · 自建装备产业园",
+              tone: "core",
+              nodes: [
+                {
+                  title: "四层空气过滤 + 智能环控",
+                  badge: "生物安全",
+                  metric: "330 万套装备",
+                  note: "物理阻隔气溶胶病毒并自动恒温恒湿，配合水质超滤支撑疾病净化与无抗养殖。",
+                },
+                {
+                  title: "轨道巡检机器人 + 咳嗽管家",
+                  badge: "视听感知",
+                  metric: "20 亿+ 条/天",
+                  note: "24 小时红外测温、体态视觉评分与声纹监测咳嗽，育肥端实现单人管理数千头猪。",
+                },
+                {
+                  title: "精准饲喂 + 无针注射 + 屠宰智造",
+                  badge: "全链闭环",
+                  metric: "料肉比 2.73",
+                  note: "克级精准配料压低饲料浪费，高压无针免疫杜绝交叉感染，下游延伸至屠宰分割智能化。",
+                },
+              ],
+            },
+            {
+              title: "② 养猪大模型 1.0 与“猪小牧”助手（落地真干活）",
+              subtitle: "2026.6 联手阿里云通义千问底座 · 覆盖 1,173 个场区、13 万员工",
+              tone: "growth",
+              nodes: [
+                {
+                  title: "经营诊断：秒级找短板",
+                  badge: "管理提效",
+                  metric: "5,000 亿词元/天",
+                  note: "自动生成单场/单批次经营报告，直指利润与效率短板；海量词元源于设备数据流自动分析。",
+                },
+                {
+                  title: "健康预警：1 秒级判异常",
+                  badge: "疫病前置",
+                  metric: "4,500+ 指标",
+                  note: "融合图像、视频与咳嗽声纹，自动识别消瘦、腹泻与呼吸道异常并推送处置方案。",
+                },
+                {
+                  title: "收敛场线离散度（核心算账）",
+                  badge: "利润放大器",
+                  metric: "标杆 <11.0 元",
+                  note: "全集团均成本 11.4 元而标杆场已破 11 元；每靠 AI 拉平 0.2–0.3 元，年增厚利润 18–27 亿。",
+                },
+              ],
+            },
+            {
+              title: "③ 买方冷静排雷：三大硬伤与同行对比",
+              subtitle: "对比温氏轻资产单品赋能、德康生态借力，严守估值纪律",
+              tone: "risk",
+              nodes: [
+                {
+                  title: "高湿高氨腐蚀 + 重资产折旧",
+                  badge: "财务痛点",
+                  metric: "折旧占 ~10%",
+                  note: "猪舍高氨气粉尘加速电子元件损耗；折旧占完全成本约 1.1–1.2 元/公斤，周期底部刚性承压。",
+                },
+                {
+                  title: "AI 治不了生物安全黑天鹅",
+                  badge: "能力边界",
+                  metric: "非标生物体",
+                  note: "大模型擅长日常降本与早期预警，但面对变异毒株或一线执行懈怠仍存在误判盲区。",
+                },
+                {
+                  title: "对外赋能变现按 0 元估值",
+                  badge: "估值红线",
+                  metric: "0 元溢价期权",
+                  note: "中小散户缺硬件且付费意愿低，软件输出短期难成气候，只认其对牧原自身成本的真实压降。",
+                },
+              ],
+            },
+          ],
+          relations: [
+            { from: "330 万套自研硬件", to: "日产 20 亿条数据", label: "高频采集", tone: "good" },
+            { from: "通义底座 + 牧原知识库", to: "猪小牧 1,173 场落地", label: "收敛场线离散度", tone: "good" },
+            { from: "重装备高折旧", to: "严禁给 AI 科技股估值", label: "只看成本地板", tone: "warn" },
+          ],
+          callout: {
+            title: "买方一句话定调：农业里的断层第一，但本质仍是降本工具",
+            body: "温氏因农户分散难以全量装机回传数据，德康缺少自研硬件深度，因此牧原这套“硬件+数据+强执行”闭环短期无对手。但猪肉仍是同质化大宗商品，大模型只能帮牧原把成本从 11.4 元继续压向 10.8–11.0 元，不能改变周期股估值锚。",
+            tone: "warn",
+          },
+        },
+        deepDives: [
+          {
+            tag: "大模型去魅",
+            prompt: "牧原官宣日均消耗 5,000 亿 Token（词元），它的养猪大模型到底是什么技术水平？",
+            summary: "核心结论：底层不是牧原自己从零训练的通用大模型，而是 2026 年 6 月联手阿里云、基于通义千问底座做的行业微调与智能体（Agent）。日均 5,000 亿词元也不是 13 万员工打字问出来的，而是 330 万套设备每天回传的 20 亿条视频、图片、声纹和传感数据自动跑流水线消耗的——这恰恰证明它在一线真干活，不是 PPT 概念。",
+            points: [
+              {
+                label: "为什么说算法不稀缺，数据闭环才稀缺",
+                value: "330 万套硬件 × 1,173 个全自养场区",
+                text: "任何猪企都能买通义或开源大模型，但只有牧原在全自养标准化猪舍里铺满了自研传感器与巡检机器人，能把每天 20 亿条数据直接变成饲料配方和防疫指令。",
+              },
+              {
+                label: "它帮牧原赚的是哪笔钱？",
+                value: "每降本 0.2–0.3 元/公斤 ≈ 年多赚 18–27 亿元",
+                text: "牧原最优秀场线每头母猪年产断奶仔猪（PSY）已超 32 头、料肉比 2.31，但全集团平均是 28.3 头、2.73。大模型的真价值就是把后进 30% 场线往标杆拉齐。",
+              },
+            ],
+          },
+        ],
+      },
+      en: {
+        title: "Smart Farming & Hog AI Model 1.0: Real Moat or Hype?",
+        stance: "Built on Alibaba Qwen + 3.3M proprietary IoT devices; real cost tool, never an AI multiple",
+        summary:
+          "Launched on Dec 20, 2026, Muyuan Hog AI Model 1.0 and its 'XiaoMu' assistant are not a scratch-built LLM—they pair Qwen with 3.3M in-house IoT devices and 2B+ daily farm records to narrow performance dispersion across 1,173 farms.",
+        diagram: {
+          mode: "architecture",
+          caption: "Muyuan's 3-layer stack: Proprietary Hardware → Hog AI Model 1.0 → Cost Convergence & Guardrails",
+          groups: [
+            {
+              title: "1. Proprietary Hardware & Data Layer (Hardest to Copy)",
+              subtitle: "FY25 R&D RMB 1.65B · 6k–7k tech staff · In-house SMT & equipment park",
+              tone: "core",
+              nodes: [
+                {
+                  title: "4-Stage Air Filtration + Smart HVAC",
+                  badge: "Biosecurity",
+                  metric: "3.3M IoT Units",
+                  note: "Blocks airborne pathogens and automates barn microclimates alongside ultrafiltered water for disease eradication.",
+                },
+                {
+                  title: "Rail Patrol Robots + Cough Monitor",
+                  badge: "Vision & Audio",
+                  metric: "2B+ Rows / Day",
+                  note: "24/7 thermal, posture, and acoustic monitoring lets one worker manage thousands of finishing hogs.",
+                },
+                {
+                  title: "Precision Feeding + Needle-Free + Slaughter",
+                  badge: "Full Chain",
+                  metric: "2.73 FCR",
+                  note: "Gram-level ration control cuts feed waste; needle-free vaccination prevents cross-infection; automation extends into slaughter.",
+                },
+              ],
+            },
+            {
+              title: "2. Hog AI Model 1.0 & 'XiaoMu' Agent (In Production)",
+              subtitle: "Co-built with Alibaba Cloud Qwen (Jun 2026) · Live across 1,173 farms & 130k staff",
+              tone: "growth",
+              nodes: [
+                {
+                  title: "Instant Farm P&L Diagnostics",
+                  badge: "Management",
+                  metric: "500B Tokens / Day",
+                  note: "Auto-generates batch P&L diagnostics; huge token volume reflects automated IoT/multimodal pipelines rather than manual chat.",
+                },
+                {
+                  title: "1-Second Health Triage",
+                  badge: "Early Alert",
+                  metric: "4,500+ Metrics",
+                  note: "Fuses camera feeds, audio cough logs, and feed intake to score hog health and dispatch vet protocols.",
+                },
+                {
+                  title: "Narrowing Farm Dispersion (The Payoff)",
+                  badge: "Profit Lever",
+                  metric: "Top <RMB 11.0",
+                  note: "Top farms already run below RMB 11.0/kg vs 11.4 group avg; trimming 0.2–0.3/kg adds RMB 1.8B–2.7B/yr.",
+                },
+              ],
+            },
+            {
+              title: "3. Buy-Side Audit: Three Risks & Peer Comparison",
+              subtitle: "vs. Asset-light Wens & ecosystem-focused Dekon — enforce valuation discipline",
+              tone: "risk",
+              nodes: [
+                {
+                  title: "Corrosive Barns + Heavy Depreciation",
+                  badge: "CapEx Burden",
+                  metric: "D&A ~10% Cost",
+                  note: "High humidity, ammonia, and dust shorten sensor/robot lifespans; D&A stays a rigid ~RMB 1.1–1.2/kg trough drag.",
+                },
+                {
+                  title: "AI Cannot Cure Biological Black Swans",
+                  badge: "Limits",
+                  metric: "Live Biology",
+                  note: "Great for routine FCR and cough alerts, but mutated ASF strains or lapses in biosecurity discipline remain blind spots.",
+                },
+                {
+                  title: "Value External Monetization at $0",
+                  badge: "Valuation Cap",
+                  metric: "$0 SaaS Option",
+                  note: "Smallholder willingness to pay is minimal; underwrite only internal cost cuts toward RMB 10.8–11.0/kg.",
+                },
+              ],
+            },
+          ],
+          relations: [
+            { from: "3.3M In-House Devices", to: "2B+ Daily Records", label: "High-Freq Capture", tone: "good" },
+            { from: "Qwen + Muyuan Know-How", to: "1,173 Farms Live", label: "Cut Dispersion", tone: "good" },
+            { from: "Heavy D&A & Corrosion", to: "No AI Multiple", label: "Cost Floor Only", tone: "warn" },
+          ],
+          callout: {
+            title: "Buy-Side Verdict: Tier-0 in Global AgTech, Still a Cyclical Cost Tool",
+            body: "Wens's dispersed contract farmers cannot easily replicate dense IoT loops, and Dekon lacks in-house hardware depth. Yet pork remains a commodity—AI widens Muyuan's cost moat, not its P/E multiple.",
+            tone: "warn",
+          },
         },
       },
     },
