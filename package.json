@@ -3,6 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "generate:sitemap": "esbuild scripts/generate-sitemap.ts --bundle --platform=node --format=esm | node --input-type=module",
+    "prebuild": "npm run generate:sitemap",
     "build": "next build",
     "start": "next start",
     "preview": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare preview",

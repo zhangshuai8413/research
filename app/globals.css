@@ -2164,6 +2164,7 @@ html[data-text-size="large"] .hall-search {
 
 .reader-toc-item {
   width: 100%;
+  box-sizing: border-box;
   border: 0;
   background: transparent;
   border-radius: 10px;
@@ -2173,6 +2174,7 @@ html[data-text-size="large"] .hall-search {
   align-items: center;
   gap: 12px;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   font-size: 14.5px;
   color: var(--ink);
@@ -9051,6 +9053,7 @@ html[data-text-size="large"] .gauges-title {
 
 .reader-outline-item {
   width: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: flex-start;
   gap: 7px;
@@ -9060,6 +9063,7 @@ html[data-text-size="large"] .gauges-title {
   background: transparent;
   color: var(--ink-soft);
   text-align: left;
+  text-decoration: none;
   font-size: 12px;
   line-height: 1.38;
   cursor: pointer;

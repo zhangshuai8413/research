@@ -1718,10 +1718,15 @@ export function ChapterReader({
                 const isActive = idx === activeIndex;
                 return (
                   <li key={entry.chapter.id} data-active={isActive ? "true" : undefined}>
-                    <button
-                      type="button"
+                    <a
+                      href={`/${locale}/${bookId}/${entry.chapter.id}`}
                       className={isActive ? "reader-toc-item is-active" : "reader-toc-item"}
-                      onClick={() => jumpToChapter(idx)}
+                      aria-current={isActive ? "true" : undefined}
+                      onClick={(event) => {
+                        if (isModifiedClick(event)) return;
+                        event.preventDefault();
+                        jumpToChapter(idx);
+                      }}
                     >
                       <span className="reader-toc-item-title">
                         {idx + 1}. {entry.copy.title}
@@ -1730,7 +1735,7 @@ export function ChapterReader({
                         <LayoutGlyph layout={entryLayout} chart={chartOf(entry.chapter)} />
                         {presentationLabel(locale, entry.chapter)}
                       </span>
-                    </button>
+                    </a>
                   </li>
                 );
               })}
@@ -2438,8 +2443,8 @@ export function ChapterReader({
                   const isRead = idx < activeIndex;
                   return (
                     <li key={entry.chapter.id}>
-                      <button
-                        type="button"
+                      <a
+                        href={`/${locale}/${bookId}/${entry.chapter.id}`}
                         className={[
                           "reader-outline-item",
                           isActive ? "is-active" : "",
@@ -2448,13 +2453,17 @@ export function ChapterReader({
                           .filter(Boolean)
                           .join(" ")}
                         aria-current={isActive ? "true" : undefined}
-                        onClick={() => jumpToChapter(idx)}
+                        onClick={(event) => {
+                          if (isModifiedClick(event)) return;
+                          event.preventDefault();
+                          jumpToChapter(idx);
+                        }}
                       >
                         <span className="reader-outline-num">
                           {isRead ? "✓" : String(idx + 1).padStart(2, "0")}
                         </span>
                         <span className="reader-outline-text">{entry.copy.title}</span>
-                      </button>
+                      </a>
                     </li>
                   );
                 })}

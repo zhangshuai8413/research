@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { books } from "@/lib/content";
 import { ACTIVE_LOCALES } from "@/lib/locales";
 import {
@@ -7,8 +9,6 @@ import {
   toAbsoluteUrl,
 } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
-
-export const dynamic = "force-static";
 
 type SitemapEntry = {
   loc: string;
@@ -46,7 +46,7 @@ function renderEntry(entry: SitemapEntry): string {
   ].join("\n");
 }
 
-export async function GET() {
+function buildSitemapXml(): { xml: string; count: number } {
   const latestUpdated = books.reduce(
     (max, book) => (book.updated > max ? book.updated : max),
     "2026-09-30",
@@ -145,11 +145,11 @@ export async function GET() {
     "",
   ].join("\n");
 
-  return new Response(xml, {
-    status: 200,
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600",
-    },
-  });
+  return { xml, count: entries.length };
 }
+
+const outPath = path.join(process.cwd(), "public", "sitemap.xml");
+const { xml, count } = buildSitemapXml();
+fs.mkdirSync(path.dirname(outPath), { recursive: true });
+fs.writeFileSync(outPath, xml, "utf8");
+console.log(`Generated ${outPath} (${count} URLs, ${Buffer.byteLength(xml, "utf8")} bytes)`);

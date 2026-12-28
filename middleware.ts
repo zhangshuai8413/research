@@ -4,8 +4,6 @@ import { ACTIVE_LOCALES, detectPreferredLocale, isActiveLocale } from "@/lib/loc
 import type { Locale } from "@/lib/types";
 
 const MONITOR_HOST = "monitor.alan-design.win";
-const LOCALE_AUTO_COOKIE = "locale_auto";
-const LOCALE_AUTO_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 const BOT_UA_RE =
   /bot|crawler|spider|slurp|twitterbot|facebookexternalhit|facebot|slackbot|telegrambot|whatsapp|discordbot|linkedinbot|applebot|googlebot|bingbot|yandex|baiduspider|duckduckbot|embedly|quora|pinterest|vkshare|w3c_validator|preview/i;
 
@@ -16,11 +14,6 @@ function extractPathLocale(pathname: string): Locale | null {
     }
   }
   return null;
-}
-
-function replacePathLocale(pathname: string, fromLocale: Locale, toLocale: Locale): string {
-  if (pathname === `/${fromLocale}`) return `/${toLocale}`;
-  return `/${toLocale}${pathname.slice(fromLocale.length + 1)}`;
 }
 
 function isDocumentNavigation(request: NextRequest): boolean {
@@ -34,33 +27,15 @@ function isDocumentNavigation(request: NextRequest): boolean {
   return true;
 }
 
-function isSameOriginReferer(request: NextRequest, host: string): boolean {
-  const referer = request.headers.get("referer");
-  if (!referer) return false;
-  try {
-    return new URL(referer).hostname.toLowerCase() === host;
-  } catch {
-    return false;
-  }
-}
-
 function redirectWithLocaleHeaders(
   request: NextRequest,
-  nextPathname: string,
-  autoMark?: "header" | "geo"
+  nextPathname: string
 ) {
   const url = request.nextUrl.clone();
   url.pathname = nextPathname;
   const response = NextResponse.redirect(url, 302);
   response.headers.set("Vary", "Accept-Language, Cookie");
   response.headers.set("Cache-Control", "private, no-store");
-  if (autoMark) {
-    response.cookies.set(LOCALE_AUTO_COOKIE, autoMark, {
-      path: "/",
-      maxAge: LOCALE_AUTO_MAX_AGE,
-      sameSite: "lax",
-    });
-  }
   return response;
 }
 
@@ -105,59 +80,29 @@ export function middleware(request: NextRequest) {
 
   const saved = request.cookies.get("locale")?.value ?? "";
   const hasManualLocale = isActiveLocale(saved);
-  const hasAutoLocale = Boolean(request.cookies.get(LOCALE_AUTO_COOKIE)?.value);
   const acceptLanguage = request.headers.get("accept-language") ?? "";
   const country =
     request.headers.get("cf-ipcountry") ?? request.headers.get("x-vercel-ip-country") ?? "";
   const detected = detectPreferredLocale({ acceptLanguage, country });
   const preferredLocale: Locale = hasManualLocale ? saved : detected.locale;
   const isUserNav = isDocumentNavigation(request);
-  const autoMark: "header" | "geo" | undefined =
-    !hasManualLocale && isUserNav
-      ? detected.source === "accept-language"
-        ? "header"
-        : "geo"
-      : undefined;
 
   if (pathname === "/") {
-    return redirectWithLocaleHeaders(request, `/${preferredLocale}`, autoMark);
+    return redirectWithLocaleHeaders(request, `/${preferredLocale}`);
   }
 
   const pathLocale = extractPathLocale(pathname);
 
   // Support locale-less share URLs (e.g. /alibaba -> /ja/alibaba)
   if (!pathLocale) {
-    return redirectWithLocaleHeaders(request, `/${preferredLocale}${pathname}`, autoMark);
+    return redirectWithLocaleHeaders(request, `/${preferredLocale}${pathname}`);
   }
 
-  // First-time external visitor arriving on a shared locale link (e.g. /zh/alibaba from X):
-  // auto-switch to their phone's language or IP country locale without breaking crawlers,
-  // same-origin navigation (e.g. LanguageSwitch when cookies are blocked), or manual selection.
-  if (
-    !hasManualLocale &&
-    !hasAutoLocale &&
-    isUserNav &&
-    !isSameOriginReferer(request, host) &&
-    detected.locale !== pathLocale
-  ) {
-    return redirectWithLocaleHeaders(
-      request,
-      replacePathLocale(pathname, pathLocale, detected.locale),
-      autoMark ?? "geo"
-    );
-  }
-
+  // Always serve explicit locale paths (/zh/*, /en/*, /ja/*, /ko/*) directly with HTTP 200
+  // for both crawlers and users (no geo/Accept-Language 302 override on explicit locale URLs).
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-locale", pathLocale);
   const response = NextResponse.next({ request: { headers: requestHeaders } });
-
-  if (!hasManualLocale && !hasAutoLocale && isUserNav && detected.source === "accept-language") {
-    response.cookies.set(LOCALE_AUTO_COOKIE, "header", {
-      path: "/",
-      maxAge: LOCALE_AUTO_MAX_AGE,
-      sameSite: "lax",
-    });
-  }
 
   if (host && host !== "research.alan-design.win") {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
