@@ -99,3 +99,46 @@ export function drawRoundedRect(
   ctx.arcTo(x, y, x + width, y, r);
   ctx.closePath();
 }
+
+let brandIconPromise: Promise<HTMLImageElement | null> | null = null;
+
+export function loadBrandIcon(): Promise<HTMLImageElement | null> {
+  if (typeof window === "undefined") return Promise.resolve(null);
+  if (!brandIconPromise) {
+    brandIconPromise = new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img);
+      img.onerror = () => {
+        brandIconPromise = null;
+        resolve(null);
+      };
+      img.src = "/icon-192.png";
+    });
+  }
+  return brandIconPromise;
+}
+
+export function drawBrandIcon(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement | null,
+  x: number,
+  y: number,
+  size: number,
+  radius = Math.round(size * 0.22),
+): boolean {
+  if (!img) return false;
+  ctx.save();
+  drawRoundedRect(ctx, x, y, size, size, radius);
+  ctx.clip();
+  ctx.drawImage(img, x, y, size, size);
+  ctx.restore();
+
+  ctx.save();
+  drawRoundedRect(ctx, x, y, size, size, radius);
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.12)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+  return true;
+}

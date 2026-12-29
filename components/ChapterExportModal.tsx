@@ -4,8 +4,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { domToCanvas } from "modern-screenshot";
 import {
   buildShareUrl,
+  drawBrandIcon,
   drawRoundedRect,
   formatDisplayUrl,
+  loadBrandIcon,
   renderQrToCanvas,
   wrapCanvasText,
 } from "@/lib/share-qr";
@@ -164,14 +166,15 @@ async function drawSocialSummaryCard(
   ctx.lineWidth = 3;
   ctx.strokeRect(26, 26, width - 52, totalHeight - 52);
 
-  // Top accent strip
-  ctx.fillStyle = p.accent;
-  ctx.fillRect(padX, 68, 52, 6);
+  // Brand icon + name + pill badge
+  const brandIcon = await loadBrandIcon();
+  const iconSize = 58;
+  const hasIcon = drawBrandIcon(ctx, brandIcon, padX, 82, iconSize, 13);
+  const brandTextX = hasIcon ? padX + iconSize + 18 : padX;
 
-  // Brand name + pill badge
   ctx.fillStyle = p.accent;
   ctx.font = `700 26px ${SANS_FONT}`;
-  ctx.fillText(ui.site, padX, 114);
+  ctx.fillText(ui.site, brandTextX, 108);
 
   // Chapter badge pill on top right
   const pillText = ui.exportChapterBadge(payload.totalChapters);
@@ -186,8 +189,9 @@ async function drawSocialSummaryCard(
   // Core positioning tagline on second header line
   ctx.fillStyle = p.muted;
   ctx.font = `600 20px ${SANS_FONT}`;
-  const taglineLine = wrapCanvasText(ctx, ui.shareCardTagline, maxW, 1)[0] ?? ui.shareCardTagline;
-  ctx.fillText(taglineLine, padX, 148);
+  const taglineMaxW = width - padX - brandTextX;
+  const taglineLine = wrapCanvasText(ctx, ui.shareCardTagline, taglineMaxW, 1)[0] ?? ui.shareCardTagline;
+  ctx.fillText(taglineLine, brandTextX, 137);
 
   // Book title
   let y = headerH + 36;
@@ -378,14 +382,15 @@ async function drawChapterLongPoster(
   ctx.lineWidth = 3;
   ctx.strokeRect(22, 22, width - 44, totalHeight - 44);
 
-  // Top accent strip
-  ctx.fillStyle = p.accent;
-  ctx.fillRect(padX, 56, 48, 6);
+  // Brand icon + name + pill badge
+  const brandIcon = await loadBrandIcon();
+  const iconSize = 54;
+  const hasIcon = drawBrandIcon(ctx, brandIcon, padX, 70, iconSize, 12);
+  const brandTextX = hasIcon ? padX + iconSize + 16 : padX;
 
-  // Brand + pill badge
   ctx.fillStyle = p.accent;
   ctx.font = `700 25px ${SANS_FONT}`;
-  ctx.fillText(ui.site, padX, 100);
+  ctx.fillText(ui.site, brandTextX, 95);
 
   const pillText = ui.exportChapterBadge(payload.totalChapters);
   ctx.font = `600 18px ${SANS_FONT}`;
@@ -399,8 +404,9 @@ async function drawChapterLongPoster(
   // Core positioning tagline
   ctx.fillStyle = p.muted;
   ctx.font = `600 19px ${SANS_FONT}`;
-  const taglineLine = wrapCanvasText(ctx, ui.shareCardTagline, contentMaxW, 1)[0] ?? ui.shareCardTagline;
-  ctx.fillText(taglineLine, padX, 132);
+  const taglineMaxW = width - padX - brandTextX;
+  const taglineLine = wrapCanvasText(ctx, ui.shareCardTagline, taglineMaxW, 1)[0] ?? ui.shareCardTagline;
+  ctx.fillText(taglineLine, brandTextX, 123);
 
   // Book title
   let y = 182;

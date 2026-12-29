@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
   buildShareUrl,
+  drawBrandIcon,
   drawRoundedRect,
   formatDisplayUrl,
+  loadBrandIcon,
   renderQrToCanvas,
   wrapCanvasText,
 } from "@/lib/share-qr";
@@ -50,10 +52,13 @@ async function drawQuoteCard(
   const qrPad = 10;
   const badgeSize = qrSize + qrPad * 2;
   const shareUrl = buildShareUrl(payload.url, "quote_card");
-  const qrCanvas = await renderQrToCanvas(shareUrl, qrSize, {
-    dark: "#163b2d",
-    light: "#ffffff",
-  });
+  const [qrCanvas, brandIcon] = await Promise.all([
+    renderQrToCanvas(shareUrl, qrSize, {
+      dark: "#163b2d",
+      light: "#ffffff",
+    }),
+    loadBrandIcon(),
+  ]);
   if (isCancelled()) return;
 
   // Measure quote lines first to determine adaptive height
@@ -75,19 +80,20 @@ async function drawQuoteCard(
   ctx.lineWidth = 3;
   ctx.strokeRect(28, 28, width - 56, height - 56);
 
-  // Top accent bar
-  ctx.fillStyle = accent;
-  ctx.fillRect(padX, 78, 52, 6);
+  // Brand icon + name + core positioning
+  const iconSize = 58;
+  const hasIcon = drawBrandIcon(ctx, brandIcon, padX, 88, iconSize, 13);
+  const brandTextX = hasIcon ? padX + iconSize + 18 : padX;
+  const brandTextMaxW = width - padX - brandTextX;
 
-  // Brand + core positioning
   ctx.fillStyle = accent;
-  ctx.font = '700 25px "PingFang SC", -apple-system, sans-serif';
-  ctx.fillText(siteName, padX, 122);
+  ctx.font = '700 26px "PingFang SC", -apple-system, sans-serif';
+  ctx.fillText(siteName, brandTextX, 114);
 
   ctx.fillStyle = muted;
   ctx.font = '600 19px "PingFang SC", -apple-system, sans-serif';
-  const clippedTag = wrapCanvasText(ctx, siteTagline, maxTextW, 1)[0] ?? siteTagline;
-  ctx.fillText(clippedTag, padX, 154);
+  const clippedTag = wrapCanvasText(ctx, siteTagline, brandTextMaxW, 1)[0] ?? siteTagline;
+  ctx.fillText(clippedTag, brandTextX, 143);
 
   // Large decorative quotation mark
   ctx.fillStyle = quoteMarkColor;
