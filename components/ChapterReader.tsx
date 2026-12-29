@@ -7,6 +7,7 @@ import { BookActionBar, BookFavoriteButton } from "@/components/BookActionBar";
 import { ChapterBody } from "@/components/ChapterBody";
 import { GlossaryText } from "@/components/GlossaryText";
 import { LayoutGlyph } from "@/components/LayoutGlyph";
+import type { ChapterExportPayload } from "@/components/ChapterExportModal";
 import type { QuoteCardPayload } from "@/components/QuoteShareCardModal";
 import {
   BookmarkEditorModal,
@@ -21,6 +22,10 @@ import { SubscribeBox } from "@/components/SubscribeBox";
 
 const QuoteShareCardModal = dynamic(
   () => import("@/components/QuoteShareCardModal").then((m) => m.QuoteShareCardModal),
+  { ssr: false }
+);
+const ChapterExportModal = dynamic(
+  () => import("@/components/ChapterExportModal").then((m) => m.ChapterExportModal),
   { ssr: false }
 );
 const QuestionBox = dynamic(
@@ -50,6 +55,32 @@ function HeadphonesIcon({ strokeWidth = 1.5 }: { strokeWidth?: number }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+    </svg>
+  );
+}
+
+function PosterExportIcon({ strokeWidth = 1.55 }: { strokeWidth?: number }) {
+  return (
+    <svg className="bm-icon" viewBox="0 0 20 20" aria-hidden="true">
+      <rect
+        x="3"
+        y="3"
+        width="14"
+        height="14"
+        rx="2.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={strokeWidth}
+      />
+      <path
+        d="M6.5 13.5 9.2 10.5l2.2 2.2 2.1-2.6 2 3.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="7.2" cy="7.2" r="1.1" fill="currentColor" />
     </svg>
   );
 }
@@ -151,6 +182,33 @@ export function ChapterReader({
   const [pickMode, setPickMode] = useState(false);
   const [bmDraft, setBmDraft] = useState<BookmarkDraft | null>(null);
   const [quoteCard, setQuoteCard] = useState<QuoteCardPayload | null>(null);
+  const [exportModalOpen, setExportModalOpen] = useState(false);
+
+  const exportPayload = useMemo<ChapterExportPayload | null>(() => {
+    const first = items[0];
+    if (!first) return null;
+    return {
+      bookId,
+      bookTitle,
+      bookStance: overview?.stance,
+      bookLead: overview?.lead,
+      totalChapters: items.length,
+      chapterTitle: first.copy.title,
+      chapterCopy: first.copy,
+      plain: overview?.plain ?? null,
+      framePoints: overview?.frame?.points,
+      bookUrl: `/${locale}/${bookId}`,
+    };
+  }, [bookId, bookTitle, items, locale, overview]);
+
+  const getFirstChapterElement = useCallback(() => {
+    const first = items[0];
+    return first ? (chapterRefs.current.get(first.chapter.id) ?? null) : null;
+  }, [items]);
+
+  const ensureFirstChapterMounted = useCallback(() => {
+    setStartIndex((prev) => (prev > 0 ? 0 : prev));
+  }, []);
   const [selectionPill, setSelectionPill] = useState<{
     top: number;
     left: number;
@@ -1555,6 +1613,18 @@ export function ChapterReader({
                 <HeadphonesIcon />
                 <span className="reader-tts-nav-label">{ui.ttsListen}</span>
               </button>
+              {items.length > 0 ? (
+                <button
+                  type="button"
+                  className="reader-export-btn"
+                  aria-label={ui.exportPosterBtn}
+                  title={ui.exportPosterCta}
+                  onClick={() => setExportModalOpen(true)}
+                >
+                  <PosterExportIcon />
+                  <span className="reader-export-label">{ui.exportPosterBtn}</span>
+                </button>
+              ) : null}
               {resumeTargetChapter ? (
                 <a
                   className="reader-start-pill"
@@ -1621,6 +1691,19 @@ export function ChapterReader({
                 <HeadphonesIcon />
                 <span className="reader-tts-nav-label">{ui.ttsListen}</span>
               </button>
+
+              {items.length > 0 ? (
+                <button
+                  type="button"
+                  className="reader-export-btn"
+                  aria-label={ui.exportPosterBtn}
+                  title={ui.exportPosterCta}
+                  onClick={() => setExportModalOpen(true)}
+                >
+                  <PosterExportIcon />
+                  <span className="reader-export-label">{ui.exportPosterBtn}</span>
+                </button>
+              ) : null}
 
               <button
                 type="button"
@@ -1847,6 +1930,16 @@ export function ChapterReader({
                 {hasAudioBriefing ? (
                   <span className="listen-cta-badge">{ui.ttsBriefingTag}</span>
                 ) : null}
+              </button>
+            ) : null}
+            {items.length > 0 ? (
+              <button
+                type="button"
+                className="secondary-export-cta"
+                onClick={() => setExportModalOpen(true)}
+              >
+                <PosterExportIcon strokeWidth={1.6} />
+                <span>{ui.exportPosterCta}</span>
               </button>
             ) : null}
             <BookActionBar bookId={bookId} locale={locale} />
@@ -2376,6 +2469,16 @@ export function ChapterReader({
           locale={locale}
           payload={quoteCard}
           onClose={() => setQuoteCard(null)}
+        />
+      ) : null}
+
+      {exportModalOpen && exportPayload ? (
+        <ChapterExportModal
+          locale={locale}
+          payload={exportPayload}
+          getFirstChapterElement={getFirstChapterElement}
+          ensureFirstChapterMounted={ensureFirstChapterMounted}
+          onClose={() => setExportModalOpen(false)}
         />
       ) : null}
 

@@ -1,6 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  buildShareUrl,
+  drawRoundedRect,
+  formatDisplayUrl,
+  renderQrToCanvas,
+  wrapCanvasText,
+} from "@/lib/share-qr";
 import type { Locale } from "@/lib/types";
 import { copyOf } from "@/lib/ui";
 
@@ -13,52 +20,14 @@ export type QuoteCardPayload = {
 
 type CardTheme = "paper" | "forest";
 
-function wrapTextLines(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  maxWidth: number,
-  maxLines: number,
-): string[] {
-  const lines: string[] = [];
-  const paragraphs = text.replace(/\r/g, "").split("\n");
-  const tokenRe = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]|[^\s\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]+|\s+/g;
-
-  for (const para of paragraphs) {
-    const trimmed = para.trim();
-    if (!trimmed) continue;
-    const tokens = trimmed.match(tokenRe) ?? Array.from(trimmed);
-    let current = "";
-
-    for (const token of tokens) {
-      if (!current && /^\s+$/.test(token)) continue;
-      const candidate = current + token;
-      if (ctx.measureText(candidate).width > maxWidth && current.length > 0) {
-        lines.push(current.trimEnd());
-        current = /^\s+$/.test(token) ? "" : token;
-        if (lines.length >= maxLines) {
-          lines[maxLines - 1] = `${lines[maxLines - 1].slice(0, -1)}…`;
-          return lines;
-        }
-      } else {
-        current = candidate;
-      }
-    }
-    if (current.trim()) {
-      lines.push(current.trimEnd());
-      if (lines.length >= maxLines) {
-        return lines;
-      }
-    }
-  }
-  return lines;
-}
-
-function drawQuoteCard(
+async function drawQuoteCard(
   canvas: HTMLCanvasElement,
   payload: QuoteCardPayload,
   theme: CardTheme,
   siteName: string,
   siteTagline: string,
+  langBadge: string,
+  isCancelled: () => boolean,
 ) {
   const width = 1080;
   const ctx = canvas.getContext("2d");
@@ -76,13 +45,24 @@ function drawQuoteCard(
   const padX = 88;
   const maxTextW = width - padX * 2;
 
+  // Render QR offscreen first so a stale async render never overwrites a newer theme
+  const qrSize = 136;
+  const qrPad = 10;
+  const badgeSize = qrSize + qrPad * 2;
+  const shareUrl = buildShareUrl(payload.url, "quote_card");
+  const qrCanvas = await renderQrToCanvas(shareUrl, qrSize, {
+    dark: "#163b2d",
+    light: "#ffffff",
+  });
+  if (isCancelled()) return;
+
   // Measure quote lines first to determine adaptive height
   ctx.font = '600 42px "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif';
-  const quoteLines = wrapTextLines(ctx, payload.quote, maxTextW, 10);
+  const quoteLines = wrapCanvasText(ctx, payload.quote, maxTextW, 10);
   const quoteLineH = 66;
   const quoteBlockH = Math.max(180, quoteLines.length * quoteLineH);
 
-  const height = Math.max(760, 420 + quoteBlockH);
+  const height = Math.max(840, 500 + quoteBlockH);
   canvas.width = width;
   canvas.height = height;
 
@@ -99,14 +79,15 @@ function drawQuoteCard(
   ctx.fillStyle = accent;
   ctx.fillRect(padX, 78, 52, 6);
 
-  // Brand + kicker
+  // Brand + core positioning
   ctx.fillStyle = accent;
-  ctx.font = '700 24px "PingFang SC", -apple-system, sans-serif';
-  ctx.fillText(siteName, padX, 128);
+  ctx.font = '700 25px "PingFang SC", -apple-system, sans-serif';
+  ctx.fillText(siteName, padX, 122);
 
   ctx.fillStyle = muted;
-  ctx.font = '500 20px "PingFang SC", -apple-system, sans-serif';
-  ctx.fillText(siteTagline, padX + ctx.measureText(siteName).width + 18, 128);
+  ctx.font = '600 19px "PingFang SC", -apple-system, sans-serif';
+  const clippedTag = wrapCanvasText(ctx, siteTagline, maxTextW, 1)[0] ?? siteTagline;
+  ctx.fillText(clippedTag, padX, 154);
 
   // Large decorative quotation mark
   ctx.fillStyle = quoteMarkColor;
@@ -123,7 +104,7 @@ function drawQuoteCard(
   }
 
   // Divider line
-  const footTop = height - 178;
+  const footTop = height - 242;
   ctx.strokeStyle = ruleColor;
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -131,21 +112,47 @@ function drawQuoteCard(
   ctx.lineTo(width - padX, footTop);
   ctx.stroke();
 
-  // Source book + chapter
+  // QR code badge on the right
+  const qrX = width - padX - badgeSize;
+  const qrY = footTop + 32;
+
+  drawRoundedRect(ctx, qrX, qrY, badgeSize, badgeSize, 12);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.strokeStyle = cardBorder;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.drawImage(qrCanvas, qrX + qrPad, qrY + qrPad, qrSize, qrSize);
+
+  // Left footer metadata
+  const footTextW = qrX - padX - 28;
   ctx.fillStyle = ink;
   ctx.font = '600 26px "PingFang SC", -apple-system, sans-serif';
   const sourceLine = payload.chapterTitle
     ? `《${payload.bookTitle}》 · ${payload.chapterTitle}`
     : `《${payload.bookTitle}》`;
-  const clippedSource = wrapTextLines(ctx, sourceLine, maxTextW, 1)[0] ?? sourceLine;
-  ctx.fillText(clippedSource, padX, footTop + 56);
+  const sourceLines = wrapCanvasText(ctx, sourceLine, footTextW, 2);
+  let fy = footTop + 56;
+  for (const line of sourceLines) {
+    ctx.fillText(line, padX, fy);
+    fy += 36;
+  }
+
+  // 4-language support pill
+  ctx.font = '600 18px "PingFang SC", -apple-system, sans-serif';
+  const clippedLang = wrapCanvasText(ctx, langBadge, footTextW - 22, 1)[0] ?? langBadge;
+  const langPillW = Math.min(footTextW, ctx.measureText(clippedLang).width + 24);
+  const langY = fy - 6;
+  drawRoundedRect(ctx, padX, langY, langPillW, 32, 16);
+  ctx.fillStyle = isForest ? "rgba(230, 184, 138, 0.16)" : "rgba(30, 77, 58, 0.10)";
+  ctx.fill();
+  ctx.fillStyle = accent;
+  ctx.fillText(clippedLang, padX + 12, langY + 22);
 
   // URL footer
-  ctx.fillStyle = muted;
-  ctx.font = '500 20px ui-monospace, SFMono-Regular, Menlo, monospace';
-  const displayUrl = payload.url.replace(/^https?:\/\//, "");
-  const clippedUrl = displayUrl.length > 64 ? `${displayUrl.slice(0, 61)}…` : displayUrl;
-  ctx.fillText(clippedUrl, padX, footTop + 98);
+  ctx.fillStyle = accent;
+  ctx.font = '500 19px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText(formatDisplayUrl(payload.url, 42), padX, qrY + badgeSize - 4);
 }
 
 export function QuoteShareCardModal({
@@ -175,10 +182,22 @@ export function QuoteShareCardModal({
   }, [onClose]);
 
   useEffect(() => {
+    let cancelled = false;
     const canvas = canvasRef.current;
     if (!canvas) return;
-    drawQuoteCard(canvas, payload, theme, ui.site, ui.shareCardTagline);
-  }, [payload, theme, ui.shareCardTagline, ui.site]);
+    void drawQuoteCard(
+      canvas,
+      payload,
+      theme,
+      ui.site,
+      ui.shareCardTagline,
+      ui.shareCardLangBadge,
+      () => cancelled,
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [payload, theme, ui.shareCardLangBadge, ui.shareCardTagline, ui.site]);
 
   function handleDownload() {
     const canvas = canvasRef.current;
