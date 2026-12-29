@@ -682,7 +682,7 @@ header.top {
   display: block;
   border-radius: 6px;
   object-fit: cover;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 .site-credit-foot {
@@ -1008,11 +1008,60 @@ h2 {
 }
 
 .hall-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 20px 24px 16px;
   box-shadow: 0 1px 2px var(--shadow-ink-xs), 0 14px 32px -22px var(--shadow-ink-sm);
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--surface) 0%,
+    color-mix(in oklab, var(--surface) 92%, transparent) 44%,
+    color-mix(in oklab, var(--surface) 22%, transparent) 66%,
+    transparent 84%
+  );
+}
+
+.hero-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 92% 46%;
+  display: block;
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+}
+
+:root[data-theme="slate"] .hero-backdrop-img {
+  mix-blend-mode: normal;
+  opacity: 0.24;
+  filter: brightness(0.76) contrast(1.08);
+}
+
+.hero-top,
+.hero-main,
+.hero-method {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-top {
@@ -1021,7 +1070,93 @@ h2 {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 14px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.hero-top-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.hero-lang-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 3px 8px 3px 5px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px dashed var(--accent-border-strong);
+  box-shadow: 0 1px 2px var(--shadow-ink-xs);
+}
+
+.hero-lang-strip-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.hero-lang-chip {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.3;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.hero-lang-chip:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.hero-lang-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.hero-lang-chip.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.hero-switch-arrow {
+  width: 20px;
+  height: 16px;
+  color: var(--accent);
+  flex: 0 0 auto;
+  transform: translateY(-2px);
+  animation: hero-arrow-nudge 2.6s ease-in-out infinite;
+}
+
+@keyframes hero-arrow-nudge {
+  0%, 100% {
+    transform: translate(0, -2px);
+  }
+  50% {
+    transform: translate(2px, -5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-switch-arrow {
+    animation: none;
+  }
+}
+
+.hero-main {
+  max-width: 550px;
+  margin-bottom: 18px;
 }
 
 .hero-kicker {
@@ -1065,7 +1200,7 @@ h2 {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 12px;
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 
 .hero-primary-cta {
@@ -1105,9 +1240,12 @@ h2 {
 
 .hero-method {
   list-style: none;
-  margin: 0;
-  padding: 12px 0 0;
+  margin: 0 -24px -16px;
+  padding: 12px 24px 16px;
   border-top: 1px solid var(--line);
+  background: color-mix(in oklab, var(--surface) 82%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px 16px;
@@ -1878,7 +2016,27 @@ html[data-text-size="large"] .hall-search {
   .hall-hero {
     padding: 20px 18px 18px;
   }
+  .hero-backdrop::after {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--surface) 78%, transparent) 0%,
+      color-mix(in oklab, var(--surface) 92%, transparent) 55%,
+      var(--surface) 100%
+    );
+  }
+  .hero-backdrop-img {
+    object-position: 86% 24%;
+    opacity: 0.45;
+  }
+  .hero-main {
+    max-width: none;
+  }
+  .hero-lang-strip {
+    margin-left: 0;
+  }
   .hero-method {
+    margin: 0 -18px -18px;
+    padding: 12px 18px 16px;
     grid-template-columns: 1fr;
     gap: 12px;
   }

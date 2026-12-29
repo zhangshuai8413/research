@@ -1,6 +1,7 @@
 import { BookCover } from "@/components/BookCover";
 import { ContinueReadingBar } from "@/components/ContinueReadingBar";
 import { HallLibrary, type HallBookCard, type HallShelfMeta } from "@/components/HallLibrary";
+import { HeroLocalePanel } from "@/components/HeroLocalePanel";
 import { SubscribeBox } from "@/components/SubscribeBox";
 import { bookCopy, books, visibleChapters } from "@/lib/content";
 import { plainCardOf } from "@/lib/plain-cards";
@@ -82,26 +83,44 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(hallJsonLd) }}
       />
       <section className="hall-hero">
+        <div className="hero-backdrop" aria-hidden="true">
+          <img
+            src="/hero-bg.jpg"
+            alt=""
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            className="hero-backdrop-img"
+          />
+        </div>
+
         <div className="hero-top">
-          <span className="hero-kicker">{copy.heroKicker}</span>
-          <span className="hero-stats">{copy.hallStats(cards.length, totalChapters)}</span>
+          <div className="hero-top-left">
+            <span className="hero-kicker">{copy.heroKicker}</span>
+            <span className="hero-stats">{copy.hallStats(cards.length, totalChapters)}</span>
+          </div>
+          <HeroLocalePanel locale={locale} ariaLabel={copy.heroLangTitle} />
         </div>
-        <h1 className="hero-title">{copy.heroTitle}</h1>
-        <p className="hero-lead">{copy.heroLead}</p>
-        <div className="hero-actions">
-          {leadBook ? (
-            <a className="primary-cta hero-primary-cta" href={`/${locale}/${leadBook.id}`}>
-              <span className="hero-cta-text">
-                {copy.heroCtaPrefix}
-                {leadBook.title}
-              </span>
-              <span aria-hidden="true">→</span>
+
+        <div className="hero-main">
+          <h1 className="hero-title">{copy.heroTitle}</h1>
+          <p className="hero-lead">{copy.heroLead}</p>
+          <div className="hero-actions">
+            {leadBook ? (
+              <a className="primary-cta hero-primary-cta" href={`/${locale}/${leadBook.id}`}>
+                <span className="hero-cta-text">
+                  {copy.heroCtaPrefix}
+                  {leadBook.title}
+                </span>
+                <span aria-hidden="true">→</span>
+              </a>
+            ) : null}
+            <a className="hero-secondary" href="#library-shelves">
+              {copy.heroSecondary}
             </a>
-          ) : null}
-          <a className="hero-secondary" href="#library-shelves">
-            {copy.heroSecondary}
-          </a>
+          </div>
         </div>
+
         <ol className="hero-method">
           {copy.heroSteps.map((step) => (
             <li key={step.num} className="hero-step">
