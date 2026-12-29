@@ -220,25 +220,42 @@ function buildBookKeywords(book: Book, locale: Locale): string[] {
   if (symbol) list.push(symbol);
   if (book.shelf === "company") {
     if (locale === "zh") {
-      if (isCompactEntity) list.push(`${entity}财报`, `${entity}财报分析`, `${entity}估值`);
+      if (isCompactEntity) {
+        list.push(`${entity}财报`, `${entity}财报分析`, `${entity}估值`);
+      }
       list.push("财报分析", "自由现金流");
       if (symbol) list.push(`${symbol} 财报`);
     } else if (locale === "ja") {
-      if (isCompactEntity) list.push(`${entity} 決算`, `${entity} 決算分析`, `${entity} 業績`);
-      else list.push("決算分析");
+      if (isCompactEntity) {
+        list.push(`${entity} 決算`, `${entity} 決算分析`, `${entity} 業績`);
+      } else {
+        list.push("決算分析");
+      }
+      if (symbol) list.push(`${symbol} 決算`);
     } else if (locale === "ko") {
-      if (isCompactEntity) list.push(`${entity} 실적`, `${entity} 실적 분석`, `${entity} 재무`);
-      else list.push("실적 분석");
+      if (isCompactEntity) {
+        list.push(`${entity} 실적`, `${entity} 실적 분석`, `${entity} 재무`);
+      } else {
+        list.push("실적 분석");
+      }
+      if (symbol) list.push(`${symbol} 실적`);
     } else {
-      if (isCompactEntity) list.push(`${entity} earnings`, `${entity} earnings analysis`, `${entity} valuation`);
+      if (isCompactEntity) {
+        list.push(`${entity} earnings`, `${entity} earnings analysis`, `${entity} valuation`);
+      }
       list.push("earnings analysis", "free cash flow");
       if (symbol) list.push(`${symbol} earnings`);
     }
   } else if (book.shelf === "industry") {
-    if (locale === "zh") list.push(isCompactEntity ? `${entity}行业研报` : "行业研报", "产业链分析");
-    else if (locale === "ja") list.push(isCompactEntity ? `${entity} 業界レポート` : "業界レポート");
-    else if (locale === "ko") list.push(isCompactEntity ? `${entity} 산업 리포트` : "산업 리포트");
-    else list.push(isCompactEntity ? `${entity} industry report` : "industry report", "value chain analysis");
+    if (locale === "zh") {
+      list.push(isCompactEntity ? `${entity}行业研报` : "行业研报", "产业链分析");
+    } else if (locale === "ja") {
+      list.push(isCompactEntity ? `${entity} 業界レポート` : "業界レポート");
+    } else if (locale === "ko") {
+      list.push(isCompactEntity ? `${entity} 산업 리포트` : "산업 리포트");
+    } else {
+      list.push(isCompactEntity ? `${entity} industry report` : "industry report", "value chain analysis");
+    }
   }
   return Array.from(new Set(list.filter(Boolean)));
 }
@@ -277,6 +294,32 @@ function findTopLevelColon(text: string): number {
   return -1;
 }
 
+function normalizeCompactTicker(ticker: string): string {
+  const cleaned = ticker
+    .replace(/^(?:[^,，:：]+[,，]\s*)?(?:NYSE|NASDAQ|HKEX|SSE|SZSE|KRX|TSE|TYO|OTC|LSE)\s*[:：]\s*/i, "")
+    .replace(/(?:美股|台股|港股|A股|日股|韩股)\s*/g, "")
+    .replace(/\s*\/\s*/g, "/")
+    .trim();
+  const base = cleaned || ticker;
+  return base.length <= 20 ? base : base.split("/")[0]?.trim() || base;
+}
+
+function appendTickerWithoutDoubleParen(head: string, compactTicker: string, locale: Locale): string {
+  const wrapped = usesFullWidthPunct(locale) ? `（${compactTicker}）` : ` (${compactTicker})`;
+  // If head already ends with a parenthetical alias like "Intel（英特尔）" or "Alphabet (Google)",
+  // flatten the alias so we never emit awkward double parentheses like "Intel（英特尔）（INTC）".
+  const aliasMatch = head.match(/^(.*?)\s*[（(]([^）)]+)[）)]$/);
+  if (aliasMatch) {
+    const outer = aliasMatch[1].trim();
+    const inner = aliasMatch[2].trim();
+    if (outer && inner && inner.length <= 16) {
+      const joined = usesFullWidthPunct(locale) ? `${outer} ${inner}` : `${outer} / ${inner}`;
+      return `${joined}${wrapped}`;
+    }
+  }
+  return `${head}${wrapped}`;
+}
+
 function attachTickerToBookTitle(
   rawTitle: string,
   ticker: string | null,
@@ -285,17 +328,13 @@ function attachTickerToBookTitle(
   const title = cleanText(rawTitle);
   if (!ticker || tickerAlreadyPresent(title, ticker)) return title;
 
-  // Strip redundant exchange prefix (e.g. "NASDAQ: AAPL" -> "AAPL") to keep SERP titles concise.
-  const stripped = ticker.replace(/^(?:NYSE|NASDAQ|HKEX|SSE|SZSE|KRX|TSE|TYO|OTC|LSE)\s*[:：]\s*/i, "").trim();
-  const baseTicker = stripped || ticker;
-  const compactTicker = baseTicker.length <= 20 ? baseTicker : baseTicker.split("/")[0]?.trim() || baseTicker;
-  const wrapped = usesFullWidthPunct(locale) ? `（${compactTicker}）` : ` (${compactTicker})`;
-
+  const compactTicker = normalizeCompactTicker(ticker);
   const colonIdx = findTopLevelColon(title);
-  if (colonIdx > 0 && colonIdx <= 28) {
-    return `${title.slice(0, colonIdx)}${wrapped}${title.slice(colonIdx)}`;
+  if (colonIdx > 0 && colonIdx <= 32) {
+    const head = title.slice(0, colonIdx).trim();
+    return `${appendTickerWithoutDoubleParen(head, compactTicker, locale)}${title.slice(colonIdx)}`;
   }
-  return `${title}${wrapped}`;
+  return appendTickerWithoutDoubleParen(title, compactTicker, locale);
 }
 
 function extractBookShortPrefix(book: Book, locale: Locale): string {
@@ -366,20 +405,23 @@ function intentSuffixForShelf(
   shelf: Book["shelf"],
   locale: Locale,
   title: string,
+  hasTicker: boolean,
 ): string | null {
   if (shelf === "company") {
     if (locale === "zh") {
-      return /(?:财报|估值|研报|年报|季报)/.test(title) ? null : "财报分析";
+      if (/(?:财报|估值|研报|年报|季报|深度调研|合并调研|家底调研)/.test(title)) return null;
+      return hasTicker ? "财报分析" : "深度调研";
     }
     if (locale === "ja") {
-      return /(?:決算|財務|分析|レポート)/.test(title) ? null : "決算分析";
+      if (/(?:決算|財務|分析|レポート|調査)/.test(title)) return null;
+      return hasTicker ? "決算分析" : "企業分析";
     }
     if (locale === "ko") {
-      return /(?:실적|재무|분석|리포트)/.test(title) ? null : "실적 분석";
+      if (/(?:실적|재무|분석|리포트|리서치)/.test(title)) return null;
+      return hasTicker ? "실적 분석" : "기업 분석";
     }
-    return /(?:earnings|valuation|analysis|financial|filing)/i.test(title)
-      ? null
-      : "Earnings Analysis";
+    if (/(?:earnings|valuation|analysis|financial|filing|deep dive)/i.test(title)) return null;
+    return hasTicker ? "Earnings Analysis" : "Deep Dive";
   }
   if (shelf === "industry") {
     if (locale === "zh") {
@@ -402,16 +444,57 @@ function attachSearchIntentToBookTitle(
   title: string,
   shelf: Book["shelf"],
   locale: Locale,
+  hasTicker: boolean,
 ): string {
-  const intent = intentSuffixForShelf(shelf, locale, title);
+  const colonIdx = findTopLevelColon(title);
+  const headForIntent = colonIdx > 0 && colonIdx <= 44 ? title.slice(0, colonIdx) : title;
+  const intent = intentSuffixForShelf(shelf, locale, headForIntent, hasTicker);
   if (!intent) return title;
 
   const prefixSep = usesFullWidthPunct(locale) ? "" : " ";
-  const colonIdx = findTopLevelColon(title);
-  if (colonIdx > 0 && colonIdx <= 42) {
-    return `${title.slice(0, colonIdx)}${prefixSep}${intent}${title.slice(colonIdx)}`;
+  if (colonIdx > 0 && colonIdx <= 44) {
+    const head = title.slice(0, colonIdx).trim();
+    const tail = title.slice(colonIdx);
+    return `${head}${prefixSep}${intent}${tail}`;
   }
   return `${title}${prefixSep}${intent}`;
+}
+
+/**
+ * Trim overly long SERP <title> bodies strictly at clean clause boundaries so
+ * Google displays the core query + main takeaway without dangling words ("的", "of", "the").
+ */
+function trimSeoTitleBody(body: string, locale: Locale): string {
+  const maxLen = locale === "zh" || locale === "ja" ? 42 : locale === "ko" ? 50 : 74;
+  if (body.length <= maxLen) return body;
+
+  const colonIdx = findTopLevelColon(body);
+  if (colonIdx > 0 && colonIdx < maxLen - 8) {
+    const head = body.slice(0, colonIdx + 1);
+    const rest = body.slice(colonIdx + 1).trim();
+    const budget = maxLen - head.length - (usesFullWidthPunct(locale) ? 0 : 1);
+    if (budget >= 10 && rest.length > budget) {
+      const slice = rest.slice(0, budget);
+      // Only cut at strong clause separators (never mid-phrase on spaces or particles).
+      const boundaries = usesFullWidthPunct(locale)
+        ? ["，", "、", "；", "：", "——", "—"]
+        : [", ", " & ", " — ", " – ", "; "];
+      for (const sep of boundaries) {
+        const idx = slice.lastIndexOf(sep);
+        if (idx >= Math.max(8, Math.floor(budget * 0.4))) {
+          const trimmedRest = slice
+            .slice(0, idx)
+            .replace(/[,，、;；:：&—–\s]+$/, "")
+            .trim();
+          if (trimmedRest && !/(?:的|了|与|和|及|の|と|は|を|의|와|과)$/.test(trimmedRest)) {
+            return usesFullWidthPunct(locale) ? `${head}${trimmedRest}` : `${head} ${trimmedRest}`;
+          }
+        }
+      }
+    }
+  }
+
+  return body;
 }
 
 export function buildHallMetadata(locale: Locale): Metadata {
@@ -425,7 +508,7 @@ export function buildHallMetadata(locale: Locale): Metadata {
     case "zh":
       title = `上市公司财报分析与行业研报图解（美股/港股/A股） | ${brand}`;
       rawDescription =
-        "免费阅读美股、港股与A股上市公司财报分析、招股书拆解与行业深度研报。涵盖英伟达、台积电、苹果、腾讯、茅台、福耀玻璃等40+公司与行业专题，用一手财报数据与可视化图表拆清商业模式、自由现金流与估值风险。";
+        "手撕美股、港股与A股上市公司财报与行业研报，用结构图表和大白话把百页财报讲明白。涵盖英伟达、台积电、苹果、腾讯、茅台、牧原股份等40+公司专题，一眼看懂钱怎么赚、水分在哪、贵不贵。";
       keywords = [
         "Alan 手撕财报",
         "手撕财报",
@@ -589,14 +672,20 @@ export function buildBookTitle(book: Book, locale: Locale): string {
   const brand = brandNameOf(contentLocale);
   const ticker = extractBookTicker(book, contentLocale);
   const withTicker = attachTickerToBookTitle(text.title, ticker, contentLocale);
-  const enrichedTitle = attachSearchIntentToBookTitle(withTicker, book.shelf, contentLocale);
+  const enrichedTitle = attachSearchIntentToBookTitle(
+    withTicker,
+    book.shelf,
+    contentLocale,
+    Boolean(ticker),
+  );
 
   if (findTopLevelColon(enrichedTitle) >= 0 || enrichedTitle.length >= 24) {
-    return `${enrichedTitle} | ${brand}`;
+    return `${trimSeoTitleBody(enrichedTitle, contentLocale)} | ${brand}`;
   }
 
   const sep = usesFullWidthPunct(contentLocale) ? "：" : ": ";
-  return `${enrichedTitle}${sep}${cleanText(text.stance)} | ${brand}`;
+  const combined = `${enrichedTitle}${sep}${cleanText(text.stance)}`;
+  return `${trimSeoTitleBody(combined, contentLocale)} | ${brand}`;
 }
 
 export function buildBookDescription(book: Book, locale: Locale): string {
@@ -909,7 +998,7 @@ export function buildBookJsonLd(book: Book, locale: Locale) {
     author: {
       "@type": "Organization",
       name: brand,
-      url: SITE_URL,
+      url: toAbsoluteUrl(`/${contentLocale === "zh" ? "zh" : "en"}/about`),
     },
     publisher: {
       "@type": "Organization",
@@ -991,7 +1080,7 @@ export function buildChapterJsonLd(
     author: {
       "@type": "Organization",
       name: brand,
-      url: SITE_URL,
+      url: toAbsoluteUrl(`/${contentLocale === "zh" ? "zh" : "en"}/about`),
     },
     publisher: {
       "@type": "Organization",
