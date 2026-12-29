@@ -108,6 +108,8 @@ async function drawSocialSummaryCard(
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
+  const brandIcon = await loadBrandIcon();
+
   // Measure layout height dynamically before resizing canvas
   ctx.font = `700 50px ${SANS_FONT}`;
   const titleLines = wrapCanvasText(ctx, payload.bookTitle, maxW, 2);
@@ -167,7 +169,6 @@ async function drawSocialSummaryCard(
   ctx.strokeRect(26, 26, width - 52, totalHeight - 52);
 
   // Brand icon + name + pill badge
-  const brandIcon = await loadBrandIcon();
   const iconSize = 58;
   const hasIcon = drawBrandIcon(ctx, brandIcon, padX, 82, iconSize, 13);
   const brandTextX = hasIcon ? padX + iconSize + 18 : padX;
@@ -328,11 +329,12 @@ async function drawChapterLongPoster(
     getComputedStyle(document.documentElement).getPropertyValue("--paper").trim() || "#fbf9f5";
   const captureScale = chapterEl.scrollHeight > 5000 ? 1.5 : 2;
 
-  const captured = await domToCanvas(chapterEl, {
-    scale: captureScale,
-    backgroundColor: computedPaper,
-    filter: (node) => {
-      if (!(node instanceof HTMLElement)) return true;
+  const [captured, brandIcon] = await Promise.all([
+    domToCanvas(chapterEl, {
+      scale: captureScale,
+      backgroundColor: computedPaper,
+      filter: (node) => {
+        if (!(node instanceof HTMLElement)) return true;
       const skipSelectors = [
         "glossary-tip",
         "chapter-end-actions",
@@ -345,7 +347,9 @@ async function drawChapterLongPoster(
       }
       return true;
     },
-  });
+    }),
+    loadBrandIcon(),
+  ]);
 
   if (!captured.width || !captured.height) {
     throw new Error("Captured chapter canvas is empty");
@@ -383,7 +387,6 @@ async function drawChapterLongPoster(
   ctx.strokeRect(22, 22, width - 44, totalHeight - 44);
 
   // Brand icon + name + pill badge
-  const brandIcon = await loadBrandIcon();
   const iconSize = 54;
   const hasIcon = drawBrandIcon(ctx, brandIcon, padX, 70, iconSize, 12);
   const brandTextX = hasIcon ? padX + iconSize + 16 : padX;
@@ -653,7 +656,7 @@ export function ChapterExportModal({
     if (!canvas || rendering) return;
     const link = document.createElement("a");
     const suffix = mode === "long" ? "ch1-poster" : "x-card";
-    link.download = `clear-ledger-${resolvedPayload.bookId}-${suffix}.png`;
+    link.download = `peelledger-${resolvedPayload.bookId}-${suffix}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   }
