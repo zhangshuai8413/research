@@ -8,6 +8,23 @@ import { clientKey, rateLimit } from "@/lib/rate-limit";
 export const runtime = "nodejs";
 
 const TYPES: AnalyticsEventType[] = ["pageview", "heartbeat", "leave", "event"];
+const ACCEPT_CH_VALUE =
+  "Sec-CH-UA, Sec-CH-UA-Mobile, Sec-CH-UA-Platform, Sec-CH-UA-Platform-Version, Sec-CH-UA-Model, Sec-CH-UA-Arch, Sec-CH-UA-Bitness";
+
+type CfEdgeInfo = {
+  country?: string;
+  region?: string;
+  city?: string;
+  postalCode?: string;
+  latitude?: string;
+  longitude?: string;
+  asn?: number;
+  asOrganization?: string;
+  timezone?: string;
+  colo?: string;
+  httpProtocol?: string;
+  tlsVersion?: string;
+};
 
 function hashIp(raw: string): string | undefined {
   if (!raw) return undefined;
@@ -20,19 +37,29 @@ function sanitizeMeta(raw: unknown): Record<string, unknown> | undefined {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
   try {
     const json = JSON.stringify(raw);
-    if (json.length > 800) return undefined;
+    if (json.length > 3200) return undefined;
     return JSON.parse(json) as Record<string, unknown>;
   } catch {
     return undefined;
   }
 }
 
-function corsHeaders(request: Request): HeadersInit | null {
+function cleanHeaderHint(val: string | null, maxLen = 48): string | undefined {
+  if (!val) return undefined;
+  const trimmed = val.trim().replace(/^"|"$/g, "");
+  return trimmed ? trimmed.slice(0, maxLen) : undefined;
+}
+
+function corsHeaders(request: Request): Record<string, string> | null {
+  const base: Record<string, string> = {
+    "Accept-CH": ACCEPT_CH_VALUE,
+  };
   const origin = request.headers.get("origin");
-  if (!origin) return {};
+  if (!origin) return base;
   const allowed = analyticsCorsOrigins();
   if (!allowed.includes(origin.replace(/\/$/, ""))) return null;
   return {
+    ...base,
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Credentials": "true",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -53,7 +80,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "forbidden" }, { status: 403 });
   }
 
-  const ua = (request.headers.get("user-agent") ?? "").slice(0, 240);
+  const ua = (request.headers.get("user-agent") ?? "").slice(0, 380);
   if (isBotUserAgent(ua)) {
     return Response.json({ ok: true, ignored: "bot" }, { headers });
   }
@@ -76,9 +103,12 @@ export async function POST(request: Request) {
   const title = String(raw.title ?? "").trim().slice(0, 200);
   const referrer = String(raw.referrer ?? "").trim().slice(0, 500);
   const eventName = String(raw.eventName ?? "").trim().slice(0, 64);
-  const meta = sanitizeMeta(raw.meta);
+  let meta = sanitizeMeta(raw.meta);
   const msRaw = raw.ms;
-  const ms = typeof msRaw === "number" && Number.isFinite(msRaw) ? Math.max(0, Math.min(msRaw, 1000 * 60 * 60 * 6)) : undefined;
+  const ms =
+    typeof msRaw === "number" && Number.isFinite(msRaw)
+      ? Math.max(0, Math.min(msRaw, 1000 * 60 * 60 * 6))
+      : undefined;
   const tsRaw = raw.ts;
   const ts = typeof tsRaw === "number" && Number.isFinite(tsRaw) ? tsRaw : Date.now();
 
@@ -101,13 +131,15 @@ export async function POST(request: Request) {
   const ip = maskIp(rawIp);
   const ipHash = hashIp(rawIp);
 
-  let cf: { country?: string; region?: string; city?: string } | undefined = (request as unknown as { cf?: { country?: string; region?: string; city?: string } }).cf;
+  let cf: CfEdgeInfo | undefined = (request as unknown as { cf?: CfEdgeInfo }).cf;
   if (!cf) {
     try {
       const { getCloudflareContext } = await import("@opennextjs/cloudflare");
       const ctx = await getCloudflareContext({ async: true });
-      cf = ctx?.cf as { country?: string; region?: string; city?: string } | undefined;
-    } catch {}
+      cf = ctx?.cf as CfEdgeInfo | undefined;
+    } catch {
+      // non-Cloudflare runtime
+    }
   }
   if (!cf) {
     const country = request.headers.get("cf-ipcountry") || undefined;
@@ -116,6 +148,74 @@ export async function POST(request: Request) {
     if (country || region || city) cf = { country, region, city };
   }
   const location = formatLocation(cf, rawIp);
+
+  // Enrich pageview events with Cloudflare edge network intelligence + HTTP Client Hints fallback
+  if (type === "pageview") {
+    const enriched: Record<string, unknown> = { ...(meta ?? {}) };
+    // Strip server-authoritative keys from untrusted client payload before populating from request.cf
+    for (const serverKey of [
+      "cfCountry",
+      "cfPostal",
+      "cfCoords",
+      "asn",
+      "asOrg",
+      "cfTz",
+      "colo",
+      "httpProto",
+      "tlsVer",
+    ]) {
+      delete enriched[serverKey];
+    }
+    if (cf) {
+      if (cf.country) enriched.cfCountry = String(cf.country).slice(0, 8);
+      if (cf.postalCode) enriched.cfPostal = String(cf.postalCode).slice(0, 16);
+      if (cf.latitude && cf.longitude) {
+        enriched.cfCoords = `${String(cf.latitude).slice(0, 10)}, ${String(cf.longitude).slice(0, 10)}`;
+      }
+      if (typeof cf.asn === "number" && Number.isFinite(cf.asn)) enriched.asn = cf.asn;
+      if (cf.asOrganization) enriched.asOrg = String(cf.asOrganization).slice(0, 64);
+      if (cf.timezone) enriched.cfTz = String(cf.timezone).slice(0, 48);
+      if (cf.colo) enriched.colo = String(cf.colo).slice(0, 12);
+      if (cf.httpProtocol) enriched.httpProto = String(cf.httpProtocol).slice(0, 16);
+      if (cf.tlsVersion) enriched.tlsVer = String(cf.tlsVersion).slice(0, 16);
+    }
+
+    // Fallback to HTTP Sec-CH-UA-* headers (especially helpful for cross-app hits like logoDesign)
+    if (!enriched.chModel) {
+      const hdrModel = cleanHeaderHint(request.headers.get("sec-ch-ua-model"), 48);
+      if (hdrModel) enriched.chModel = hdrModel;
+    }
+    if (!enriched.chPlatform) {
+      const hdrPlat = cleanHeaderHint(request.headers.get("sec-ch-ua-platform"), 32);
+      if (hdrPlat) enriched.chPlatform = hdrPlat;
+    }
+    if (!enriched.chPlatformVersion) {
+      const hdrPlatVer = cleanHeaderHint(request.headers.get("sec-ch-ua-platform-version"), 24);
+      if (hdrPlatVer) enriched.chPlatformVersion = hdrPlatVer;
+    }
+    if (!enriched.chArch) {
+      const hdrArch = cleanHeaderHint(request.headers.get("sec-ch-ua-arch"), 16);
+      if (hdrArch) enriched.chArch = hdrArch;
+    }
+    if (!enriched.chBitness) {
+      const hdrBit = cleanHeaderHint(request.headers.get("sec-ch-ua-bitness"), 8);
+      if (hdrBit) enriched.chBitness = hdrBit;
+    }
+    if (enriched.chMobile === undefined) {
+      const hdrMob = request.headers.get("sec-ch-ua-mobile");
+      if (hdrMob === "?1") enriched.chMobile = true;
+      else if (hdrMob === "?0") enriched.chMobile = false;
+    }
+    if (!enriched.lang) {
+      const acceptLang = request.headers.get("accept-language");
+      if (acceptLang) {
+        const primary = acceptLang.split(",")[0]?.split(";")[0]?.trim();
+        if (primary) enriched.lang = primary.slice(0, 16);
+      }
+    }
+
+    meta = sanitizeMeta(enriched) ?? meta;
+  }
 
   const event: AnalyticsEvent = {
     appId,

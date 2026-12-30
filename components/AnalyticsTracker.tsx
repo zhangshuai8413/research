@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import {
   ANALYTICS_APP_ID,
+  collectClientTelemetry,
   getSessionId,
   getVisitorId,
   isAnalyticsIgnored,
@@ -56,20 +57,27 @@ export function AnalyticsTracker() {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
     };
+    let cancelled = false;
     let pvIdleId: number | null = null;
     let pvTimerId: number | null = null;
     const sendPageview = () => {
       pvIdleId = null;
       pvTimerId = null;
-      sendAnalytics({
-        appId: ANALYTICS_APP_ID,
-        type: "pageview",
-        sessionId: getSessionId(),
-        visitorId: getVisitorId(),
-        path: fullPath,
-        title: document.title,
-        referrer: document.referrer || undefined,
-        ts: Date.now(),
+      const pageTitle = document.title;
+      const pageReferrer = document.referrer || undefined;
+      void collectClientTelemetry().then((clientMeta) => {
+        if (cancelled) return;
+        sendAnalytics({
+          appId: ANALYTICS_APP_ID,
+          type: "pageview",
+          sessionId: getSessionId(),
+          visitorId: getVisitorId(),
+          path: fullPath,
+          title: pageTitle,
+          referrer: pageReferrer,
+          meta: clientMeta,
+          ts: Date.now(),
+        });
       });
     };
     if (typeof w.requestIdleCallback === "function") {
@@ -100,9 +108,19 @@ export function AnalyticsTracker() {
     };
 
     const onCopy = () => {
+      const active = document.activeElement as HTMLElement | null;
+      if (
+        active &&
+        (active.tagName === "INPUT" ||
+          active.tagName === "TEXTAREA" ||
+          active.isContentEditable)
+      ) {
+        return;
+      }
       const sel = window.getSelection()?.toString().trim() ?? "";
-      if (sel.length >= 12) {
-        trackEvent("copy_text", { length: sel.length }, fullPath);
+      if (sel.length >= 10) {
+        const snippet = sel.replace(/\s+/g, " ").slice(0, 100);
+        trackEvent("copy_text", { length: sel.length, snippet }, fullPath);
       }
     };
 
@@ -164,6 +182,7 @@ export function AnalyticsTracker() {
     window.addEventListener("unhandledrejection", onRejection);
 
     return () => {
+      cancelled = true;
       if (pvIdleId !== null && typeof w.cancelIdleCallback === "function") {
         w.cancelIdleCallback(pvIdleId);
       }

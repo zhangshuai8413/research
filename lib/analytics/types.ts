@@ -1,3 +1,5 @@
+import type { ParsedDeviceProfile } from "./device";
+
 export type AnalyticsEventType = "pageview" | "heartbeat" | "leave" | "event";
 
 export type AnalyticsEvent = {
@@ -63,6 +65,21 @@ export type RecentVisitPage = {
   scrollPct?: number;
 };
 
+export type VisitorIpRecord = {
+  ip: string;
+  location: string;
+  isp?: string;
+  isProxy?: boolean;
+  lastTs: number;
+};
+
+export type VisitorActionItem = {
+  ts: number;
+  kind: string;
+  path: string;
+  detail?: string;
+};
+
 export type RecentVisit = {
   ts: number;
   path: string;
@@ -85,6 +102,46 @@ export type RecentVisit = {
   recentPaths?: string[];
   /** Detailed list of recently opened pages (latest first, up to 15) with Chinese titles & metrics. */
   recentPages?: RecentVisitPage[];
+  /** Full parsed hardware, OS, host app, ISP, proxy, screen, and locale telemetry. */
+  tech?: ParsedDeviceProfile;
+  /** Raw User-Agent string for deep inspection. */
+  rawUa?: string;
+  /** All distinct IPs / network nodes seen for this visitor across IP switches. */
+  ipHistory?: VisitorIpRecord[];
+  /** Number of distinct browser/app storage identities automatically unified into this single device user. */
+  unifiedIdentities?: number;
+  /** Interactive events performed by this visitor (copied snippets, glossary clicks, votes, deep dives). */
+  actions?: VisitorActionItem[];
+};
+
+export type CopySnippetStat = {
+  snippet: string;
+  length: number;
+  path: string;
+  title?: string;
+  ts: number;
+  count: number;
+};
+
+export type DimensionStat = {
+  name: string;
+  views: number;
+  sessions: number;
+};
+
+export type TechEnvironmentInsights = {
+  vendors: DimensionStat[];
+  models: DimensionStat[];
+  osList: DimensionStat[];
+  browsersAndApps: DimensionStat[];
+  isps: DimensionStat[];
+  screens: DimensionStat[];
+  languages: DimensionStat[];
+  themes: DimensionStat[];
+  proxySessions: number;
+  totalGeoSessions: number;
+  avgTtfbMs?: number;
+  avgDomMs?: number;
 };
 
 export type EventInsights = {
@@ -92,6 +149,7 @@ export type EventInsights = {
   votes: { up: number; down: number };
   topGlossaryTerms: Array<{ term: string; count: number }>;
   eventCounts: Array<{ name: string; count: number }>;
+  copySnippets?: CopySnippetStat[];
   jsErrors: number;
 };
 
@@ -135,6 +193,7 @@ export type RangeSummary = {
   locations?: Array<{ name: string; count: number; sessions: number }>;
   sources: Array<{ name: string; views: number; sessions: number }>;
   devices: Array<{ name: string; views: number; sessions: number }>;
+  techInsights?: TechEnvironmentInsights;
   events: EventInsights;
   recentVisits: RecentVisit[];
 };

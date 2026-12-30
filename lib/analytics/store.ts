@@ -1,7 +1,22 @@
 import { promises as fs } from "fs";
 import path from "path";
+import { parseDetailedDevice, type ParsedDeviceProfile } from "./device";
 import { parseDevice, parseSource } from "./geo";
-import type { AnalyticsEvent, BookStat, DaySummary, EventInsights, PathStat, RangeSummary, RecentVisit, RecentVisitPage } from "./types";
+import type {
+  AnalyticsEvent,
+  BookStat,
+  CopySnippetStat,
+  DaySummary,
+  DimensionStat,
+  EventInsights,
+  PathStat,
+  RangeSummary,
+  RecentVisit,
+  RecentVisitPage,
+  TechEnvironmentInsights,
+  VisitorActionItem,
+  VisitorIpRecord,
+} from "./types";
 
 type AnalyticsDatabase = {
   prepare(query: string): {
@@ -517,14 +532,179 @@ export async function summarizeRange(appId: string, from: string, to: string): P
   const uniqueIpSet = new Set<string>();
   const sourceMap = new Map<string, { views: number; sessions: Set<string> }>();
   const deviceMap = new Map<string, { views: number; sessions: Set<string> }>();
+  const vendorMap = new Map<string, { views: number; sessions: Set<string> }>();
+  const modelMap = new Map<string, { views: number; sessions: Set<string> }>();
+  const osMap = new Map<string, { views: number; sessions: Set<string> }>();
+  const appBrowserMap = new Map<string, { views: number; sessions: Set<string> }>();
+  const ispMap = new Map<string, { views: number; sessions: Set<string> }>();
+  const screenMap = new Map<string, { views: number; sessions: Set<string> }>();
+  const langMap = new Map<string, { views: number; sessions: Set<string> }>();
+  const themeMap = new Map<string, { views: number; sessions: Set<string> }>();
+  const proxySessionSet = new Set<string>();
+  const geoSessionSet = new Set<string>();
+  const ttfbSamples: number[] = [];
+  const domSamples: number[] = [];
+
   const scrollByKey = new Map<string, number>();
   const glossaryMap = new Map<string, number>();
   const eventCountMap = new Map<string, number>();
+  const copySnippetMap = new Map<string, CopySnippetStat>();
   const votes = { up: 0, down: 0 };
   let jsErrors = 0;
 
+  const bumpDim = (
+    map: Map<string, { views: number; sessions: Set<string> }>,
+    key: string | undefined,
+    sessionId: string,
+  ) => {
+    if (!key || key === "未知品牌" || key === "未知型号" || key === "未知系统") return;
+    const row = map.get(key) ?? { views: 0, sessions: new Set<string>() };
+    row.views += 1;
+    row.sessions.add(sessionId);
+    map.set(key, row);
+  };
+
+  const toDimList = (
+    map: Map<string, { views: number; sessions: Set<string> }>,
+    limit = 14,
+  ): DimensionStat[] =>
+    [...map.entries()]
+      .map(([name, val]) => ({ name, views: val.views, sessions: val.sessions.size }))
+      .sort((a, b) => b.sessions - a.sessions || b.views - a.views)
+      .slice(0, limit);
+
+  const resolveRawActor = (event: AnalyticsEvent): string => {
+    const v = event.visitorId?.trim();
+    if (v && !v.startsWith("vtmp_")) return `vid:${v}`;
+    return `sess:${event.sessionId}`;
+  };
+
+  // Pre-pass: Smart Device Identity Resolution (Union-Find)
+  // Unifies the same physical device across IP switches (Wi-Fi / 5G / VPN),
+  // WeChat-to-Safari/Chrome jumps, and legacy/private sessions without persistent visitorId,
+  // while avoiding false merges of unrelated users with identical iPhone models in different cities.
+  const parentActor = new Map<string, string>();
+  const findActor = (x: string): string => {
+    let root = x;
+    while (parentActor.has(root) && parentActor.get(root) !== root) {
+      root = parentActor.get(root)!;
+    }
+    let curr = x;
+    while (curr !== root) {
+      const next = parentActor.get(curr) || root;
+      parentActor.set(curr, root);
+      curr = next;
+    }
+    if (!parentActor.has(root)) parentActor.set(root, root);
+    return root;
+  };
+  const unionActors = (a: string, b: string) => {
+    const ra = findActor(a);
+    const rb = findActor(b);
+    if (ra === rb) return;
+    // Prefer persistent vid:* as canonical root over sess:*
+    if (rb.startsWith("vid:") && !ra.startsWith("vid:")) {
+      parentActor.set(ra, rb);
+    } else {
+      parentActor.set(rb, ra);
+    }
+  };
+
+  const sessionActorMap = new Map<string, string>();
+  const ipFpAnchor = new Map<string, string>();
+  const cityFpAnchor = new Map<string, { actor: string; ts: number }>();
+  const proxyBridgeFpAnchor = new Map<string, { actor: string; ts: number; isProxy: boolean }>();
+  const specificHwFpAnchor = new Map<string, { actor: string; ts: number }>();
+  const parsedPageviewCache = new WeakMap<AnalyticsEvent, ParsedDeviceProfile>();
+
   for (const event of allEvents) {
-    const vid = event.visitorId || event.sessionId;
+    const actor = resolveRawActor(event);
+    findActor(actor);
+    const prevSessActor = sessionActorMap.get(event.sessionId);
+    if (prevSessActor) {
+      unionActors(prevSessActor, actor);
+    } else {
+      sessionActorMap.set(event.sessionId, actor);
+    }
+
+    if (event.type !== "pageview") continue;
+    const detailed = parseDetailedDevice(event.ua, event.meta, event.location);
+    parsedPageviewCache.set(event, detailed);
+
+    const fp = detailed.deviceFp;
+    const conf = detailed.fpConfidence;
+    if (!fp || !conf || conf === "low") continue;
+
+    // Rule B: Exact same IP (ipHash) + same hardware fingerprint (e.g. WeChat -> Safari on same Wi-Fi/5G).
+    // If only /16 masked IP is available (no ANALYTICS_IP_SALT), require high confidence + <=2h window.
+    if (event.ipHash) {
+      const k = `hash:${event.ipHash}::${fp}`;
+      const prev = ipFpAnchor.get(k);
+      if (prev) unionActors(prev, actor);
+      else ipFpAnchor.set(k, actor);
+    } else if (conf === "high" && event.ip && event.ip !== "—" && event.ip !== "本地开发") {
+      const maskedKey = `mask:${event.ip}::${fp}::${detailed.osLabel}`;
+      const prevMasked = cityFpAnchor.get(maskedKey);
+      if (prevMasked && Math.abs(event.ts - prevMasked.ts) <= 2 * 3600 * 1000) {
+        unionActors(prevMasked.actor, actor);
+      }
+      cityFpAnchor.set(maskedKey, { actor, ts: event.ts });
+    }
+
+    if (conf === "high") {
+      const exactKey = `${fp}::${detailed.osLabel}`;
+
+      // Rule C1: Same specific city + same high-confidence hardware fingerprint within 12 hours (Wi-Fi <-> 5G switch across apps/private mode)
+      const loc = event.location;
+      if (loc && loc !== "未知地域" && loc !== "本地开发" && loc !== "中国大陆") {
+        const cityKey = `${loc}::${exactKey}`;
+        const prevCity = cityFpAnchor.get(cityKey);
+        if (prevCity && Math.abs(event.ts - prevCity.ts) <= 12 * 3600 * 1000) {
+          unionActors(prevCity.actor, actor);
+        }
+        cityFpAnchor.set(cityKey, { actor, ts: event.ts });
+      }
+
+      // Rule C2: Direct domestic <-> Suspected domestic VPN switch on same high-confidence device within 6 hours
+      const isProxy = Boolean(detailed.isProxySuspected);
+      const prevBridge = proxyBridgeFpAnchor.get(exactKey);
+      if (
+        prevBridge &&
+        prevBridge.isProxy !== isProxy &&
+        Math.abs(event.ts - prevBridge.ts) <= 6 * 3600 * 1000
+      ) {
+        unionActors(prevBridge.actor, actor);
+      }
+      proxyBridgeFpAnchor.set(exactKey, { actor, ts: event.ts, isProxy });
+
+      // Rule C3: Specific non-generic hardware build (exact Android rawModel or desktop unmasked GPU + screen) within 24 hours
+      const hasSpecificBuild =
+        Boolean(detailed.rawModel) ||
+        Boolean(detailed.gpu && !/^Apple GPU$/i.test(detailed.gpu) && detailed.screen);
+      if (hasSpecificBuild) {
+        const prevHw = specificHwFpAnchor.get(exactKey);
+        if (prevHw && Math.abs(event.ts - prevHw.ts) <= 24 * 3600 * 1000) {
+          unionActors(prevHw.actor, actor);
+        }
+        specificHwFpAnchor.set(exactKey, { actor, ts: event.ts });
+      }
+    }
+  }
+
+  const resolveVisitorKey = (event: AnalyticsEvent): string => {
+    const sessActor = sessionActorMap.get(event.sessionId);
+    return findActor(sessActor || resolveRawActor(event));
+  };
+
+  const actionsByVisitor = new Map<string, VisitorActionItem[]>();
+  const pushVisitorAction = (vKey: string, item: VisitorActionItem) => {
+    const list = actionsByVisitor.get(vKey) ?? [];
+    list.push(item);
+    actionsByVisitor.set(vKey, list);
+  };
+
+  for (const event of allEvents) {
+    const vid = resolveVisitorKey(event);
     const vs = visitorSessions.get(vid) ?? new Set<string>();
     vs.add(event.sessionId);
     visitorSessions.set(vid, vs);
@@ -550,10 +730,43 @@ export async function summarizeRange(appId: string, from: string, to: string): P
       devRow.views += 1;
       devRow.sessions.add(event.sessionId);
       deviceMap.set(dev, devRow);
+
+      const detailed =
+        parsedPageviewCache.get(event) ?? parseDetailedDevice(event.ua, event.meta, event.location);
+      bumpDim(vendorMap, detailed.vendor, event.sessionId);
+      bumpDim(modelMap, detailed.hardwareLabel, event.sessionId);
+      bumpDim(osMap, detailed.osLabel, event.sessionId);
+      bumpDim(
+        appBrowserMap,
+        detailed.appHost ? `${detailed.appHost} (App 内置)` : detailed.browser,
+        event.sessionId,
+      );
+      bumpDim(ispMap, detailed.isp, event.sessionId);
+      bumpDim(screenMap, detailed.screen, event.sessionId);
+      bumpDim(langMap, detailed.lang, event.sessionId);
+      bumpDim(themeMap, detailed.theme, event.sessionId);
+
+      if (event.location && event.location !== "未知地域" && event.location !== "本地开发") {
+        geoSessionSet.add(event.sessionId);
+      }
+      if (detailed.isProxySuspected) {
+        proxySessionSet.add(event.sessionId);
+      }
+
+      const ttfb = Number(event.meta?.ttfb);
+      if (Number.isFinite(ttfb) && ttfb > 0 && ttfb < 30000) {
+        ttfbSamples.push(ttfb);
+      }
+      const domMs = Number(event.meta?.domMs);
+      if (Number.isFinite(domMs) && domMs > 0 && domMs < 60000) {
+        domSamples.push(domMs);
+      }
     }
 
     if (event.type === "event" && event.eventName) {
       eventCountMap.set(event.eventName, (eventCountMap.get(event.eventName) ?? 0) + 1);
+      const vKey = resolveVisitorKey(event);
+
       if (event.eventName === "scroll_depth") {
         const depth = Number(event.meta?.depth ?? 0);
         if (Number.isFinite(depth) && depth > 0) {
@@ -562,13 +775,87 @@ export async function summarizeRange(appId: string, from: string, to: string): P
         }
       } else if (event.eventName === "glossary_click") {
         const term = String(event.meta?.term ?? "").trim();
-        if (term) glossaryMap.set(term, (glossaryMap.get(term) ?? 0) + 1);
+        if (term) {
+          glossaryMap.set(term, (glossaryMap.get(term) ?? 0) + 1);
+          pushVisitorAction(vKey, {
+            ts: event.ts,
+            kind: "glossary_click",
+            path: event.path,
+            detail: `点击术语「${term}」`,
+          });
+        }
       } else if (event.eventName === "chapter_vote") {
         const v = String(event.meta?.vote ?? "");
         if (v === "up") votes.up += 1;
         else if (v === "down") votes.down += 1;
+        pushVisitorAction(vKey, {
+          ts: event.ts,
+          kind: "chapter_vote",
+          path: event.path,
+          detail: v === "up" ? "投票：👍 看懂了" : "投票：🤔 没太懂",
+        });
+      } else if (event.eventName === "copy_text") {
+        const len = Number(event.meta?.length ?? 0);
+        const snippet = String(event.meta?.snippet ?? "").trim();
+        if (snippet) {
+          const normKey = `${event.path.split("?")[0]}::${snippet.slice(0, 48)}`;
+          const existing = copySnippetMap.get(normKey);
+          if (existing) {
+            existing.count += 1;
+            if (event.ts > existing.ts) existing.ts = event.ts;
+          } else {
+            copySnippetMap.set(normKey, {
+              snippet,
+              length: Number.isFinite(len) && len > 0 ? len : snippet.length,
+              path: event.path,
+              ts: event.ts,
+              count: 1,
+            });
+          }
+          pushVisitorAction(vKey, {
+            ts: event.ts,
+            kind: "copy_text",
+            path: event.path,
+            detail: `复制文本 (${len || snippet.length}字)：「${snippet}」`,
+          });
+        } else if (len > 0) {
+          pushVisitorAction(vKey, {
+            ts: event.ts,
+            kind: "copy_text",
+            path: event.path,
+            detail: `划词复制 (${len}字)`,
+          });
+        }
+      } else if (
+        event.eventName === "deep_dive_open" ||
+        event.eventName === "deep_dive_more_open" ||
+        event.eventName === "deep_dive_toggle_all"
+      ) {
+        const ddTitle = String(event.meta?.title ?? event.meta?.id ?? "").trim();
+        pushVisitorAction(vKey, {
+          ts: event.ts,
+          kind: event.eventName,
+          path: event.path,
+          detail: ddTitle ? `展开深挖「${ddTitle}」` : "展开按需深挖卡片",
+        });
+      } else if (event.eventName === "feedback_submit") {
+        pushVisitorAction(vKey, {
+          ts: event.ts,
+          kind: "feedback_submit",
+          path: event.path,
+          detail: "提交了读者提问 / 反馈",
+        });
       } else if (event.eventName === "js_error") {
         jsErrors += 1;
+        const msg = String(event.meta?.message ?? "").trim();
+        if (msg) {
+          pushVisitorAction(vKey, {
+            ts: event.ts,
+            kind: "js_error",
+            path: event.path,
+            detail: `前端报错：${msg}`,
+          });
+        }
       }
     }
   }
@@ -601,6 +888,21 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     .map(([name, val]) => ({ name, views: val.views, sessions: val.sessions.size }))
     .sort((a, b) => b.sessions - a.sessions || b.views - a.views);
 
+  const techInsights: TechEnvironmentInsights = {
+    vendors: toDimList(vendorMap, 12),
+    models: toDimList(modelMap, 16),
+    osList: toDimList(osMap, 12),
+    browsersAndApps: toDimList(appBrowserMap, 14),
+    isps: toDimList(ispMap, 12),
+    screens: toDimList(screenMap, 10),
+    languages: toDimList(langMap, 8),
+    themes: toDimList(themeMap, 6),
+    proxySessions: proxySessionSet.size,
+    totalGeoSessions: geoSessionSet.size,
+    avgTtfbMs: ttfbSamples.length ? avg(ttfbSamples) : undefined,
+    avgDomMs: domSamples.length ? avg(domSamples) : undefined,
+  };
+
   const events: EventInsights = {
     scrollCompletionRate,
     votes,
@@ -612,6 +914,9 @@ export async function summarizeRange(appId: string, from: string, to: string): P
       .map(([name, count]) => ({ name, count }))
       .sort((a, b) => b.count - a.count)
       .slice(0, 10),
+    copySnippets: [...copySnippetMap.values()]
+      .sort((a, b) => b.count - a.count || b.ts - a.ts)
+      .slice(0, 15),
     jsErrors,
   };
 
@@ -646,10 +951,20 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     return titleByPath.get(cleanPath);
   };
 
+  // Backfill resolved page titles on copySnippets
+  if (events.copySnippets) {
+    for (const item of events.copySnippets) {
+      const cleanPath = item.path.split("?")[0] || "/";
+      item.title = titleByPath.get(cleanPath);
+    }
+  }
+
   const visitorBuckets = new Map<
     string,
     {
+      visitorKey: string;
       latest: AnalyticsEvent;
+      richestMetaEvent?: AnalyticsEvent;
       events: AnalyticsEvent[];
       sessions: Set<string>;
       last24hSessions: Set<string>;
@@ -662,19 +977,20 @@ export async function summarizeRange(appId: string, from: string, to: string): P
       maxScrollPct?: number;
       externalSource?: string;
       nonInternalSource?: string;
+      ipMap: Map<string, VisitorIpRecord>;
+      rawActors: Set<string>;
     }
   >();
 
   for (const event of sortedPageviews) {
-    const visitorKey =
-      event.visitorId ||
-      event.ipHash ||
-      (event.ip && event.ip !== "—" ? event.ip : event.sessionId);
+    const visitorKey = resolveVisitorKey(event);
 
     let bucket = visitorBuckets.get(visitorKey);
     if (!bucket) {
       bucket = {
+        visitorKey,
         latest: event,
+        richestMetaEvent: event.meta ? event : undefined,
         events: [],
         sessions: new Set<string>(),
         last24hSessions: new Set<string>(),
@@ -684,8 +1000,32 @@ export async function summarizeRange(appId: string, from: string, to: string): P
         recentPages: [],
         totalStayMs: 0,
         stayKeys: new Set<string>(),
+        ipMap: new Map<string, VisitorIpRecord>(),
+        rawActors: new Set<string>(),
       };
       visitorBuckets.set(visitorKey, bucket);
+    } else if (
+      event.meta &&
+      (!bucket.richestMetaEvent?.meta ||
+        Object.keys(event.meta).length > Object.keys(bucket.richestMetaEvent.meta).length)
+    ) {
+      bucket.richestMetaEvent = event;
+    }
+
+    bucket.rawActors.add(resolveRawActor(event));
+    const ipVal = event.ip || "—";
+    const locVal = event.location || "未知地域";
+    const ipRecordKey = `${event.ipHash || ipVal}::${locVal}`;
+    if (!bucket.ipMap.has(ipRecordKey) && bucket.ipMap.size < 10) {
+      const evTech =
+        parsedPageviewCache.get(event) ?? parseDetailedDevice(event.ua, event.meta, event.location);
+      bucket.ipMap.set(ipRecordKey, {
+        ip: ipVal,
+        location: locVal,
+        isp: evTech.isp,
+        isProxy: evTech.isProxySuspected,
+        lastTs: event.ts,
+      });
     }
 
     bucket.events.push(event);
@@ -741,13 +1081,27 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     .slice(0, 100)
     .map((bucket) => {
       const event = bucket.latest;
+      const metaSource = bucket.richestMetaEvent ?? event;
+      const mergedMeta =
+        metaSource !== event
+          ? { ...(metaSource.meta ?? {}), ...(event.meta ?? {}) }
+          : event.meta;
+      const tech: ParsedDeviceProfile = parseDetailedDevice(
+        event.ua || metaSource.ua,
+        mergedMeta,
+        event.location,
+      );
+      const visitorActions = (actionsByVisitor.get(bucket.visitorKey) ?? [])
+        .sort((a, b) => b.ts - a.ts)
+        .slice(0, 20);
+      const ipHistory = Array.from(bucket.ipMap.values()).sort((a, b) => b.lastTs - a.lastTs);
       return {
         ts: event.ts,
         path: event.path,
         title: resolveEventTitle(event),
         location: event.location || "未知地域",
         ip: event.ip || "—",
-        device: parseDevice(event.ua),
+        device: tech.summaryLabel || parseDevice(event.ua),
         source:
           bucket.externalSource ||
           bucket.nonInternalSource ||
@@ -760,6 +1114,11 @@ export async function summarizeRange(appId: string, from: string, to: string): P
         last24hViews: bucket.last24hViews,
         recentPaths: bucket.recentPaths,
         recentPages: bucket.recentPages,
+        tech,
+        rawUa: event.ua || metaSource.ua,
+        ipHistory,
+        unifiedIdentities: bucket.rawActors.size > 1 ? bucket.rawActors.size : undefined,
+        actions: visitorActions.length ? visitorActions : undefined,
       };
     });
 
@@ -786,6 +1145,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     locations,
     sources,
     devices,
+    techInsights,
     events,
     recentVisits,
   };

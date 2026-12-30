@@ -222,9 +222,13 @@ export function isBotUserAgent(ua?: string | null): boolean {
 
 export function parseDevice(ua?: string | null): string {
   if (!ua) return "未知设备";
+  if (/wxwork/i.test(ua)) return "企业微信";
   if (/MicroMessenger/i.test(ua)) return "微信内置";
+  if (/Lark|Feishu/i.test(ua)) return "飞书内置";
+  if (/xhsdiscover|Xiaohongshu/i.test(ua)) return "小红书内置";
   if (/iPad|Tablet/i.test(ua)) return "平板";
   if (/iPhone/i.test(ua)) return "iPhone";
+  if (/HarmonyOS|OpenHarmony|ArkWeb/i.test(ua)) return "鸿蒙手机";
   if (/Android/i.test(ua)) return "Android";
   if (/Mobile/i.test(ua)) return "手机";
   if (/Mac OS X|Macintosh/i.test(ua)) return "Mac 桌面";
@@ -244,7 +248,20 @@ export function parseSource(referrer?: string | null, fullPath?: string | null, 
       }
     }
   }
-  if (ua && /MicroMessenger/i.test(ua) && !referrer) return "微信分享";
+  if (ua && !referrer) {
+    if (/wxwork/i.test(ua)) return "企业微信会话";
+    if (/MicroMessenger/i.test(ua)) return "微信分享";
+    if (/Lark|Feishu/i.test(ua)) return "飞书会话";
+    if (/DingTalk/i.test(ua)) return "钉钉会话";
+    if (/xhsdiscover|Xiaohongshu/i.test(ua)) return "小红书 App";
+    if (/Zhihu|osee2unifiedRelease/i.test(ua)) return "知乎 App";
+    if (/Weibo/i.test(ua)) return "微博 App";
+    if (/aweme|BytedanceWebview/i.test(ua)) return "抖音 App";
+    if (/NewsArticle/i.test(ua)) return "今日头条 App";
+    if (/BiliApp/i.test(ua)) return "B站 App";
+    if (/QQ\/\d/i.test(ua)) return "QQ 会话";
+    if (/Telegram/i.test(ua)) return "Telegram";
+  }
   if (!referrer) return "直接访问";
   try {
     const host = new URL(referrer).hostname.replace(/^www\./, "").toLowerCase();

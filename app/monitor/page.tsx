@@ -2,7 +2,15 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { isAnalyticsIgnored, setAnalyticsIgnored } from "@/lib/analytics/client";
+import type { ParsedDeviceProfile } from "@/lib/analytics/device";
 import { resolveBookTitle } from "@/lib/analytics/labels";
+import type {
+  CopySnippetStat,
+  DimensionStat,
+  TechEnvironmentInsights,
+  VisitorActionItem,
+  VisitorIpRecord,
+} from "@/lib/analytics/types";
 
 type PathStat = { path: string; title?: string; views: number; avgStaySec: number };
 type BookStat = {
@@ -60,12 +68,19 @@ type RecentVisit = {
   last24hViews?: number;
   recentPaths?: string[];
   recentPages?: RecentVisitPage[];
+  tech?: ParsedDeviceProfile;
+  rawUa?: string;
+  ipHistory?: VisitorIpRecord[];
+  unifiedIdentities?: number;
+  actions?: VisitorActionItem[];
+  mergedCount?: number;
 };
 type EventInsights = {
   scrollCompletionRate: number;
   votes: { up: number; down: number };
   topGlossaryTerms: Array<{ term: string; count: number }>;
   eventCounts: Array<{ name: string; count: number }>;
+  copySnippets?: CopySnippetStat[];
   jsErrors: number;
 };
 type Summary = {
@@ -91,6 +106,7 @@ type Summary = {
   locations?: Array<{ name: string; count: number; sessions: number }>;
   sources?: Array<{ name: string; views: number; sessions: number }>;
   devices?: Array<{ name: string; views: number; sessions: number }>;
+  techInsights?: TechEnvironmentInsights;
   events?: EventInsights;
   recentVisits?: RecentVisit[];
   libraryStats?: {
@@ -314,6 +330,12 @@ export default function AdminAnalyticsPage() {
   const [previewAttachment, setPreviewAttachment] = useState<FeedbackAttachment | null>(null);
   const [tab, setTab] = useState<"overview" | "visits" | "feedback">("overview");
   const [visitPage, setVisitPage] = useState(1);
+  const [visitQuery, setVisitQuery] = useState("");
+  const [filterVendor, setFilterVendor] = useState("all");
+  const [filterOs, setFilterOs] = useState("all");
+  const [filterHost, setFilterHost] = useState("all");
+  const [filterSpecial, setFilterSpecial] = useState<"all" | "proxy" | "multi_ip" | "same_fp">("all");
+  const [mergeByDeviceFp, setMergeByDeviceFp] = useState(false);
   const [activeVisitor, setActiveVisitor] = useState<RecentVisit | null>(null);
   const [ignoreSelf, setIgnoreSelf] = useState(false);
   const [error, setError] = useState("");
@@ -405,6 +427,9 @@ export default function AdminAnalyticsPage() {
       setAppId(json.summary.appId);
       setData(json.summary);
       setVisitPage(1);
+      setFilterVendor("all");
+      setFilterOs("all");
+      setFilterHost("all");
       void loadFeedback();
     },
     [appId, from, to, loadFeedback, loadSubscribers],
@@ -450,13 +475,16 @@ export default function AdminAnalyticsPage() {
   }
 
   useEffect(() => {
-    if (!previewAttachment) return;
+    if (!previewAttachment && !activeVisitor) return;
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setPreviewAttachment(null);
+      if (event.key === "Escape") {
+        if (previewAttachment) setPreviewAttachment(null);
+        else if (activeVisitor) setActiveVisitor(null);
+      }
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [previewAttachment]);
+  }, [previewAttachment, activeVisitor]);
 
   async function onLogout() {
     await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
@@ -1001,7 +1029,141 @@ export default function AdminAnalyticsPage() {
 
       {tab === "visits" && data ? (() => {
         const VISIT_PAGE_SIZE = 40;
-        const allVisits = data.recentVisits ?? [];
+        const rawVisits = data.recentVisits ?? [];
+
+        // Count how many distinct visitor rows share the same medium/high-confidence deviceFp
+        const fpCounts = new Map<string, number>();
+        for (const v of rawVisits) {
+          const fp = v.tech?.deviceFp;
+          const conf = v.tech?.fpConfidence;
+          if (fp && conf && conf !== "low") {
+            fpCounts.set(fp, (fpCounts.get(fp) ?? 0) + 1);
+          }
+        }
+
+        // Optional physical-device deduplication across IP switches / browser jumps
+        const baseVisits: RecentVisit[] = mergeByDeviceFp
+          ? (() => {
+              const mergedMap = new Map<string, RecentVisit>();
+              const out: RecentVisit[] = [];
+              for (const v of rawVisits) {
+                const fp = v.tech?.deviceFp;
+                const conf = v.tech?.fpConfidence;
+                if (!fp || !conf || conf === "low") {
+                  out.push(v);
+                  continue;
+                }
+                const existing = mergedMap.get(fp);
+                if (!existing) {
+                  const clone: RecentVisit = {
+                    ...v,
+                    recentPages: [...(v.recentPages ?? [])],
+                    recentPaths: [...(v.recentPaths ?? [])],
+                    ipHistory: [...(v.ipHistory ?? [])],
+                    actions: v.actions ? [...v.actions] : undefined,
+                    mergedCount: 1,
+                  };
+                  mergedMap.set(fp, clone);
+                  out.push(clone);
+                } else {
+                  existing.mergedCount = (existing.mergedCount ?? 1) + 1;
+                  existing.staySec += v.staySec;
+                  existing.visitCount = (existing.visitCount ?? 0) + (v.visitCount ?? 0);
+                  existing.sessionCount = (existing.sessionCount ?? 0) + (v.sessionCount ?? 0);
+                  existing.last24hSessions = (existing.last24hSessions ?? 0) + (v.last24hSessions ?? 0);
+                  existing.last24hViews = (existing.last24hViews ?? 0) + (v.last24hViews ?? 0);
+                  if (typeof v.scrollPct === "number") {
+                    existing.scrollPct =
+                      typeof existing.scrollPct === "number"
+                        ? Math.max(existing.scrollPct, v.scrollPct)
+                        : v.scrollPct;
+                  }
+                  const seenIps = new Set((existing.ipHistory ?? []).map((r) => `${r.ip}::${r.location}`));
+                  for (const rec of v.ipHistory ?? [{ ip: v.ip, location: v.location, isp: v.tech?.isp, isProxy: v.tech?.isProxySuspected, lastTs: v.ts }]) {
+                    const k = `${rec.ip}::${rec.location}`;
+                    if (!seenIps.has(k)) {
+                      seenIps.add(k);
+                      existing.ipHistory = [...(existing.ipHistory ?? []), rec];
+                    }
+                  }
+                  existing.recentPages = [...(existing.recentPages ?? []), ...(v.recentPages ?? [])]
+                    .sort((a, b) => b.ts - a.ts)
+                    .slice(0, 20);
+                  if (v.actions?.length) {
+                    existing.actions = [...(existing.actions ?? []), ...v.actions]
+                      .sort((a, b) => b.ts - a.ts)
+                      .slice(0, 25);
+                  }
+                }
+              }
+              return out;
+            })()
+          : rawVisits;
+
+        const vendorOptions = Array.from(
+          new Set(baseVisits.map((v) => v.tech?.vendor).filter((x): x is string => Boolean(x && x !== "未知品牌"))),
+        );
+        const osOptions = Array.from(
+          new Set(baseVisits.map((v) => v.tech?.os).filter((x): x is string => Boolean(x && x !== "未知系统"))),
+        );
+        const hostOptions = Array.from(
+          new Set(
+            baseVisits
+              .map((v) => v.tech?.appHost || v.tech?.browser.split(" ")[0])
+              .filter((x): x is string => Boolean(x)),
+          ),
+        );
+
+        const q = visitQuery.trim().toLowerCase().replace(/^#/, "");
+        const allVisits = baseVisits.filter((v) => {
+          const t = v.tech;
+          if (filterVendor !== "all" && t?.vendor !== filterVendor) return false;
+          if (filterOs !== "all" && t?.os !== filterOs) return false;
+          if (filterHost !== "all") {
+            const h = t?.appHost || t?.browser.split(" ")[0];
+            if (h !== filterHost) return false;
+          }
+          if (filterSpecial === "proxy" && !t?.isProxySuspected) return false;
+          if (filterSpecial === "multi_ip" && (v.ipHistory?.length ?? 0) <= 1) return false;
+          if (filterSpecial === "same_fp") {
+            const fp = t?.deviceFp;
+            if (!fp || (fpCounts.get(fp) ?? 0) <= 1) return false;
+          }
+          if (q) {
+            const hay = [
+              v.location,
+              v.ip,
+              v.device,
+              v.source,
+              v.path,
+              v.title,
+              t?.hardwareLabel,
+              t?.rawModel,
+              t?.osLabel,
+              t?.appHost,
+              t?.browser,
+              t?.isp,
+              t?.screen,
+              t?.tz,
+              t?.lang,
+              t?.deviceFp,
+              ...(v.ipHistory ?? []).map((r) => `${r.location} ${r.ip} ${r.isp ?? ""}`),
+            ]
+              .filter(Boolean)
+              .join(" ")
+              .toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const hasActiveFilter =
+          Boolean(q) ||
+          filterVendor !== "all" ||
+          filterOs !== "all" ||
+          filterHost !== "all" ||
+          filterSpecial !== "all";
+
         const totalVisits = allVisits.length;
         const totalPages = Math.max(1, Math.ceil(totalVisits / VISIT_PAGE_SIZE));
         const safePage = Math.min(Math.max(1, visitPage), totalPages);
@@ -1029,7 +1191,9 @@ export default function AdminAnalyticsPage() {
               }}
             >
               <h2 style={{ margin: 0 }}>
-                最近 {totalVisits} 位独立访客（最多拉取 100 位，每页 40 位，按用户 / IP 去重聚合）
+                {hasActiveFilter || mergeByDeviceFp
+                  ? `筛选出 ${totalVisits} 台设备 / 访客（原始记录 ${rawVisits.length} 条）`
+                  : `最近 ${totalVisits} 位独立访客（最多拉取 100 位，每页 40 位）`}
               </h2>
               {totalVisits > 0 ? (
                 <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px" }}>
@@ -1062,13 +1226,111 @@ export default function AdminAnalyticsPage() {
                 </div>
               ) : null}
             </div>
-            <div className="sheet-table-scroll">
+
+            <div className="admin-visit-filter-bar">
+              <input
+                type="search"
+                value={visitQuery}
+                onChange={(e) => {
+                  setVisitQuery(e.target.value);
+                  setVisitPage(1);
+                }}
+                placeholder="搜机型 / 代号 / 城市 / 运营商 / IP / 设备码 #xxxx…"
+                aria-label="搜索访客设备或地域特征"
+              />
+              <select
+                value={filterVendor}
+                onChange={(e) => {
+                  setFilterVendor(e.target.value);
+                  setVisitPage(1);
+                }}
+                aria-label="按手机或电脑品牌筛选"
+              >
+                <option value="all">全部品牌</option>
+                {vendorOptions.map((v) => (
+                  <option key={v} value={v}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={filterOs}
+                onChange={(e) => {
+                  setFilterOs(e.target.value);
+                  setVisitPage(1);
+                }}
+                aria-label="按操作系统筛选"
+              >
+                <option value="all">全部系统</option>
+                {osOptions.map((o) => (
+                  <option key={o} value={o}>
+                    {o}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={filterHost}
+                onChange={(e) => {
+                  setFilterHost(e.target.value);
+                  setVisitPage(1);
+                }}
+                aria-label="按宿主 App 或浏览器筛选"
+              >
+                <option value="all">全部宿主 / 浏览器</option>
+                {hostOptions.map((h) => (
+                  <option key={h} value={h}>
+                    {h}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={filterSpecial}
+                onChange={(e) => {
+                  setFilterSpecial(e.target.value as "all" | "proxy" | "multi_ip" | "same_fp");
+                  setVisitPage(1);
+                }}
+                aria-label="按跨 IP 或代理特征筛选"
+              >
+                <option value="all">全部网络特征</option>
+                <option value="multi_ip">曾切换多个 IP</option>
+                <option value="same_fp">同设备指纹跨记录关联</option>
+                <option value="proxy">疑似国内挂代理</option>
+              </select>
+              <label className="admin-ignore-toggle" style={{ whiteSpace: "nowrap" }}>
+                <input
+                  type="checkbox"
+                  checked={mergeByDeviceFp}
+                  onChange={(e) => {
+                    setMergeByDeviceFp(e.target.checked);
+                    setVisitPage(1);
+                  }}
+                />
+                <span>强制合并全部同型号指纹</span>
+              </label>
+              {hasActiveFilter ? (
+                <button
+                  type="button"
+                  className="admin-preset-btn"
+                  onClick={() => {
+                    setVisitQuery("");
+                    setFilterVendor("all");
+                    setFilterOs("all");
+                    setFilterHost("all");
+                    setFilterSpecial("all");
+                    setVisitPage(1);
+                  }}
+                >
+                  重置筛选
+                </button>
+              ) : null}
+            </div>
+            <div className="sheet-table-scroll" tabIndex={0} role="region" aria-label="最近独立访客全维明细表">
               <table className="matrix">
                 <thead>
                   <tr>
                     <th>最近活跃</th>
-                    <th>地域 · 脱敏 IP</th>
-                    <th>设备 · 来源</th>
+                    <th>地域 · 运营商 · IP</th>
+                    <th>品牌机型 · 系统 · 宿主渠道</th>
                     <th>近 24h / 时段频次</th>
                     <th>最近打开的作品 / 页面</th>
                     <th>总停留</th>
@@ -1098,20 +1360,84 @@ export default function AdminAnalyticsPage() {
                     const views24h = visit.last24hViews ?? 0;
                     const totalViews = visit.visitCount ?? views24h;
                     const totalSessions = visit.sessionCount ?? sessions24h;
+                    const tech = visit.tech;
+                    const hostText = tech
+                      ? tech.appHost
+                        ? `${tech.appHost}${tech.appNetType ? ` (${tech.appNetType})` : ""}`
+                        : tech.browser
+                      : undefined;
                     return (
                       <tr key={`${visit.ts}-${visit.ip}-${startIdx + idx}`}>
                         <td style={{ whiteSpace: "nowrap" }}>{formatTime(visit.ts)}</td>
                         <td style={{ whiteSpace: "nowrap" }}>
-                          <div>{visit.location}</div>
+                          <div>
+                            <span>{visit.location}</span>
+                            {tech?.isProxySuspected ? (
+                              <span
+                                className="admin-proxy-tag"
+                                title={tech.proxyReason || "疑似国内读者通过境外代理访问"}
+                              >
+                                疑似代理
+                              </span>
+                            ) : null}
+                          </div>
                           <div className="muted" style={{ fontSize: "12px" }}>
+                            {tech?.isp ? `${tech.isp} · ` : ""}
                             {visit.ip}
                           </div>
+                          {(visit.ipHistory?.length ?? 0) > 1 ? (
+                            <span
+                              className="admin-ip-switch-tag"
+                              title={visit.ipHistory!
+                                .map((r) => `${r.location} (${r.isp ? `${r.isp} · ` : ""}${r.ip})`)
+                                .join(" → ")}
+                            >
+                              切换 {visit.ipHistory!.length} 个 IP
+                            </span>
+                          ) : null}
                         </td>
-                        <td style={{ whiteSpace: "nowrap" }}>
-                          <div>{visit.device}</div>
+                        <td style={{ minWidth: "220px" }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+                            <span style={{ fontWeight: 600 }}>
+                              {tech ? tech.hardwareLabel : visit.device}
+                            </span>
+                            {tech?.deviceFp && tech.fpConfidence !== "low" ? (() => {
+                              const sameCount = fpCounts.get(tech.deviceFp) ?? 1;
+                              const isFilteredFp = q === tech.deviceFp.toLowerCase();
+                              return (
+                                <button
+                                  type="button"
+                                  className={`admin-fp-btn${sameCount > 1 ? " is-linked" : ""}`}
+                                  title={
+                                    sameCount > 1
+                                      ? `检测到 ${sameCount} 条记录拥有相同硬件设备指纹 (#${tech.deviceFp})，点击一键筛选该设备`
+                                      : `硬件设备特征码 #${tech.deviceFp}（点击筛选同设备）`
+                                  }
+                                  onClick={() => {
+                                    setVisitQuery(isFilteredFp ? "" : `#${tech.deviceFp}`);
+                                    setVisitPage(1);
+                                  }}
+                                >
+                                  #{tech.deviceFp}
+                                  {(visit.unifiedIdentities ?? 1) > 1
+                                    ? ` · 已归一${visit.unifiedIdentities}端`
+                                    : ""}
+                                  {!mergeByDeviceFp && sameCount > 1 ? ` · 同型号${sameCount}` : ""}
+                                  {mergeByDeviceFp && (visit.mergedCount ?? 1) > 1 ? ` · 合并${visit.mergedCount}` : ""}
+                                </button>
+                              );
+                            })() : null}
+                          </div>
                           <div className="muted" style={{ fontSize: "12px" }}>
+                            {tech ? `${tech.osLabel} · ${hostText}` : ""}
+                            {tech ? " · " : ""}
                             {visit.source}
                           </div>
+                          {tech && (tech.screen || tech.lang || tech.theme) ? (
+                            <div className="muted" style={{ fontSize: "11.5px", marginTop: "1px" }}>
+                              {[tech.screen, tech.lang, tech.theme].filter(Boolean).join(" · ")}
+                            </div>
+                          ) : null}
                         </td>
                         <td style={{ whiteSpace: "nowrap" }}>
                           {views24h > 0 ? (
@@ -1273,6 +1599,154 @@ export default function AdminAnalyticsPage() {
                             : `时段 ${activeVisitor.sessionCount ?? 1} 次（${activeVisitor.visitCount ?? detailPages.length} 页）`}{" "}
                           · 总停留 {formatStay(activeVisitor.staySec)}
                         </p>
+
+                        {activeVisitor.tech ? (() => {
+                          const t = activeVisitor.tech;
+                          return (
+                            <>
+                              <div className="admin-dossier-grid">
+                                <div className="admin-dossier-item">
+                                  <span className="admin-dossier-label">设备品牌 / 形态</span>
+                                  <span className="admin-dossier-val">
+                                    {t.vendor} · {t.deviceType}
+                                  </span>
+                                </div>
+                                <div className="admin-dossier-item">
+                                  <span className="admin-dossier-label">具体型号 / 入网代号</span>
+                                  <span className="admin-dossier-val">
+                                    {t.model}
+                                    {t.rawModel && t.rawModel !== t.model ? ` (${t.rawModel})` : ""}
+                                  </span>
+                                </div>
+                                <div className="admin-dossier-item">
+                                  <span className="admin-dossier-label">操作系统 &amp; 架构</span>
+                                  <span className="admin-dossier-val">
+                                    {t.osLabel}
+                                    {t.arch ? ` (${t.arch})` : ""}
+                                  </span>
+                                </div>
+                                <div className="admin-dossier-item">
+                                  <span className="admin-dossier-label">宿主 App / 浏览器</span>
+                                  <span className="admin-dossier-val">
+                                    {t.appHost
+                                      ? `${t.appHost} (${t.browser}${t.appNetType ? ` · ${t.appNetType}` : ""})`
+                                      : t.browser}
+                                  </span>
+                                </div>
+                                <div className="admin-dossier-item">
+                                  <span className="admin-dossier-label">屏幕分辨率 / 阅读视口</span>
+                                  <span className="admin-dossier-val">
+                                    {t.screen ? `屏幕 ${t.screen}` : "未上报屏幕"}
+                                    {t.viewport ? ` · 窗口 ${t.viewport}` : ""}
+                                  </span>
+                                </div>
+                                <div className="admin-dossier-item">
+                                  <span className="admin-dossier-label">芯片 / GPU / 硬件档位</span>
+                                  <span className="admin-dossier-val">
+                                    {[
+                                      t.gpu,
+                                      t.cores ? `${t.cores} 核 CPU` : undefined,
+                                      t.memoryGb ? `${t.memoryGb}GB 内存档` : undefined,
+                                    ]
+                                      .filter(Boolean)
+                                      .join(" · ") || "浏览器隐私隐藏"}
+                                  </span>
+                                </div>
+                                <div className="admin-dossier-item">
+                                  <span className="admin-dossier-label">网络运营商 / ASN / 边缘机房</span>
+                                  <span className="admin-dossier-val">
+                                    {[
+                                      t.isp,
+                                      t.asn ? `AS${t.asn}` : undefined,
+                                      t.rawIsp && t.rawIsp !== t.isp ? t.rawIsp : undefined,
+                                      t.colo ? `CF-${t.colo}` : undefined,
+                                      t.cfPostal ? `邮编 ${t.cfPostal}` : undefined,
+                                      t.cfCoords ? `IP坐标 (${t.cfCoords})` : undefined,
+                                      t.protocol,
+                                    ]
+                                      .filter(Boolean)
+                                      .join(" · ") || "本地或未知网络"}
+                                  </span>
+                                </div>
+                                <div className="admin-dossier-item">
+                                  <span className="admin-dossier-label">代理判断 / 时区与语言</span>
+                                  <span className="admin-dossier-val">
+                                    {t.isProxySuspected
+                                      ? `疑似国内代理 (${t.proxyReason})`
+                                      : "属地直连 / 一致"}
+                                    {t.tz ? ` · ${t.tz}` : ""}
+                                    {t.langs || t.lang ? ` · ${t.langs || t.lang}` : ""}
+                                  </span>
+                                </div>
+                                {(t.theme || t.netInfo || t.perfInfo) ? (
+                                  <div className="admin-dossier-item" style={{ gridColumn: "1 / -1" }}>
+                                    <span className="admin-dossier-label">主题偏好 · 连接质量 · 首屏耗时</span>
+                                    <span className="admin-dossier-val">
+                                      {[
+                                        t.theme ? `主题：${t.theme}` : undefined,
+                                        t.netInfo ? `网络：${t.netInfo}` : undefined,
+                                        t.perfInfo ? `加载：${t.perfInfo}` : undefined,
+                                      ]
+                                        .filter(Boolean)
+                                        .join(" ｜ ")}
+                                    </span>
+                                  </div>
+                                ) : null}
+                              </div>
+
+                              {activeVisitor.ipHistory && activeVisitor.ipHistory.length > 1 ? (
+                                <div style={{ marginBottom: "14px" }}>
+                                  <h4 style={{ margin: "0 0 6px", fontSize: "13px" }}>
+                                    该设备切换过的网络 / IP 轨迹（共 {activeVisitor.ipHistory.length} 个节点）
+                                  </h4>
+                                  <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                                    {activeVisitor.ipHistory.map((rec, i) => (
+                                      <span
+                                        key={`${rec.ip}-${rec.location}-${i}`}
+                                        className={`sheet-pill ${rec.isProxy ? "is-warn" : "is-info"}`}
+                                      >
+                                        {rec.location}
+                                        {rec.isp ? ` · ${rec.isp}` : ""} ({rec.ip})
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              ) : null}
+
+                              {activeVisitor.rawUa ? (
+                                <details className="admin-ua-details">
+                                  <summary>查看原始 User-Agent 字符串</summary>
+                                  <div className="admin-ua-code">{activeVisitor.rawUa}</div>
+                                </details>
+                              ) : null}
+                            </>
+                          );
+                        })() : null}
+
+                        {activeVisitor.actions && activeVisitor.actions.length > 0 ? (
+                          <div style={{ marginBottom: "16px" }}>
+                            <h4 style={{ margin: "0 0 8px", fontSize: "13.5px" }}>
+                              该访客互动记录（{activeVisitor.actions.length} 条）
+                            </h4>
+                            <dl className="deep-dive-dialog-list">
+                              {activeVisitor.actions.map((act, i) => (
+                                <div key={`${act.ts}-${act.kind}-${i}`} className="deep-dive-dialog-row">
+                                  <dt>
+                                    {formatTime(act.ts)} · {EVENT_LABELS[act.kind] ?? act.kind}
+                                  </dt>
+                                  <dd>
+                                    <span style={{ fontWeight: 600 }}>{act.detail}</span>
+                                    <span className="deep-dive-dialog-note">{act.path}</span>
+                                  </dd>
+                                </div>
+                              ))}
+                            </dl>
+                          </div>
+                        ) : null}
+
+                        <h4 style={{ margin: "0 0 8px", fontSize: "13.5px" }}>
+                          页面浏览轨迹（{detailPages.length} 页）
+                        </h4>
                         <dl className="deep-dive-dialog-list">
                           {detailPages.map((pg, i) => {
                             const label = resolveVisitLabel(pg.path, pg.title, data.appId, workTitleByPath);
@@ -1387,6 +1861,142 @@ export default function AdminAnalyticsPage() {
               ) : null}
             </div>
           </section>
+
+          {data.techInsights ? (() => {
+            const ti = data.techInsights;
+            const proxyPct =
+              ti.totalGeoSessions > 0
+                ? Math.round((ti.proxySessions / ti.totalGeoSessions) * 100)
+                : 0;
+            const renderDimBars = (list: DimensionStat[], limit = 8) =>
+              list.length ? (
+                <FunnelBars
+                  total={Math.max(...list.map((d) => d.sessions), 1)}
+                  items={list
+                    .slice(0, limit)
+                    .map((d) => [`${d.name} · ${d.sessions} 会话 (${d.views} PV)`, d.sessions])}
+                />
+              ) : (
+                <p className="muted" style={{ fontSize: "13px", margin: 0 }}>
+                  等待新访问上报中
+                </p>
+              );
+
+            return (
+              <section>
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "10px",
+                  }}
+                >
+                  <h2 style={{ margin: 0 }}>终端品牌 · 具体型号 · 系统版本 · 宿主与运营商全维画像</h2>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                    <span className="sheet-pill is-warn" title="客户端为东八区/简体中文但 IP 位于境外或云机房">
+                      疑似国内挂代理：{ti.proxySessions} 会话 ({proxyPct}%)
+                    </span>
+                    {typeof ti.avgTtfbMs === "number" ? (
+                      <span className="sheet-pill is-good">
+                        平均首字节 TTFB：{ti.avgTtfbMs}ms
+                        {typeof ti.avgDomMs === "number" ? ` · DOM ${ti.avgDomMs}ms` : ""}
+                      </span>
+                    ) : null}
+                    {ti.themes.map((th) => (
+                      <span key={th.name} className="sheet-pill is-info">
+                        {th.name}：{th.sessions}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="admin-tech-grid">
+                  <div className="admin-tech-card">
+                    <h3>设备品牌 / 厂家</h3>
+                    {renderDimBars(ti.vendors, 8)}
+                  </div>
+                  <div className="admin-tech-card">
+                    <h3>热门具体机型 Top 8</h3>
+                    {renderDimBars(ti.models, 8)}
+                  </div>
+                  <div className="admin-tech-card">
+                    <h3>操作系统 &amp; 版本</h3>
+                    {renderDimBars(ti.osList, 8)}
+                  </div>
+                  <div className="admin-tech-card">
+                    <h3>宿主 App &amp; 浏览器内核</h3>
+                    {renderDimBars(ti.browsersAndApps, 8)}
+                  </div>
+                  <div className="admin-tech-card">
+                    <h3>网络运营商 &amp; 云机房 (ASN)</h3>
+                    {renderDimBars(ti.isps, 8)}
+                  </div>
+                  <div className="admin-tech-card">
+                    <h3>主流屏幕规格 &amp; 系统语言</h3>
+                    {ti.screens.length ? (
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "10px" }}>
+                        {ti.screens.slice(0, 8).map((sc) => (
+                          <span key={sc.name} className="sheet-pill is-info">
+                            {sc.name} ({sc.sessions})
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="muted" style={{ fontSize: "13px", marginTop: 0 }}>
+                        等待屏幕分辨率数据上报
+                      </p>
+                    )}
+                    {ti.languages.length ? (
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                        {ti.languages.map((lg) => (
+                          <span key={lg.name} className="sheet-pill">
+                            {lg.name} ({lg.sessions})
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+              </section>
+            );
+          })() : null}
+
+          {data.events?.copySnippets && data.events.copySnippets.length > 0 ? (
+            <section>
+              <h2>读者划词复制金句（被直接复制引用的段落摘要）</h2>
+              <div style={{ display: "grid", gap: "10px" }}>
+                {data.events.copySnippets.map((item, idx) => {
+                  const workTitleByPath = new Map<string, string>();
+                  for (const w of data.works ?? []) {
+                    if (w.title) {
+                      workTitleByPath.set(w.path, w.title);
+                      workTitleByPath.set(`/works/${w.workId}`, w.title);
+                    }
+                  }
+                  const label = resolveVisitLabel(item.path, item.title, data.appId, workTitleByPath);
+                  const url = resolveVisitUrl(item.path, data.appId);
+                  return (
+                    <div key={`${item.path}-${idx}`} className="admin-quote-box">
+                      <div style={{ fontWeight: 550 }}>「{item.snippet}{item.length > item.snippet.length ? "…" : ""}」</div>
+                      <div className="muted" style={{ fontSize: "12px", marginTop: "4px" }}>
+                        共 {item.length} 字 · 被复制 {item.count} 次 · 最近 {formatTime(item.ts)} · 来源：
+                        <a
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: "var(--accent)", textDecoration: "underline" }}
+                        >
+                          {label} ↗
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          ) : null}
 
           {data.events ? (
             profile === "research" ? (
