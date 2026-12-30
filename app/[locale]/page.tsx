@@ -83,41 +83,50 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(hallJsonLd) }}
       />
       <section className="hall-hero">
-        <div className="hero-backdrop" aria-hidden="true">
-          <img
-            src="/hero-bg.jpg"
-            alt=""
-            width={1600}
-            height={900}
-            fetchPriority="high"
-            className="hero-backdrop-img"
-          />
-        </div>
-
-        <div className="hero-top">
-          <div className="hero-top-left">
+        <div className="hero-dateline">
+          <div className="hero-dateline-left">
             <span className="hero-kicker">{copy.heroKicker}</span>
+            <span className="hero-meta-sep" aria-hidden="true">/</span>
             <span className="hero-stats">{copy.hallStats(cards.length, totalChapters)}</span>
+            {latestUpdated ? (
+              <>
+                <span className="hero-meta-sep" aria-hidden="true">/</span>
+                <span className="hero-updated">{latestUpdated}</span>
+              </>
+            ) : null}
           </div>
           <HeroLocalePanel locale={locale} ariaLabel={copy.heroLangTitle} />
         </div>
 
-        <div className="hero-main">
-          <h1 className="hero-title">{copy.heroTitle}</h1>
-          <p className="hero-lead">{copy.heroLead}</p>
-          <div className="hero-actions">
-            {leadBook ? (
-              <a className="primary-cta hero-primary-cta" href={`/${locale}/${leadBook.id}`}>
-                <span className="hero-cta-text">
-                  {copy.heroCtaPrefix}
-                  {leadBook.title}
-                </span>
-                <span aria-hidden="true">→</span>
+        <div className="hero-stage">
+          <div className="hero-backdrop" aria-hidden="true">
+            <img
+              src="/hero-bg.jpg"
+              alt=""
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              className="hero-backdrop-img"
+            />
+          </div>
+
+          <div className="hero-main">
+            <h1 className="hero-title">{copy.heroTitle}</h1>
+            <p className="hero-lead">{copy.heroLead}</p>
+            <div className="hero-actions">
+              {leadBook ? (
+                <a className="primary-cta hero-primary-cta" href={`/${locale}/${leadBook.id}`}>
+                  <span className="hero-cta-text">
+                    {copy.heroCtaPrefix}
+                    {leadBook.title}
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              ) : null}
+              <a className="hero-secondary" href="#library-shelves">
+                {copy.heroSecondary}
               </a>
-            ) : null}
-            <a className="hero-secondary" href="#library-shelves">
-              {copy.heroSecondary}
-            </a>
+            </div>
           </div>
         </div>
 

@@ -1,502 +1,948 @@
+// Dedicated crisp archival paper palette for printed book covers so brand marks
+// keep 100% authentic colors & WCAG contrast across both light and dark themes.
+const coverBg = "#fcfcfb";
+const coverInk = "#141918";
+const coverMuted = "#5a6663";
+const coverLine = "#dce2df";
 const ink = "var(--ink)";
 const green = "var(--accent)";
 const copper = "var(--copper)";
 const paper = "var(--paper-alt)";
 const line = "var(--line-strong)";
 
-function Frame({ children }: { children: React.ReactNode }) {
+function Frame({
+  children,
+  spine = green,
+  ticker,
+  bg = coverBg,
+}: {
+  children: React.ReactNode;
+  spine?: string;
+  ticker?: string;
+  bg?: string;
+}) {
   return (
     <svg className="cover" viewBox="0 0 88 104" aria-hidden="true">
-      <rect x="1" y="1" width="86" height="102" rx="8" fill={paper} stroke={line} />
-      <rect x="1" y="1" width="7" height="102" rx="3" fill={green} />
+      <rect x="1" y="1" width="86" height="102" rx="6" fill={bg} stroke={coverLine} />
+      <rect x="1" y="1" width="6" height="102" rx="2.5" fill={spine} />
       {children}
+      {ticker ? (
+        <>
+          <line x1="15" y1="81" x2="79" y2="81" stroke={coverLine} strokeWidth="0.85" />
+          <text
+            x="47"
+            y="93"
+            textAnchor="middle"
+            fill={coverMuted}
+            fontFamily="var(--font-data), ui-monospace, SFMono-Regular, Menlo, monospace"
+            fontSize="8.2"
+            fontWeight="600"
+            letterSpacing="0.06em"
+          >
+            {ticker}
+          </text>
+        </>
+      ) : null}
     </svg>
   );
 }
 
-function Bars({
-  items,
-}: {
-  items: Array<{ h: number; color: string }>;
-}) {
-  const gap = 10;
-  const width = 12;
-  const start = 24;
-  return (
-    <>
-      {items.map((item, index) => (
-        <rect
-          key={index}
-          x={start + index * (width + gap)}
-          y={86 - item.h}
-          width={width}
-          height={item.h}
-          rx="2"
-          fill={item.color}
-        />
-      ))}
-    </>
-  );
-}
-
 export function BookCover({ id }: { id: string }) {
+  // ── Company Dossiers: Brand Marks & Tickers ───────────────────────────────
+  if (id === "intel") {
+    return (
+      <Frame spine="#0068B5" ticker="INTC">
+        <g transform="translate(0, 2)">
+          <text
+            x="45"
+            y="50"
+            textAnchor="middle"
+            fill="#0068B5"
+            fontFamily="var(--font-ui), -apple-system, sans-serif"
+            fontSize="21"
+            fontWeight="700"
+            letterSpacing="-0.04em"
+          >
+            intel
+          </text>
+          <rect x="67" y="45" width="4.5" height="4.5" rx="0.8" fill="#00C7FD" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "apple") {
+    return (
+      <Frame spine="#1d1d1f" ticker="AAPL">
+        {/* Iconic Apple silhouette */}
+        <g transform="translate(27, 20) scale(0.95)">
+          <path
+            d="M25.5 23.2c0-4.4 3.6-6.5 3.8-6.6-2.1-3-5.3-3.4-6.4-3.5-2.7-.3-5.3 1.6-6.7 1.6-1.4 0-3.5-1.6-5.8-1.5-3 0-5.7 1.7-7.2 4.4-3.1 5.4-.8 13.3 2.2 17.7 1.5 2.1 3.2 4.5 5.5 4.4 2.2-.1 3.1-1.4 5.8-1.4 2.7 0 3.5 1.4 5.8 1.4 2.4 0 3.9-2.1 5.3-4.3 1.7-2.5 2.4-4.9 2.4-5-.1-.1-4.7-1.8-4.7-7.2z"
+            fill={coverInk}
+          />
+          <path
+            d="M21 9.5c1.2-1.5 2-3.5 1.8-5.5-1.7.1-3.9 1.2-5.1 2.6-1.1 1.3-2.1 3.3-1.8 5.3 2 .2 3.9-1 5.1-2.4z"
+            fill={coverInk}
+          />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "nvda") {
+    return (
+      <Frame spine="#76B900" ticker="NVDA">
+        {/* NVIDIA iconic eye spiral */}
+        <g transform="translate(0, 2)">
+          <rect x="24" y="23" width="46" height="34" rx="5" fill="#76B900" />
+          <path
+            d="M31 40c4-7 10.5-10.5 17-10.5 6 0 11 3.2 15 9.2-3.2 5.4-8.2 8.8-14.5 8.8-5.5 0-9.8-2.8-12.5-7 2.8-4 6.5-6 11-6 4 0 7.2 1.8 9.2 5.2-2.2 2.4-4.8 3.6-7.8 3.6-3 0-5.4-1.4-7-3.8 1.8-1.8 4-2.6 6.4-2.6 1.8 0 3.4.6 4.6 1.8"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="48" cy="40" r="2.2" fill="#ffffff" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "amd") {
+    return (
+      <Frame spine="#ED1C24" ticker="AMD">
+        {/* Iconic AMD corner arrow emblem */}
+        <g transform="translate(2, 2)">
+          <polygon points="27,22 63,22 52,33 38,33" fill={coverInk} />
+          <polygon points="63,22 63,58 52,47 52,33" fill="#ED1C24" />
+          <polygon points="27,58 38,47 38,36 27,47" fill={coverInk} />
+          <polygon points="27,58 49,58 38,47 27,47" fill={coverInk} />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "microsoft") {
+    return (
+      <Frame spine="#00A4EF" ticker="MSFT">
+        {/* Iconic Microsoft 4-pane window */}
+        <g transform="translate(0, 2)">
+          <rect x="29" y="23" width="17" height="17" rx="1" fill="#F25022" />
+          <rect x="49" y="23" width="17" height="17" rx="1" fill="#7FBA00" />
+          <rect x="29" y="43" width="17" height="17" rx="1" fill="#00A4EF" />
+          <rect x="49" y="43" width="17" height="17" rx="1" fill="#FFB900" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "google") {
+    return (
+      <Frame spine="#4285F4" ticker="GOOGL">
+        {/* Iconic 4-color Google G */}
+        <g transform="translate(47, 43)">
+          <path d="M17.5-3.2H0v7h10.2c-.8 4.4-4.5 7.4-10.2 7.4-6.3 0-11.4-5.1-11.4-11.4S-6.3-11.6 0-11.6c3 0 5.6 1.1 7.6 3l5.3-5.3C9.6-17 5.1-19 0-19c-10.5 0-19 8.5-19 19S-10.5 19 0 19c11 0 18.2-7.7 18.2-18.6 0-1.3-.2-2.4-.7-3.6z" fill="#4285F4" />
+          <path d="M-16.5-9.2l5.8 4.3C-9.2-8.8-5-11.6 0-11.6c3 0 5.6 1.1 7.6 3l5.3-5.3C9.6-17 5.1-19 0-19c-7.3 0-13.6 4.1-16.5 9.8z" fill="#EA4335" />
+          <path d="M0 19c5 0 9.5-1.7 12.7-4.7l-5.9-4.9c-1.8 1.2-4.1 2-6.8 2-5.6 0-10.4-3.7-12-8.8l-5.8 4.5C-14.9 14.3-8 19 0 19z" fill="#34A853" />
+          <path d="M-19 0c0 2.5.6 4.9 1.7 7l5.8-4.5c-.4-1.1-.6-2.3-.6-3.5s.2-2.4.6-3.5l-5.8-4.5C-18.4-5-19-2.6-19 0z" fill="#FBBC05" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "amazon") {
+    return (
+      <Frame spine="#FF9900" ticker="AMZN">
+        <g transform="translate(0, 2)">
+          <text
+            x="47"
+            y="43"
+            textAnchor="middle"
+            fill={coverInk}
+            fontFamily="var(--font-ui), -apple-system, sans-serif"
+            fontSize="16"
+            fontWeight="700"
+            letterSpacing="-0.03em"
+          >
+            amazon
+          </text>
+          <path
+            d="M25 51 Q47 62 68 50"
+            fill="none"
+            stroke="#FF9900"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M62.5 48.2 L69 49.8 L65.5 55.5"
+            fill="none"
+            stroke="#FF9900"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "anthropic") {
+    return (
+      <Frame spine="#D97757" ticker="PRIVATE">
+        {/* Iconic Anthropic A\ slanted mark */}
+        <g transform="translate(1, 2)">
+          <path d="M26 59 L39 24 L46 24 L59 59 L52.2 59 L49.4 51 L35.6 51 L32.8 59 Z M37.7 45 L47.3 45 L42.5 31.5 Z" fill={coverInk} />
+          <path d="M55 24 L61.5 24 L74.5 59 L68 59 Z" fill="#D97757" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "spacex-tesla") {
+    return (
+      <Frame spine="#CC0000" ticker="TSLA">
+        {/* Iconic Tesla T crest */}
+        <g transform="translate(0, 2)">
+          <path
+            d="M25 26 Q47 21 69 26 L66 30 Q47 26.5 28 30 Z"
+            fill="#CC0000"
+          />
+          <path
+            d="M31 32 Q47 29.5 63 32 L54 36.5 L47 62 L40 36.5 Z"
+            fill="#CC0000"
+          />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "tsmc") {
+    return (
+      <Frame spine="#C8102E" ticker="TSM">
+        {/* Iconic TSMC red wafer mark */}
+        <g transform="translate(0, 2)">
+          <circle cx="47" cy="41" r="20" fill="none" stroke="#C8102E" strokeWidth="2.8" />
+          <line x1="31" y1="34" x2="63" y2="34" stroke="#C8102E" strokeWidth="1.2" opacity="0.55" />
+          <line x1="28" y1="41" x2="66" y2="41" stroke="#C8102E" strokeWidth="1.2" opacity="0.55" />
+          <line x1="31" y1="48" x2="63" y2="48" stroke="#C8102E" strokeWidth="1.2" opacity="0.55" />
+          <line x1="40" y1="22" x2="40" y2="60" stroke="#C8102E" strokeWidth="1.2" opacity="0.55" />
+          <line x1="54" y1="22" x2="54" y2="60" stroke="#C8102E" strokeWidth="1.2" opacity="0.55" />
+          <rect x="29" y="34" width="36" height="14" rx="2" fill={coverBg} />
+          <text
+            x="47"
+            y="45"
+            textAnchor="middle"
+            fill="#C8102E"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="12.5"
+            fontWeight="800"
+            letterSpacing="0.04em"
+          >
+            tsmc
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "broadcom") {
+    return (
+      <Frame spine="#CC092F" ticker="AVGO">
+        {/* Broadcom red circle + signal wave */}
+        <g transform="translate(0, 2)">
+          <circle cx="47" cy="41" r="20" fill="#CC092F" />
+          <path
+            d="M30 43 L37 43 L41 31 L46 51 L51 35 L55 43 L64 43"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "micron") {
+    return (
+      <Frame spine="#0077C8" ticker="MU">
+        {/* Micron orbit + M */}
+        <g transform="translate(0, 2)">
+          <ellipse
+            cx="47"
+            cy="42"
+            rx="24"
+            ry="11"
+            transform="rotate(-24 47 42)"
+            fill="none"
+            stroke="#0077C8"
+            strokeWidth="2.4"
+          />
+          <text
+            x="47"
+            y="48"
+            textAnchor="middle"
+            fill={coverInk}
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="19"
+            fontWeight="700"
+            letterSpacing="-0.03em"
+          >
+            M
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "hynix") {
+    return (
+      <Frame spine="#EA002C" ticker="000660">
+        {/* SK hynix red/orange wing + wordmark */}
+        <g transform="translate(0, 2)">
+          <path d="M52 24 C59 20, 66 23, 63 30 C59 28, 54 29, 52 24 Z" fill="#F47725" />
+          <text
+            x="47"
+            y="45"
+            textAnchor="middle"
+            fill="#EA002C"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="18"
+            fontWeight="800"
+            letterSpacing="-0.03em"
+          >
+            SK
+          </text>
+          <text
+            x="47"
+            y="57"
+            textAnchor="middle"
+            fill={coverInk}
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="10.5"
+            fontWeight="600"
+            letterSpacing="0.02em"
+          >
+            hynix
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "visa") {
+    return (
+      <Frame spine="#1A1F71" ticker="V">
+        <g transform="translate(0, 2)">
+          <text
+            x="47"
+            y="47"
+            textAnchor="middle"
+            fill="#1A1F71"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="21"
+            fontWeight="800"
+            fontStyle="italic"
+            letterSpacing="-0.03em"
+          >
+            VISA
+          </text>
+          <rect x="24" y="53" width="46" height="3.2" rx="1.5" fill="#F7B600" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "jpm") {
+    return (
+      <Frame spine="#117ACA" ticker="JPM">
+        {/* Chase octagon emblem */}
+        <g transform="translate(47, 42)">
+          <polygon points="-7,-18 7,-18 18,-7 18,7 7,18 -7,18 -18,7 -18,-7" fill="none" stroke="#117ACA" strokeWidth="5.5" />
+          <rect x="-6" y="-6" width="12" height="12" fill={coverBg} />
+          <line x1="-18" y1="-6" x2="-6" y2="-6" stroke={coverBg} strokeWidth="2.4" />
+          <line x1="6" y1="6" x2="18" y2="6" stroke={coverBg} strokeWidth="2.4" />
+          <line x1="6" y1="-18" x2="6" y2="-6" stroke={coverBg} strokeWidth="2.4" />
+          <line x1="-6" y1="6" x2="-6" y2="18" stroke={coverBg} strokeWidth="2.4" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "berkshire") {
+    return (
+      <Frame spine="#1D2C59" ticker="BRK.B">
+        {/* Classic institutional Berkshire serif monogram */}
+        <g transform="translate(0, 2)">
+          <line x1="25" y1="25" x2="69" y2="25" stroke="#1D2C59" strokeWidth="1.5" />
+          <text
+            x="47"
+            y="47"
+            textAnchor="middle"
+            fill="#1D2C59"
+            fontFamily="var(--font-editorial), Georgia, serif"
+            fontSize="21"
+            fontWeight="700"
+            letterSpacing="0.04em"
+          >
+            BRK
+          </text>
+          <text
+            x="47"
+            y="58"
+            textAnchor="middle"
+            fill="#9A7B3E"
+            fontFamily="var(--font-data), monospace"
+            fontSize="6.5"
+            fontWeight="600"
+            letterSpacing="0.16em"
+          >
+            OMAHA
+          </text>
+          <line x1="25" y1="63" x2="69" y2="63" stroke="#9A7B3E" strokeWidth="1.2" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "lilly") {
+    return (
+      <Frame spine="#D52B1E" ticker="LLY">
+        <text
+          x="47"
+          y="49"
+          textAnchor="middle"
+          fill="#D52B1E"
+          fontFamily="var(--font-editorial), Georgia, serif"
+          fontSize="24"
+          fontWeight="700"
+          fontStyle="italic"
+          letterSpacing="-0.02em"
+        >
+          Lilly
+        </text>
+      </Frame>
+    );
+  }
+
+  if (id === "vrt") {
+    return (
+      <Frame spine="#F15A22" ticker="VRT">
+        {/* Vertiv angular V emblem */}
+        <g transform="translate(0, 2)">
+          <path d="M27 25 L40 25 L47 47 L54 25 L67 25 L52 60 L42 60 Z" fill={coverInk} />
+          <polygon points="44,25 50,25 47,36" fill="#F15A22" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "hkex") {
+    return (
+      <Frame spine="#003366" ticker="0388.HK">
+        <g transform="translate(0, 2)">
+          <polygon points="28,28 45,28 38,44 21,44" fill="#003366" />
+          <polygon points="47,37 68,37 61,53 40,53" fill="#00A0DF" opacity="0.9" />
+          <text
+            x="47"
+            y="66"
+            textAnchor="middle"
+            fill="#003366"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="10"
+            fontWeight="700"
+            letterSpacing="0.08em"
+          >
+            HKEX
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "tencent") {
+    return (
+      <Frame spine="#0052D9" ticker="0700.HK">
+        <g transform="translate(0, 2)">
+          <path d="M25 29 H69 L65 36 H51 L46 59 H38 L43 36 H25 Z" fill="#0052D9" />
+          <circle cx="62" cy="54" r="4" fill="#00A4FF" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "alibaba") {
+    return (
+      <Frame spine="#FF6A00" ticker="9988.HK">
+        {/* Alibaba signature orange 'a' smile mark */}
+        <g transform="translate(0, 2)">
+          <path
+            d="M32 32 C40 24, 56 24, 62 34 C66 41, 64 54, 55 57 C47 59, 34 56, 30 49"
+            fill="none"
+            stroke="#FF6A00"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+          />
+          <circle cx="46" cy="41" r="6" fill="none" stroke="#FF6A00" strokeWidth="3.8" />
+          <path d="M28 48 Q46 60 66 48" fill="none" stroke="#FF6A00" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "meituan") {
+    return (
+      <Frame spine="#FFC300" ticker="3690.HK">
+        <g transform="translate(0, 2)">
+          <rect x="27" y="23" width="40" height="40" rx="10" fill="#FFD000" />
+          <text
+            x="47"
+            y="49"
+            textAnchor="middle"
+            fill="#141414"
+            fontFamily="var(--font-ui), PingFang SC, sans-serif"
+            fontSize="16"
+            fontWeight="800"
+          >
+            美团
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "moutai") {
+    return (
+      <Frame spine="#B81C22" ticker="600519">
+        {/* Moutai crimson & gold emblem */}
+        <g transform="translate(0, 2)">
+          <circle cx="47" cy="42" r="19" fill="none" stroke="#B81C22" strokeWidth="2.8" />
+          <circle cx="47" cy="42" r="14" fill="none" stroke="#C99A3B" strokeWidth="1.4" />
+          <text
+            x="47"
+            y="48"
+            textAnchor="middle"
+            fill="#B81C22"
+            fontFamily="var(--font-editorial), Songti SC, serif"
+            fontSize="17"
+            fontWeight="700"
+          >
+            茅台
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "catl") {
+    return (
+      <Frame spine="#005BAC" ticker="300750">
+        <g transform="translate(0, 2)">
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#005BAC"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="18.5"
+            fontWeight="800"
+            letterSpacing="0.02em"
+          >
+            CATL
+          </text>
+          <rect x="25" y="52" width="44" height="3" rx="1.5" fill="#00A651" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "midea") {
+    return (
+      <Frame spine="#0092D8" ticker="000333">
+        <text
+          x="47"
+          y="48"
+          textAnchor="middle"
+          fill="#0092D8"
+          fontFamily="var(--font-ui), sans-serif"
+          fontSize="17.5"
+          fontWeight="700"
+          fontStyle="italic"
+          letterSpacing="-0.02em"
+        >
+          Midea
+        </text>
+      </Frame>
+    );
+  }
+
+  if (id === "cnooc") {
+    return (
+      <Frame spine="#004B87" ticker="0883.HK">
+        <g transform="translate(0, 2)">
+          <circle cx="47" cy="40" r="18" fill="none" stroke="#004B87" strokeWidth="2.4" />
+          <path d="M31 46 Q47 38 63 46" fill="none" stroke="#D91E2A" strokeWidth="2.6" strokeLinecap="round" />
+          <text
+            x="47"
+            y="41"
+            textAnchor="middle"
+            fill="#004B87"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="10.5"
+            fontWeight="800"
+            letterSpacing="0.04em"
+          >
+            CNOOC
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "zijin") {
+    return (
+      <Frame spine="#C89B3C" ticker="601899">
+        <g transform="translate(0, 2)">
+          <polygon points="47,21 66,41 47,61 28,41" fill="none" stroke="#C89B3C" strokeWidth="2.8" />
+          <polygon points="47,29 58,41 47,53 36,41" fill="#A61C24" />
+          <circle cx="47" cy="41" r="3.5" fill="#F4D37B" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "wuxi") {
+    return (
+      <Frame spine="#0066B3" ticker="2359.HK">
+        <g transform="translate(0, 2)">
+          <text
+            x="47"
+            y="45"
+            textAnchor="middle"
+            fill="#0066B3"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="17"
+            fontWeight="800"
+            letterSpacing="-0.02em"
+          >
+            WuXi
+          </text>
+          <path d="M27 53 Q37 48 47 53 T67 53" fill="none" stroke="#00A651" strokeWidth="2.2" strokeLinecap="round" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "luxshare") {
+    return (
+      <Frame spine="#005BAC" ticker="002475">
+        <g transform="translate(0, 2)">
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#005BAC"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="17"
+            fontWeight="800"
+            letterSpacing="0.04em"
+          >
+            LUX
+          </text>
+          <line x1="27" y1="53" x2="67" y2="53" stroke="#E60012" strokeWidth="2.6" strokeLinecap="round" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "fuyao") {
+    return (
+      <Frame spine="#004B97" ticker="600660">
+        <g transform="translate(0, 2)">
+          <polygon points="47,22 69,41 47,60 25,41" fill="none" stroke="#004B97" strokeWidth="2.6" />
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#004B97"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="15"
+            fontWeight="800"
+            letterSpacing="0.05em"
+          >
+            FY
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "yangtze") {
+    return (
+      <Frame spine="#0066B3" ticker="600900">
+        <g transform="translate(0, 2)">
+          <text
+            x="47"
+            y="43"
+            textAnchor="middle"
+            fill="#0066B3"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="14.5"
+            fontWeight="800"
+            letterSpacing="0.04em"
+          >
+            CYPC
+          </text>
+          <path d="M25 51 Q36 46 47 51 T69 51" fill="none" stroke="#009FE3" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M28 57 Q38 53 47 57 T66 57" fill="none" stroke="#0066B3" strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "hog") {
+    return (
+      <Frame spine="#C8102E" ticker="002714">
+        {/* Muyuan Foods institutional crest */}
+        <g transform="translate(0, 2)">
+          <rect x="27" y="24" width="40" height="36" rx="5" fill="#C8102E" />
+          <text
+            x="47"
+            y="47"
+            textAnchor="middle"
+            fill="#ffffff"
+            fontFamily="var(--font-editorial), Songti SC, serif"
+            fontSize="16"
+            fontWeight="700"
+            letterSpacing="0.04em"
+          >
+            牧原
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "shosha") {
+    return (
+      <Frame spine="#1D2C59" ticker="JP·5">
+        <g transform="translate(0, 2)">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <rect
+              key={i}
+              x={24 + i * 10}
+              y={26 + (i % 2) * 8}
+              width="7"
+              height={32 - (i % 2) * 8}
+              rx="1.5"
+              fill={i === 2 ? "#C8102E" : "#1D2C59"}
+            />
+          ))}
+        </g>
+      </Frame>
+    );
+  }
+
+  // ── Industry & Allocation Reports (Crisp Editorial Industry Icons) ────────
   if (id === "mining") {
     return (
-      <Frame>
-        <Bars items={[{ h: 46, color: copper }, { h: 32, color: green }]} />
+      <Frame spine="#B45309" ticker="MINING">
+        {/* Faceted mineral crystal / ore cluster */}
+        <g transform="translate(0, 2)" strokeLinecap="round" strokeLinejoin="round">
+          <polygon
+            points="47,20 62,33 57,57 37,57 32,33"
+            fill="#FEF3C7"
+            stroke="#B45309"
+            strokeWidth="2.2"
+          />
+          <polygon points="47,20 55,35 47,57 39,35" fill="#D97706" opacity="0.28" />
+          <line x1="32" y1="33" x2="62" y2="33" stroke="#B45309" strokeWidth="1.6" />
+          <line x1="47" y1="20" x2="47" y2="57" stroke="#B45309" strokeWidth="1.6" />
+          <line x1="39" y1="33" x2="37" y2="57" stroke="#B45309" strokeWidth="1.3" opacity="0.7" />
+          <line x1="55" y1="33" x2="57" y2="57" stroke="#B45309" strokeWidth="1.3" opacity="0.7" />
+          <path d="M26 62 H68" stroke="#92400E" strokeWidth="2" opacity="0.5" />
+        </g>
       </Frame>
     );
   }
   if (id === "metals") {
     return (
-      <Frame>
-        <circle cx="34" cy="38" r="10" fill={copper} />
-        <circle cx="58" cy="46" r="7" fill={green} />
-        <circle cx="40" cy="66" r="5" fill={ink} />
-        <circle cx="62" cy="70" r="8" fill="none" stroke={copper} strokeWidth="2" />
+      <Frame spine="#B45309" ticker="METALS">
+        {/* Stacked metal ingots */}
+        <g transform="translate(0, 2)" strokeLinecap="round" strokeLinejoin="round">
+          <polygon points="34,27 60,27 64,38 30,38" fill="#FDE68A" stroke="#B45309" strokeWidth="2" />
+          <polygon points="24,45 48,45 51,56 21,56" fill="#FDBA74" stroke="#C2410C" strokeWidth="2" />
+          <polygon points="46,45 70,45 73,56 43,56" fill="#E5E7EB" stroke="#475569" strokeWidth="2" />
+        </g>
       </Frame>
     );
   }
   if (id === "pharma") {
     return (
-      <Frame>
-        <circle cx="36" cy="58" r="14" fill={green} />
-        <circle cx="60" cy="42" r="22" fill={copper} opacity="0.9" />
+      <Frame spine="#0E7490" ticker="PHARMA">
+        {/* Clean medical capsule + precision cross */}
+        <g transform="translate(0, 2)" strokeLinecap="round" strokeLinejoin="round">
+          <g transform="rotate(-38 47 42)">
+            <rect x="30" y="32" width="34" height="20" rx="10" fill="#ECFEFF" stroke="#0E7490" strokeWidth="2.2" />
+            <path d="M47 32 H54 A10 10 0 0 1 54 52 H47 Z" fill="#0E7490" />
+            <line x1="36" y1="38" x2="43" y2="38" stroke="#0E7490" strokeWidth="1.6" opacity="0.5" />
+          </g>
+          {/* Medical cross accent */}
+          <circle cx="62" cy="55" r="7.5" fill={coverBg} stroke="#DC2626" strokeWidth="1.6" />
+          <path d="M62 51.5 V58.5 M58.5 55 H65.5" stroke="#DC2626" strokeWidth="2" />
+        </g>
       </Frame>
     );
   }
   if (id === "solar") {
     return (
-      <Frame>
-        <circle cx="44" cy="34" r="12" fill="none" stroke={copper} strokeWidth="2" />
-        {[0, 45, 90, 135].map((deg) => {
-          const rad = (deg * Math.PI) / 180;
-          const x1 = 44 + Math.cos(rad) * 16;
-          const y1 = 34 + Math.sin(rad) * 16;
-          const x2 = 44 + Math.cos(rad) * 22;
-          const y2 = 34 + Math.sin(rad) * 22;
-          return <line key={deg} x1={x1} y1={y1} x2={x2} y2={y2} stroke={copper} strokeWidth="2" />;
-        })}
-        <rect x="28" y="68" width="28" height="8" rx="2" fill={green} />
-        <rect x="28" y="80" width="12" height="8" rx="2" fill={copper} />
+      <Frame spine="#D97706" ticker="SOLAR">
+        {/* Sun + tilted photovoltaic solar panel grid */}
+        <g transform="translate(0, 2)" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="58" cy="26" r="6" fill="#FDE68A" stroke="#D97706" strokeWidth="2" />
+          <path d="M58 16 V17.5 M66 26 H67.5 M64 20 L65.2 18.8 M52 20 L50.8 18.8" stroke="#D97706" strokeWidth="1.7" />
+          <polygon points="27,37 61,37 67,58 21,58" fill="#E0F2FE" stroke="#0369A1" strokeWidth="2.2" />
+          <line x1="24" y1="47.5" x2="64" y2="47.5" stroke="#0369A1" strokeWidth="1.5" />
+          <line x1="38" y1="37" x2="35" y2="58" stroke="#0369A1" strokeWidth="1.5" />
+          <line x1="50" y1="37" x2="53" y2="58" stroke="#0369A1" strokeWidth="1.5" />
+          <path d="M44 58 V64 M36 64 H52" stroke="#0369A1" strokeWidth="2" />
+        </g>
       </Frame>
     );
   }
   if (id === "robots") {
     return (
-      <Frame>
-        <rect x="26" y="34" width="14" height="18" rx="3" fill={green} />
-        <circle cx="33" cy="28" r="5" fill={green} />
-        <rect x="50" y="46" width="12" height="14" rx="2" fill={copper} />
-        <circle cx="56" cy="41" r="4" fill={copper} />
-        <line x1="22" y1="82" x2="70" y2="82" stroke={line} strokeWidth="2" />
+      <Frame spine="#334155" ticker="ROBOTS">
+        {/* Clean modern humanoid robot head + visor */}
+        <g transform="translate(0, 2)" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="47" y1="20" x2="47" y2="26" stroke="#334155" strokeWidth="2.2" />
+          <circle cx="47" cy="18.5" r="2.2" fill="#0F6349" />
+          <rect x="28" y="26" width="38" height="28" rx="8" fill="#F1F5F9" stroke="#334155" strokeWidth="2.2" />
+          <rect x="34" y="34" width="26" height="10" rx="4" fill="#1E293B" />
+          <circle cx="41" cy="39" r="2.3" fill="#38BDF8" />
+          <circle cx="53" cy="39" r="2.3" fill="#38BDF8" />
+          <line x1="24" y1="37" x2="28" y2="37" stroke="#334155" strokeWidth="2.4" />
+          <line x1="66" y1="37" x2="70" y2="37" stroke="#334155" strokeWidth="2.4" />
+          <path d="M36 61 C36 56, 58 56, 58 61" fill="none" stroke="#334155" strokeWidth="2.2" />
+        </g>
       </Frame>
     );
   }
   if (id === "semiconductor") {
     return (
-      <Frame>
-        <rect x="24" y="28" width="40" height="10" rx="2" fill={green} />
-        <rect x="30" y="44" width="28" height="10" rx="2" fill={copper} />
-        <rect x="36" y="60" width="16" height="10" rx="2" fill={ink} />
-        <rect x="40" y="76" width="8" height="10" rx="2" fill={green} />
-      </Frame>
-    );
-  }
-  if (id === "moutai") {
-    return (
-      <Frame>
-        <rect x="34" y="28" width="28" height="52" rx="10" fill="none" stroke={copper} strokeWidth="3" />
-        <rect x="42" y="36" width="12" height="28" rx="4" fill={green} />
-        <circle cx="48" cy="24" r="4" fill={copper} />
-      </Frame>
-    );
-  }
-  if (id === "hog") {
-    return (
-      <Frame>
-        <ellipse cx="48" cy="58" rx="22" ry="14" fill={copper} opacity="0.85" />
-        <circle cx="34" cy="52" r="8" fill={green} />
-        <circle cx="28" cy="48" r="3" fill={ink} />
-      </Frame>
-    );
-  }
-  if (id === "meituan") {
-    return (
-      <Frame>
-        <circle cx="30" cy="70" r="8" fill={green} />
-        <circle cx="48" cy="58" r="11" fill={copper} />
-        <circle cx="66" cy="44" r="14" fill={ink} opacity="0.85" />
-      </Frame>
-    );
-  }
-  if (id === "midea") {
-    return (
-      <Frame>
-        <rect x="28" y="34" width="40" height="36" rx="6" fill="none" stroke={green} strokeWidth="2" />
-        <path d="M34 52 Q48 34 62 52" fill="none" stroke={copper} strokeWidth="3" />
-        <circle cx="48" cy="52" r="3" fill={ink} />
-      </Frame>
-    );
-  }
-  if (id === "anthropic") {
-    return (
-      <Frame>
-        <path d="M26 76 L44 26 L52 26 L34 76 Z" fill={green} />
-        <path d="M46 26 L54 26 L70 76 L62 76 Z" fill={copper} />
-        <rect x="34" y="56" width="26" height="5" rx="2" fill={ink} />
-        <circle cx="48" cy="20" r="3.5" fill={copper} />
-        <circle cx="28" cy="84" r="3" fill={green} />
-        <circle cx="66" cy="84" r="3" fill={ink} />
-      </Frame>
-    );
-  }
-  if (id === "spacex-tesla") {
-    return (
-      <Frame>
-        <ellipse cx="48" cy="54" rx="26" ry="12" transform="rotate(-24 48 54)" fill="none" stroke={copper} strokeWidth="2.5" />
-        <circle cx="40" cy="58" r="11" fill={green} opacity="0.92" />
-        <circle cx="58" cy="48" r="9" fill={copper} opacity="0.92" />
-        <path d="M48 20 L54 34 L48 31 L42 34 Z" fill={ink} />
-        <line x1="48" y1="31" x2="48" y2="82" stroke={ink} strokeWidth="1.8" strokeDasharray="3 3" />
-      </Frame>
-    );
-  }
-  if (id === "google") {
-    return (
-      <Frame>
-        <path
-          d="M 62 39 A 18 18 0 1 0 66 54 L 50 54"
-          fill="none"
-          stroke={green}
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <rect x="28" y="76" width="10" height="8" rx="2" fill={copper} />
-        <rect x="42" y="72" width="10" height="12" rx="2" fill={green} />
-        <rect x="56" y="66" width="10" height="18" rx="2" fill={ink} />
-      </Frame>
-    );
-  }
-  if (id === "berkshire") {
-    return (
-      <Frame>
-        <polygon points="48,20 22,36 74,36" fill={green} />
-        <rect x="24" y="36" width="48" height="4" rx="1" fill={ink} />
-        <rect x="28" y="43" width="8" height="33" rx="1.5" fill={green} />
-        <rect x="44" y="43" width="8" height="33" rx="1.5" fill={copper} />
-        <rect x="60" y="43" width="8" height="33" rx="1.5" fill={ink} />
-        <rect x="22" y="78" width="52" height="5" rx="1.5" fill={ink} />
-      </Frame>
-    );
-  }
-  if (id === "intel") {
-    return (
-      <Frame>
-        <rect x="26" y="28" width="44" height="44" rx="6" fill={green} />
-        <rect x="35" y="37" width="26" height="26" rx="3" fill={paper} />
-        <rect x="41" y="43" width="14" height="14" rx="2" fill={copper} />
-        {[34, 44, 54, 62].map((pos) => (
-          <g key={pos} stroke={ink} strokeWidth="2.5" strokeLinecap="round">
-            <line x1={pos} y1="20" x2={pos} y2="27" />
-            <line x1={pos} y1="73" x2={pos} y2="80" />
-            <line x1="18" y1={pos} x2="25" y2={pos} />
-            <line x1="71" y1={pos} x2="78" y2={pos} />
-          </g>
-        ))}
-      </Frame>
-    );
-  }
-  if (id === "catl") {
-    return (
-      <Frame>
-        <rect x="40" y="20" width="16" height="6" rx="2" fill={ink} />
-        <rect x="26" y="26" width="44" height="56" rx="6" fill="none" stroke={green} strokeWidth="3" />
-        <rect x="33" y="34" width="30" height="10" rx="2" fill={copper} />
-        <rect x="33" y="49" width="30" height="10" rx="2" fill={green} />
-        <rect x="33" y="64" width="30" height="10" rx="2" fill={green} opacity="0.65" />
-      </Frame>
-    );
-  }
-  if (id === "wuxi") {
-    return (
-      <Frame>
-        <polygon points="48,22 66,32 66,52 48,62 30,52 30,32" fill="none" stroke={green} strokeWidth="3" />
-        <circle cx="48" cy="42" r="7" fill={copper} />
-        <line x1="48" y1="62" x2="48" y2="76" stroke={ink} strokeWidth="2.5" />
-        <circle cx="34" cy="76" r="4.5" fill={green} />
-        <circle cx="48" cy="79" r="4.5" fill={ink} />
-        <circle cx="62" cy="76" r="4.5" fill={copper} />
-        <line x1="38" y1="76" x2="58" y2="76" stroke={line} strokeWidth="2" />
-      </Frame>
-    );
-  }
-  if (id === "luxshare") {
-    return (
-      <Frame>
-        <rect x="24" y="28" width="16" height="48" rx="4" fill={green} />
-        <rect x="56" y="28" width="16" height="48" rx="4" fill={copper} />
-        <line x1="40" y1="38" x2="56" y2="38" stroke={ink} strokeWidth="3" strokeLinecap="round" />
-        <line x1="40" y1="52" x2="56" y2="52" stroke={ink} strokeWidth="3" strokeLinecap="round" />
-        <line x1="40" y1="66" x2="56" y2="66" stroke={ink} strokeWidth="3" strokeLinecap="round" />
-        <circle cx="32" cy="52" r="3" fill={paper} />
-        <circle cx="64" cy="52" r="3" fill={paper} />
+      <Frame spine="#0F6349" ticker="SEMI">
+        {/* Precision silicon microchip / IC die */}
+        <g transform="translate(0, 2)" strokeLinecap="round" strokeLinejoin="round">
+          {[37, 47, 57].map((pos) => (
+            <g key={pos} stroke="#0F6349" strokeWidth="2">
+              <line x1={pos} y1="20" x2={pos} y2="26" />
+              <line x1={pos} y1="56" x2={pos} y2="62" />
+              <line x1="26" y1={pos - 6} x2="32" y2={pos - 6} />
+              <line x1="62" y1={pos - 6} x2="68" y2={pos - 6} />
+            </g>
+          ))}
+          <rect x="32" y="26" width="30" height="30" rx="4" fill="#ECFDF5" stroke="#0F6349" strokeWidth="2.2" />
+          <rect x="39" y="33" width="16" height="16" rx="2" fill="#0F6349" />
+          <rect x="44" y="38" width="6" height="6" rx="1" fill="#D97706" />
+        </g>
       </Frame>
     );
   }
   if (id === "baijiu") {
     return (
-      <Frame>
-        <path d="M36 22 H60 L54 44 C54 52 42 52 42 44 Z" fill={copper} opacity="0.9" />
-        <line x1="48" y1="50" x2="48" y2="74" stroke={ink} strokeWidth="3" />
-        <rect x="34" y="74" width="28" height="5" rx="2" fill={green} />
-        <circle cx="48" cy="34" r="4" fill={paper} />
-      </Frame>
-    );
-  }
-  if (id === "amazon") {
-    return (
-      <Frame>
-        <rect x="24" y="24" width="14" height="24" rx="3" fill={green} />
-        <rect x="41" y="18" width="14" height="30" rx="3" fill={copper} />
-        <rect x="58" y="28" width="14" height="20" rx="3" fill={ink} />
-        <path d="M24 62 Q48 78 72 60" fill="none" stroke={copper} strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M66 57 L73 60 L69 67" fill="none" stroke={copper} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-        <line x1="26" y1="80" x2="70" y2="80" stroke={line} strokeWidth="2" strokeDasharray="3 3" />
-      </Frame>
-    );
-  }
-  if (id === "amd") {
-    return (
-      <Frame>
-        <polygon points="24,24 72,24 58,38 38,38" fill={green} />
-        <polygon points="72,24 72,72 58,58 58,38" fill={copper} />
-        <rect x="24" y="54" width="18" height="18" rx="2" fill={ink} />
-        <rect x="38" y="38" width="16" height="16" rx="2" fill="none" stroke={green} strokeWidth="2.2" />
-        <line x1="24" y1="80" x2="72" y2="80" stroke={line} strokeWidth="2" />
-      </Frame>
-    );
-  }
-  if (id === "cnooc") {
-    return (
-      <Frame>
-        <polygon points="48,18 38,44 58,44" fill="none" stroke={copper} strokeWidth="2.5" strokeLinejoin="round" />
-        <rect x="26" y="44" width="44" height="8" rx="2" fill={ink} />
-        <line x1="34" y1="52" x2="34" y2="70" stroke={green} strokeWidth="3" />
-        <line x1="62" y1="52" x2="62" y2="70" stroke={green} strokeWidth="3" />
-        <path d="M20 72 Q34 66 48 72 T76 72" fill="none" stroke={green} strokeWidth="2.5" strokeLinecap="round" />
-        <path d="M22 81 Q35 76 48 81 T74 81" fill="none" stroke={copper} strokeWidth="2" strokeLinecap="round" />
-      </Frame>
-    );
-  }
-  if (id === "nvda") {
-    return (
-      <Frame>
-        <rect x="24" y="24" width="48" height="48" rx="6" fill="none" stroke={green} strokeWidth="2.5" />
-        <rect x="33" y="33" width="30" height="30" rx="4" fill={green} />
-        <path d="M39 48 Q48 39 57 48 Q48 57 39 48 Z" fill={paper} />
-        <circle cx="48" cy="48" r="3.5" fill={copper} />
-        <line x1="34" y1="18" x2="34" y2="24" stroke={copper} strokeWidth="2.2" />
-        <line x1="48" y1="18" x2="48" y2="24" stroke={copper} strokeWidth="2.2" />
-        <line x1="62" y1="18" x2="62" y2="24" stroke={copper} strokeWidth="2.2" />
-        <line x1="34" y1="72" x2="34" y2="80" stroke={ink} strokeWidth="2.2" />
-        <line x1="48" y1="72" x2="48" y2="80" stroke={ink} strokeWidth="2.2" />
-        <line x1="62" y1="72" x2="62" y2="80" stroke={ink} strokeWidth="2.2" />
-      </Frame>
-    );
-  }
-  if (id === "tsmc") {
-    return (
-      <Frame>
-        <circle cx="48" cy="48" r="24" fill="none" stroke={copper} strokeWidth="2.5" />
-        <circle cx="48" cy="48" r="15" fill="none" stroke={green} strokeWidth="2" />
-        <line x1="32" y1="36" x2="64" y2="36" stroke={line} strokeWidth="1.5" />
-        <line x1="28" y1="48" x2="68" y2="48" stroke={line} strokeWidth="1.5" />
-        <line x1="32" y1="60" x2="64" y2="60" stroke={line} strokeWidth="1.5" />
-        <line x1="40" y1="28" x2="40" y2="68" stroke={line} strokeWidth="1.5" />
-        <line x1="56" y1="28" x2="56" y2="68" stroke={line} strokeWidth="1.5" />
-        <rect x="43" y="43" width="10" height="10" rx="2" fill={green} />
-        <line x1="26" y1="80" x2="70" y2="80" stroke={ink} strokeWidth="2" />
-      </Frame>
-    );
-  }
-  if (id === "tencent") {
-    return (
-      <Frame>
-        <circle cx="40" cy="46" r="16" fill={green} />
-        <circle cx="58" cy="58" r="12" fill={copper} opacity="0.92" />
-        <circle cx="35" cy="44" r="2.2" fill={paper} />
-        <circle cx="45" cy="44" r="2.2" fill={paper} />
-        <circle cx="55" cy="57" r="1.8" fill={paper} />
-        <circle cx="62" cy="57" r="1.8" fill={paper} />
-        <path d="M26 78 H70" stroke={ink} strokeWidth="2" strokeDasharray="3 3" />
-      </Frame>
-    );
-  }
-  if (id === "zijin") {
-    return (
-      <Frame>
-        <polygon points="48,20 70,56 26,56" fill="none" stroke={copper} strokeWidth="2.5" strokeLinejoin="round" />
-        <polygon points="48,30 62,54 34,54" fill={copper} opacity="0.88" />
-        <rect x="26" y="62" width="18" height="10" rx="2" fill={green} />
-        <rect x="48" y="62" width="22" height="10" rx="2" fill={ink} />
-        <line x1="24" y1="80" x2="72" y2="80" stroke={line} strokeWidth="2" />
-      </Frame>
-    );
-  }
-  if (id === "vrt") {
-    return (
-      <Frame>
-        <rect x="24" y="22" width="18" height="58" rx="3" fill={green} />
-        <rect x="48" y="22" width="22" height="24" rx="3" fill={copper} />
-        <rect x="48" y="52" width="22" height="28" rx="3" fill={ink} />
-        <path d="M29 36 L37 36 L32 48 L38 48 L29 64" fill="none" stroke={paper} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      </Frame>
-    );
-  }
-  if (id === "micron") {
-    return (
-      <Frame>
-        <rect x="24" y="24" width="48" height="14" rx="3" fill={green} />
-        <rect x="24" y="42" width="48" height="14" rx="3" fill={copper} />
-        <rect x="24" y="60" width="48" height="14" rx="3" fill={ink} />
-        <line x1="36" y1="24" x2="36" y2="74" stroke={paper} strokeWidth="1.8" />
-        <line x1="60" y1="24" x2="60" y2="74" stroke={paper} strokeWidth="1.8" />
-      </Frame>
-    );
-  }
-  if (id === "broadcom") {
-    return (
-      <Frame>
-        <circle cx="48" cy="52" r="24" fill="none" stroke={green} strokeWidth="3" />
-        <path d="M28 52 Q38 34 48 52 T68 52" fill="none" stroke={copper} strokeWidth="3" strokeLinecap="round" />
-        <circle cx="48" cy="52" r="4" fill={ink} />
-      </Frame>
-    );
-  }
-  if (id === "jpm") {
-    return (
-      <Frame>
-        <polygon points="48,20 72,34 24,34" fill={ink} />
-        <rect x="26" y="38" width="8" height="32" rx="1.5" fill={green} />
-        <rect x="44" y="38" width="8" height="32" rx="1.5" fill={copper} />
-        <rect x="62" y="38" width="8" height="32" rx="1.5" fill={green} />
-        <rect x="22" y="74" width="52" height="6" rx="1.5" fill={ink} />
-      </Frame>
-    );
-  }
-  if (id === "lilly") {
-    return (
-      <Frame>
-        <circle cx="40" cy="44" r="14" fill="none" stroke={green} strokeWidth="3" />
-        <circle cx="56" cy="56" r="14" fill="none" stroke={copper} strokeWidth="3" />
-        <circle cx="48" cy="50" r="4" fill={ink} />
-        <path d="M24 78 H72" stroke={line} strokeWidth="2" />
-      </Frame>
-    );
-  }
-  if (id === "alibaba") {
-    return (
-      <Frame>
-        <path d="M26 68 Q48 22 70 68" fill="none" stroke={copper} strokeWidth="3.5" strokeLinecap="round" />
-        <rect x="34" y="48" width="28" height="18" rx="4" fill={green} />
-        <circle cx="48" cy="30" r="4" fill={ink} />
-      </Frame>
-    );
-  }
-  if (id === "shosha") {
-    return (
-      <Frame>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <rect key={i} x={22 + i * 11} y={32 + (i % 2) * 10} width="8" height={42 - (i % 2) * 10} rx="2" fill={i === 0 ? copper : green} />
-        ))}
-        <line x1="20" y1="80" x2="74" y2="80" stroke={ink} strokeWidth="2" />
+      <Frame spine="#B81C22" ticker="BAIJIU">
+        {/* Classic porcelain baijiu bottle + small tasting cup */}
+        <g transform="translate(0, 2)" strokeLinecap="round" strokeLinejoin="round">
+          {/* Bottle */}
+          <rect x="37" y="19" width="10" height="5" rx="1.5" fill="#B81C22" />
+          <path
+            d="M38 24 V29 C38 31, 31 33, 31 38 V57 C31 60, 33 61, 36 61 H48 C51 61, 53 60, 53 57 V38 C53 33, 46 31, 46 29 V24 Z"
+            fill="#FFF7ED"
+            stroke="#B81C22"
+            strokeWidth="2.2"
+          />
+          <rect x="35" y="40" width="14" height="12" rx="1.5" fill="#B81C22" />
+          <line x1="38.5" y1="44" x2="45.5" y2="44" stroke="#FDE68A" strokeWidth="1.6" />
+          <line x1="39.5" y1="48" x2="44.5" y2="48" stroke="#FDE68A" strokeWidth="1.4" />
+          {/* Small tasting cup beside bottle */}
+          <path d="M58 49 H68 L66.5 59 C66.2 60.5, 65 61, 63 61 C61 61, 59.8 60.5, 59.5 59 Z" fill="#FEF3C7" stroke="#9A7B3E" strokeWidth="1.8" />
+        </g>
       </Frame>
     );
   }
   if (id === "roadmap2027") {
     return (
-      <Frame>
-        <rect x="24" y="66" width="10" height="16" rx="2" fill={ink} />
-        <rect x="36" y="54" width="10" height="28" rx="2" fill={copper} />
-        <rect x="48" y="42" width="10" height="40" rx="2" fill={green} />
-        <rect x="60" y="28" width="10" height="54" rx="2" fill={green} />
-        <path d="M24 24 L48 30 L70 18" fill="none" stroke={copper} strokeWidth="2.5" strokeLinecap="round" />
+      <Frame spine="#0F6349" ticker="2027">
+        {/* Strategic rising trend + milestone nodes */}
+        <g transform="translate(0, 2)" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M25 60 H69" stroke={coverLine} strokeWidth="1.6" />
+          <path d="M27 54 L40 45 L51 48 L65 26" fill="none" stroke="#0F6349" strokeWidth="2.6" />
+          <path d="M58 26 H65 V33" fill="none" stroke="#0F6349" strokeWidth="2.4" />
+          <circle cx="27" cy="54" r="3" fill={coverBg} stroke="#0F6349" strokeWidth="2" />
+          <circle cx="40" cy="45" r="3" fill={coverBg} stroke="#0F6349" strokeWidth="2" />
+          <circle cx="51" cy="48" r="3" fill={coverBg} stroke="#D97706" strokeWidth="2" />
+        </g>
       </Frame>
     );
   }
   if (id === "us-h2") {
     return (
-      <Frame>
-        <path d="M22 30 L38 66 L52 54 L70 36" fill="none" stroke={copper} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="38" cy="66" r="4" fill={ink} />
-        <circle cx="70" cy="36" r="4" fill={green} />
-        <line x1="22" y1="78" x2="72" y2="78" stroke={line} strokeWidth="2" strokeDasharray="3 3" />
-      </Frame>
-    );
-  }
-  if (id === "apple") {
-    return (
-      <Frame>
-        <circle cx="48" cy="58" r="24" fill="none" stroke={ink} strokeWidth="2.5" />
-        <path d="M48 34 C48 25 56 22 60 22 C59 29 53 33 48 34 Z" fill={green} />
-        <rect x="33" y="48" width="30" height="20" rx="4" fill={paper} stroke={copper} strokeWidth="2" />
-        <path d="M38 61 L44 55 L50 58 L58 51" fill="none" stroke={green} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        <line x1="22" y1="88" x2="74" y2="88" stroke={line} strokeWidth="2" strokeDasharray="3 3" />
-      </Frame>
-    );
-  }
-  if (id === "hynix") {
-    return (
-      <Frame>
-        {/* Stacked HBM4 memory layers with TSV interconnect pins */}
-        <rect x="24" y="68" width="48" height="10" rx="2.5" fill={ink} />
-        <rect x="24" y="54" width="48" height="10" rx="2.5" fill={green} />
-        <rect x="24" y="40" width="48" height="10" rx="2.5" fill={green} />
-        <rect x="24" y="26" width="48" height="10" rx="2.5" fill={copper} />
-        <line x1="36" y1="22" x2="36" y2="82" stroke={paper} strokeWidth="1.8" strokeDasharray="3 3" />
-        <line x1="60" y1="22" x2="60" y2="82" stroke={paper} strokeWidth="1.8" strokeDasharray="3 3" />
-      </Frame>
-    );
-  }
-  if (id === "yangtze") {
-    return (
-      <Frame>
-        {/* Cascading 3-tier hydro dam steps + flowing water curves */}
-        <path d="M22 34 H40 V50 H58 V66 H74 V80 H22 Z" fill={green} opacity="0.9" />
-        <path d="M22 44 Q32 40 40 46 T58 62 T74 74" fill="none" stroke={paper} strokeWidth="2.4" strokeLinecap="round" />
-        <path d="M26 24 H66" fill="none" stroke={copper} strokeWidth="2.5" strokeLinecap="round" strokeDasharray="4 4" />
-      </Frame>
-    );
-  }
-  if (id === "fuyao") {
-    return (
-      <Frame>
-        {/* Sleek automotive panoramic windshield & HUD reflection lines */}
-        <path d="M22 64 L34 32 H62 L74 64 Z" fill="none" stroke={ink} strokeWidth="2.6" strokeLinejoin="round" />
-        <path d="M28 58 L37 38 H59 L68 58 Z" fill={green} opacity="0.22" />
-        <line x1="36" y1="54" x2="50" y2="40" stroke={copper} strokeWidth="2.4" strokeLinecap="round" />
-        <line x1="48" y1="56" x2="60" y2="44" stroke={green} strokeWidth="2" strokeLinecap="round" />
-        <line x1="22" y1="74" x2="74" y2="74" stroke={line} strokeWidth="2" strokeDasharray="3 3" />
+      <Frame spine="#1E40AF" ticker="US·H2">
+        {/* Market candlestick bars */}
+        <g transform="translate(0, 2)" strokeLinecap="round">
+          <line x1="31" y1="26" x2="31" y2="58" stroke="#DC2626" strokeWidth="1.8" />
+          <rect x="27" y="34" width="8" height="16" rx="1.5" fill="#DC2626" />
+          <line x1="47" y1="30" x2="47" y2="60" stroke="#0F6349" strokeWidth="1.8" />
+          <rect x="43" y="36" width="8" height="15" rx="1.5" fill="#0F6349" />
+          <line x1="63" y1="20" x2="63" y2="52" stroke="#1E40AF" strokeWidth="1.8" />
+          <rect x="59" y="26" width="8" height="18" rx="1.5" fill="#1E40AF" />
+        </g>
       </Frame>
     );
   }
   if (id === "h1") {
     return (
-      <Frame>
-        <path d="M24 78 L40 62 L52 70 L68 36" fill="none" stroke={green} strokeWidth="3" />
-        <circle cx="68" cy="36" r="4" fill={copper} />
-        <path d="M24 48 L38 52 L50 40 L66 54" fill="none" stroke={copper} strokeWidth="2" />
+      <Frame spine="#0F6349" ticker="H1">
+        {/* Asset allocation donut chart */}
+        <g transform="translate(47, 42)">
+          <circle cx="0" cy="0" r="17" fill="none" stroke="#E2E8F0" strokeWidth="7" />
+          <circle
+            cx="0"
+            cy="0"
+            r="17"
+            fill="none"
+            stroke="#0F6349"
+            strokeWidth="7"
+            strokeDasharray="48 107"
+            transform="rotate(-90)"
+          />
+          <circle
+            cx="0"
+            cy="0"
+            r="17"
+            fill="none"
+            stroke="#D97706"
+            strokeWidth="7"
+            strokeDasharray="28 107"
+            strokeDashoffset="-52"
+            transform="rotate(-90)"
+          />
+        </g>
       </Frame>
     );
   }
   return (
-    <Frame>
-      <rect x="24" y="70" width="10" height="14" rx="2" fill={green} />
-      <rect x="38" y="56" width="10" height="28" rx="2" fill={copper} />
-      <rect x="52" y="42" width="10" height="42" rx="2" fill={green} />
-      <path d="M26 36 H64" fill="none" stroke={ink} strokeWidth="1.5" strokeDasharray="3 3" />
+    <Frame spine={green} ticker="MACRO">
+      {/* Global macro compass / globe */}
+      <g transform="translate(47, 42)" fill="none" stroke={green} strokeWidth="2">
+        <circle cx="0" cy="0" r="18" />
+        <ellipse cx="0" cy="0" rx="8.5" ry="18" />
+        <line x1="-18" y1="0" x2="18" y2="0" />
+        <path d="M-14 -9 Q0 -5 14 -9" />
+        <path d="M-14 9 Q0 5 14 9" />
+      </g>
     </Frame>
   );
 }

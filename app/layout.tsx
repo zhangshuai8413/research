@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Mono, Inter, Newsreader, Noto_Serif_SC } from "next/font/google";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { EnvTestBanner } from "@/components/EnvTestBanner";
 import { appEnv } from "@/lib/env";
@@ -13,6 +14,38 @@ import {
   THEMES,
 } from "@/lib/themes";
 import "./globals.css";
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-serif-latin",
+  display: "swap",
+});
+
+const notoSerifSC = Noto_Serif_SC({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-serif-cjk",
+  display: "swap",
+  preload: false,
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const FONT_VARS = `${newsreader.variable} ${notoSerifSC.variable} ${inter.variable} ${ibmPlexMono.variable}`;
 
 const NON_DEFAULT_THEMES = THEMES.map((t) => t.id)
   .filter((id) => id !== DEFAULT_THEME)
@@ -63,7 +96,7 @@ export function generateMetadata(): Metadata {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const showTestBanner = appEnv() === "test";
   return (
-    <html lang="zh" suppressHydrationWarning>
+    <html lang="zh" className={FONT_VARS} suppressHydrationWarning>
       <head>
         <meta itemProp="image" content={`${SITE_URL}/icon-512.png`} />
         <link
