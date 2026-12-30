@@ -210,10 +210,11 @@
 | P0 | `hynix.ts`（SK 海力士 000660.KS） | 待线上试读 | [x] | [ ] | [ ] | [ ] | 2026-12-18 中文优先上站，待试读放行后由 Gemini Task 补齐 `en`/`ja`/`ko`（韩语引流核心标的） |
 | P1 | `yangtze.ts`（长江电力 600900.SH） | 待线上试读 | [x] | [ ] | [ ] | [ ] | 2026-12-18 中文优先上站，待试读放行后由 Gemini Task 补齐 `en`/`ja`/`ko` |
 | P1 | `fuyao.ts`（福耀玻璃 600660.SH / 3606.HK） | 待线上试读 | [x] | [ ] | [ ] | [ ] | 2026-12-18 中文优先上站，待试读放行后由 Gemini Task 补齐 `en`/`ja`/`ko` |
+| P0 | `moutai.ts`（贵州茅台 600519.SH · 年终重构版） | 待线上试读 | [x] | [x] | [ ] | [ ] | 2026-12-30 全量重构（22亿募资vs4000亿分红宣言、人口变局与唯一破戒权、外层极简+折叠账本），中英已同步，待试读后补 `ja`/`ko` |
 
 ### T2 存量书库（13 本，均已中英双语稳定，列为第三批按需补齐 `ja`/`ko`）
 
-- 待按需出库：`amazon.ts`、`amd.ts`、`intel.ts`、`catl.ts`、`cnooc.ts`、`luxshare.ts`、`wuxi.ts`、`midea.ts`、`moutai.ts`、`baijiu.ts`、`hog.ts`、`pharma.ts`、`semiconductor.ts`（全部 `zh [x]`、`en [x]`、`ja [ ]`、`ko [ ]`）。
+- 待按需出库：`amazon.ts`、`amd.ts`、`intel.ts`、`catl.ts`、`cnooc.ts`、`luxshare.ts`、`wuxi.ts`、`midea.ts`、`baijiu.ts`、`hog.ts`、`pharma.ts`、`semiconductor.ts`（全部 `zh [x]`、`en [x]`、`ja [ ]`、`ko [ ]`）。
 
 ---
 
@@ -259,7 +260,7 @@
 - [x] `catl.ts`（宁德时代：0 处单位/黑话残留；已补 `cash-stress`、`hegemony` 两章 `deepDives`，2026-12-16）
 - [x] `zijin.ts`（紫金矿业：0 处单位/黑话残留；已补 `leakage-bridge`、`ah-compare` 两章 `deepDives`，2026-12-16）
 - [x] `pharma.ts`（全球医药：0 处单位/黑话残留；已补 `lens`、`beone-bridge` 两章 `deepDives`，2026-12-16）
-- [x] `moutai.ts`（贵州茅台出海：0 处单位/黑话残留；已补 `flywheel`、`redflags` 两章 `deepDives`，2026-12-16）
+- [x] `moutai.ts`（贵州茅台：2026-12-30 全量升级大白话通俗版 + 人口变局与未来买单人画像 + 可乐/烟草/爱马仕对比 + 12/26 渠道商会新政，补齐 `snapshot`/`bridge`/`flywheel`/`demographics`/`redflags` 五章 `deepDives` 与 10 条白酒词典）
 - [x] `midea.ts`（美的集团：0 处单位/黑话残留；已补 `global-shark`、`accounting-trap` 两章 `deepDives`，2026-12-16）
 - [x] `alibaba.ts`（阿里巴巴：0 处单位/黑话残留；已补 `verdict`、`balance-sotp` 两章 `deepDives`，2026-12-16）
 - [x] `hog.ts`（牧原/生猪：0 处单位/黑话残留；已补 `cost`、`redflags` 两章 `deepDives`，2026-12-16）

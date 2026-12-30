@@ -101,18 +101,18 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
   },
   moutai: {
     zh: {
-      oneLiner: "茅台在全行业暴跌时靠 i茅台直营把中间商厚利收了回来，眼下是一只 3.5%+ 高股息的稳健现金牛。",
-      what: "中国最头部的高端白酒龙头，2026 年直销占比首破 56%，把过去留给经销商的差价直接收进利润表。",
-      money: "毛利率近 90%，2025 分红 650 亿、2026 中期再派 320 亿，账上广义现金超 2,000 亿。",
-      watch: "飞天批价能不能稳在 1,650 元以上、i茅台直营转化率，以及 2027 年新三年分红规划。",
-      risk: "核心饮酒人群收缩、消费税改革后移，而海外占比仍仅 1.25% 短期难扛估值。",
+      oneLiner: "上市 25 年只拿过 22 亿、零再融资，却给股东分红超 4,000 亿（约 180 倍）！当光模块与芯片高位抽血几百亿后腰斩、大盘跌近两成时，茅台用逆势赢麻告诉你什么叫真价值。",
+      what: "往你兜里塞真钱而非向你伸手圈钱的印钞机：一瓶成本不到 60 元，开了它连平时不喝酒的人都想抿两口，过半已改由官方直卖。",
+      money: "每收 100 块净赚近 50 块纯利；近一年半现金分红近千亿（还自掏约 90 亿买股销毁），账上总现金池超 2,000 亿。",
+      watch: "飞天市场批价能不能稳在 1,650 元以上、家庭喜宴与新民企饭局接棒情况，以及 2027 年 4 月新三年分红承诺。",
+      risk: "60/70 后退休与出生人口跌破 800 万压缩饮酒总盘、消费税可能后移到零售端征收，海外仅占 1% 出头短期指望不上。",
     },
     en: {
-      oneLiner: "Moutai beat a sector rout by reclaiming distributor margins via iMoutai, acting as a 3.5%+ yield cash cow.",
-      what: "China's premier luxury liquor maker, lifting direct sales past 56% in 2026 to capture middleman profit.",
-      money: "Near-90% gross margins, RMB 65B FY25 dividends + record RMB 32B 2026 interim payout, RMB 206B cash pool.",
-      watch: "Feitian wholesale staying above RMB 1,650, iMoutai conversion, and the 2027–2029 dividend renewal.",
-      risk: "Shrinking core drinking cohorts, retail excise tax reform, and overseas still just 1.25% of sales.",
+      oneLiner: "Raised RMB 2.2B once with zero dilution in 25 years, while paying out RMB 400B+ (~180x)! As high-flying optical modules and chips diluted at peaks and crashed, Moutai proved what real value means.",
+      what: "A cash machine that pays you instead of tapping your wallet: <RMB 60 brewing cost, unmatched social mystique that even non-drinkers sip, and >56% sold direct.",
+      money: "Nearly 50% net margin; almost RMB 100B in cash dividends over 18 months plus ~RMB 9B share cancellations, backed by a RMB 200B+ cash pool.",
+      watch: "Feitian spot holding above RMB 1,650, family/new-economy banquet substitution, and the April 2027 dividend plan renewal.",
+      risk: "60s/70s retirement wave and births <8M shrinking total volume, potential retail excise tax reform, and overseas barely ~1% of sales.",
     },
   },
   hog: {

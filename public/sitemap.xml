@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://research.alan-design.win/zh</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh" />
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://research.alan-design.win/en</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh" />
@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://research.alan-design.win/ja</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh" />
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://research.alan-design.win/ko</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh" />
@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://research.alan-design.win/zh/updates</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/updates" />
@@ -57,7 +57,7 @@
   </url>
   <url>
     <loc>https://research.alan-design.win/en/updates</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/updates" />
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://research.alan-design.win/ja/updates</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/updates" />
@@ -79,7 +79,7 @@
   </url>
   <url>
     <loc>https://research.alan-design.win/ko/updates</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/updates" />
@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://research.alan-design.win/zh/about</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/about" />
@@ -99,12 +99,210 @@
   </url>
   <url>
     <loc>https://research.alan-design.win/en/about</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/about" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/about" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/about" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/zh/moutai</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/en/moutai</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/zh/moutai/snapshot</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/snapshot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/snapshot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/snapshot" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/en/moutai/snapshot</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/snapshot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/snapshot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/snapshot" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/zh/moutai/bridge</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/bridge" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/bridge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/bridge" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/en/moutai/bridge</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/bridge" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/bridge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/bridge" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/zh/moutai/flywheel</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/flywheel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/flywheel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/flywheel" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/en/moutai/flywheel</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/flywheel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/flywheel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/flywheel" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/zh/moutai/peers</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/peers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/peers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/peers" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/en/moutai/peers</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/peers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/peers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/peers" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/zh/moutai/volume</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/volume" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/volume" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/volume" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/en/moutai/volume</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/volume" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/volume" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/volume" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/zh/moutai/demographics</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/demographics" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/demographics" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/demographics" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/en/moutai/demographics</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/demographics" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/demographics" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/demographics" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/zh/moutai/overseas</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/overseas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/overseas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/overseas" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/en/moutai/overseas</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/overseas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/overseas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/overseas" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/zh/moutai/redflags</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/redflags" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/redflags" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/redflags" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/en/moutai/redflags</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/redflags" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/redflags" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/redflags" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/zh/moutai/governance</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/governance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/governance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/governance" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/en/moutai/governance</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/governance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/governance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/governance" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/zh/moutai/scenarios</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/scenarios" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/scenarios" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/scenarios" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/en/moutai/scenarios</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/scenarios" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/scenarios" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/scenarios" />
   </url>
   <url>
     <loc>https://research.alan-design.win/zh/hog</loc>
@@ -7287,204 +7485,6 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/semiconductor/playbook" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/semiconductor/playbook" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/semiconductor/playbook" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/zh/moutai</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/en/moutai</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/zh/moutai/snapshot</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/snapshot" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/snapshot" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/snapshot" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/en/moutai/snapshot</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/snapshot" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/snapshot" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/snapshot" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/zh/moutai/bridge</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/bridge" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/bridge" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/bridge" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/en/moutai/bridge</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/bridge" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/bridge" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/bridge" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/zh/moutai/flywheel</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/flywheel" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/flywheel" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/flywheel" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/en/moutai/flywheel</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/flywheel" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/flywheel" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/flywheel" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/zh/moutai/peers</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/peers" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/peers" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/peers" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/en/moutai/peers</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/peers" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/peers" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/peers" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/zh/moutai/volume</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/volume" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/volume" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/volume" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/en/moutai/volume</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/volume" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/volume" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/volume" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/zh/moutai/demographics</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/demographics" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/demographics" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/demographics" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/en/moutai/demographics</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/demographics" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/demographics" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/demographics" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/zh/moutai/overseas</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/overseas" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/overseas" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/overseas" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/en/moutai/overseas</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/overseas" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/overseas" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/overseas" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/zh/moutai/redflags</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/redflags" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/redflags" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/redflags" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/en/moutai/redflags</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/redflags" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/redflags" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/redflags" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/zh/moutai/governance</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/governance" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/governance" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/governance" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/en/moutai/governance</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/governance" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/governance" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/governance" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/zh/moutai/scenarios</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/scenarios" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/scenarios" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/scenarios" />
-  </url>
-  <url>
-    <loc>https://research.alan-design.win/en/moutai/scenarios</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/moutai/scenarios" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/moutai/scenarios" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/moutai/scenarios" />
   </url>
   <url>
     <loc>https://research.alan-design.win/zh/midea</loc>

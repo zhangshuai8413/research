@@ -17,7 +17,7 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   hog: "牧原股份：深渊出清与 A/H 折价",
   intel: "Intel（英特尔）：国家资本托底下的 IDM 2.0 反转",
   midea: "美的集团：千亿现金牛的全球化底色",
-  moutai: "贵州茅台：渠道收权与类债复利",
+  moutai: "贵州茅台：只拿 22 亿、分红四千亿，什么才是真价值？",
   pharma: "全球医药：支付天花板、出海算术与 10x 基因",
   semiconductor: "中国半导体：国产替代与国产算力",
   baijiu: "A 股白酒严选与山西汾酒：红利压舱石指南",

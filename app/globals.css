@@ -2245,6 +2245,8 @@ html[data-text-size="large"] .hall-search {
 /* ── Sticky Reader Bar & Continuous Chapter Stream ── */
 .reader-main,
 .book-main {
+  max-width: 820px;
+  margin-inline: auto;
   padding-top: 4px;
 }
 
@@ -9437,21 +9439,15 @@ html[data-text-size="large"] .gauges-title {
   display: none;
 }
 
-@media (min-width: 1320px) {
+@media (min-width: 1360px) {
   .reader-floating-toc {
     display: block;
     position: fixed;
-    top: 86px;
-    left: max(18px, calc(50% - 620px));
-    width: 216px;
+    top: 96px;
+    left: max(16px, calc(50% - 658px));
+    width: 212px;
     z-index: 26;
-    opacity: 0.72;
-    transition: opacity 0.18s ease, transform 0.18s ease;
-  }
-
-  .reader-floating-toc:hover,
-  .reader-floating-toc:focus-within {
-    opacity: 1;
+    transition: transform 0.18s ease;
   }
 
   .reader-floating-toc.is-collapsed {
@@ -9466,7 +9462,7 @@ html[data-text-size="large"] .gauges-title {
   padding: 7px 11px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--surface);
   color: var(--ink-soft);
   font-size: 12px;
   font-weight: 500;
@@ -9481,13 +9477,15 @@ html[data-text-size="large"] .gauges-title {
 }
 
 .reader-outline-panel {
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--surface) 97%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 10px;
   padding: 12px 10px 10px;
-  box-shadow: 0 6px 22px -14px var(--shadow-ink-md);
-  max-height: calc(100vh - 124px);
+  box-shadow: 0 8px 24px -14px var(--shadow-ink-md);
+  max-height: calc(100vh - 120px);
+  max-height: calc(100dvh - 120px);
   display: flex;
   flex-direction: column;
 }
@@ -9989,6 +9987,7 @@ html[data-text-size="large"] .gauges-title {
 .reader-outline-foot {
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -10018,18 +10017,19 @@ html[data-text-size="large"] .gauges-title {
 /* ── Typography Preferences (Measure, Font Style, Auto Dark) & TTS Player ── */
 :root[data-measure="wide"] .reader-main,
 :root[data-measure="wide"] .book-main {
-  max-width: 960px;
+  max-width: 1040px;
+  margin-inline: auto;
 }
 
-@media (min-width: 1320px) and (max-width: 1459px) {
+@media (min-width: 1360px) and (max-width: 1569px) {
   :root[data-measure="wide"] .reader-floating-toc {
     display: none;
   }
 }
 
-@media (min-width: 1460px) {
+@media (min-width: 1570px) {
   :root[data-measure="wide"] .reader-floating-toc {
-    left: max(16px, calc(50% - 716px));
+    left: max(16px, calc(50% - 768px));
   }
 }
 

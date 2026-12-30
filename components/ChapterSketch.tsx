@@ -1025,26 +1025,26 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
     if (chapterId === "snapshot" || chapterId === "bridge" || chapterId === "flywheel") {
       return (
         <Frame>
-          <rect x="14" y="18" width="88" height="52" rx="8" fill={green} />
-          <text x="58" y="38" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            {zh ? "Q3 净利转正" : "Q3 Net Growth"}
+          <rect x="14" y="18" width="92" height="52" rx="8" fill={green} />
+          <text x="60" y="38" textAnchor="middle" fill={paper} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "只融资 22 亿" : "Raised ¥2.2B"}
           </text>
-          <text x="58" y="56" textAnchor="middle" fill={paper} fontSize="12" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            +3.78%
+          <text x="60" y="56" textAnchor="middle" fill={paper} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "分红超 4,000 亿" : "Paid ¥400B+"}
           </text>
           <rect x="116" y="18" width="88" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
-          <text x="160" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            {zh ? "9M26 直销占比" : "9M26 Direct"}
+          <text x="160" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "25 年再融资" : "25Y Dilution"}
           </text>
-          <text x="160" y="56" textAnchor="middle" fill={green} fontSize="12" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            56.36%
+          <text x="160" y="56" textAnchor="middle" fill={green} fontSize="10.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "0 元（不圈钱）" : "Zero"}
           </text>
-          <rect x="218" y="18" width="88" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
-          <text x="262" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            {zh ? "i茅台同比" : "iMoutai YoY"}
+          <rect x="214" y="18" width="92" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
+          <text x="260" y="38" textAnchor="middle" fill={ink} fontSize="9.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "自己直卖占比" : "Direct Share"}
           </text>
-          <text x="262" y="56" textAnchor="middle" fill={copper} fontSize="12" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            +361%
+          <text x="260" y="56" textAnchor="middle" fill={copper} fontSize="10.8" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
+            {zh ? "超 56% 收差价" : ">56% Direct"}
           </text>
         </Frame>
       );
@@ -1054,17 +1054,17 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
         <Frame>
           <rect x="14" y="18" width="138" height="52" rx="8" fill={paper} stroke={green} strokeWidth="2" />
           <text x="83" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            {zh ? "广义现金池（含拆出）" : "Total Cash Pool"}
+            {zh ? "账上总现金家底" : "Total Cash Pool"}
           </text>
           <text x="83" y="56" textAnchor="middle" fill={green} fontSize="11.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            {zh ? "2,059.8 亿" : "RMB 206B"}
+            {zh ? "超 2,000 亿元" : "RMB 206B"}
           </text>
           <rect x="168" y="18" width="138" height="52" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
           <text x="237" y="38" textAnchor="middle" fill={ink} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            {zh ? "9M26 海外占比" : "9M26 Overseas"}
+            {zh ? "卖到国外的酒" : "Overseas Share"}
           </text>
           <text x="237" y="56" textAnchor="middle" fill={copper} fontSize="11.5" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-            {zh ? "1.25%（免费期权）" : "1.25% (Free Option)"}
+            {zh ? "仅占 1% 出头" : "Just ~1.3%"}
           </text>
         </Frame>
       );
@@ -1073,17 +1073,17 @@ function sketchFor(bookId: string, chapterId: string, locale: string) {
       <Frame>
         <rect x="14" y="20" width="144" height="48" rx="8" fill={green} />
         <text x="86" y="40" textAnchor="middle" fill={paper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-          {zh ? "2026 中期分红新高" : "2026 Interim Payout"}
+          {zh ? "每年利润分红比例" : "Dividend Payout"}
         </text>
         <text x="86" y="57" textAnchor="middle" fill={paper} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-          {zh ? "320.02 亿 · 75%+下限" : "RMB 32B · ≥75% Floor"}
+          {zh ? "近八成现金分掉" : "~79% Cash Payout"}
         </text>
         <rect x="170" y="20" width="136" height="48" rx="8" fill={paper} stroke={copper} strokeWidth="2" />
         <text x="238" y="40" textAnchor="middle" fill={copper} fontSize="10" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-          {zh ? "左侧击球区" : "Target Entry Zone"}
+          {zh ? "划算捡漏买点" : "Target Entry Zone"}
         </text>
         <text x="238" y="57" textAnchor="middle" fill={ink} fontSize="11" fontFamily="ui-sans-serif, system-ui" fontWeight="700">
-          {zh ? "1,200–1,300 元" : "RMB 1,200–1,300"}
+          {zh ? "1,200–1,350 元" : "RMB 1,200–1,350"}
         </text>
       </Frame>
     );

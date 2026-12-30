@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { Chart, Sparkline } from "@/components/Chart";
 import { DeepDiveSection } from "@/components/DeepDiveSection";
@@ -85,8 +86,31 @@ function AppendixDrawer({
   appendix: ChapterAppendix;
   locale: Locale;
 }) {
+  const detailsRef = useRef<HTMLDetailsElement | null>(null);
+
+  useEffect(() => {
+    const applyMode = (expanded: boolean) => {
+      if (detailsRef.current) {
+        detailsRef.current.open = expanded;
+      }
+    };
+    try {
+      if (window.localStorage.getItem("research-deepdive-mode") === "expanded") {
+        applyMode(true);
+      }
+    } catch {
+      // ignore storage errors
+    }
+    const onDensityChange = (event: Event) => {
+      const detail = (event as CustomEvent<{ mode?: string }>).detail;
+      applyMode(detail?.mode === "expanded");
+    };
+    window.addEventListener("research:density-change", onDensityChange);
+    return () => window.removeEventListener("research:density-change", onDensityChange);
+  }, []);
+
   return (
-    <details className="chapter-appendix">
+    <details ref={detailsRef} className="chapter-appendix">
       <summary className="chapter-appendix-summary">{appendix.title}</summary>
       <div className="chapter-appendix-body">
         {appendix.intro ? (
