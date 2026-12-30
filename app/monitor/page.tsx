@@ -185,6 +185,7 @@ const EVENT_LABELS: Record<string, string> = {
   chapter_vote: "章末看懂了赞/踩",
   feedback_submit: "提问反馈提交",
   copy_text: "划词复制金句",
+  geo_locate: "主动定位项目城市",
   js_error: "前端 JS 异常",
 };
 
@@ -334,7 +335,10 @@ export default function AdminAnalyticsPage() {
   const [filterVendor, setFilterVendor] = useState("all");
   const [filterOs, setFilterOs] = useState("all");
   const [filterHost, setFilterHost] = useState("all");
-  const [filterSpecial, setFilterSpecial] = useState<"all" | "proxy" | "multi_ip" | "same_fp">("all");
+  const [filterTz, setFilterTz] = useState("all");
+  const [filterSpecial, setFilterSpecial] = useState<
+    "all" | "proxy" | "datacenter" | "spoof" | "multi_ip" | "same_fp"
+  >("all");
   const [mergeByDeviceFp, setMergeByDeviceFp] = useState(false);
   const [activeVisitor, setActiveVisitor] = useState<RecentVisit | null>(null);
   const [ignoreSelf, setIgnoreSelf] = useState(false);
@@ -430,6 +434,7 @@ export default function AdminAnalyticsPage() {
       setFilterVendor("all");
       setFilterOs("all");
       setFilterHost("all");
+      setFilterTz("all");
       void loadFeedback();
     },
     [appId, from, to, loadFeedback, loadSubscribers],
@@ -1113,6 +1118,13 @@ export default function AdminAnalyticsPage() {
               .filter((x): x is string => Boolean(x)),
           ),
         );
+        const tzOptions = Array.from(
+          new Set(
+            baseVisits
+              .map((v) => v.tech?.tz || (v.tech?.cfTz ? `${v.tech.cfTz} (IP)` : undefined))
+              .filter((x): x is string => Boolean(x)),
+          ),
+        );
 
         const q = visitQuery.trim().toLowerCase().replace(/^#/, "");
         const allVisits = baseVisits.filter((v) => {
@@ -1123,7 +1135,17 @@ export default function AdminAnalyticsPage() {
             const h = t?.appHost || t?.browser.split(" ")[0];
             if (h !== filterHost) return false;
           }
+          if (filterTz !== "all") {
+            const tzVal = t?.tz || (t?.cfTz ? `${t.cfTz} (IP)` : "");
+            if (filterTz === "__missing__") {
+              if (tzVal) return false;
+            } else if (tzVal !== filterTz) {
+              return false;
+            }
+          }
           if (filterSpecial === "proxy" && !t?.isProxySuspected) return false;
+          if (filterSpecial === "datacenter" && !t?.isDatacenter) return false;
+          if (filterSpecial === "spoof" && !t?.isSpoofedOrAutomated) return false;
           if (filterSpecial === "multi_ip" && (v.ipHistory?.length ?? 0) <= 1) return false;
           if (filterSpecial === "same_fp") {
             const fp = t?.deviceFp;
@@ -1145,6 +1167,7 @@ export default function AdminAnalyticsPage() {
               t?.isp,
               t?.screen,
               t?.tz,
+              t?.cfTz,
               t?.lang,
               t?.deviceFp,
               ...(v.ipHistory ?? []).map((r) => `${r.location} ${r.ip} ${r.isp ?? ""}`),
@@ -1162,6 +1185,7 @@ export default function AdminAnalyticsPage() {
           filterVendor !== "all" ||
           filterOs !== "all" ||
           filterHost !== "all" ||
+          filterTz !== "all" ||
           filterSpecial !== "all";
 
         const totalVisits = allVisits.length;
@@ -1235,7 +1259,7 @@ export default function AdminAnalyticsPage() {
                   setVisitQuery(e.target.value);
                   setVisitPage(1);
                 }}
-                placeholder="搜机型 / 代号 / 城市 / 运营商 / IP / 设备码 #xxxx…"
+                placeholder="搜机型 / 城市 / 时区 / 运营商 / IP / 设备码 #xxxx…"
                 aria-label="搜索访客设备或地域特征"
               />
               <select
@@ -1284,9 +1308,27 @@ export default function AdminAnalyticsPage() {
                 ))}
               </select>
               <select
+                value={filterTz}
+                onChange={(e) => {
+                  setFilterTz(e.target.value);
+                  setVisitPage(1);
+                }}
+                aria-label="按用户时区筛选"
+              >
+                <option value="all">全部时区</option>
+                {tzOptions.map((tz) => (
+                  <option key={tz} value={tz}>
+                    {tz}
+                  </option>
+                ))}
+                <option value="__missing__">历史未采集时区</option>
+              </select>
+              <select
                 value={filterSpecial}
                 onChange={(e) => {
-                  setFilterSpecial(e.target.value as "all" | "proxy" | "multi_ip" | "same_fp");
+                  setFilterSpecial(
+                    e.target.value as "all" | "proxy" | "datacenter" | "spoof" | "multi_ip" | "same_fp",
+                  );
                   setVisitPage(1);
                 }}
                 aria-label="按跨 IP 或代理特征筛选"
@@ -1295,6 +1337,8 @@ export default function AdminAnalyticsPage() {
                 <option value="multi_ip">曾切换多个 IP</option>
                 <option value="same_fp">同设备指纹跨记录关联</option>
                 <option value="proxy">疑似国内挂代理</option>
+                <option value="datacenter">全部云机房 / VPN 节点</option>
+                <option value="spoof">疑似伪装 UA / 自动化</option>
               </select>
               <label className="admin-ignore-toggle" style={{ whiteSpace: "nowrap" }}>
                 <input
@@ -1316,6 +1360,7 @@ export default function AdminAnalyticsPage() {
                     setFilterVendor("all");
                     setFilterOs("all");
                     setFilterHost("all");
+                    setFilterTz("all");
                     setFilterSpecial("all");
                     setVisitPage(1);
                   }}
@@ -1329,7 +1374,7 @@ export default function AdminAnalyticsPage() {
                 <thead>
                   <tr>
                     <th>最近活跃</th>
-                    <th>地域 · 运营商 · IP</th>
+                    <th>地域 · 时区 · 运营商 · IP</th>
                     <th>品牌机型 · 系统 · 宿主渠道</th>
                     <th>近 24h / 时段频次</th>
                     <th>最近打开的作品 / 页面</th>
@@ -1372,14 +1417,48 @@ export default function AdminAnalyticsPage() {
                         <td style={{ whiteSpace: "nowrap" }}>
                           <div>
                             <span>{visit.location}</span>
-                            {tech?.isProxySuspected ? (
+                            {tech?.isSpoofedOrAutomated ? (
+                              <span
+                                className="admin-proxy-tag"
+                                title={tech.spoofReason || "疑似自动化脚本或伪装移动 UA"}
+                              >
+                                疑似伪装/脚本
+                              </span>
+                            ) : tech?.isProxySuspected ? (
                               <span
                                 className="admin-proxy-tag"
                                 title={tech.proxyReason || "疑似国内读者通过境外代理访问"}
                               >
                                 疑似代理
                               </span>
+                            ) : tech?.isDatacenter ? (
+                              <span
+                                className="admin-proxy-tag"
+                                title={`云主机或商业 VPN 机房网络 (${tech.isp || tech.rawIsp || "机房"})`}
+                              >
+                                机房/VPN
+                              </span>
                             ) : null}
+                          </div>
+                          <div style={{ fontSize: "12px", marginTop: "2px" }}>
+                            {tech?.tz ? (
+                              <span title={tech.cfTz ? `设备时区 ${tech.tz} / IP归属时区 ${tech.cfTz}` : `设备时区 ${tech.tz}`}>
+                                时区 <strong>{tech.tz}</strong>
+                                {tech.cfTz && tech.cfTz !== tech.tz ? (
+                                  <span style={{ color: "#b45309", marginLeft: "4px" }}>
+                                    (IP {tech.cfTz})
+                                  </span>
+                                ) : null}
+                              </span>
+                            ) : tech?.cfTz ? (
+                              <span className="muted" title="未上报设备时区，仅服务端 IP 时区">
+                                IP时区 {tech.cfTz}
+                              </span>
+                            ) : (
+                              <span className="muted" title="升级前历史记录未采集时区">
+                                历史未采集时区
+                              </span>
+                            )}
                           </div>
                           <div className="muted" style={{ fontSize: "12px" }}>
                             {tech?.isp ? `${tech.isp} · ` : ""}
@@ -1636,7 +1715,11 @@ export default function AdminAnalyticsPage() {
                                 <div className="admin-dossier-item">
                                   <span className="admin-dossier-label">屏幕分辨率 / 阅读视口</span>
                                   <span className="admin-dossier-val">
-                                    {t.screen ? `屏幕 ${t.screen}` : "未上报屏幕"}
+                                    {t.screen
+                                      ? `屏幕 ${t.screen}`
+                                      : t.isp || t.tz
+                                        ? "未上报屏幕"
+                                        : "升级前历史记录"}
                                     {t.viewport ? ` · 窗口 ${t.viewport}` : ""}
                                   </span>
                                 </div>
@@ -1649,7 +1732,8 @@ export default function AdminAnalyticsPage() {
                                       t.memoryGb ? `${t.memoryGb}GB 内存档` : undefined,
                                     ]
                                       .filter(Boolean)
-                                      .join(" · ") || "浏览器隐私隐藏"}
+                                      .join(" · ") ||
+                                      (t.isp || t.tz ? "浏览器隐私隐藏" : "升级前历史记录")}
                                   </span>
                                 </div>
                                 <div className="admin-dossier-item">
@@ -1665,16 +1749,15 @@ export default function AdminAnalyticsPage() {
                                       t.protocol,
                                     ]
                                       .filter(Boolean)
-                                      .join(" · ") || "本地或未知网络"}
+                                      .join(" · ") || "升级前历史记录（未采集运营商）"}
                                   </span>
                                 </div>
                                 <div className="admin-dossier-item">
                                   <span className="admin-dossier-label">代理判断 / 时区与语言</span>
                                   <span className="admin-dossier-val">
-                                    {t.isProxySuspected
-                                      ? `疑似国内代理 (${t.proxyReason})`
-                                      : "属地直连 / 一致"}
+                                    {t.networkVerifyLabel}
                                     {t.tz ? ` · ${t.tz}` : ""}
+                                    {t.cfTz && t.tz && t.cfTz !== t.tz ? ` (IP时区 ${t.cfTz})` : ""}
                                     {t.langs || t.lang ? ` · ${t.langs || t.lang}` : ""}
                                   </span>
                                 </div>
@@ -1934,7 +2017,20 @@ export default function AdminAnalyticsPage() {
                     {renderDimBars(ti.isps, 8)}
                   </div>
                   <div className="admin-tech-card">
-                    <h3>主流屏幕规格 &amp; 系统语言</h3>
+                    <h3>时区分布 · 屏幕规格 &amp; 系统语言</h3>
+                    {ti.timezones && ti.timezones.length ? (
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "10px" }}>
+                        {ti.timezones.slice(0, 8).map((tz) => (
+                          <span key={tz.name} className="sheet-pill is-good">
+                            {tz.name} ({tz.sessions})
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="muted" style={{ fontSize: "13px", marginTop: 0 }}>
+                        等待客户端时区数据上报（历史记录未采集）
+                      </p>
+                    )}
                     {ti.screens.length ? (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "10px" }}>
                         {ti.screens.slice(0, 8).map((sc) => (
@@ -1943,11 +2039,7 @@ export default function AdminAnalyticsPage() {
                           </span>
                         ))}
                       </div>
-                    ) : (
-                      <p className="muted" style={{ fontSize: "13px", marginTop: 0 }}>
-                        等待屏幕分辨率数据上报
-                      </p>
-                    )}
+                    ) : null}
                     {ti.languages.length ? (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
                         {ti.languages.map((lg) => (

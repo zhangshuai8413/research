@@ -109,8 +109,14 @@ export async function POST(request: Request) {
     typeof msRaw === "number" && Number.isFinite(msRaw)
       ? Math.max(0, Math.min(msRaw, 1000 * 60 * 60 * 6))
       : undefined;
+  const now = Date.now();
   const tsRaw = raw.ts;
-  const ts = typeof tsRaw === "number" && Number.isFinite(tsRaw) ? tsRaw : Date.now();
+  const ts =
+    typeof tsRaw === "number" &&
+    Number.isFinite(tsRaw) &&
+    Math.abs(now - tsRaw) <= 10 * 60 * 1000
+      ? tsRaw
+      : now;
 
   if (
     !isAllowedAppId(appId) ||
@@ -166,19 +172,21 @@ export async function POST(request: Request) {
     ]) {
       delete enriched[serverKey];
     }
+    const serverFields: Record<string, unknown> = {};
     if (cf) {
-      if (cf.country) enriched.cfCountry = String(cf.country).slice(0, 8);
-      if (cf.postalCode) enriched.cfPostal = String(cf.postalCode).slice(0, 16);
+      if (cf.country) serverFields.cfCountry = String(cf.country).slice(0, 8);
+      if (cf.postalCode) serverFields.cfPostal = String(cf.postalCode).slice(0, 16);
       if (cf.latitude && cf.longitude) {
-        enriched.cfCoords = `${String(cf.latitude).slice(0, 10)}, ${String(cf.longitude).slice(0, 10)}`;
+        serverFields.cfCoords = `${String(cf.latitude).slice(0, 10)}, ${String(cf.longitude).slice(0, 10)}`;
       }
-      if (typeof cf.asn === "number" && Number.isFinite(cf.asn)) enriched.asn = cf.asn;
-      if (cf.asOrganization) enriched.asOrg = String(cf.asOrganization).slice(0, 64);
-      if (cf.timezone) enriched.cfTz = String(cf.timezone).slice(0, 48);
-      if (cf.colo) enriched.colo = String(cf.colo).slice(0, 12);
-      if (cf.httpProtocol) enriched.httpProto = String(cf.httpProtocol).slice(0, 16);
-      if (cf.tlsVersion) enriched.tlsVer = String(cf.tlsVersion).slice(0, 16);
+      if (typeof cf.asn === "number" && Number.isFinite(cf.asn)) serverFields.asn = cf.asn;
+      if (cf.asOrganization) serverFields.asOrg = String(cf.asOrganization).slice(0, 64);
+      if (cf.timezone) serverFields.cfTz = String(cf.timezone).slice(0, 48);
+      if (cf.colo) serverFields.colo = String(cf.colo).slice(0, 12);
+      if (cf.httpProtocol) serverFields.httpProto = String(cf.httpProtocol).slice(0, 16);
+      if (cf.tlsVersion) serverFields.tlsVer = String(cf.tlsVersion).slice(0, 16);
     }
+    Object.assign(enriched, serverFields);
 
     // Fallback to HTTP Sec-CH-UA-* headers (especially helpful for cross-app hits like logoDesign)
     if (!enriched.chModel) {
@@ -214,7 +222,7 @@ export async function POST(request: Request) {
       }
     }
 
-    meta = sanitizeMeta(enriched) ?? meta;
+    meta = sanitizeMeta(enriched) ?? sanitizeMeta(serverFields);
   }
 
   const event: AnalyticsEvent = {

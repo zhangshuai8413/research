@@ -166,6 +166,9 @@ async function resolveStaticHardwareHints(): Promise<Record<string, unknown>> {
   if (typeof nav.maxTouchPoints === "number") {
     out.touch = nav.maxTouchPoints;
   }
+  if (nav.webdriver === true) {
+    out.webdriver = true;
+  }
 
   const gpu = readGpuRendererOnce();
   if (gpu) out.gpu = gpu;

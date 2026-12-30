@@ -137,6 +137,7 @@ export type TechEnvironmentInsights = {
   isps: DimensionStat[];
   screens: DimensionStat[];
   languages: DimensionStat[];
+  timezones?: DimensionStat[];
   themes: DimensionStat[];
   proxySessions: number;
   totalGeoSessions: number;

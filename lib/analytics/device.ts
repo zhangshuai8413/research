@@ -18,6 +18,7 @@ export type TelemetryMeta = {
   mem?: number;
   gpu?: string;
   touch?: number;
+  webdriver?: boolean;
   // Locale & Preferences
   tz?: string;
   lang?: string;
@@ -65,6 +66,7 @@ export type ParsedDeviceProfile = {
   memoryGb?: number;
   isp?: string;
   rawIsp?: string;
+  isDatacenter?: boolean;
   asn?: number;
   colo?: string;
   cfPostal?: string;
@@ -79,6 +81,10 @@ export type ParsedDeviceProfile = {
   perfInfo?: string;
   isProxySuspected?: boolean;
   proxyReason?: string;
+  isSpoofedOrAutomated?: boolean;
+  spoofReason?: string;
+  /** Clear, unambiguous human-readable verdict on timezone/IP/ISP consistency. */
+  networkVerifyLabel: string;
   /** Deterministic 6-hex hardware+environment signature for cross-IP device matching. */
   deviceFp?: string;
   fpConfidence?: "high" | "medium" | "low";
@@ -555,6 +561,62 @@ function computeDeviceFingerprint(params: {
   return { deviceFp: fp, fpConfidence };
 }
 
+function detectSpoofOrAutomation(params: {
+  ua: string;
+  deviceType: "手机" | "平板" | "桌面";
+  os: string;
+  osVersion?: string;
+  meta: TelemetryMeta;
+  gpu?: string;
+}): { isSpoofedOrAutomated: boolean; spoofReason?: string } {
+  const { ua, deviceType, os, osVersion, meta, gpu } = params;
+  const reasons: string[] = [];
+
+  if (meta.webdriver === true) {
+    reasons.push("WebDriver 自动化脚本控制");
+  }
+  if (gpu && /SwiftShader|llvmpipe|OffScreen|Software Rasterizer/i.test(gpu)) {
+    reasons.push(`无头虚拟渲染显卡 (${gpu})`);
+  }
+
+  // Mobile UA contradictions (e.g. desktop emulator or spoofed mobile UA)
+  if (deviceType === "手机" || deviceType === "平板") {
+    if (meta.chPlatform && /^(Windows|Linux|macOS|Chrome OS)$/i.test(meta.chPlatform)) {
+      reasons.push(`UA 声称移动设备但底层平台为 ${meta.chPlatform}`);
+    }
+    if (gpu && /NVIDIA|GeForce|Radeon|AMD\b|Intel\(R\)/i.test(gpu)) {
+      reasons.push(`移动 UA 但搭载桌面级显卡 (${gpu})`);
+    }
+    if (typeof meta.touch === "number" && meta.touch === 0 && (meta.sw || meta.vw)) {
+      reasons.push("移动 UA 但设备无触控屏 (疑似桌面模拟器)");
+    }
+  }
+
+  // Dynamic future version ceiling guard (relative to current calendar year + margin)
+  const nowYear = new Date().getUTCFullYear();
+  if ((os === "iOS" || os === "iPadOS") && osVersion) {
+    const major = parseInt(osVersion.split(".")[0] || "0", 10);
+    // Apple year-based numbering: 2025 -> iOS 26, 2026 -> iOS 27 (+1 margin for beta)
+    const maxPlausibleIos = Math.max(28, nowYear - 2025 + 27);
+    if (major > maxPlausibleIos) {
+      reasons.push(`异常超前系统版本号 (${os} ${osVersion})`);
+    }
+  }
+  const chromeVer = ua.match(/(?:CriOS|Chrome)\/(\d+)/i)?.[1];
+  if (chromeVer) {
+    const major = parseInt(chromeVer, 10);
+    const maxPlausibleChrome = Math.max(168, 132 + (nowYear - 2024) * 16);
+    if (major > maxPlausibleChrome) {
+      reasons.push(`异常超前浏览器版本 (Chrome ${major})`);
+    }
+  }
+
+  return {
+    isSpoofedOrAutomated: reasons.length > 0,
+    spoofReason: reasons.length ? reasons.join("；") : undefined,
+  };
+}
+
 export function parseDetailedDevice(
   uaRaw?: string | null,
   metaRaw?: Record<string, unknown>,
@@ -724,6 +786,47 @@ export function parseDetailedDevice(
     }
   }
 
+  const { isSpoofedOrAutomated, spoofReason } = detectSpoofOrAutomation({
+    ua,
+    deviceType,
+    os,
+    osVersion,
+    meta,
+    gpu,
+  });
+
+  // Explicit, truthful timezone & network verification verdict
+  let networkVerifyLabel: string;
+  if (isSpoofedOrAutomated) {
+    networkVerifyLabel = `疑似伪装 UA / 自动化 (${spoofReason})`;
+  } else if (isProxySuspected) {
+    networkVerifyLabel = `疑似国内代理 (${proxyReason})`;
+  } else if (ispResult.isDatacenter) {
+    if (meta.tz) {
+      networkVerifyLabel = `云机房 / 商业 VPN 节点（设备时区 ${meta.tz}）`;
+    } else {
+      networkVerifyLabel = "云机房 / 代理节点（未上报设备时区）";
+    }
+  } else if (meta.tz) {
+    if (!meta.cfTz) {
+      networkVerifyLabel = "常规网络（已上报设备时区，无 IP 时区可核验）";
+    } else if (meta.tz !== meta.cfTz) {
+      const tzRegion = meta.tz.split("/")[0];
+      const cfRegion = meta.cfTz.split("/")[0];
+      if (tzRegion && cfRegion && tzRegion !== cfRegion) {
+        networkVerifyLabel = `跨洲时区不一致（设备 ${meta.tz} ≠ IP ${meta.cfTz}）`;
+      } else {
+        networkVerifyLabel = `同洲时区不一致（设备 ${meta.tz} ≠ IP ${meta.cfTz}）`;
+      }
+    } else {
+      networkVerifyLabel = "属地直连 · 时区已核验一致";
+    }
+  } else if (meta.asOrg || meta.cfCountry) {
+    networkVerifyLabel = "常规运营商网络（未上报设备时区）";
+  } else {
+    networkVerifyLabel = "升级前历史记录（未采集时区/运营商）";
+  }
+
   // Network & Performance summary strings
   const netParts: string[] = [];
   if (appNetType) netParts.push(appNetType);
@@ -788,6 +891,7 @@ export function parseDetailedDevice(
     memoryGb: meta.mem,
     isp: ispResult.label,
     rawIsp: meta.asOrg,
+    isDatacenter: ispResult.isDatacenter || undefined,
     asn: meta.asn,
     colo: meta.colo,
     cfPostal: meta.cfPostal,
@@ -805,6 +909,9 @@ export function parseDetailedDevice(
     perfInfo: perfParts.length ? perfParts.join(" · ") : undefined,
     isProxySuspected,
     proxyReason,
+    isSpoofedOrAutomated: isSpoofedOrAutomated || undefined,
+    spoofReason,
+    networkVerifyLabel,
     deviceFp,
     fpConfidence,
     summaryLabel,

@@ -539,6 +539,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
   const ispMap = new Map<string, { views: number; sessions: Set<string> }>();
   const screenMap = new Map<string, { views: number; sessions: Set<string> }>();
   const langMap = new Map<string, { views: number; sessions: Set<string> }>();
+  const tzMap = new Map<string, { views: number; sessions: Set<string> }>();
   const themeMap = new Map<string, { views: number; sessions: Set<string> }>();
   const proxySessionSet = new Set<string>();
   const geoSessionSet = new Set<string>();
@@ -614,7 +615,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
   const ipFpAnchor = new Map<string, string>();
   const cityFpAnchor = new Map<string, { actor: string; ts: number }>();
   const proxyBridgeFpAnchor = new Map<string, { actor: string; ts: number; isProxy: boolean }>();
-  const specificHwFpAnchor = new Map<string, { actor: string; ts: number }>();
+  const specificHwFpAnchor = new Map<string, { actor: string; ts: number; region?: string }>();
   const parsedPageviewCache = new WeakMap<AnalyticsEvent, ParsedDeviceProfile>();
 
   for (const event of allEvents) {
@@ -677,16 +678,28 @@ export async function summarizeRange(appId: string, from: string, to: string): P
       }
       proxyBridgeFpAnchor.set(exactKey, { actor, ts: event.ts, isProxy });
 
-      // Rule C3: Specific non-generic hardware build (exact Android rawModel or desktop unmasked GPU + screen) within 24 hours
+      // Rule C3: Specific non-generic hardware build (exact Android rawModel or desktop unmasked GPU + screen) within 24 hours.
+      // Guard against false merges of two distinct persistent visitors in different regions sharing a popular phone model.
       const hasSpecificBuild =
         Boolean(detailed.rawModel) ||
         Boolean(detailed.gpu && !/^Apple GPU$/i.test(detailed.gpu) && detailed.screen);
       if (hasSpecificBuild) {
+        const region =
+          loc && loc !== "未知地域" && loc !== "本地开发" && loc !== "中国大陆"
+            ? loc.split(" · ")[0]
+            : undefined;
         const prevHw = specificHwFpAnchor.get(exactKey);
-        if (prevHw && Math.abs(event.ts - prevHw.ts) <= 24 * 3600 * 1000) {
+        const sameRegion = Boolean(region && prevHw?.region && region === prevHw.region);
+        const hasEphemeralActor =
+          !actor.startsWith("vid:") || Boolean(prevHw && !prevHw.actor.startsWith("vid:"));
+        if (
+          prevHw &&
+          (sameRegion || hasEphemeralActor) &&
+          Math.abs(event.ts - prevHw.ts) <= 24 * 3600 * 1000
+        ) {
           unionActors(prevHw.actor, actor);
         }
-        specificHwFpAnchor.set(exactKey, { actor, ts: event.ts });
+        specificHwFpAnchor.set(exactKey, { actor, ts: event.ts, region });
       }
     }
   }
@@ -744,6 +757,11 @@ export async function summarizeRange(appId: string, from: string, to: string): P
       bumpDim(ispMap, detailed.isp, event.sessionId);
       bumpDim(screenMap, detailed.screen, event.sessionId);
       bumpDim(langMap, detailed.lang, event.sessionId);
+      bumpDim(
+        tzMap,
+        detailed.tz || (detailed.cfTz ? `${detailed.cfTz} (IP)` : undefined),
+        event.sessionId,
+      );
       bumpDim(themeMap, detailed.theme, event.sessionId);
 
       if (event.location && event.location !== "未知地域" && event.location !== "本地开发") {
@@ -845,6 +863,26 @@ export async function summarizeRange(appId: string, from: string, to: string): P
           path: event.path,
           detail: "提交了读者提问 / 反馈",
         });
+      } else if (event.eventName === "geo_locate") {
+        const meta = (event.meta || {}) as Record<string, unknown>;
+        const label =
+          typeof meta.label === "string" && meta.label.trim()
+            ? meta.label.trim()
+            : [meta.city, meta.district]
+                .filter((part): part is string => typeof part === "string" && Boolean(part.trim()))
+                .join(" · ");
+        const hasCoords =
+          typeof meta.lat === "number" &&
+          Number.isFinite(meta.lat) &&
+          typeof meta.lng === "number" &&
+          Number.isFinite(meta.lng);
+        const coords = hasCoords ? ` (${meta.lat}, ${meta.lng})` : "";
+        pushVisitorAction(vKey, {
+          ts: event.ts,
+          kind: "geo_locate",
+          path: event.path,
+          detail: label ? `主动定位：${label}${coords}` : `主动定位${coords}`,
+        });
       } else if (event.eventName === "js_error") {
         jsErrors += 1;
         const msg = String(event.meta?.message ?? "").trim();
@@ -896,6 +934,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     isps: toDimList(ispMap, 12),
     screens: toDimList(screenMap, 10),
     languages: toDimList(langMap, 8),
+    timezones: toDimList(tzMap, 10),
     themes: toDimList(themeMap, 6),
     proxySessions: proxySessionSet.size,
     totalGeoSessions: geoSessionSet.size,
