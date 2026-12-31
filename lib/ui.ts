@@ -22,7 +22,7 @@ export const ui = {
     heroSteps: (books: number, chapters: number) => [
       { num: `${books} 本`, title: "深度手撕研报", desc: `共 ${chapters} 章 · 科技 / 消费 / 金融 / 算力` },
       { num: "100%", title: "原稿口径核验", desc: "SEC 10-K · 年报季报逐表溯源" },
-      { num: "4 语", title: "中英日韩同步出版", desc: "交互结构图 · 虚线词释义 · 听书" },
+      { num: "4 语", title: "中文·EN·日本語·한국어 同步出版", desc: "交互结构图 · 虚线词释义 · 听书" },
     ],
     hallStats: (books: number, chapters: number) => `${books} 本专题 · ${chapters} 章图解`,
     featuredKicker: "本期重磅",
@@ -265,7 +265,7 @@ export const ui = {
     heroSteps: (books: number, chapters: number) => [
       { num: `${books}`, title: "Deep-Dive Books", desc: `${chapters} chapters · Tech, consumer, finance & AI` },
       { num: "100%", title: "Filing-Reconciled", desc: "SEC 10-K / 10-Q line-by-line source checks" },
-      { num: "4 Langs", title: "EN · ZH · JA · KO", desc: "Interactive charts, glossary & audio reader" },
+      { num: "4 Langs", title: "EN·中文·日本語·한국어 in Sync", desc: "Interactive charts, glossary & audio reader" },
     ],
     hallStats: (books: number, chapters: number) => `${books} books · ${chapters} chapters`,
     featuredKicker: "Featured issues",
@@ -508,7 +508,7 @@ export const ui = {
     heroSteps: (books: number, chapters: number) => [
       { num: `${books} 冊`, title: "徹底決算レポート", desc: `全 ${chapters} 章 · テック / 消費 / 金融 / AI` },
       { num: "100%", title: "一次資料と完全照合", desc: "SEC 10-K・四半期決算を原典ベースで検証" },
-      { num: "4 言語", title: "日中英韓 同時公開", desc: "構造チャート・用語タップ解説・音声読上げ" },
+      { num: "4 言語", title: "日本語·中文·EN·한국어 同時公開", desc: "構造チャート・用語タップ解説・音声読上げ" },
     ],
     hallStats: (books: number, chapters: number) => `${books} 冊の特集 · ${chapters} 章の図解`,
     featuredKicker: "今号の注目",
@@ -751,7 +751,7 @@ export const ui = {
     heroSteps: (books: number, chapters: number) => [
       { num: `${books} 권`, title: "심층 실적 리포트", desc: `총 ${chapters}장 · 테크 / 소비 / 금융 / AI` },
       { num: "100%", title: "공시 원문 교차 검증", desc: "SEC 10-K·분기 보고서 기준 통일 검증" },
-      { num: "4개국어", title: "한·중·영·일 동시 출간", desc: "인터랙티브 차트 · 용어 탭 해설 · 오디오북" },
+      { num: "4개국어", title: "한국어·中文·EN·日本語 동시 출간", desc: "인터랙티브 차트 · 용어 탭 해설 · 오디오북" },
     ],
     hallStats: (books: number, chapters: number) => `${books}권의 특집 · ${chapters}개 챕터`,
     featuredKicker: "이번 호 하이라이트",

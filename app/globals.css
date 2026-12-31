@@ -1341,7 +1341,7 @@ html:not([data-lang-chosen="1"]) .langs-wrap.is-home-deferred {
   border-radius: 8px;
   background: var(--surface);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 0;
 }
 
@@ -1360,8 +1360,9 @@ html:not([data-lang-chosen="1"]) .langs-wrap.is-home-deferred {
 
 .hero-step-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
+  gap: 2px 8px;
   min-width: 0;
 }
 
