@@ -161,7 +161,7 @@ export const alibabaBook: Book = {
       id: "segment-pnl",
       released: true,
       layout: "sheet",
-      source: "阿里巴巴 FY27 Q2 财报（截至 2026-09-30，四分部零差额轧平表，单位：RMB 百万）",
+      source: "阿里巴巴 FY27 Q2 财报（截至 2026-09-30，四分部加总核对表，单位：RMB 百万）",
       zh: {
         title: "四大业务逐项拆账：电商扛大梁、AI 云利润翻倍、AI 实验室烧百亿",
         stance: "Q2 总营收 2,715.19 亿元（同比 +10%），经调整主业利润 326.36 亿元（+260%，利润率 12.02%），扣掉股权激励与摊销后财报原版营业利润 291.16 亿元",

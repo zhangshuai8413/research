@@ -205,7 +205,7 @@
 | P1 | `microsoft.ts`（微软 MSFT） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
 | P1 | `visa.ts`（Visa V） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
 | P1 | `hkex.ts`（香港交易所 0388.HK） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
-| P1 | `roadmap2027.ts`（2027 Q1 跨市场路线图） | 暂缓 | [x] | [x] | [ ] | [ ] | 全库总纲随新标的滚动更新，待 Sprint 4 完结后统一翻日/韩 |
+| P1 | `roadmap2027.ts`（2027 Q1 跨市场路线图） | **可出库** | [x] | [x] | [ ] | [ ] | Sprint 4 已于 12/17 完结，前置条件已满足，可直接补 `ja`/`ko`（见第七节 G3） |
 | P2 | `vrt.ts` / `jpm.ts` / `meituan.ts` / `zijin.ts` / `us_h2.ts` | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-17 Gemini Task 完成第二批 5 本 `ja`/`ko` 出库（含 `deepDives`，`tsc` + 四语结构/数值 QA 0 报错） |
 | P0 | `hynix.ts`（SK 海力士 000660.KS） | 待线上试读 | [x] | [ ] | [ ] | [ ] | 2026-12-18 中文优先上站，待试读放行后由 Gemini Task 补齐 `en`/`ja`/`ko`（韩语引流核心标的） |
 | P1 | `yangtze.ts`（长江电力 600900.SH） | 待线上试读 | [x] | [ ] | [ ] | [ ] | 2026-12-18 中文优先上站，待试读放行后由 Gemini Task 补齐 `en`/`ja`/`ko` |
@@ -298,3 +298,87 @@
 请按 .agents/skills/book-readability-polish/SKILL.md 与 RESEARCH_PLAN.md 第六节，参照 lib/books/nvda.ts 的 deepDives 样板，改造以下书籍：<填入 P1/P2 书名，每次 3-4 本>。
 要求：中文区全面去除 M/B/bps/YoY/QoQ 与“透镜 X/零差额”黑话；为第六节列出的难懂章节补齐三层 deepDives；补全 lib/glossary.ts 缺漏专业词；严禁改动 en/ja/ko 与图表数值。每改完一本跑 npx tsc --noEmit 校验并在 RESEARCH_PLAN.md 第六节打勾 [x]。
 ```
+
+---
+
+## 七、Gemini Task 待执行总清单（2026-12-31 盘点 · 按顺序执行）
+
+> **使用方式**：每次复制对应任务包的提示词发给 Gemini Task；完成后由 Gemini 在本节及原所在章节（第三/五/六节）同步打勾 `[x]` 并写完成日期。
+> **通用门禁**：每次改动后必须 `npx tsc --noEmit` 零报错；严禁改动 `components/`、`lib/types.ts`；数值必须与 Memo 原文逐一核对；Git commit message 使用中文。
+
+### G1：新上站 3 本补齐可读性标准（`deepDives` + 词典）· P0
+
+> 盘点发现：`hynix.ts`、`yangtze.ts`、`fuyao.ts` 于 12/18 中文优先上站，**目前 `deepDives` 为 0**，未按第六节新标准改造。须在多语言出库（G2）之前完成，避免翻译两次。
+
+- [x] `hynix.ts`（SK 海力士）：2026-12-31 已补 3 章 `deepDives`（净利假摔真相 / 折旧悬崖拆解 / ₩100 万亿股东回报与 SKHY 溢价）+ 词典（`MR-MUF`、`韩国折价`、`M15X`、`龙仁集群`，`HBM4` 已有）
+- [x] `yangtze.ts`（长江电力）：2026-12-31 已补 3 章 `deepDives`（枯水期现金流体检 / 折旧到期密码 / 股债利差标尺）+ 词典（`梯级调度`、`抽水蓄能`、`折旧到期`、`股债利差`）
+- [x] `fuyao.ts`（福耀玻璃）：2026-12-31 已补 3 章 `deepDives`（汇兑假摔还原 / 单车价值量翻倍 / 买 H 弃 A 算账）+ 词典（`HUD`、`调光玻璃`、`A/H 折价`、`汇兑损益`），并清理 2 处 `pct` 残留
+- [x] `alibaba.ts`：2026-12-31 已将第 164 行图表 source 中“零差额轧平”改为“分部加总核对”
+
+**提示词 G1：**
+```text
+请先阅读 agent.md（第 0 节第一性原理）、.agents/skills/book-readability-polish/SKILL.md 和 RESEARCH_PLAN.md 第六、七节，并参照 lib/books/nvda.ts 与 lib/books/moutai.ts 的 deepDives 样板。
+本次改造：lib/books/hynix.ts、lib/books/yangtze.ts、lib/books/fuyao.ts（按第七节 G1 建议的章节加钩子），并修正 alibaba.ts 第 164 行“零差额轧平”内部词。
+要求：只改 zh 文案与 lib/glossary.ts；每本补 2–3 章三层 deepDives（大白话提问钩子 → 2–3 条通俗拆解 → 可选原始账本 more）；中文区不得出现 $xxB/$xxM/bps/YoY/QoQ/pct 与“透镜/北极星/零差额/Variant Perception”等内部黑话；补齐词典且不重复；数值须与 content/memos/ 对应 Memo 一致。
+每本改完运行 npx tsc --noEmit，并在 RESEARCH_PLAN.md 第七节 G1 打勾 [x]。
+```
+
+### G2：多语言出库 · 近期重磅书（待人工试读放行后执行）· P0
+
+> 前置：G1 完成 + 你线上试读确认无误（把第五节「线上验收」改为 `✅ 放行`）。
+
+- [ ] `hynix.ts`：补 `en` / `ja` / `ko`（韩语引流核心标的，优先）
+- [ ] `yangtze.ts`：补 `en` / `ja` / `ko`
+- [ ] `fuyao.ts`：补 `en` / `ja` / `ko`
+- [ ] `moutai.ts`（12/30 年终重构版）：补 `ja` / `ko`
+- [ ] `alibaba.ts`：先把 `content/memos/china_ecommerce_deep_research_report.md` 3.3 节（中国电商五强终局）同步进 Web Book（zh + en），再补 `ja` / `ko`
+
+**提示词 G2：**
+```text
+请按 .agents/skills/book-i18n-translate/SKILL.md，将以下已放行书籍翻译出库：<填入书名，每次 2 本>。
+hynix/yangtze/fuyao 需补齐 en、ja、ko；moutai 仅补 ja、ko；alibaba 需先把 Memo 3.3 节同步为 zh+en 章节再补 ja、ko。
+要求：100% 保留数字、TypeScript 结构、图表/sankey/diagram 联动与 deepDives 层级；术语地道、保持买方机构语气。
+每本完成后运行 npx tsc --noEmit，并在 RESEARCH_PLAN.md 第五节对应列改为 [x]、写出库日期，同时在第七节 G2 打勾。
+```
+
+### G3：多语言出库 · 存量书第三批（可立即执行，无需放行）· P1
+
+- [ ] `roadmap2027.ts`：补 `ja` / `ko`（Sprint 4 已完结，前置条件解除）
+- [ ] `amazon.ts`、`amd.ts`、`intel.ts`：补 `ja` / `ko`
+- [ ] `catl.ts`、`cnooc.ts`、`luxshare.ts`：补 `ja` / `ko`
+- [ ] `wuxi.ts`、`midea.ts`、`baijiu.ts`：补 `ja` / `ko`
+- [ ] `hog.ts`、`pharma.ts`、`semiconductor.ts`：补 `ja` / `ko`
+
+**提示词 G3：** 同 G2，改为“仅补 ja、ko”，每次 3 本，按上方分组顺序执行。
+
+### G4：可读性补强（可选）· P2
+
+- [ ] `roadmap2027.ts`：为核心配置章补 1–2 个 `deepDives`（如“为什么 AI 桶硬上限 ≤40%”“三档组合怎么选”）
+- [ ] `semiconductor.ts`：为国产替代核心章补 1–2 个 `deepDives`（如“国产化率天花板”“设备 vs. 材料 vs. 设计谁先赚钱”）
+
+**提示词 G4：** 同 G1，书名换为 roadmap2027.ts、semiconductor.ts。
+
+### G5：个股深度调研（Day 24–51 · 共 28 家）· 主线
+
+> 按第三节队列顺序**每天 1 家**；每家产出 `content/memos/<目标文件>.md`（中文优先），通过 Step 3 四条硬红线后转 Web Book（仅 `zh`），并登记到第五节多语言队列。
+
+- [ ] **Sprint 5（剩 1）**：Day 24 北方华创（002371.SZ，附中微公司）
+- [ ] **Sprint 6（7 家）**：Day 25 农夫山泉 → Day 26 中国神华 → Day 27 携程 → Day 28 基恩士 → Day 29 任天堂 → Day 30 信越化学 → Day 31 三星生物
+- [ ] **Sprint 7（7 家）**：Day 32 GE Aerospace → Day 33 林德 → Day 34 新思科技 → Day 35 直觉外科 → Day 36 标普全球 → Day 37 Costco → Day 38 Booking
+- [ ] **Sprint 8（7 家）**：Day 39 ASML → Day 40 GE Vernova → Day 41 安费诺 → Day 42 爱德万测试 → Day 43 CrowdStrike → Day 44 Meta → Day 45 Constellation Software
+- [ ] **Sprint 9（6 家）**：Day 46 万华化学 → Day 47 赛轮轮胎 → Day 48 扬农化工 → Day 49 京东方 A → Day 50 海康威视 → Day 51 三一重工
+
+**提示词 G5（每天复制，替换 Day 编号即可）：**
+```text
+请先阅读 agent.md、.agents/skills/company-earnings-research/SKILL.md 及其 industry playbooks，然后执行 RESEARCH_PLAN.md 第三节 Day <XX> 的深度调研。
+严格按该行列出的「核心排雷抓手与必答问题」「联动存量研报」展开，输出到「目标 Memo 文件」指定路径（content/memos/）。
+硬性要求：① 使用最新收盘价与最新一季财报，并写明日期；② 分部加总 + 抵消项精确等于合并营收与营业利润；③ 净现金须扣除预计负债、受限现金、短债，股权/联营资产与主业去重；④ 给出 Bear/Base/Bull 三情景目标价、Kill Switch 证伪红线、未来 6 个月催化剂日历及左侧击球区。
+完成后：再按 .agents/skills/earnings-red-team-audit/SKILL.md 自查一轮并修正；将新发现的方法沉淀进 playbook；在 RESEARCH_PLAN.md 第三节对应行打勾 [x] 并填写「核心结论打卡」（同前文格式），同时在第七节 G5 更新进度。
+如当天还有余量，再按 .agents/skills/memo-to-web-book/SKILL.md 转为 lib/books/<名称>.ts（仅 zh，含 deepDives），注册后跑 npx tsc --noEmit，并在第五节多语言队列新增一行。
+```
+
+### 需要你本人处理（Gemini 做不了）
+
+- [ ] 线上试读 `hynix` / `yangtze` / `fuyao` / `moutai`，满意后在第五节改为 `✅ 放行`（解锁 G2）
+- [ ] 公域首发引流测试（`PLAN.md`）：选 2–3 条反共识结论配 PNG 分享卡发 X / 雪球 / 公众号，观察 `/monitor`
+- [ ] 付费墙与支付闭环（`PLAN.md`）：达到 1,000 名注册/订阅用户后再启动
