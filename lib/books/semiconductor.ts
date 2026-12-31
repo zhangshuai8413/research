@@ -214,6 +214,25 @@ export const semiconductorBook: Book = {
             tone: "tip",
           },
         },
+        deepDives: [
+          {
+            tag: "国产化率天花板",
+            prompt: "点开看真相：大厂预算真搬家后，为什么说“钱能转、产能难转”？国产化率天花板卡在哪？",
+            summary: "核心结论：需求端已经被 50%–70% 硬指标和 BIS 禁令彻底打开，但真正卡死国产 AI 芯片放量上限的不是“没订单”，而是先进制程良率、高端光刻胶/EDA 以及国产 HBM 内存墙三道物理关卡。",
+            points: [
+              {
+                label: "需求已不是问题：预算搬家 + 国资硬指标双托底",
+                value: "国资集采 50%–70% ｜ 腾讯 300 亿拟分流高达一半",
+                text: "海外租卡被一刀切后，互联网大厂与运营商的国产算力采购从“买几百张测试”变成“万卡集群刚需”。",
+              },
+              {
+                label: "真实天花板在供给端：先进制造良率 + 国产 HBM 带宽",
+                value: "中芯 Q3 毛利率 29.9% ｜ 长鑫 HBM3E 冲刺 2027",
+                text: "先进光刻受限意味着全行业国产 AI 芯片总出货量受制于国内晶圆厂先进制程良率与 HBM 堆叠产能，这也是华为用超节点互联迂回破局的根本原因。",
+              },
+            ],
+          },
+        ],
       },
       en: {
         title: "Dual-track map: AI SuperPoDs + upstream shovels",
@@ -507,7 +526,7 @@ export const semiconductorBook: Book = {
           caption: "A 股半导体与算力核心龙头 2026 年三季报横评（单位：人民币亿元 / %）",
           kpis: [
             { label: "寒武纪前三季净利", value: "37.15 亿", note: "同比 +131.49%", tone: "good" },
-            { label: "中芯 Q3 毛利率", value: "29.9%", note: "环比 +4.6pct", tone: "good" },
+            { label: "中芯 Q3 毛利率", value: "29.9%", note: "环比 +4.6 个百分点", tone: "good" },
             { label: "深南电路前三季净利", value: "41.29 亿", note: "同比 +77.54%", tone: "good" },
             { label: "华丰科技前三季净利", value: "1.96 亿", note: "同比 -11.97%（观察）", tone: "warn" },
           ],
@@ -561,7 +580,7 @@ export const semiconductorBook: Book = {
                 "晶圆代工",
                 { text: "606.18 亿", delta: "+22.43%", deltaTone: "good", status: "good" },
                 { text: "73.14 亿", delta: "+91.57%", deltaTone: "good", tone: "good", status: "good" },
-                { text: "29.9%", delta: "+4.6pct 环比", deltaTone: "good", align: "right" },
+                { text: "29.9%", delta: "+4.6 个百分点环比", deltaTone: "good", align: "right" },
                 "产能利用率爬坡，利润弹性远大于营收",
               ],
             },
@@ -574,7 +593,7 @@ export const semiconductorBook: Book = {
                 "先进封装 OSAT",
                 { text: "309.52 亿", delta: "+7.96%", deltaTone: "good", status: "good" },
                 { text: "16.17 亿", delta: "+69.58%", deltaTone: "good", tone: "good", status: "good" },
-                { text: "17.48%", delta: "+3.23pct 同比", deltaTone: "good", align: "right" },
+                { text: "17.48%", delta: "+3.23 个百分点同比", deltaTone: "good", align: "right" },
                 "营收创同期新高，封测周期反转拉动净利",
               ],
             },
@@ -587,7 +606,7 @@ export const semiconductorBook: Book = {
                 "半导体设备平台",
                 { text: "314.67 亿", delta: "+15.26%", deltaTone: "good", status: "neutral" },
                 { text: "53.92 亿", delta: "+5.10%", deltaTone: "neutral", status: "neutral" },
-                { text: "39.44%", delta: "−1.97pct", deltaTone: "bad", align: "right" },
+                { text: "39.44%", delta: "−1.97 个百分点", deltaTone: "bad", align: "right" },
                 "高基数叠加研发+17.4%与新品导入，短期增速放缓但底座极稳",
               ],
             },
@@ -611,6 +630,30 @@ export const semiconductorBook: Book = {
             tone: "info",
           },
         },
+        deepDives: [
+          {
+            tag: "谁先赚到真钱",
+            prompt: "点开分清：设备、材料、制造、AI 芯片设计四个环节，到底谁最稳、谁弹性最大？",
+            summary: "核心结论：看 2026 三季报成绩单最诚实——AI 芯片设计与高端 PCB 爆发力最强（寒武纪净利 +131%、深南电路 +78%），晶圆制造与封测吃稼动率反转弹性（中芯 +92%、长电 +70%），而上游设备属于“确定性压舱石”但高基数下增速最平稳。",
+            points: [
+              {
+                label: "弹性第一梯队：下游 AI 芯片设计与高端 PCB/载板",
+                value: "寒武纪净利 +131.5% ｜ 深南电路 +77.5%",
+                text: "跨过盈亏平衡点后毛利率高达 56% 以上，大厂一放单利润直接翻倍，但高度依赖 2027Q1 招标复购验真。",
+              },
+              {
+                label: "周期反转梯队：晶圆代工与先进封测",
+                value: "中芯净利 +91.6% ｜ 长电 +69.6%",
+                text: "重资产产线一旦跨过稼动率盈亏线，多卖一片晶圆几乎全是纯利，利润增速远超营收增速。",
+              },
+              {
+                label: "确定性压舱梯队：上游设备与持续耗材（材料）",
+                value: "北方华创 9M 净利 53.92 亿（+5.1%）",
+                text: "不赌哪家芯片厂赢，只要国内扩产就买设备与材料；短期受高基数和 17.4% 研发投入压制增速，但长期底座最稳。",
+              },
+            ],
+          },
+        ],
       },
       en: {
         title: "7 core leaders: 2026 Q1–Q3 earnings scorecard",

@@ -353,8 +353,8 @@ hynix/yangtze/fuyao 需补齐 en、ja、ko；moutai 仅补 ja、ko；alibaba 需
 
 ### G4：可读性补强（可选）· P2
 
-- [ ] `roadmap2027.ts`：为核心配置章补 1–2 个 `deepDives`（如“为什么 AI 桶硬上限 ≤40%”“三档组合怎么选”）
-- [ ] `semiconductor.ts`：为国产替代核心章补 1–2 个 `deepDives`（如“国产化率天花板”“设备 vs. 材料 vs. 设计谁先赚钱”）
+- [x] `roadmap2027.ts`：2026-12-31 已为核心配置章补齐 2 个 `deepDives`（为什么 AI 桶硬上限 ≤40% / 三档组合怎么选 + 四大伏击价清单）
+- [x] `semiconductor.ts`：2026-12-31 已为国产替代核心章补齐 2 个 `deepDives`（国产化率天花板 / 设备 vs. 材料 vs. 设计谁先赚钱），并清理 4 处 `pct` 残留
 
 **提示词 G4：** 同 G1，书名换为 roadmap2027.ts、semiconductor.ts。
 
