@@ -883,6 +883,30 @@ export async function summarizeRange(appId: string, from: string, to: string): P
           path: event.path,
           detail: label ? `主动定位：${label}${coords}` : `主动定位${coords}`,
         });
+      } else if (event.eventName === "search_empty") {
+        const query = String(event.meta?.query ?? "").trim().slice(0, 40);
+        if (query) {
+          pushVisitorAction(vKey, {
+            ts: event.ts,
+            kind: "search_empty",
+            path: event.path,
+            detail: `无结果搜索：「${query}」`,
+          });
+        }
+      } else if (event.eventName === "inquiry_abandon") {
+        const meta = (event.meta || {}) as Record<string, unknown>;
+        const parts = [
+          typeof meta.services === "string" && meta.services ? `需求：${meta.services}` : "",
+          typeof meta.budget === "string" && meta.budget ? `预算：${meta.budget}` : "",
+          typeof meta.timeline === "string" && meta.timeline ? `周期：${meta.timeline}` : "",
+          typeof meta.filled === "string" && meta.filled ? `已填：${meta.filled}` : "",
+        ].filter(Boolean);
+        pushVisitorAction(vKey, {
+          ts: event.ts,
+          kind: "inquiry_abandon",
+          path: event.path,
+          detail: parts.length ? `咨询未提交离开（${parts.join(" · ")}）` : "咨询表单填写后未提交离开",
+        });
       } else if (event.eventName === "js_error") {
         jsErrors += 1;
         const msg = String(event.meta?.message ?? "").trim();

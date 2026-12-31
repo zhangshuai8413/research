@@ -186,6 +186,8 @@ const EVENT_LABELS: Record<string, string> = {
   feedback_submit: "提问反馈提交",
   copy_text: "划词复制金句",
   geo_locate: "主动定位项目城市",
+  search_empty: "无结果搜索词",
+  inquiry_abandon: "咨询表单未提交离开",
   js_error: "前端 JS 异常",
 };
 
@@ -337,7 +339,14 @@ export default function AdminAnalyticsPage() {
   const [filterHost, setFilterHost] = useState("all");
   const [filterTz, setFilterTz] = useState("all");
   const [filterSpecial, setFilterSpecial] = useState<
-    "all" | "proxy" | "datacenter" | "spoof" | "multi_ip" | "same_fp"
+    | "all"
+    | "overseas_direct"
+    | "overseas_chinese"
+    | "proxy"
+    | "datacenter"
+    | "spoof"
+    | "multi_ip"
+    | "same_fp"
   >("all");
   const [mergeByDeviceFp, setMergeByDeviceFp] = useState(false);
   const [activeVisitor, setActiveVisitor] = useState<RecentVisit | null>(null);
@@ -1143,6 +1152,8 @@ export default function AdminAnalyticsPage() {
               return false;
             }
           }
+          if (filterSpecial === "overseas_direct" && t?.audienceTier !== "overseas_direct") return false;
+          if (filterSpecial === "overseas_chinese" && t?.audienceTier !== "overseas_chinese") return false;
           if (filterSpecial === "proxy" && !t?.isProxySuspected) return false;
           if (filterSpecial === "datacenter" && !t?.isDatacenter) return false;
           if (filterSpecial === "spoof" && !t?.isSpoofedOrAutomated) return false;
@@ -1327,18 +1338,28 @@ export default function AdminAnalyticsPage() {
                 value={filterSpecial}
                 onChange={(e) => {
                   setFilterSpecial(
-                    e.target.value as "all" | "proxy" | "datacenter" | "spoof" | "multi_ip" | "same_fp",
+                    e.target.value as
+                      | "all"
+                      | "overseas_direct"
+                      | "overseas_chinese"
+                      | "proxy"
+                      | "datacenter"
+                      | "spoof"
+                      | "multi_ip"
+                      | "same_fp",
                   );
                   setVisitPage(1);
                 }}
-                aria-label="按跨 IP 或代理特征筛选"
+                aria-label="按跨 IP、海外直连或代理特征筛选"
               >
                 <option value="all">全部网络特征</option>
-                <option value="multi_ip">曾切换多个 IP</option>
-                <option value="same_fp">同设备指纹跨记录关联</option>
+                <option value="overseas_direct">真·海外直连（非代理）</option>
+                <option value="overseas_chinese">海外华人 / 港澳台直连</option>
                 <option value="proxy">疑似国内挂代理</option>
                 <option value="datacenter">全部云机房 / VPN 节点</option>
                 <option value="spoof">疑似伪装 UA / 自动化</option>
+                <option value="multi_ip">曾切换多个 IP</option>
+                <option value="same_fp">同设备指纹跨记录关联</option>
               </select>
               <label className="admin-ignore-toggle" style={{ whiteSpace: "nowrap" }}>
                 <input
@@ -1437,6 +1458,30 @@ export default function AdminAnalyticsPage() {
                                 title={`云主机或商业 VPN 机房网络 (${tech.isp || tech.rawIsp || "机房"})`}
                               >
                                 机房/VPN
+                              </span>
+                            ) : tech?.audienceTier === "overseas_direct" ? (
+                              <span
+                                className="admin-proxy-tag"
+                                style={{
+                                  background: "rgba(15, 118, 110, 0.12)",
+                                  color: "#0f766e",
+                                  borderColor: "rgba(15, 118, 110, 0.28)",
+                                }}
+                                title={tech.networkVerifyLabel}
+                              >
+                                真·海外
+                              </span>
+                            ) : tech?.audienceTier === "overseas_chinese" ? (
+                              <span
+                                className="admin-proxy-tag"
+                                style={{
+                                  background: "rgba(3, 105, 161, 0.12)",
+                                  color: "#0369a1",
+                                  borderColor: "rgba(3, 105, 161, 0.28)",
+                                }}
+                                title={tech.networkVerifyLabel}
+                              >
+                                海外华人
                               </span>
                             ) : null}
                           </div>
@@ -1721,6 +1766,7 @@ export default function AdminAnalyticsPage() {
                                         ? "未上报屏幕"
                                         : "升级前历史记录"}
                                     {t.viewport ? ` · 窗口 ${t.viewport}` : ""}
+                                    {t.displayCaps ? ` · ${t.displayCaps}` : ""}
                                   </span>
                                 </div>
                                 <div className="admin-dossier-item">
@@ -1758,14 +1804,49 @@ export default function AdminAnalyticsPage() {
                                     {t.networkVerifyLabel}
                                     {t.tz ? ` · ${t.tz}` : ""}
                                     {t.cfTz && t.tz && t.cfTz !== t.tz ? ` (IP时区 ${t.cfTz})` : ""}
+                                    {(() => {
+                                      const tzZone = t.tz || t.cfTz;
+                                      if (!tzZone) return null;
+                                      try {
+                                        const parts = new Intl.DateTimeFormat("zh-CN", {
+                                          timeZone: tzZone,
+                                          weekday: "short",
+                                          hour: "2-digit",
+                                          minute: "2-digit",
+                                          hour12: false,
+                                        }).formatToParts(new Date(activeVisitor.ts));
+                                        const wd = parts.find((p) => p.type === "weekday")?.value || "";
+                                        const hr = Number(parts.find((p) => p.type === "hour")?.value ?? -1);
+                                        const mn = parts.find((p) => p.type === "minute")?.value || "00";
+                                        if (hr < 0) return null;
+                                        const isWeekend = wd.includes("六") || wd.includes("日");
+                                        const slot =
+                                          hr >= 9 && hr < 18
+                                            ? isWeekend
+                                              ? "周末白天"
+                                              : "工作日白天"
+                                            : hr >= 18 && hr < 23
+                                              ? "晚间"
+                                              : "深夜/凌晨";
+                                        return ` · 当地 ${wd} ${String(hr).padStart(2, "0")}:${mn} (${slot})`;
+                                      } catch {
+                                        return null;
+                                      }
+                                    })()}
                                     {t.langs || t.lang ? ` · ${t.langs || t.lang}` : ""}
+                                    {typeof t.hasCnFont === "boolean"
+                                      ? t.hasCnFont
+                                        ? " · 含中文字体"
+                                        : " · 无中文字体"
+                                      : ""}
                                   </span>
                                 </div>
-                                {(t.theme || t.netInfo || t.perfInfo) ? (
+                                {(t.theme || t.netInfo || t.perfInfo || t.firstTouch) ? (
                                   <div className="admin-dossier-item" style={{ gridColumn: "1 / -1" }}>
-                                    <span className="admin-dossier-label">主题偏好 · 连接质量 · 首屏耗时</span>
+                                    <span className="admin-dossier-label">首次归因 · 主题偏好 · 连接质量 · 首屏耗时</span>
                                     <span className="admin-dossier-val">
                                       {[
+                                        t.firstTouch ? `首次来源：${t.firstTouch}` : undefined,
                                         t.theme ? `主题：${t.theme}` : undefined,
                                         t.netInfo ? `网络：${t.netInfo}` : undefined,
                                         t.perfInfo ? `加载：${t.perfInfo}` : undefined,

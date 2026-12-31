@@ -5,6 +5,7 @@ export const ANALYTICS_ENDPOINT = process.env.NEXT_PUBLIC_ANALYTICS_ENDPOINT || 
 
 const VISITOR_KEY = "an_vid";
 const LEGACY_SID_KEY = "an_sid";
+const FIRST_TOUCH_KEY = "an_ft";
 const SESSION_KEY = "an_sess";
 const SESSION_TS_KEY = "an_sess_ts";
 const IGNORE_KEY = "an_ignore";
@@ -12,21 +13,26 @@ const SESSION_TTL_MS = 30 * 60 * 1000;
 const SHARED_COOKIE_ROOT = "alan-design.win";
 const NON_TRACKED_HOSTS = new Set(["monitor.alan-design.win", "test.research.alan-design.win"]);
 
-function readIgnoreCookie(): boolean {
-  if (typeof document === "undefined") return false;
+function readCookie(name: string): string | null {
+  if (typeof document === "undefined") return null;
   try {
-    return document.cookie.split(";").some((part) => part.trim() === `${IGNORE_KEY}=1`);
+    const prefix = `${name}=`;
+    for (const part of document.cookie.split(";")) {
+      const trimmed = part.trim();
+      if (trimmed.startsWith(prefix)) {
+        return decodeURIComponent(trimmed.slice(prefix.length));
+      }
+    }
   } catch {
-    return false;
+    // ignore cookie errors
   }
+  return null;
 }
 
-function writeIgnoreCookie(ignore: boolean) {
+function writeSharedCookie(name: string, value: string, maxAgeSec: number) {
   if (typeof document === "undefined" || typeof window === "undefined") return;
   try {
-    const value = ignore ? "1" : "";
-    const maxAge = ignore ? 31536000 : 0;
-    const base = `${IGNORE_KEY}=${value}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+    const base = `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAgeSec}; SameSite=Lax`;
     document.cookie = base;
     const host = window.location.hostname.toLowerCase();
     if (host === SHARED_COOKIE_ROOT || host.endsWith(`.${SHARED_COOKIE_ROOT}`)) {
@@ -35,6 +41,14 @@ function writeIgnoreCookie(ignore: boolean) {
   } catch {
     // ignore cookie errors
   }
+}
+
+function readIgnoreCookie(): boolean {
+  return readCookie(IGNORE_KEY) === "1";
+}
+
+function writeIgnoreCookie(ignore: boolean) {
+  writeSharedCookie(IGNORE_KEY, ignore ? "1" : "", ignore ? 31536000 : 0);
 }
 
 export function isNonTrackedHost(): boolean {
@@ -66,16 +80,57 @@ export function setAnalyticsIgnored(ignore: boolean) {
 
 export function getVisitorId(): string {
   try {
-    const existing = localStorage.getItem(VISITOR_KEY) || localStorage.getItem(LEGACY_SID_KEY);
+    const fromCookie = readCookie(VISITOR_KEY);
+    const validCookie =
+      fromCookie && /^[a-zA-Z0-9_-]{8,80}$/.test(fromCookie) ? fromCookie : null;
+    const existing =
+      validCookie || localStorage.getItem(VISITOR_KEY) || localStorage.getItem(LEGACY_SID_KEY);
     if (existing) {
       localStorage.setItem(VISITOR_KEY, existing);
+      if (!validCookie) writeSharedCookie(VISITOR_KEY, existing, 31536000);
       return existing;
     }
     const created = crypto.randomUUID();
     localStorage.setItem(VISITOR_KEY, created);
+    writeSharedCookie(VISITOR_KEY, created, 31536000);
     return created;
   } catch {
     return `vtmp_${Math.random().toString(36).slice(2)}`;
+  }
+}
+
+function resolveFirstTouch(): { firstSrc?: string; firstPath?: string } {
+  if (typeof window === "undefined") return {};
+  try {
+    const stored = localStorage.getItem(FIRST_TOUCH_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored) as { src?: string; path?: string };
+      if (parsed && typeof parsed === "object") {
+        return {
+          ...(parsed.src ? { firstSrc: String(parsed.src).slice(0, 48) } : {}),
+          ...(parsed.path ? { firstPath: String(parsed.path).slice(0, 120) } : {}),
+        };
+      }
+    }
+    const sp = new URLSearchParams(window.location.search);
+    const utm = (sp.get("utm_source") || sp.get("from") || "").trim();
+    let src = utm ? `UTM:${utm}` : "";
+    if (!src && document.referrer) {
+      try {
+        const refHost = new URL(document.referrer).hostname.replace(/^www\./, "").toLowerCase();
+        if (refHost && !refHost.endsWith(SHARED_COOKIE_ROOT) && refHost !== "localhost") {
+          src = refHost;
+        }
+      } catch {
+        // ignore invalid referrer
+      }
+    }
+    if (!src) src = "direct";
+    const firstPath = window.location.pathname.slice(0, 120);
+    localStorage.setItem(FIRST_TOUCH_KEY, JSON.stringify({ src: src.slice(0, 48), path: firstPath, at: Date.now() }));
+    return { firstSrc: src.slice(0, 48), firstPath };
+  } catch {
+    return {};
   }
 }
 
@@ -121,6 +176,32 @@ type NetworkInformationLike = {
 
 let cachedStaticHw: Record<string, unknown> | null = null;
 let cachedGpuRenderer: string | undefined | null = null;
+let cachedHasCnFont: boolean | null = null;
+
+function detectChineseFontOnce(): boolean | undefined {
+  if (cachedHasCnFont !== null) return cachedHasCnFont;
+  if (typeof document === "undefined") return undefined;
+  try {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return undefined;
+    const sample = "测试汉字明账设计";
+    ctx.font = "24px monospace";
+    const baseW = ctx.measureText(sample).width;
+    const cnFonts = ["PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans CJK SC", "SimHei"];
+    for (const font of cnFonts) {
+      ctx.font = `24px "${font}", monospace`;
+      if (Math.abs(ctx.measureText(sample).width - baseW) > 0.5) {
+        cachedHasCnFont = true;
+        return true;
+      }
+    }
+    cachedHasCnFont = false;
+    return false;
+  } catch {
+    return undefined;
+  }
+}
 
 function readGpuRendererOnce(): string | undefined {
   if (cachedGpuRenderer !== null) return cachedGpuRenderer;
@@ -172,6 +253,19 @@ async function resolveStaticHardwareHints(): Promise<Record<string, unknown>> {
 
   const gpu = readGpuRendererOnce();
   if (gpu) out.gpu = gpu;
+  const hasCnFont = detectChineseFontOnce();
+  if (typeof hasCnFont === "boolean") out.cnFont = hasCnFont;
+
+  try {
+    if (typeof window !== "undefined" && window.matchMedia) {
+      if (window.matchMedia("(color-gamut: p3)").matches) out.gamut = "p3";
+      else out.gamut = "srgb";
+      if (window.matchMedia("(dynamic-range: high)").matches) out.hdr = true;
+      if (window.matchMedia("(display-mode: standalone)").matches) out.pwa = true;
+    }
+  } catch {
+    // ignore media query errors
+  }
 
   const uaData = nav.userAgentData;
   if (uaData) {
@@ -228,6 +322,7 @@ export async function collectClientTelemetry(): Promise<Record<string, unknown>>
     }
     meta.vw = Math.round(window.innerWidth);
     meta.vh = Math.round(window.innerHeight);
+    meta.orient = window.innerWidth > window.innerHeight ? "landscape" : "portrait";
     if (typeof window.devicePixelRatio === "number") {
       meta.dpr = Number(window.devicePixelRatio.toFixed(2));
     }
@@ -281,10 +376,17 @@ export async function collectClientTelemetry(): Promise<Record<string, unknown>>
     if (nav) {
       if (nav.responseStart > 0) meta.ttfb = Math.round(nav.responseStart);
       if (nav.domContentLoadedEventEnd > 0) meta.domMs = Math.round(nav.domContentLoadedEventEnd);
+      if (nav.type) meta.navType = String(nav.type).slice(0, 16);
     }
+    const fcp = performance.getEntriesByName?.("first-contentful-paint")?.[0];
+    if (fcp && fcp.startTime > 0) meta.fcpMs = Math.round(fcp.startTime);
   } catch {
     // ignore
   }
+
+  const ft = resolveFirstTouch();
+  if (ft.firstSrc) meta.firstSrc = ft.firstSrc;
+  if (ft.firstPath) meta.firstPath = ft.firstPath;
 
   try {
     if (window.location.search) {

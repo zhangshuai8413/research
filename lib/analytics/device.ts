@@ -13,12 +13,17 @@ export type TelemetryMeta = {
   vw?: number;
   vh?: number;
   dpr?: number;
+  gamut?: string;
+  hdr?: boolean;
+  orient?: string;
+  pwa?: boolean;
   // Hardware
   cores?: number;
   mem?: number;
   gpu?: string;
   touch?: number;
   webdriver?: boolean;
+  cnFont?: boolean;
   // Locale & Preferences
   tz?: string;
   lang?: string;
@@ -31,10 +36,15 @@ export type TelemetryMeta = {
   saveData?: boolean;
   ttfb?: number;
   domMs?: number;
+  fcpMs?: number;
+  lcpMs?: number;
+  navType?: string;
   // Attribution
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
+  firstSrc?: string;
+  firstPath?: string;
   // Server Cloudflare Edge (request.cf)
   asn?: number;
   asOrg?: string;
@@ -77,12 +87,22 @@ export type ParsedDeviceProfile = {
   lang?: string;
   langs?: string;
   theme?: string;
+  displayCaps?: string;
+  hasCnFont?: boolean;
+  firstTouch?: string;
   netInfo?: string;
   perfInfo?: string;
   isProxySuspected?: boolean;
   proxyReason?: string;
   isSpoofedOrAutomated?: boolean;
   spoofReason?: string;
+  /** High-level visitor origin classification separating true overseas users from domestic proxy traffic. */
+  audienceTier?:
+    | "overseas_direct"
+    | "overseas_chinese"
+    | "domestic_proxy"
+    | "domestic_direct"
+    | "datacenter_unknown";
   /** Clear, unambiguous human-readable verdict on timezone/IP/ISP consistency. */
   networkVerifyLabel: string;
   /** Deterministic 6-hex hardware+environment signature for cross-IP device matching. */
@@ -436,7 +456,7 @@ function parseAppAndBrowser(
 }
 
 const CLOUD_OR_PROXY_ISP_PATTERN =
-  /cloudflare|amazon|aws|google|microsoft|azure|digitalocean|linode|akamai|vultr|choopa|it7|bandwagon|dmit|racknerd|hetzner|ovh|oracle|datacamp|m247|zenlayer|multacom|psychz|leaseweb|cogent|hurricane electric|gcore|contabo|hostinger|kamatera|sharktech|quadranet|equinix|alibaba|aliyun|tencent|huawei cloud|ucloud/i;
+  /cloudflare|amazon|aws|google|microsoft|azure|digitalocean|linode|akamai|vultr|choopa|it7|bandwagon|dmit|misaka|xtom|racknerd|cloudcone|akari|hetzner|ovh|oracle|datacamp|cdn77|m247|zenlayer|multacom|psychz|leaseweb|cogent|hurricane electric|g-?core|contabo|hostinger|kamatera|sharktech|quadranet|nexeon|equinix|packethub|mullvad|proton|alibaba|aliyun|tencent|huawei cloud|ucloud/i;
 
 export function formatIspName(asOrg?: string | null): { label?: string; isDatacenter: boolean } {
   if (!asOrg || !asOrg.trim()) return { isDatacenter: false };
@@ -452,16 +472,24 @@ export function formatIspName(asOrg?: string | null): { label?: string; isDatace
   if (/china广电|cbn/i.test(raw)) return { label: "中国广电", isDatacenter: false };
   if (/hong kong broadband|hkbn/i.test(raw)) return { label: "香港宽频 HKBN", isDatacenter: false };
   if (/hkt|pccw/i.test(raw)) return { label: "香港电讯 HKT", isDatacenter: false };
+  if (/\bcsl\b|hkcsl/i.test(raw)) return { label: "香港 CSL", isDatacenter: false };
   if (/chunghwa/i.test(raw)) return { label: "中华电信", isDatacenter: false };
   if (/singtel/i.test(raw)) return { label: "新加坡电信", isDatacenter: false };
   if (/starhub/i.test(raw)) return { label: "新加坡 StarHub", isDatacenter: false };
+  if (/\bm1\b.*singapore|^m1 limited/i.test(raw)) return { label: "新加坡 M1", isDatacenter: false };
   if (/ntt/i.test(raw)) return { label: "日本 NTT", isDatacenter: false };
   if (/kddi/i.test(raw)) return { label: "日本 KDDI", isDatacenter: false };
   if (/softbank/i.test(raw)) return { label: "日本 SoftBank", isDatacenter: false };
-  if (/comcast/i.test(raw)) return { label: "美国 Comcast", isDatacenter: false };
+  if (/comcast|xfinity/i.test(raw)) return { label: "美国 Comcast", isDatacenter: false };
   if (/verizon/i.test(raw)) return { label: "美国 Verizon", isDatacenter: false };
   if (/at&t|att-/i.test(raw)) return { label: "美国 AT&T", isDatacenter: false };
+  if (/t-mobile/i.test(raw)) return { label: "T-Mobile", isDatacenter: false };
   if (/charter|spectrum/i.test(raw)) return { label: "美国 Spectrum", isDatacenter: false };
+  if (/deutsche telekom/i.test(raw)) return { label: "德国电信", isDatacenter: false };
+  if (/vodafone/i.test(raw)) return { label: "Vodafone", isDatacenter: false };
+  if (/british telecom|\bbt\b/i.test(raw)) return { label: "英国 BT", isDatacenter: false };
+  if (/rogers communications/i.test(raw)) return { label: "加拿大 Rogers", isDatacenter: false };
+  if (/telstra/i.test(raw)) return { label: "澳洲 Telstra", isDatacenter: false };
 
   // Cloud / Proxy / Datacenter providers
   if (/cloudflare/i.test(raw)) return { label: "Cloudflare 网络", isDatacenter: true };
@@ -475,12 +503,17 @@ export function formatIspName(asOrg?: string | null): { label?: string; isDatace
   if (/linode|akamai/i.test(raw)) return { label: "Akamai/Linode 机房", isDatacenter: true };
   if (/it7|bandwagon/i.test(raw)) return { label: "搬瓦工/IT7 机房", isDatacenter: true };
   if (/dmit/i.test(raw)) return { label: "DMIT 机房", isDatacenter: true };
+  if (/misaka/i.test(raw)) return { label: "Misaka 机房", isDatacenter: true };
+  if (/xtom/i.test(raw)) return { label: "xTom 机房", isDatacenter: true };
+  if (/racknerd/i.test(raw)) return { label: "RackNerd 机房", isDatacenter: true };
+  if (/cloudcone/i.test(raw)) return { label: "CloudCone 机房", isDatacenter: true };
   if (/oracle/i.test(raw)) return { label: "Oracle Cloud 机房", isDatacenter: true };
   if (/hetzner/i.test(raw)) return { label: "Hetzner 机房", isDatacenter: true };
   if (/ovh/i.test(raw)) return { label: "OVH 机房", isDatacenter: true };
   if (/zenlayer/i.test(raw)) return { label: "Zenlayer 机房", isDatacenter: true };
   if (/datacamp|cdn77/i.test(raw)) return { label: "Datacamp 代理机房", isDatacenter: true };
   if (/m247/i.test(raw)) return { label: "M247 代理机房", isDatacenter: true };
+  if (/packethub|mullvad|proton/i.test(raw)) return { label: "商业 VPN 节点", isDatacenter: true };
 
   return { label: raw.slice(0, 32), isDatacenter };
 }
@@ -769,20 +802,61 @@ export function parseDetailedDevice(
     meta.tz === "Asia/Chongqing" ||
     meta.tz === "Asia/Harbin" ||
     meta.tz === "Asia/Urumqi";
-  const isZhCnLang = /^zh-CN\b/i.test(meta.lang || "") || /^zh-CN\b/i.test(meta.langs || "");
+  const combinedLangs = `${meta.lang || ""},${meta.langs || ""}`;
+  const isZhCnLang = /(?:^|[,\s])zh-(?:CN|Hans(?:-CN)?)\b/i.test(combinedLangs);
+  const isAnyChineseLang = /(?:^|[,\s])zh\b/i.test(combinedLangs);
+  const DOMESTIC_APP_HOSTS = new Set([
+    "微信",
+    "企业微信",
+    "飞书",
+    "钉钉",
+    "小红书",
+    "知乎",
+    "微博",
+    "抖音",
+    "今日头条",
+    "B站",
+    "支付宝",
+    "百度 App",
+    "QQ",
+  ]);
+  const DOMESTIC_BROWSER_RE =
+    /^(夸克浏览器|UC 浏览器|华为浏览器|鸿蒙 ArkWeb|小米浏览器|OPPO 浏览器|vivo 浏览器|QQ 浏览器)$/;
+  const isDomesticClient =
+    Boolean(appHost && DOMESTIC_APP_HOSTS.has(appHost)) ||
+    DOMESTIC_BROWSER_RE.test(browser) ||
+    os === "HarmonyOS";
+  const domesticClientName = appHost || (DOMESTIC_BROWSER_RE.test(browser) ? browser : os);
 
   let isProxySuspected = false;
   let proxyReason: string | undefined;
   if (isNonMainlandIp) {
     if (isMainlandTz && ispResult.isDatacenter) {
       isProxySuspected = true;
-      proxyReason = "东八区大陆时区 + 海外机房 IP";
+      proxyReason = "大陆时区 + 海外机房 IP";
+    } else if (isMainlandTz && isDomesticClient) {
+      isProxySuspected = true;
+      proxyReason = `大陆时区 + 国内宿主 (${domesticClientName}) 但使用境外 IP`;
     } else if (isMainlandTz && isZhCnLang) {
       isProxySuspected = true;
-      proxyReason = "Asia/Shanghai 时区 + zh-CN 语言但使用境外 IP";
+      proxyReason = "大陆时区 (Asia/Shanghai) + 简体中文但使用境外 IP";
+    } else if (isMainlandTz) {
+      isProxySuspected = true;
+      proxyReason = `设备为大陆时区 (${meta.tz}) 但使用境外 IP`;
+    } else if (ispResult.isDatacenter && isDomesticClient) {
+      isProxySuspected = true;
+      proxyReason = `国内宿主 (${domesticClientName}) + 海外云机房代理节点`;
     } else if (ispResult.isDatacenter && isZhCnLang) {
       isProxySuspected = true;
       proxyReason = "简体中文系统 + 海外云机房代理节点";
+    } else if (
+      isDomesticClient &&
+      isZhCnLang &&
+      cfCountry &&
+      !["HK", "MO", "TW", "SG"].includes(cfCountry)
+    ) {
+      isProxySuspected = true;
+      proxyReason = `国内宿主 (${domesticClientName}) + 简体中文但使用海外 IP (${cfCountry})`;
     }
   }
 
@@ -794,6 +868,30 @@ export function parseDetailedDevice(
     meta,
     gpu,
   });
+
+  // High-level audience tier separating true overseas direct users from domestic proxy traffic
+  let audienceTier: ParsedDeviceProfile["audienceTier"];
+  if (!isNonMainlandIp) {
+    if (location && location !== "未知地域" && location !== "本地开发") {
+      audienceTier = "domestic_direct";
+    }
+  } else if (isProxySuspected) {
+    audienceTier = "domestic_proxy";
+  } else if (ispResult.isDatacenter) {
+    audienceTier = "datacenter_unknown";
+  } else if (meta.tz && !isMainlandTz && !isDomesticClient) {
+    const tzRegion = meta.tz.split("/")[0];
+    const cfRegion = meta.cfTz?.split("/")[0];
+    const tzMatchesRegion =
+      !meta.cfTz || meta.tz === meta.cfTz || Boolean(tzRegion && cfRegion && tzRegion === cfRegion);
+    if (tzMatchesRegion) {
+      audienceTier = isAnyChineseLang ? "overseas_chinese" : "overseas_direct";
+    } else {
+      audienceTier = "datacenter_unknown";
+    }
+  } else {
+    audienceTier = "datacenter_unknown";
+  }
 
   // Explicit, truthful timezone & network verification verdict
   let networkVerifyLabel: string;
@@ -807,6 +905,14 @@ export function parseDetailedDevice(
     } else {
       networkVerifyLabel = "云机房 / 代理节点（未上报设备时区）";
     }
+  } else if (audienceTier === "overseas_direct") {
+    networkVerifyLabel = meta.cfTz
+      ? "真·海外直连 · 时区与非机房网络已核验"
+      : "真·海外直连（已上报海外设备时区）";
+  } else if (audienceTier === "overseas_chinese") {
+    networkVerifyLabel = meta.cfTz
+      ? "海外华人 / 港澳台直连 · 时区已核验"
+      : "海外华人 / 港澳台直连（已上报海外设备时区）";
   } else if (meta.tz) {
     if (!meta.cfTz) {
       networkVerifyLabel = "常规网络（已上报设备时区，无 IP 时区可核验）";
@@ -836,7 +942,29 @@ export function parseDetailedDevice(
 
   const perfParts: string[] = [];
   if (typeof meta.ttfb === "number" && meta.ttfb >= 0) perfParts.push(`TTFB ${meta.ttfb}ms`);
+  if (typeof meta.fcpMs === "number" && meta.fcpMs > 0) perfParts.push(`FCP ${meta.fcpMs}ms`);
+  if (typeof meta.lcpMs === "number" && meta.lcpMs > 0) perfParts.push(`LCP ${meta.lcpMs}ms`);
   if (typeof meta.domMs === "number" && meta.domMs > 0) perfParts.push(`DOM ${meta.domMs}ms`);
+  if (meta.navType && meta.navType !== "navigate") {
+    perfParts.push(
+      meta.navType === "reload"
+        ? "刷新进入"
+        : meta.navType === "back_forward"
+          ? "前进/后退"
+          : meta.navType,
+    );
+  }
+
+  const displayCapParts: string[] = [];
+  if (meta.gamut === "p3") displayCapParts.push("P3 广色域");
+  if (meta.hdr) displayCapParts.push("HDR");
+  if (meta.orient === "landscape") displayCapParts.push("横屏");
+  else if (meta.orient === "portrait") displayCapParts.push("竖屏");
+  if (meta.pwa) displayCapParts.push("主屏 PWA");
+
+  const firstTouchParts: string[] = [];
+  if (meta.firstSrc) firstTouchParts.push(meta.firstSrc);
+  if (meta.firstPath) firstTouchParts.push(meta.firstPath);
 
   const protoParts: string[] = [];
   if (meta.httpProto) protoParts.push(meta.httpProto);
@@ -905,12 +1033,16 @@ export function parseDetailedDevice(
       meta.theme && meta.colorScheme && meta.theme !== meta.colorScheme
         ? `${meta.theme} (系统 ${meta.colorScheme})`
         : meta.theme || meta.colorScheme,
+    displayCaps: displayCapParts.length ? displayCapParts.join(" · ") : undefined,
+    hasCnFont: typeof meta.cnFont === "boolean" ? meta.cnFont : undefined,
+    firstTouch: firstTouchParts.length ? firstTouchParts.join(" → ") : undefined,
     netInfo: netParts.length ? netParts.join(" · ") : undefined,
     perfInfo: perfParts.length ? perfParts.join(" · ") : undefined,
     isProxySuspected,
     proxyReason,
     isSpoofedOrAutomated: isSpoofedOrAutomated || undefined,
     spoofReason,
+    audienceTier,
     networkVerifyLabel,
     deviceFp,
     fpConfidence,
