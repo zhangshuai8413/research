@@ -39,11 +39,29 @@ export function HeroLocalePanel({
     const suffix =
       typeof window !== "undefined" ? `${window.location.search}${window.location.hash}` : "";
     document.cookie = `locale=${nextLocale}; path=/; max-age=31536000; SameSite=Lax`;
+    document.cookie = "lang_chosen=1; path=/; max-age=31536000; SameSite=Lax";
+    try {
+      localStorage.setItem("lang_chosen", "1");
+    } catch {
+      // ignore storage errors
+    }
+    document.documentElement.dataset.langChosen = "1";
     window.location.href = `/${nextLocale}${suffix}`;
   }
 
   return (
     <nav className="hero-lang-strip" aria-label={ariaLabel}>
+      <svg className="hero-lang-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <ellipse cx="12" cy="12" rx="4.2" ry="9.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        <path
+          d="M2.8 12h18.4M4.2 8.2h15.6M4.2 15.8h15.6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
       <div className="hero-lang-strip-list">
         {LOCALE_STRIP_ITEMS.map((item) => {
           const active = item.code === locale;

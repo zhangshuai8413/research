@@ -36,10 +36,16 @@ export function ContinueReadingBar({
   if (!book) return null;
 
   const href = `/${locale}/${book.id}/${latest.chapterId}`;
+  const currentChapter = Math.min(
+    Math.max(1, latest.chapterIndex + 1),
+    Math.max(1, latest.totalChapters),
+  );
   const progressText =
-    locale === "zh"
-      ? `第 ${latest.chapterIndex} / ${latest.totalChapters} 章`
-      : `Ch. ${latest.chapterIndex} of ${latest.totalChapters}`;
+    locale === "zh" || locale === "ja"
+      ? `第 ${currentChapter} / ${latest.totalChapters} 章`
+      : locale === "ko"
+        ? `${currentChapter} / ${latest.totalChapters}장`
+        : `Ch. ${currentChapter} of ${latest.totalChapters}`;
 
   return (
     <div className="hall-resume" role="region" aria-label={labels.kicker}>

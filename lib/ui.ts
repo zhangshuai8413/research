@@ -19,10 +19,10 @@ export const ui = {
     resumeDismiss: "隐藏继续阅读提示",
     hotTopicsLabel: "热门速达",
     hotTopics: ["谷歌", "SpaceX", "Claude", "巴菲特", "茅台", "半导体", "铜"],
-    heroSteps: [
-      { num: "01", title: "啃下百页原稿", desc: "SEC 招股书 · 季报 · 行业公开数据" },
-      { num: "02", title: "口径核验拆水分", desc: "统一口径 · 剔除一次性收益 · 配日常例子" },
-      { num: "03", title: "一图一结论读透", desc: "瀑布图 / 加速流 / 标尺卡 · 虚线词即点即懂" },
+    heroSteps: (books: number, chapters: number) => [
+      { num: `${books} 本`, title: "深度手撕研报", desc: `共 ${chapters} 章 · 科技 / 消费 / 金融 / 算力` },
+      { num: "100%", title: "原稿口径核验", desc: "SEC 10-K · 年报季报逐表溯源" },
+      { num: "4 语", title: "中英日韩同步出版", desc: "交互结构图 · 虚线词释义 · 听书" },
     ],
     hallStats: (books: number, chapters: number) => `${books} 本专题 · ${chapters} 章图解`,
     featuredKicker: "本期重磅",
@@ -262,10 +262,10 @@ export const ui = {
     resumeDismiss: "Dismiss resume banner",
     hotTopicsLabel: "Popular",
     hotTopics: ["Alphabet", "SpaceX", "Claude", "Berkshire", "Moutai", "Semiconductor", "Copper"],
-    heroSteps: [
-      { num: "01", title: "Digest 100-page filings", desc: "SEC S-1s · 10-Qs · verified industry data" },
-      { num: "02", title: "Reconcile metrics & strip noise", desc: "Align accounting · flag one-off gains · add analogies" },
-      { num: "03", title: "One chart, one takeaway", desc: "Waterfalls, causal flows & tap-to-define glossary" },
+    heroSteps: (books: number, chapters: number) => [
+      { num: `${books}`, title: "Deep-Dive Books", desc: `${chapters} chapters · Tech, consumer, finance & AI` },
+      { num: "100%", title: "Filing-Reconciled", desc: "SEC 10-K / 10-Q line-by-line source checks" },
+      { num: "4 Langs", title: "EN · ZH · JA · KO", desc: "Interactive charts, glossary & audio reader" },
     ],
     hallStats: (books: number, chapters: number) => `${books} books · ${chapters} chapters`,
     featuredKicker: "Featured issues",
@@ -505,10 +505,10 @@ export const ui = {
     resumeDismiss: "続きを読む案内を閉じる",
     hotTopicsLabel: "注目トピック",
     hotTopics: ["Alphabet", "SpaceX", "Claude", "Berkshire", "Moutai", "半導体", "銅"],
-    heroSteps: [
-      { num: "01", title: "一次資料を精読", desc: "SEC 提出書類 · 四半期決算 · 公式業界データ" },
-      { num: "02", title: "基準統一とノイズ除去", desc: "会計基準を揃え・一時要因を分解・平易に解説" },
-      { num: "03", title: "1図1結論で理解", desc: "ウォーターフォール / 因果フロー / 用語タップ解説" },
+    heroSteps: (books: number, chapters: number) => [
+      { num: `${books} 冊`, title: "徹底決算レポート", desc: `全 ${chapters} 章 · テック / 消費 / 金融 / AI` },
+      { num: "100%", title: "一次資料と完全照合", desc: "SEC 10-K・四半期決算を原典ベースで検証" },
+      { num: "4 言語", title: "日中英韓 同時公開", desc: "構造チャート・用語タップ解説・音声読上げ" },
     ],
     hallStats: (books: number, chapters: number) => `${books} 冊の特集 · ${chapters} 章の図解`,
     featuredKicker: "今号の注目",
@@ -748,10 +748,10 @@ export const ui = {
     resumeDismiss: "이어서 읽기 안내 닫기",
     hotTopicsLabel: "인기 주제",
     hotTopics: ["Alphabet", "SpaceX", "Claude", "Berkshire", "Moutai", "반도체", "구리"],
-    heroSteps: [
-      { num: "01", title: "1차 공시 정독", desc: "SEC 공시 · 분기 실적 · 공식 산업 데이터" },
-      { num: "02", title: "기준 통일·착시 제거", desc: "회계 기준 정렬 · 일회성 손익 분리 · 쉬운 풀이" },
-      { num: "03", title: "한 장 한 결론", desc: "워터폴 / 인과 플로우 / 용어 탭 해설" },
+    heroSteps: (books: number, chapters: number) => [
+      { num: `${books} 권`, title: "심층 실적 리포트", desc: `총 ${chapters}장 · 테크 / 소비 / 금융 / AI` },
+      { num: "100%", title: "공시 원문 교차 검증", desc: "SEC 10-K·분기 보고서 기준 통일 검증" },
+      { num: "4개국어", title: "한·중·영·일 동시 출간", desc: "인터랙티브 차트 · 용어 탭 해설 · 오디오북" },
     ],
     hallStats: (books: number, chapters: number) => `${books}권의 특집 · ${chapters}개 챕터`,
     featuredKicker: "이번 호 하이라이트",

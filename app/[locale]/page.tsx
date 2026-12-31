@@ -130,19 +130,17 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
           </div>
         </div>
 
-        <ol className="hero-method">
-          {copy.heroSteps.map((step) => (
-            <li key={step.num} className="hero-step">
-              <span className="hero-step-num" aria-hidden="true">
-                {step.num}
-              </span>
-              <div className="hero-step-body">
+        <ul className="hero-method">
+          {copy.heroSteps(cards.length, totalChapters).map((step) => (
+            <li key={step.title} className="hero-step">
+              <div className="hero-step-head">
+                <span className="hero-step-num">{step.num}</span>
                 <span className="hero-step-title">{step.title}</span>
-                <span className="hero-step-desc">{step.desc}</span>
               </div>
+              <span className="hero-step-desc">{step.desc}</span>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
       <ContinueReadingBar

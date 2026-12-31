@@ -46,13 +46,22 @@ export function LanguageSwitch({ locale }: { locale: Locale }) {
     const suffix = typeof window !== "undefined" ? `${window.location.search}${window.location.hash}` : "";
     const nextHref = `${buildLocaleHref(livePath, nextLocale)}${suffix}`;
     document.cookie = `locale=${nextLocale}; path=/; max-age=31536000; SameSite=Lax`;
+    document.cookie = "lang_chosen=1; path=/; max-age=31536000; SameSite=Lax";
+    try {
+      localStorage.setItem("lang_chosen", "1");
+    } catch {
+      // ignore storage errors
+    }
+    document.documentElement.dataset.langChosen = "1";
     window.location.href = nextHref;
   }
 
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const isHome = normalizedPath === "/" || normalizedPath === `/${locale}`;
   const current = LOCALE_META[locale];
 
   return (
-    <div className="langs-wrap" ref={wrapRef}>
+    <div className={isHome ? "langs-wrap is-home-deferred" : "langs-wrap"} ref={wrapRef}>
       <button
         type="button"
         className={open ? "langs-trigger is-open" : "langs-trigger"}

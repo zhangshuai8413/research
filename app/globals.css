@@ -1106,10 +1106,25 @@ h2 {
   align-items: center;
   gap: 6px;
   margin-left: auto;
-  padding: 2px 7px 2px 3px;
+  padding: 2px 7px 2px 7px;
   border-radius: 4px;
   background: var(--surface);
   border: 1px solid var(--line-strong);
+}
+
+.hero-lang-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-soft);
+  flex: 0 0 auto;
+}
+
+html[data-lang-chosen="1"] .hero-lang-strip {
+  display: none;
+}
+
+html:not([data-lang-chosen="1"]) .langs-wrap.is-home-deferred {
+  display: none;
 }
 
 .hero-lang-strip-list {
@@ -1320,9 +1335,11 @@ h2 {
 
 .hero-method {
   list-style: none;
-  margin: 0;
-  padding: 18px 0 20px;
-  border-top: 1px solid var(--line);
+  margin: 4px 0 0;
+  padding: 14px 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
@@ -1330,35 +1347,32 @@ h2 {
 
 .hero-step {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 0 22px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 20px;
   border-left: 1px solid var(--line);
+  min-width: 0;
 }
 
 .hero-step:first-child {
-  padding-left: 0;
   border-left: none;
 }
 
-.hero-step:last-child {
-  padding-right: 0;
-}
-
-.hero-step-body {
+.hero-step-head {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
+  align-items: baseline;
+  gap: 8px;
   min-width: 0;
 }
 
 .hero-step-num {
   flex: 0 0 auto;
   font-family: var(--font-data);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--copper);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1374,7 +1388,7 @@ h2 {
   font-family: var(--font-ui);
   font-size: 0.78rem;
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 /* ── Continue Reading Banner (returning readers) ── */
@@ -2172,9 +2186,9 @@ html[data-text-size="large"] .hall-search {
     opacity: 0.36;
   }
   .hero-method {
-    padding: 14px 0 16px;
+    padding: 12px 14px;
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
   }
   .hero-step {
     padding: 10px 0 0;
