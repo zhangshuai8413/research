@@ -176,4 +176,10 @@
 | **2027年全年** | **TraceParts 整合进展与物理 AI 视觉新品发布** | 观察基恩士在欧美设计端 Design-In 转化率及人形机器人/具身智能 3D 视觉传感器的商业化落地 |
 
 ---
+
+## 原始信源与财报链接（Verified Sources）
+- 官方财报：Keyence 2Q FY2027 (Six Months Ended Sep 20, 2026) Consolidated Financial Results（2026-11-02，[Keyence Official PDF](https://www.keyence.co.jp/pdf/ConsolidatedFinancialResultsForThe2ndQuarterEndedSeptember_20_2026(JP_GAAP).pdf)）。
+- 实时行情：Google Finance (`TYO:6861`，2026-12-30 收盘 ¥15,575)。
+
+---
 *免责声明：本报告基于基恩士公开官方财报（2Q FY2027 及 FY2026 J-GAAP 文件）与市场公开行情数据编制，仅供独立买方研究参考，不构成任何证券买卖建议。*

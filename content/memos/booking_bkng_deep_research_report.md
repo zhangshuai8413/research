@@ -100,4 +100,18 @@ Booking Holdings（旗下拥有 Booking.com、Agoda、Priceline、Kayak、OpenTa
 | **2027年全年** | **$12.4B 回购授权执行与新额度追加** | 追踪股本跌破 7.0 亿股关口带来的 EPS 机械加速 |
 
 ---
+
+## 补充审计：严口径现金、商户预收浮存金与资本回报（Q3 2026 SEC 10-Q / 8-K）
+
+| 审计项目（截至 2026-09-30，单位：$B） | 金额 | 买方穿透说明 |
+| :--- | ---: | :--- |
+| 现金、等价物及受限现金（Gross Cash & Inv） | **~+17.5** | 强现金流底座（TTM FCF 达 **$9.2B，+11% YoY**） |
+| 减：递延商户预订款（Deferred Merchant Bookings） | **-6.5** | **核心浮存金扣减**：属代收代付酒店/旅客预付款，绝不可视为股东自由净现金 |
+| 股东回报执行（Q3 2026） | **$2.4B** | 单季回购 $2.1B + 分红 $0.3B，截至 9/30 仍余 **$12.4B** 回购授权 |
+
+## 原始信源与财报链接（Verified Sources）
+- 官方财报：Booking Holdings Q3 2026 SEC 10-Q（[SEC 10-Q](https://www.sec.gov/Archives/edgar/data/1075531/000107553126000045/bkng-20260930.htm)）、Q3 2026 Earnings Release（[SEC 8-K](https://www.sec.gov/Archives/edgar/data/1075531/000107553126000044/q3-26bkngearningsrelease.htm)）及电话会纪要（[Q3 2026 Transcript](https://s25.q4cdn.com/383369491/files/content_files/CORRECTED-TRANSCRIPT-Booking-Holdings-Inc-BKNG-US-Q3-2026-Earnings-Call-3-November2026.pdf)）。
+- 实时行情：Google Finance (`NASDAQ:BKNG`，2026-12-30 收盘 $146.78)。
+
+---
 *免责声明：本报告基于 Booking Holdings 公开 SEC 8-K 季报（Q3 2026）与市场公开行情数据编制，仅供独立买方研究参考，不构成任何证券买卖建议。*

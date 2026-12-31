@@ -95,4 +95,10 @@
 | **2027年全年** | **da Vinci 5 力反馈（Force Feedback）与 AI 病例数据分析变现** | 观察单台手术耗材附加值是否突破 $1,950 |
 
 ---
+
+## 原始信源与财报链接（Verified Sources）
+- 官方财报：Intuitive Surgical Third Quarter 2026 Financial Results（2026-10-20，[Intuitive IR](https://isrg.intuitive.com/news-releases/news-release-details/intuitive-announces-third-quarter-earnings-6/)）。
+- 实时行情：Google Finance (`NASDAQ:ISRG`，2026-12-30 收盘 $427.30)。
+
+---
 *免责声明：本报告基于直觉外科公开官方季报（Q3 2026）与市场公开行情数据编制，仅供独立买方研究参考，不构成任何证券买卖建议。*

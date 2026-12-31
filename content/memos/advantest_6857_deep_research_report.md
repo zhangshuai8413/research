@@ -102,3 +102,11 @@
 - 实时行情：Google Finance (`TYO:6857`，截至 2026-12-30 收盘 ¥27,210)。
 - 财报数据：Advantest FY2026 Q2 (Semi-Annual) Consolidated Financial Results & Presentation（2026-10-28，[Advantest IR](https://www.advantest.com/document/en/investors/ir-library/result/E_FR_FY2026_2Q.pdf)、[Briefing Note](https://www.advantest.com/document/en/investors/ir-library/result/JE_BIZ_261028_note.pdf)）。
 - 免责声明：本报告仅供买方研究参考，不构成任何具体投资建议。
+
+## 补充审计：严口径净现金核验（截至 2026-09-30）
+
+| 审计项目（单位：¥B） | 金额 | 买方穿透说明 |
+| :--- | ---: | :--- |
+| 账面现金及等价物（Cash & Equiv） | **+401.8** | 较 2026 年 3 月底净增 +¥61.8B |
+| 减：有息借款与租赁负债估算（低杠杆结构） | **~-30.0** | 自有资本比率高达 **66.1%**（总资产 ¥1,732.1B / 净资产 ¥1,145.1B），几乎零长债 |
+| **严口径净现金（Strict Net Cash）** | **~+370+** | 充沛无负担净现金为万台产能扩建与新一轮回购提供绝对安全垫（[1H 半年度证券报告](https://www.advantest.com/document/en/investors/ir-library/report/IR_SecuritiesReport_85th_1H_en.pdf)） |

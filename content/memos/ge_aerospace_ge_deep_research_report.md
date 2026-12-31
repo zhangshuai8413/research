@@ -112,4 +112,10 @@ Q3 2026 季报再次交出炸裂表现：订单暴增 **+49% 至 $19.0B**，调�
 | **2027年全年** | **GE9X 升级中封认证与 777X 交付进度** | 评估宽体机新平台交付对短期毛利率的边际影响 |
 
 ---
+
+## 原始信源与财报链接（Verified Sources）
+- 官方财报：GE Aerospace Third Quarter 2026 Financial Results（[GE Aerospace Press Release](https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-third-quarter-2026-results)）。
+- 实时行情：Google Finance (`NYSE:GE`，2026-12-30 收盘 $351.75)。
+
+---
 *免责声明：本报告基于 GE Aerospace 公开 SEC 季报（Q3 2026）与市场公开行情数据编制，仅供独立买方研究参考，不构成任何证券买卖建议。*

@@ -85,4 +85,10 @@ Costco（好市多）是全球零售业唯一的**"信仰级会员制复利神�
 | **2027年全年** | **迈向 967 家全球门店与 $4B 新回购授权执行** | 观察国际扩张（中国/欧洲/日韩）及 $7.5B CapEx 投产效率 |
 
 ---
+
+## 原始信源与财报链接（Verified Sources）
+- 官方财报：Costco Wholesale Q1 FY2027 Operating Results（2026-12-10，[Costco IR](https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-First-Quarter-Fiscal-Year-2027-Operating-Results/default.aspx)）。
+- 实时行情：Google Finance (`NASDAQ:COST`，2026-12-30 收盘 $1,051.00)。
+
+---
 *免责声明：本报告基于好市多公开 SEC 8-K 季报（Q1 FY2027）与市场公开行情数据编制，仅供独立买方研究参考，不构成任何证券买卖建议。*

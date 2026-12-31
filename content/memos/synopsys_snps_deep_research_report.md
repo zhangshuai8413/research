@@ -109,4 +109,10 @@
 | **2027年全年** | **Synopsys Autopilot / AgentEngineer 商业化变现披露** | 推动市场从"传统工具股"重估为"物理 AI 工程平台" |
 
 ---
+
+## 原始信源与财报链接（Verified Sources）
+- 官方财报：Synopsys Q4 & FY2026 Official Financial Results（2026-12-08，[Synopsys IR](https://investor.synopsys.com/news/news-details/2026/Synopsys-Posts-Financial-Results-for-Fourth-Quarter-and-Fiscal-Year-2026/default.aspx)）。
+- 实时行情：Google Finance (`NASDAQ:SNPS`，2026-12-30 收盘 $411.41)。
+
+---
 *免责声明：本报告基于新思科技公开官方财报（Q4 & FY2026 年报）与市场公开行情数据编制，仅供独立买方研究参考，不构成任何证券买卖建议。*

@@ -168,3 +168,7 @@
 1. **OTA 净现金必须硬扣“客户预收 + 应付商户”净浮存金**：酒店预付、机票代收款在账面上制造了数百亿现金幻觉（携程净浮存金达 ¥194.66 亿）；只有剔除受限现金与净负营运资金后的剩余现金，才属于股东可自由支配的安全垫。
 2. **反垄断后的估值锚重构公式**：平台遭遇反垄断后，不能只看“罚款金额”，而要穿透 **“毛利率是否失守 + 竞争对手是否具备资产负债表承接能力”**——当对手（如美团）同样陷入主业补贴战时，龙头合规后的实际份额流失远小于市场恐慌。
 3. **可转债回售期（Put Date）导致的“短债突增”识别**：当资产负债表出现“长债骤降 + 一年内到期长债暴增”且无新发债时，优先核查可转债回售日是否进入 12 个月窗口，避免误判为流动性危机。
+
+## 原始信源与财报链接（Verified Sources）
+- 官方财报：Trip.com Group Q3 2026 Unaudited Financial Results（2026-12-01，[Trip.com IR](https://investors.trip.com/news-releases/news-release-details/tripcom-group-limited-reports-unaudited-third-quarter-2026/)）。
+- 实时行情：Google Finance (`HKG:9961` / `NASDAQ:TCOM`，2026-12-31)。

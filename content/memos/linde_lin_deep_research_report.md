@@ -104,4 +104,10 @@ Q3 2026 财报再次证明了其恐怖的盈利韧性：营收创历史新高 **
 | **2027年全年** | **北美/亚洲新建晶圆厂与印度塔塔钢铁供气项目投产** | 追踪 $7.9B 长期供气积压向经常性高毛利现金流的转化节奏 |
 
 ---
+
+## 原始信源与财报链接（Verified Sources）
+- 官方财报：Linde plc Third Quarter 2026 Financial Results（2026-10-29，[Linde Official IR](https://www.linde.com/news-and-media/2026/linde-reports-third-quarter-2026-results)）。
+- 实时行情：Google Finance (`NASDAQ:LIN`，2026-12-30 收盘 $506.27)。
+
+---
 *免责声明：本报告基于林德集团公开 SEC 10-Q 季报（Q3 2026）与市场公开行情数据编制，仅供独立买方研究参考，不构成任何证券买卖建议。*

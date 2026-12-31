@@ -160,4 +160,10 @@
 | **2027年全年** | **AI 2nm/A16 制程与 HBM4 晶圆放量** | 驱动信越电子材料板块营收突破 ¥1.2 万亿大关 |
 
 ---
+
+## 原始信源与财报链接（Verified Sources）
+- 官方财报：Shin-Etsu Chemical 1H FY2027 (Six Months Ended Sep 30, 2026) Consolidated Results（2026-10-27，[Shin-Etsu Official PDF](https://www.shinetsu.co.jp/wp-content/uploads/2026/07/20261027_con_E.pdf)）。
+- 实时行情：Google Finance (`TYO:4063`，2026-12-30 收盘 ¥5,590)。
+
+---
 *免责声明：本报告基于信越化学工业公开官方财报（1H FY2027 `20261027_con_E.pdf`）与市场公开行情数据编制，仅供独立买方研究参考，不构成任何证券买卖建议。*
