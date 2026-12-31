@@ -54,16 +54,7 @@ export default async function LocaleLayout({
         <footer className="site-credit-foot">
           <span>{copy.site}</span>
           <span aria-hidden="true">·</span>
-          <span>
-            Designed by{" "}
-            <a
-              href={locale === "zh" ? "https://home.alan-design.win/" : "https://home.alan-design.win/en"}
-              target="_blank"
-              rel="noopener"
-            >
-              Alan Design
-            </a>
-          </span>
+          <span>Designed by Alan</span>
         </footer>
       </div>
     </>
