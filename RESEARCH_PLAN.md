@@ -205,7 +205,7 @@
 | P1 | `microsoft.ts`（微软 MSFT） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
 | P1 | `visa.ts`（Visa V） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
 | P1 | `hkex.ts`（香港交易所 0388.HK） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
-| P1 | `roadmap2027.ts`（2027 Q1 跨市场路线图） | **可出库** | [x] | [x] | [ ] | [ ] | Sprint 4 已于 12/17 完结，前置条件已满足，可直接补 `ja`/`ko`（见第七节 G3） |
+| P1 | `roadmap2027.ts`（2027 Q1 跨市场路线图） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-31 Gemini Task 完成 `ja`/`ko` 出库（含 `deepDives`，`tsc` + 四语结构 QA 通过） |
 | P2 | `vrt.ts` / `jpm.ts` / `meituan.ts` / `zijin.ts` / `us_h2.ts` | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-17 Gemini Task 完成第二批 5 本 `ja`/`ko` 出库（含 `deepDives`，`tsc` + 四语结构/数值 QA 0 报错） |
 | P0 | `hynix.ts`（SK 海力士 000660.KS） | 待线上试读 | [x] | [ ] | [ ] | [ ] | 2026-12-18 中文优先上站，待试读放行后由 Gemini Task 补齐 `en`/`ja`/`ko`（韩语引流核心标的） |
 | P1 | `yangtze.ts`（长江电力 600900.SH） | 待线上试读 | [x] | [ ] | [ ] | [ ] | 2026-12-18 中文优先上站，待试读放行后由 Gemini Task 补齐 `en`/`ja`/`ko` |
@@ -343,7 +343,7 @@ hynix/yangtze/fuyao 需补齐 en、ja、ko；moutai 仅补 ja、ko；alibaba 需
 
 ### G3：多语言出库 · 存量书第三批（可立即执行，无需放行）· P1
 
-- [ ] `roadmap2027.ts`：补 `ja` / `ko`（Sprint 4 已完结，前置条件解除）
+- [x] `roadmap2027.ts`：2026-12-31 已补齐 `ja` / `ko`（含 2 章 `deepDives`）
 - [ ] `amazon.ts`、`amd.ts`、`intel.ts`：补 `ja` / `ko`
 - [ ] `catl.ts`、`cnooc.ts`、`luxshare.ts`：补 `ja` / `ko`
 - [ ] `wuxi.ts`、`midea.ts`、`baijiu.ts`：补 `ja` / `ko`
