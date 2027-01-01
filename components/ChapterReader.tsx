@@ -816,7 +816,14 @@ export function ChapterReader({
   const handleCopyQuote = useCallback(
     async (draft: BookmarkDraft) => {
       const url = `${window.location.origin}/${locale}/${bookId}/${draft.chapterId}`;
-      const formatted = `「${draft.excerpt}」\n——《${bookTitle} · ${draft.chapterTitle}》\n${url}`;
+      const formatted =
+        locale === "zh"
+          ? `「${draft.excerpt}」\n——《${bookTitle} · ${draft.chapterTitle}》\n${url}`
+          : locale === "ja"
+            ? `「${draft.excerpt}」\n——『${bookTitle}』${draft.chapterTitle}\n${url}`
+            : locale === "ko"
+              ? `"${draft.excerpt}"\n— 『${bookTitle}』 ${draft.chapterTitle}\n${url}`
+              : `"${draft.excerpt}"\n— ${bookTitle} · ${draft.chapterTitle}\n${url}`;
       try {
         await navigator.clipboard.writeText(formatted);
         showShareToast(ui.quoteCopied);

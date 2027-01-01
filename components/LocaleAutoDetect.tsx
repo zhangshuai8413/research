@@ -28,7 +28,21 @@ function readCookie(name: string): string {
  * HTTP Accept-Language headers: checks the device's real navigator.languages once
  * when no manual locale cookie or Accept-Language auto-match has been recorded.
  */
+const HTML_LANG_MAP: Record<Locale, string> = {
+  zh: "zh-Hans",
+  en: "en",
+  ja: "ja",
+  ko: "ko",
+};
+
 export function LocaleAutoDetect({ locale }: { locale: Locale }) {
+  useEffect(() => {
+    const targetLang = HTML_LANG_MAP[locale] ?? "zh-Hans";
+    if (document.documentElement.lang !== targetLang) {
+      document.documentElement.lang = targetLang;
+    }
+  }, [locale]);
+
   useEffect(() => {
     const saved = readCookie("locale");
     if (isActiveLocale(saved)) return;

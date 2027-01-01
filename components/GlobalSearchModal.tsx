@@ -21,7 +21,14 @@ export function GlobalSearchTrigger({ locale }: { locale: Locale }) {
   const [activeIdx, setActiveIdx] = useState(0);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const listRef = useRef<HTMLUListElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    if (!open || !listRef.current) return;
+    const activeEl = listRef.current.querySelector<HTMLElement>(".gsearch-item.is-active");
+    activeEl?.scrollIntoView({ block: "nearest" });
+  }, [activeIdx, open]);
 
   // Global Cmd+K / Ctrl+K shortcut
   useEffect(() => {
@@ -209,9 +216,13 @@ export function GlobalSearchTrigger({ locale }: { locale: Locale }) {
               ) : results.length === 0 ? (
                 <div className="gsearch-status">{ui.globalSearchEmpty}</div>
               ) : (
-                <ul className="gsearch-list" role="listbox">
+                <ul ref={listRef} className="gsearch-list" role="listbox">
                   {results.map((item, idx) => (
-                    <li key={`${item.type}-${item.bookId}-${item.chapterId ?? "root"}`}>
+                    <li
+                      key={`${item.type}-${item.bookId}-${item.chapterId ?? "root"}`}
+                      role="option"
+                      aria-selected={idx === activeIdx}
+                    >
                       <a
                         href={item.href}
                         className={

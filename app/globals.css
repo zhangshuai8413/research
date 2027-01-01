@@ -10997,7 +10997,9 @@ html[data-theme="slate"] .sheet-table-scroll {
   }
 }
 
+html[data-focus-mode="on"] .top,
 html[data-focus-mode="on"] .site-header,
+html[data-focus-mode="on"] .site-credit-foot,
 html[data-focus-mode="on"] .env-test-banner,
 html[data-focus-mode="on"] .reader-toc-rail,
 html[data-focus-mode="on"] .reader-mobile-bar,
@@ -11282,7 +11284,9 @@ html[data-focus-mode="on"] .reader-main {
     line-height: 1.55 !important;
   }
 
+  .top,
   .site-header,
+  .site-credit-foot,
   .env-test-banner,
   .reader-nav-sticky,
   .reader-toc-rail,

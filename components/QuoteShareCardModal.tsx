@@ -22,9 +22,23 @@ export type QuoteCardPayload = {
 
 type CardTheme = "paper" | "forest";
 
+const CANVAS_SANS_STACK =
+  '"PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif';
+
+function formatBookSource(bookTitle: string, chapterTitle: string | undefined, locale: Locale): string {
+  const wrapped =
+    locale === "zh"
+      ? `《${bookTitle}》`
+      : locale === "ja" || locale === "ko"
+        ? `『${bookTitle}』`
+        : bookTitle;
+  return chapterTitle ? `${wrapped} · ${chapterTitle}` : wrapped;
+}
+
 async function drawQuoteCard(
   canvas: HTMLCanvasElement,
   payload: QuoteCardPayload,
+  locale: Locale,
   theme: CardTheme,
   siteName: string,
   siteTagline: string,
@@ -62,7 +76,7 @@ async function drawQuoteCard(
   if (isCancelled()) return;
 
   // Measure quote lines first to determine adaptive height
-  ctx.font = '600 42px "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.font = `600 42px ${CANVAS_SANS_STACK}`;
   const quoteLines = wrapCanvasText(ctx, payload.quote, maxTextW, 10);
   const quoteLineH = 66;
   const quoteBlockH = Math.max(180, quoteLines.length * quoteLineH);
@@ -87,11 +101,11 @@ async function drawQuoteCard(
   const brandTextMaxW = width - padX - brandTextX;
 
   ctx.fillStyle = accent;
-  ctx.font = '700 26px "PingFang SC", -apple-system, sans-serif';
+  ctx.font = `700 26px ${CANVAS_SANS_STACK}`;
   ctx.fillText(siteName, brandTextX, 114);
 
   ctx.fillStyle = muted;
-  ctx.font = '600 19px "PingFang SC", -apple-system, sans-serif';
+  ctx.font = `600 19px ${CANVAS_SANS_STACK}`;
   const clippedTag = wrapCanvasText(ctx, siteTagline, brandTextMaxW, 1)[0] ?? siteTagline;
   ctx.fillText(clippedTag, brandTextX, 143);
 
@@ -102,7 +116,7 @@ async function drawQuoteCard(
 
   // Quote body
   ctx.fillStyle = ink;
-  ctx.font = '600 42px "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.font = `600 42px ${CANVAS_SANS_STACK}`;
   let cursorY = 278;
   for (const line of quoteLines) {
     ctx.fillText(line, padX, cursorY);
@@ -133,10 +147,8 @@ async function drawQuoteCard(
   // Left footer metadata
   const footTextW = qrX - padX - 28;
   ctx.fillStyle = ink;
-  ctx.font = '600 26px "PingFang SC", -apple-system, sans-serif';
-  const sourceLine = payload.chapterTitle
-    ? `《${payload.bookTitle}》 · ${payload.chapterTitle}`
-    : `《${payload.bookTitle}》`;
+  ctx.font = `600 26px ${CANVAS_SANS_STACK}`;
+  const sourceLine = formatBookSource(payload.bookTitle, payload.chapterTitle, locale);
   const sourceLines = wrapCanvasText(ctx, sourceLine, footTextW, 2);
   let fy = footTop + 56;
   for (const line of sourceLines) {
@@ -145,7 +157,7 @@ async function drawQuoteCard(
   }
 
   // 4-language support pill
-  ctx.font = '600 18px "PingFang SC", -apple-system, sans-serif';
+  ctx.font = `600 18px ${CANVAS_SANS_STACK}`;
   const clippedLang = wrapCanvasText(ctx, langBadge, footTextW - 22, 1)[0] ?? langBadge;
   const langPillW = Math.min(footTextW, ctx.measureText(clippedLang).width + 24);
   const langY = fy - 6;
@@ -194,6 +206,7 @@ export function QuoteShareCardModal({
     void drawQuoteCard(
       canvas,
       payload,
+      locale,
       theme,
       ui.site,
       ui.shareCardTagline,
@@ -203,7 +216,7 @@ export function QuoteShareCardModal({
     return () => {
       cancelled = true;
     };
-  }, [payload, theme, ui.shareCardLangBadge, ui.shareCardTagline, ui.site]);
+  }, [locale, payload, theme, ui.shareCardLangBadge, ui.shareCardTagline, ui.site]);
 
   function handleDownload() {
     const canvas = canvasRef.current;

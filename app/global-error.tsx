@@ -1,6 +1,37 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+
+const GLOBAL_ERROR_COPY = {
+  zh: {
+    lang: "zh-Hans",
+    title: "页面已更新或加载中断",
+    body: "网站可能刚刚发布了新版本，或网络短暂中断。点击下方按钮刷新即可恢复。",
+    reload: "刷新页面",
+    home: "回首页",
+  },
+  en: {
+    lang: "en",
+    title: "Page updated or failed to load",
+    body: "A new version may have just been deployed, or the connection was interrupted. Reload to restore.",
+    reload: "Reload page",
+    home: "Home",
+  },
+  ja: {
+    lang: "ja",
+    title: "ページが更新されたか読み込みに失敗しました",
+    body: "新しいバージョンが公開されたか、通信が一時的に途切れた可能性があります。下のボタンから再読み込みしてください。",
+    reload: "ページを再読み込み",
+    home: "ホームへ",
+  },
+  ko: {
+    lang: "ko",
+    title: "페이지가 업데이트되었거나 불러오지 못했습니다",
+    body: "새 버전이 방금 배포되었거나 네트워크 연결이 잠시 끊겼을 수 있습니다. 아래 버튼으로 새로고침해 주세요.",
+    reload: "새로고침",
+    home: "홈으로",
+  },
+} as const;
 
 export default function GlobalError({
   error,
@@ -30,8 +61,19 @@ export default function GlobalError({
     }
   }, [error]);
 
+  const [locale, setLocale] = useState<keyof typeof GLOBAL_ERROR_COPY>("zh");
+
+  useEffect(() => {
+    const match = window.location.pathname.match(/^\/(zh|en|ja|ko)(?:\/|$)/);
+    if (match?.[1]) {
+      setLocale(match[1] as keyof typeof GLOBAL_ERROR_COPY);
+    }
+  }, []);
+
+  const copy = GLOBAL_ERROR_COPY[locale];
+
   return (
-    <html lang="zh">
+    <html lang={copy.lang}>
       <body
         style={{
           margin: 0,
@@ -42,7 +84,7 @@ export default function GlobalError({
           background: "#f4f1ea",
           color: "#1c1917",
           fontFamily:
-            "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif",
+            "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans', 'Apple SD Gothic Neo', 'Helvetica Neue', sans-serif",
           padding: 20,
         }}
       >
@@ -57,9 +99,7 @@ export default function GlobalError({
             textAlign: "center",
           }}
         >
-          <h1 style={{ margin: "0 0 10px", fontSize: 20 }}>
-            页面已更新或加载中断
-          </h1>
+          <h1 style={{ margin: "0 0 10px", fontSize: 20 }}>{copy.title}</h1>
           <p
             style={{
               margin: "0 0 22px",
@@ -68,7 +108,7 @@ export default function GlobalError({
               color: "#5f584e",
             }}
           >
-            网站可能刚刚发布了新版本，或网络短暂中断。点击下方按钮刷新即可恢复。
+            {copy.body}
           </p>
           <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
             <button
@@ -85,10 +125,10 @@ export default function GlobalError({
                 cursor: "pointer",
               }}
             >
-              刷新页面
+              {copy.reload}
             </button>
             <a
-              href="/zh"
+              href={`/${locale}`}
               style={{
                 padding: "10px 20px",
                 borderRadius: 999,
@@ -98,7 +138,7 @@ export default function GlobalError({
                 textDecoration: "none",
               }}
             >
-              回首页
+              {copy.home}
             </a>
           </div>
         </div>

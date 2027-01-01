@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 function isChunkLoadError(error: Error & { digest?: string }): boolean {
   const text = `${error?.name ?? ""} ${error?.message ?? ""}`;
@@ -8,6 +8,37 @@ function isChunkLoadError(error: Error & { digest?: string }): boolean {
     text,
   );
 }
+
+const ERROR_COPY = {
+  zh: {
+    title: "页面已更新或加载中断",
+    body: "网站可能刚刚发布了新版本，或网络短暂中断。刷新即可加载最新页面。",
+    reload: "刷新页面",
+    retry: "重试",
+    home: "回首页",
+  },
+  en: {
+    title: "Page updated or failed to load",
+    body: "A new version may have just been deployed, or the connection was interrupted. Reload to get the latest page.",
+    reload: "Reload page",
+    retry: "Try again",
+    home: "Home",
+  },
+  ja: {
+    title: "ページが更新されたか読み込みに失敗しました",
+    body: "新しいバージョンが公開されたか、通信が一時的に途切れた可能性があります。再読み込みしてください。",
+    reload: "ページを再読み込み",
+    retry: "再試行",
+    home: "ホームへ",
+  },
+  ko: {
+    title: "페이지가 업데이트되었거나 불러오지 못했습니다",
+    body: "새 버전이 방금 배포되었거나 네트워크 연결이 잠시 끊겼을 수 있습니다. 새로고침하면 최신 페이지를 불러옵니다.",
+    reload: "새로고침",
+    retry: "다시 시도",
+    home: "홈으로",
+  },
+} as const;
 
 export default function ErrorPage({
   error,
@@ -31,9 +62,16 @@ export default function ErrorPage({
     }
   }, [error]);
 
-  const isEn =
-    typeof window !== "undefined" &&
-    /^\/(en|ja|ko)(\/|$)/.test(window.location.pathname);
+  const [locale, setLocale] = useState<keyof typeof ERROR_COPY>("zh");
+
+  useEffect(() => {
+    const match = window.location.pathname.match(/^\/(zh|en|ja|ko)(?:\/|$)/);
+    if (match?.[1]) {
+      setLocale(match[1] as keyof typeof ERROR_COPY);
+    }
+  }, []);
+
+  const copy = ERROR_COPY[locale];
 
   return (
     <main
@@ -63,7 +101,7 @@ export default function ErrorPage({
             color: "var(--ink, #1c1917)",
           }}
         >
-          {isEn ? "Page updated or failed to load" : "页面已更新或加载中断"}
+          {copy.title}
         </h1>
         <p
           style={{
@@ -73,9 +111,7 @@ export default function ErrorPage({
             color: "var(--muted, #5f584e)",
           }}
         >
-          {isEn
-            ? "A new version may have just been deployed, or the connection was interrupted. Reload to get the latest page."
-            : "网站可能刚刚发布了新版本，或网络短暂中断。刷新即可加载最新页面。"}
+          {copy.body}
         </p>
         <div
           style={{
@@ -99,7 +135,7 @@ export default function ErrorPage({
               cursor: "pointer",
             }}
           >
-            {isEn ? "Reload page" : "刷新页面"}
+            {copy.reload}
           </button>
           <button
             type="button"
@@ -114,10 +150,10 @@ export default function ErrorPage({
               cursor: "pointer",
             }}
           >
-            {isEn ? "Try again" : "重试"}
+            {copy.retry}
           </button>
           <a
-            href="/zh"
+            href={`/${locale}`}
             style={{
               padding: "10px 18px",
               borderRadius: 999,
@@ -127,7 +163,7 @@ export default function ErrorPage({
               textDecoration: "none",
             }}
           >
-            {isEn ? "Home" : "回首页"}
+            {copy.home}
           </a>
         </div>
       </div>

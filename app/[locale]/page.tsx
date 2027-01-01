@@ -126,6 +126,9 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
               <a className="hero-secondary" href="#library-shelves">
                 {copy.heroSecondary}
               </a>
+              <a className="hero-secondary" href={`/${locale}/compare`}>
+                {copy.compareNav}
+              </a>
             </div>
           </div>
         </div>
