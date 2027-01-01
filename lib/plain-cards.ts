@@ -500,6 +500,70 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "Auto demand slowdown in Europe/U.S., EU anti-dumping tariffs, or gross margin falling below 34%.",
     },
   },
+  innolight: {
+    zh: {
+      oneLiner: "高位跌 68% 后仅 13.8 倍市盈率，1.6T 硅光霸主靠 46.39% 毛利率与 453 亿自由净现金证伪“纸面富贵”。",
+      what: "全球第一大 AI 数据中心高速光模块供应商（A+H 两地上市），1.6T 硅光自研率领先，海外营收占比达 94.8%。",
+      money: "9M26 营收 695.47 亿（+178.1%）、归母净利 222.38 亿（+211.8%），Q3 单季经营现金流猛拉至 62.08 亿，净现比修复至 72%。",
+      watch: "1.6T 硅光出货与毛利率能否守住 42%+、北美云厂 2027 年资本开支指引，以及 20–40 亿第二轮护盘回购进度。",
+      risk: "CPO 共封装光学加速替代可插拔模块、北美云厂砍单，以及少数股东损益占比升至 7.71% 与子公司回购义务。",
+    },
+    en: {
+      oneLiner: "Down 68% from peak to just 13.8x 27E P/E, the 1.6T silicon-photonics leader backs its 46.39% gross margin with RMB 45.3B free net cash.",
+      what: "The world's #1 AI data-center optical transceiver maker (dual-listed A+H), with 94.8% overseas revenue and industry-leading 1.6T silicon photonics.",
+      money: "9M26 revenue jumped +178.1% to RMB 69.55B and net profit +211.8% to RMB 22.24B, with Q3 OCF rebounding to RMB 6.21B.",
+      watch: "1.6T silicon photonics margin holding >42%, US hyperscaler 2027 CapEx guidance, and the RMB 2–4B share buyback execution.",
+      risk: "Faster-than-expected CPO optical disruption, hyperscaler CapEx cuts, and rising minority-interest leakage (7.71%).",
+    },
+  },
+  cmb: {
+    zh: {
+      oneLiner: "0.93% 超低存款成本与 18.71 万亿零售家底托起 4.89% 股息率，穿透信用卡不良暗雷后买 A 弃 H。",
+      what: "中国零售银行绝对旗舰（A+H 两地上市），手握 18.71 万亿零售 AUM 与近 50% 活期存款占比。",
+      money: "Q3 净息差稳守 1.82% 首次走平、存款成本压破 1% 至 0.93%，26E 前瞻股息率 4.89%（超 10 年国债 +3.39 个百分点）。",
+      watch: "信用卡新生成不良（占全行 61.8%）何时见顶回落、拨备覆盖率能否稳在 380%+，以及财富管理手续费持续复苏。",
+      risk: "居民消费与就业偏弱导致信用卡不良继续抬升，压制零售利润占比跌破 50% 并吞噬拨备安全垫。",
+    },
+    en: {
+      oneLiner: "A 0.93% deposit cost moat and RMB 18.71T retail AUM support a 4.89% dividend yield—buy A-shares over H-shares while watching credit-card NPLs.",
+      what: "China's premier retail bank (dual-listed A+H) with RMB 18.71T retail AUM and ~50% demand-deposit share.",
+      money: "Q3 NIM stabilized flat at 1.82% as deposit costs fell to 0.93%, funding a 35% payout and 4.89% forward dividend yield.",
+      watch: "Credit-card NPL formation (61.8% of total new NPLs) peaking, provision coverage holding >380%, and wealth fee recovery.",
+      risk: "Prolonged household income weakness driving higher retail credit losses and eroding the 389% provision buffer.",
+    },
+  },
+  mindray: {
+    zh: {
+      oneLiner: "国际占比首破 53% + 国内 Q3 环比转正，剔除 9 亿汇兑假摔后核心净利其实涨了 6.29%。",
+      what: "中国医疗器械绝对龙头，横跨监护仪、体外诊断（IVD）、医学影像，并控股电生理龙头惠泰医疗。",
+      money: "9M26 汇率中性净利 +6.29%、经营现金流大涨 +14.08% 至 82.97 亿，绝对零银行借款，账上躺着 198.6 亿现金。",
+      watch: "欧美高端医院突破与国际业务双位数增速、国内招投标环比回暖持续性，以及港股二次上市稀释幅度。",
+      risk: "港股二次发行稀释 5%–8% 股本、国内 IVD 集采降价超预期，或欧美医疗预算收紧拖累海外增速。",
+    },
+    en: {
+      oneLiner: "Overseas mix crossed 53% and China turned positive QoQ—strip out ~RMB 900M FX noise and core profit actually grew +6.29%.",
+      what: "China's #1 medical device leader across patient monitoring, IVD diagnostics, imaging, and APT Medical electrophysiology.",
+      money: "9M26 FX-neutral net profit rose +6.29% with OCF up +14.08% to RMB 8.30B, backed by RMB 19.86B cash and zero bank debt.",
+      watch: "Double-digit overseas hospital expansion, sustained domestic tender recovery, and potential HK secondary listing dilution.",
+      risk: "5%–8% equity dilution from a Hong Kong listing, steeper domestic IVD VBP price cuts, or slower overseas hospital CapEx.",
+    },
+  },
+  naura: {
+    zh: {
+      oneLiner: "65 倍表观市盈率背后藏着 118 倍真实估值：穿透 29% 研发资本化与 Q3 增速骤降至 1.31%。",
+      what: "中国最大半导体设备平台型龙头，覆盖刻蚀、薄膜沉积、清洗、热处理等核心晶圆厂制造设备。",
+      money: "9M26 营收 314.67 亿（+15.26%）、严口径净现金 56.64 亿，但研发资本化 15.76 亿 + 其他收益 10.39 亿虚增了表观利润。",
+      watch: "单季营收增速能否摆脱 +1.31% 失速重回 20%+、研发资本化率能否压回 15% 以下，以及国产晶圆厂新一轮招标。",
+      risk: "软资产占净资产 49.3% 面临未来摊销反噬，若国产扩产节奏不及预期，百倍真实估值存在剧烈杀估值风险。",
+    },
+    en: {
+      oneLiner: "A 65x headline P/E hides a 118x real economic multiple—look past 29% R&D capitalization and Q3's abrupt slowdown to +1.31%.",
+      what: "China's largest semiconductor equipment platform spanning etch, deposition, cleaning, and thermal tools.",
+      money: "9M26 revenue rose +15.26% to RMB 31.47B with RMB 5.66B strict net cash, but RMB 1.58B capitalized R&D and RMB 1.04B subsidies inflated headline earnings.",
+      watch: "Quarterly revenue re-accelerating above 20%, R&D capitalization dropping below 15%, and domestic fab CapEx orders.",
+      risk: "Soft assets at 49.3% of equity create future amortization drag; any fab-order pause risks sharp multiple compression.",
+    },
+  },
 };
 
 export function plainCardOf(bookId: string, locale: Locale): PlainCard | null {

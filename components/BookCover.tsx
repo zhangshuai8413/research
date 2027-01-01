@@ -745,6 +745,83 @@ export function BookCover({ id }: { id: string }) {
     );
   }
 
+  if (id === "innolight") {
+    return (
+      <Frame spine="#0052D9" ticker="300308">
+        <g transform="translate(0, 2)">
+          <path d="M23 41 L43 41" stroke="#00A4FF" strokeWidth="2.8" strokeLinecap="round" />
+          <polygon points="43,27 65,41 43,55" fill="none" stroke="#0052D9" strokeWidth="2.6" strokeLinejoin="round" />
+          <circle cx="51" cy="41" r="4.5" fill="#00A4FF" />
+          <line x1="57" y1="36" x2="70" y2="30" stroke="#0052D9" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="57" y1="46" x2="70" y2="52" stroke="#00A4FF" strokeWidth="1.8" strokeLinecap="round" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "cmb") {
+    return (
+      <Frame spine="#C8102E" ticker="600036">
+        <g transform="translate(0, 2)">
+          <circle cx="47" cy="41" r="18" fill="none" stroke="#C8102E" strokeWidth="2.8" />
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#C8102E"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="14.5"
+            fontWeight="800"
+            letterSpacing="0.04em"
+          >
+            CMB
+          </text>
+          <path d="M35 52 H59" stroke="#D97706" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "mindray") {
+    return (
+      <Frame spine="#E60012" ticker="300760">
+        <g transform="translate(0, 2)">
+          <path
+            d="M23 44 H34 L39 28 L46 54 L53 35 L58 44 H71"
+            fill="none"
+            stroke="#E60012"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="47" cy="41" r="20" fill="none" stroke="#E60012" strokeWidth="1.4" opacity="0.35" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "naura") {
+    return (
+      <Frame spine="#004B97" ticker="002371">
+        <g transform="translate(0, 2)">
+          <rect x="27" y="25" width="40" height="32" rx="4" fill="none" stroke="#004B97" strokeWidth="2.6" />
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#004B97"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="12"
+            fontWeight="800"
+            letterSpacing="0.06em"
+          >
+            NAURA
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
   // ── Industry & Allocation Reports (Crisp Editorial Industry Icons) ────────
   if (id === "mining") {
     return (

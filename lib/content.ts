@@ -35,6 +35,10 @@ import { hkexBook } from "./books/hkex";
 import { hynixBook } from "./books/hynix";
 import { yangtzeBook } from "./books/yangtze";
 import { fuyaoBook } from "./books/fuyao";
+import { innolightBook } from "./books/innolight";
+import { cmbBook } from "./books/cmb";
+import { mindrayBook } from "./books/mindray";
+import { nauraBook } from "./books/naura";
 
 function draft(id: string, zh: string, en: string): Chapter {
   return { id, released: false, zh: { title: zh }, en: { title: en } };
@@ -2333,6 +2337,10 @@ export const books: Book[] = [
   hynixBook,
   yangtzeBook,
   fuyaoBook,
+  innolightBook,
+  cmbBook,
+  mindrayBook,
+  nauraBook,
   alibabaBook,
   shoshaBook,
   amazonBook,

@@ -44,6 +44,10 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   hynix: "SK 海力士（000660.KS）：80% 营利率与 100 万亿回报，为何股价还腰斩？",
   yangtze: "长江电力（600900.SH）：国债跌破 1.5% 时代，永续水电印钞机还贵不贵？",
   fuyao: "福耀玻璃（600660.SH / 3606.HK）：38.56% 毛利新高却利润跌 15%，买 H 弃 A 的制造冠军",
+  innolight: "中际旭创（300308.SZ / 03308.HK）：高位跌 68% 后仅 13.8 倍，1.6T 硅光霸主真金白银排雷",
+  cmb: "招商银行（600036.SH / 3968.HK）：0.93% 存款护城河与 4.89% 股息，穿透信用卡暗雷",
+  mindray: "迈瑞医疗（300760.SZ）：国际占比破 53% + 国内转正，剔除 9 亿汇兑看穿真拐点",
+  naura: "北方华创（002371.SZ）：65 倍表观藏 118 倍真实估值，穿透 29% 研发资本化与 Q3 失速",
 };
 
 export function resolveBookTitle(bookId: string): string {
