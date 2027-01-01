@@ -35,7 +35,8 @@ export type ChapterExportPayload = {
 type ExportMode = "long" | "card";
 type CardTheme = "paper" | "forest";
 
-const SANS_FONT = '"PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif';
+const SANS_FONT =
+  '"PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif';
 const MONO_FONT = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
 type HighlightItem = {
@@ -578,7 +579,13 @@ export function ChapterExportModal({
       mode === "long" ? "chapter_poster" : "social_card",
     );
     const lines: string[] = [];
-    lines.push(`《${resolvedPayload.bookTitle}》`);
+    const wrappedTitle =
+      locale === "zh"
+        ? `《${resolvedPayload.bookTitle}》`
+        : locale === "ja" || locale === "ko"
+          ? `『${resolvedPayload.bookTitle}』`
+          : resolvedPayload.bookTitle;
+    lines.push(wrappedTitle);
     if (resolvedPayload.bookStance) lines.push(resolvedPayload.bookStance);
     lines.push("");
     lines.push(`📌 ${resolvedPayload.chapterTitle}`);
@@ -593,7 +600,7 @@ export function ChapterExportModal({
     lines.push(`🌐 ${ui.shareCardLangBadge}`);
     lines.push(`${ui.exportPostCta(resolvedPayload.totalChapters)} ${shareUrl}`);
     return lines.join("\n");
-  }, [mode, resolvedPayload, ui]);
+  }, [locale, mode, resolvedPayload, ui]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

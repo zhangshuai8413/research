@@ -29,6 +29,8 @@ const COMPARE_COPY: Record<
     noneOption: string;
     copyLink: string;
     copiedLink: string;
+    copyMd: string;
+    copiedMd: string;
     dimension: string;
     rowStance: string;
     rowSummary: string;
@@ -54,6 +56,8 @@ const COMPARE_COPY: Record<
     noneOption: "— 不选（仅对比 2 家）—",
     copyLink: "复制对比链接",
     copiedLink: "已复制链接",
+    copyMd: "复制对比表 MD",
+    copiedMd: "已复制 MD",
     dimension: "对比维度",
     rowStance: "核心立场",
     rowSummary: "一句话看懂",
@@ -78,6 +82,8 @@ const COMPARE_COPY: Record<
     noneOption: "— None (compare 2) —",
     copyLink: "Copy comparison link",
     copiedLink: "Link copied",
+    copyMd: "Copy Markdown",
+    copiedMd: "MD copied",
     dimension: "Dimension",
     rowStance: "Core Stance",
     rowSummary: "In One Line",
@@ -102,6 +108,8 @@ const COMPARE_COPY: Record<
     noneOption: "— 未選択（2社で比較）—",
     copyLink: "比較リンクをコピー",
     copiedLink: "コピーしました",
+    copyMd: "比較表 MD コピー",
+    copiedMd: "MD コピー済",
     dimension: "比較項目",
     rowStance: "コア視点",
     rowSummary: "一言要約",
@@ -126,6 +134,8 @@ const COMPARE_COPY: Record<
     noneOption: "— 선택 안 함 (2곳 비교) —",
     copyLink: "비교 링크 복사",
     copiedLink: "링크 복사됨",
+    copyMd: "비교표 MD 복사",
+    copiedMd: "MD 복사됨",
     dimension: "비교 항목",
     rowStance: "핵심 관점",
     rowSummary: "한 줄 요약",
@@ -163,6 +173,7 @@ export function PeerCompareClient({
     defaultIds[2] ?? "",
   ]);
   const [copied, setCopied] = useState(false);
+  const [copiedMd, setCopiedMd] = useState(false);
 
   useEffect(() => {
     try {
@@ -227,6 +238,31 @@ export function PeerCompareClient({
     }
   }
 
+  async function handleCopyMarkdown() {
+    const esc = (value: string) => value.replace(/\|/g, "\\|").replace(/\n+/g, " ");
+    const header = `| ${copy.dimension} | ${activeBooks.map((b) => esc(b.title)).join(" | ")} |`;
+    const sep = `| --- | ${activeBooks.map(() => "---").join(" | ")} |`;
+    const rows: Array<[string, (b: CompareBookItem) => string]> = [
+      [copy.rowStance, (b) => b.stance],
+      [copy.rowSummary, (b) => b.summary],
+      [copy.rowWhat, (b) => b.plain?.what || copy.notAvailable],
+      [copy.rowMoney, (b) => b.plain?.money || copy.notAvailable],
+      [copy.rowWatch, (b) => b.plain?.watch || copy.notAvailable],
+      [copy.rowRisk, (b) => b.plain?.risk || copy.notAvailable],
+    ];
+    const body = rows.map(
+      ([label, getter]) => `| **${esc(label)}** | ${activeBooks.map((b) => esc(getter(b))).join(" | ")} |`,
+    );
+    const md = [header, sep, ...body, "", `Source: ${window.location.href}`].join("\n");
+    try {
+      await navigator.clipboard.writeText(md);
+      setCopiedMd(true);
+      window.setTimeout(() => setCopiedMd(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  }
+
   return (
     <>
       <div className="compare-controls">
@@ -250,9 +286,14 @@ export function PeerCompareClient({
             );
           })}
         </div>
-        <button type="button" className="compare-preset-btn" onClick={() => void handleCopyLink()}>
-          {copied ? copy.copiedLink : copy.copyLink}
-        </button>
+        <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+          <button type="button" className="compare-preset-btn" onClick={() => void handleCopyMarkdown()}>
+            {copiedMd ? copy.copiedMd : copy.copyMd}
+          </button>
+          <button type="button" className="compare-preset-btn" onClick={() => void handleCopyLink()}>
+            {copied ? copy.copiedLink : copy.copyLink}
+          </button>
+        </div>
       </div>
 
       <div className="compare-selectors">

@@ -817,7 +817,7 @@ export function downloadBookmarksMarkdown(
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = `clear-ledger-bookmarks-${dateStr}.md`;
+  anchor.download = `alan-research-bookmarks-${dateStr}.md`;
   document.body.appendChild(anchor);
   anchor.click();
   document.body.removeChild(anchor);
