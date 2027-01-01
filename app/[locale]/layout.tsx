@@ -1,3 +1,4 @@
+import { BackToTopButton } from "@/components/BackToTopButton";
 import { GlobalSearchTrigger } from "@/components/GlobalSearchModal";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { LocaleAutoDetect } from "@/components/LocaleAutoDetect";
@@ -57,6 +58,7 @@ export default async function LocaleLayout({
           <span>Designed by Alan</span>
         </footer>
       </div>
+      <BackToTopButton locale={locale} />
     </>
   );
 }

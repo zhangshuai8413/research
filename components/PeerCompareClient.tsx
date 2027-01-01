@@ -186,11 +186,24 @@ export function PeerCompareClient({
         .filter((id) => byId.has(id));
       if (parsed.length >= 2) {
         setSlots([parsed[0] ?? "", parsed[1] ?? "", parsed[2] ?? ""]);
+      } else if (parsed.length === 1) {
+        const primary = parsed[0];
+        const presetMatch = copy.presets.find((p) => p.ids.includes(primary));
+        if (presetMatch) {
+          const ordered = [primary, ...presetMatch.ids.filter((id) => id !== primary && byId.has(id))];
+          setSlots([ordered[0] ?? "", ordered[1] ?? "", ordered[2] ?? ""]);
+        } else {
+          const primaryBook = byId.get(primary);
+          const peers = items
+            .filter((item) => item.id !== primary && (!primaryBook || item.shelf === primaryBook.shelf))
+            .map((item) => item.id);
+          setSlots([primary, peers[0] ?? "", peers[1] ?? ""]);
+        }
       }
     } catch {
       // ignore URL errors
     }
-  }, [byId]);
+  }, [byId, copy.presets, items]);
 
   const activeBooks = useMemo(() => {
     const seen = new Set<string>();

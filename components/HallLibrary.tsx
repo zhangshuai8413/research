@@ -87,6 +87,18 @@ function formatRelativeViewed(timestamp: number, locale: Locale): string {
   return `${y}-${m}-${d}`;
 }
 
+type SortKey = "default" | "updated" | "title";
+
+const SORT_COPY: Record<
+  Locale,
+  { aria: string; default: string; updated: string; title: string }
+> = {
+  zh: { aria: "书架排序", default: "默认排序", updated: "最新更新", title: "按名称" },
+  en: { aria: "Sort books", default: "Default order", updated: "Latest updated", title: "Title A–Z" },
+  ja: { aria: "並び替え", default: "標準順", updated: "更新日順", title: "タイトル順" },
+  ko: { aria: "정렬 기준", default: "기본 순", updated: "최신 업데이트순", title: "이름순" },
+};
+
 export function HallLibrary({
   locale,
   shelves,
@@ -103,6 +115,7 @@ export function HallLibrary({
 
   const [filter, setFilter] = useState<FilterKey>("all");
   const [query, setQuery] = useState("");
+  const [sortBy, setSortBy] = useState<SortKey>("default");
   const [isStuck, setIsStuck] = useState(false);
   const [tabsOverflow, setTabsOverflow] = useState({ left: false, right: false });
 
@@ -138,9 +151,17 @@ export function HallLibrary({
   }, [cards]);
 
   const queryMatched = useMemo(() => {
-    if (!normalizedQuery) return cards;
-    return cards.filter((card) => card.searchText.includes(normalizedQuery));
-  }, [cards, normalizedQuery]);
+    const filtered = !normalizedQuery
+      ? cards
+      : cards.filter((card) => card.searchText.includes(normalizedQuery));
+    if (sortBy === "updated") {
+      return [...filtered].sort((a, b) => b.updated.localeCompare(a.updated));
+    }
+    if (sortBy === "title") {
+      return [...filtered].sort((a, b) => a.title.localeCompare(b.title, locale));
+    }
+    return filtered;
+  }, [cards, locale, normalizedQuery, sortBy]);
 
   const queryMatchedIdSet = useMemo(
     () => new Set(queryMatched.map((card) => card.id)),
@@ -615,6 +636,16 @@ export function HallLibrary({
             </button>
           ) : null}
         </div>
+        <select
+          className="hall-sort-select"
+          aria-label={SORT_COPY[locale].aria}
+          value={sortBy}
+          onChange={(event) => setSortBy(event.target.value as SortKey)}
+        >
+          <option value="default">{SORT_COPY[locale].default}</option>
+          <option value="updated">{SORT_COPY[locale].updated}</option>
+          <option value="title">{SORT_COPY[locale].title}</option>
+        </select>
         {labels.hotTopics.length > 0 ? (
           <div className="hall-hot-topics" role="group" aria-label={labels.hotTopicsLabel}>
             <span className="hall-hot-label">{labels.hotTopicsLabel}</span>

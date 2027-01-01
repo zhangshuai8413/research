@@ -1689,6 +1689,15 @@ export function ChapterReader({
                 <span className="reader-tts-nav-label">{ui.ttsListen}</span>
               </button>
               {items.length > 0 ? (
+                <a
+                  className="reader-export-btn"
+                  href={`/${locale}/compare?books=${encodeURIComponent(bookId)}`}
+                  title={ui.compareNav}
+                >
+                  <span className="reader-export-label">{ui.compareNav}</span>
+                </a>
+              ) : null}
+              {items.length > 0 ? (
                 <button
                   type="button"
                   className="reader-export-btn"
@@ -1778,17 +1787,6 @@ export function ChapterReader({
                 <span className="reader-tts-nav-label">{ui.ttsListen}</span>
               </button>
 
-              {items.length > 0 ? (
-                <button
-                  type="button"
-                  className="reader-export-btn"
-                  aria-label={ui.copySummaryMd}
-                  title={ui.copySummaryMd}
-                  onClick={() => void handleCopySummaryMd()}
-                >
-                  <span className="reader-export-label">{ui.copySummaryMd}</span>
-                </button>
-              ) : null}
               {items.length > 0 ? (
                 <button
                   type="button"
