@@ -456,7 +456,7 @@ hynix/yangtze/fuyao 需补齐 en、ja、ko；moutai 仅补 ja、ko；alibaba 需
 - [ ] **G7-3 · 扩充全站四语专业术语词典（`lib/glossary.ts` · `zh` / `en` / `ja` / `ko`）· P1**
   - 补充 Sprint 5–9 新行业高频专业词（`EUV`、`High-NA EUV`、`EDA`、`Take-or-Pay`、`ARR`、`NDR`、`MDI`、`VMS`、`8.6 代 OLED`、`净息差`、`拨备覆盖率`、`达芬奇机器人`、`长协煤`、`双反关税`等），并将 `en`（当前 67 条）、`ja`/`ko`（当前各 39 条）核心财经高频词条扩充至 ≥100 条对齐体验。
 - [ ] **G7-4 · 听书文稿（`audioScript`）全库分批补齐（`lib/books/*.ts` · 先中文后多语）· P1/P2**
-  - 当前进度：已完成 `nvda.ts` + 第一批 Batch 1（2027-01-01：`tsmc.ts` 9 章、`apple.ts` 6 章、`microsoft.ts` 6 章，中文 `zh.audioScript` 全覆盖，`tsc` 0 报错）；第一批剩余 9 本待续。
+  - 当前进度：已完成 `nvda.ts` + 第一批 Batch 1（2027-01-01：`tsmc.ts` 9 章、`apple.ts` 6 章、`microsoft.ts` 6 章）+ Batch 2（2027-01-01：`tencent.ts` 9 章、`alibaba.ts` 5 章、`broadcom.ts` 5 章），中文 `zh.audioScript` 全覆盖（`tsc` 0 报错）；第一批 12 强已完成 6/12，剩余 6 本待续（`lilly`、`asml`、`moutai`、`shosha`、`hynix`、`micron`）。
   - **第一批（高流量 12 强优先）**：`tsmc`、`apple`、`microsoft`、`tencent`、`alibaba`、`broadcom`、`lilly`、`asml`、`moutai`、`shosha`、`hynix`、`micron`
   - **第二批（其余 61 本按批次推进）**：先补中文 `zh.audioScript`（每章 3–4 段自然口播，数字口语化、跳过密表符号），再按需补 `en` / `ja` / `ko` 对应 `audioScript`。
 
