@@ -201,7 +201,7 @@
 | P1 | `broadcom.ts`（博通 AVGO） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-14 Gemini Task 完成 `ja`/`ko` 出库（`tsc` 通过）；12/13 红队补强版，AI ASIC 核心 |
 | P1 | `lilly.ts`（礼来 LLY） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-14 Gemini Task 完成 `ja`/`ko` 出库（`tsc` 通过）；全球基因评分第一，无 AI 相关压舱石 |
 | P1 | `tencent.ts`（腾讯控股） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-15 Gemini Task 完成 `ja`/`ko` 出库（`tsc` + 运行时 QA 通过）；中港现金牛旗舰（首批 8 本 `✅ 放行` 全数收官） |
-| P1 | `alibaba.ts`（阿里巴巴） | 待同步 3.3 节 | [x] | [x] | [ ] | [ ] | 12/13 新增 3.3 节中国电商五强终局，待同步 Web Book 后放行 |
+| P1 | `alibaba.ts`（阿里巴巴） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-31 Gemini Task 已同步 3.3 节中国电商五强终局（zh/en + deepDives）并补齐 `ja`/`ko` 出库（`tsc` 通过） |
 | P1 | `microsoft.ts`（微软 MSFT） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
 | P1 | `visa.ts`（Visa V） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
 | P1 | `hkex.ts`（香港交易所 0388.HK） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
@@ -210,7 +210,7 @@
 | P0 | `hynix.ts`（SK 海力士 000660.KS） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-31 Gemini Task 完成 `en`/`ja`/`ko` 三语出库（含 3 章 `deepDives`，`tsc` 通过） |
 | P1 | `yangtze.ts`（长江电力 600900.SH） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-31 Gemini Task 完成 `en`/`ja`/`ko` 三语出库（含 3 章 `deepDives`，`tsc` 通过） |
 | P1 | `fuyao.ts`（福耀玻璃 600660.SH / 3606.HK） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-31 Gemini Task 完成 `en`/`ja`/`ko` 三语出库（含 3 章 `deepDives`，`tsc` 通过） |
-| P0 | `moutai.ts`（贵州茅台 600519.SH · 年终重构版） | 待线上试读 | [x] | [x] | [ ] | [ ] | 2026-12-30 全量重构（22亿募资vs4000亿分红宣言、人口变局与唯一破戒权、外层极简+折叠账本），中英已同步，待试读后补 `ja`/`ko` |
+| P0 | `moutai.ts`（贵州茅台 600519.SH · 年终重构版） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-31 Gemini Task 完成年终重构版 `ja`/`ko` 出库（含 5 章 `deepDives`，`tsc` 通过） |
 
 ### T2 存量书库（13 本，均已中英双语稳定，列为第三批按需补齐 `ja`/`ko`）
 
@@ -330,8 +330,8 @@
 - [x] `hynix.ts`：2026-12-31 已补齐 `en` / `ja` / `ko`（含 3 章 `deepDives`，`tsc` 通过）
 - [x] `yangtze.ts`：2026-12-31 已补齐 `en` / `ja` / `ko`（含 3 章 `deepDives`，`tsc` 通过）
 - [x] `fuyao.ts`：2026-12-31 已补齐 `en` / `ja` / `ko`（含 3 章 `deepDives`，`tsc` 通过）
-- [ ] `moutai.ts`（12/30 年终重构版）：补 `ja` / `ko`
-- [ ] `alibaba.ts`：先把 `content/memos/china_ecommerce_deep_research_report.md` 3.3 节（中国电商五强终局）同步进 Web Book（zh + en），再补 `ja` / `ko`
+- [x] `moutai.ts`（12/30 年终重构版）：2026-12-31 已补齐 `ja` / `ko`（含 5 章 `deepDives`，`tsc` 通过）
+- [x] `alibaba.ts`：2026-12-31 已同步 3.3 节中国电商五强终局（`zh` + `en` + `deepDives`）并补齐 `ja` / `ko`（G2 全部收官）
 
 **提示词 G2：**
 ```text

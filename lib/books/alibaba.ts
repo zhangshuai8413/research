@@ -21,6 +21,22 @@ export const alibabaBook: Book = {
         "After August's HK$80B share placement (19.916B shares / 2.490B ADS) and two CBs, how does deduplicated SOTP still land at $132.0 / HK$129.2 (+50.7%)?",
       ],
     },
+    ja: {
+      "title": "アリババ（BABA / 09988.HK）を読み解く3つの核心質問",
+      "points": [
+        "1. 株価は高値から半値以下（-51.6%）の87.61ドル／85.45香港ドルまで沈んだのに、FY27 Q2の調整後EBITAは+260%の326.36億元へ急増した——これは真の業績転換か、それとも会計上の錯覚か？",
+        "2. AIクラウドの売上高が+53%（外部顧客+64%、AI関連ARRは100億ドル突破）と急伸し四半期で88.38億元を稼いだのに、なぜ上半期のフリーキャッシュフローは-791.4億元へ転落し、AIラボは単四半期で105.03億元の赤字を出したのか？",
+        "3. 8月の安値圏800億香港ドル増資（総株数199.16億株／24.90億ADS）と2本の転換社債を織り込んでも、厳格な重複排除SOTPのベース適正株価がなぜ132.0ドル／129.2香港ドル（+50.7%）に達するのか？"
+      ]
+    },
+    ko: {
+      "title": "알리바바(BABA / 09988.HK)를 이해하는 3가지 핵심 질문",
+      "points": [
+        "1. 주가는 고점 대비 반토막 이상(-51.6%) 빠져 $87.61 / HK$85.45까지 밀렸는데, FY27 Q2 본업 영업이익(조정 EBITA)은 +260% 급증한 326.36억 위안을 기록했다—진짜 사업 반전인가, 회계 착시인가?",
+        "2. AI 클라우드 매출이 +53%(외부 고객 +64%, AI ARR 100억 달러 돌파) 급증하며 분기 88.38억 위안을 벌었는데, 왜 상반기 잉여현금흐름(FCF)은 -791.4억 위안으로 급락하고 AI 랩은 단일 분기에 105.03억 위안 적자를 냈는가?",
+        "3. 8월 저점 800억 홍콩달러 유상증자(총주식수 199.16억 주 / 24.90억 ADS)와 두 건의 전환사채를 모두 반영하고도, 중복 제거 SOTP 기본 적정가가 왜 $132.0 / HK$129.2(+50.7%)에 달하는가?"
+      ]
+    },
   },
   zh: {
     title: "阿里巴巴（BABA / 9988）：电商止跌、AI 云猛涨 53%，腰斩后值不值 $132？",
@@ -363,6 +379,197 @@ export const alibabaBook: Book = {
             tone: "warn",
           },
         },
+      },
+    },
+
+    {
+      id: "ecommerce-endgame",
+      released: true,
+      layout: "sheet",
+      source: "阿里巴巴、拼多多、京东、美团 2026 Q3 财报及中国电商五强终局推演（2026-12-13）",
+      zh: {
+        title: "中国电商五强终局：为什么不会再有“一家统治”？",
+        stance: "补贴战结束后进入“五大场景割据、各守物理极核”的稳态多寡头格局，中国电商不再给永续垄断高倍数，只在 6–10 倍恐慌坑赚修复钱",
+        summary:
+          "经历 2025–2026 年白牌低价战与即时零售外卖大战后，中国电商彻底告别单一货架 >50% 垄断时代。零售的“省、逛、快、好、全”存在天然组织基因冲突，没有任何一家公司能在五个维度同时拿第一——五大巨头各守不可替代的物理极核，谁也吃不掉谁。",
+        sheet: {
+          caption: "2026 年底中国电商五强格局、物理极核与终局生态位对比",
+          kpis: [
+            { label: "淘天（阿里）", value: "EBITA +243%", note: "Q2 赚 388.5 亿，品牌旗舰+88VIP 底座", tone: "good" },
+            { label: "拼多多（PDD）", value: "营收 +0.06%", note: "首次零增长但单季仍净赚 310.2 亿", tone: "warn" },
+            { label: "美团闪购", value: "营收 +21.6%", note: "核心本地商业转盈 +57.0 亿", tone: "good" },
+            { label: "京东（JD）", value: "营收 +3.5%", note: "京东零售营利 151 亿（OPM 5.8%）", tone: "neutral" },
+          ],
+          headers: ["2026 Q3 战绩与信号", "不可替代的物理极核", "软肋与终局生态位"],
+          rows: [
+            {
+              label: "淘天（阿里巴巴）",
+              badge: "全品类品牌底座",
+              tone: "good",
+              cells: [
+                "补贴战迎拐点，电商 EBITA 暴增 +243% 至 388.5 亿；淘宝闪购补齐近场",
+                "最全品牌官方旗舰店 + 88VIP 高净值心智 + 阿里云/通义 AI 生态底座",
+                "流量获取弱于抖音/微信，货架份额稳在 35% 上下｜终局：全品类品牌商业总底座",
+              ],
+            },
+            {
+              label: "拼多多（PDD）",
+              badge: "硬折扣现金牛",
+              tone: "good",
+              cells: [
+                "Q3 营收 1,083.4 亿（+0.06% 首次零增长），经调整净利仍达 310.2 亿（OPM 28.8%）",
+                "极致供应链直连 + 农产品/白牌全网低价心智 + 极简人效印钞机（镜像 Costco）",
+                "国内渗透撞顶 + 欧美关税压制 Temu（仅 ~6 倍市盈率）｜终局：全球效率型低价现金牛",
+              ],
+            },
+            {
+              label: "抖音电商",
+              badge: "内容爆款入口",
+              tone: "info",
+              cells: [
+                "内容电商份额稳居 20%+，持续收割服饰、美妆、食品等兴趣冲动消费",
+                "7 亿+ 日活国民级娱乐时长黑洞，把刷视频直接变成顺手下单",
+                "女装退货率常达 40%–60%，货架搜索复购心智弱｜终局：内容兴趣与新品爆款总入口",
+              ],
+            },
+            {
+              label: "京东（JD）",
+              badge: "重履约带电霸主",
+              tone: "neutral",
+              cells: [
+                "Q3 营收 3,096 亿（+3.5%）重回增长，京东零售营利 151 亿，新业务减亏 39%",
+                "自营仓配体系 + 3C 家电送装一体服务 + 极高履约确定性（€13.35 亿控股欧洲 CECONOMY）",
+                "重资产低净利率（2.7%），跨界外卖难撼美团｜终局：带电大件与重履约服务霸主",
+              ],
+            },
+            {
+              label: "美团闪购",
+              badge: "30 分钟基础设施",
+              tone: "good",
+              cells: [
+                "Q3 营收 1,155.6 亿（+21.6%），顶住双面夹击，核心本地商业营利转正至 +57.0 亿",
+                "数百万骑手实时调度网络 + 本地门店/前置仓 30 分钟万物到家",
+                "阿里闪购与京东外卖常驻挤压，告别过去高垄断暴利｜终局：近场即时零售绝对基础设施",
+              ],
+            },
+          ],
+          callout: {
+            title: "AI 代理购物时代的新变量与估值铁律",
+            body: "当购物演进为 AI 助手语音代买时，纯搜索广告税将被削弱。阿里是全中国唯一同时手握“全品类品牌货架 + 近场闪购履约 + 顶级开源大模型与云底座”的玩家；但因竞争烈度远超北美，投资中国电商绝不能给永续高倍数，只在 6–10 倍扣股权激励盈利的恐慌坑里赚均值回归的钱。",
+            tone: "info",
+          },
+        },
+        deepDives: [
+          {
+            tag: "五强终局与估值纪律",
+            prompt: "点开拆解：未来 5–10 年谁是真正赢家？为什么中国电商不能按亚马逊 25 倍给估值？",
+            summary: "核心结论：单品赚钱效率之王仍是拼多多（单季净赚 310 亿近京东 4 倍），但进入 AI 代理购物时代，同时掌握“品牌货架 + 即时履约 + 开源大模型与云底座”的阿里后劲最足；正因五强混战远烈于北美，高胜率打法是在 6–10 倍真实盈利区逢恐慌收集。",
+            points: [
+              {
+                label: "为什么不会再出现一家独大？五个维度天生互斥",
+                value: "省（拼多多）· 逛（抖音）· 快（美团）· 好（京东）· 全（淘天）",
+                text: "极致白牌低价需要砍掉品牌溢价，重资产仓配必然拉低净利率，娱乐内容必然伴随高退货率——组织基因决定了五强各自锁死一块不可替代的物理极核。",
+              },
+              {
+                label: "买方投资铁律：拒绝高倍数幻想，专吃恐慌折价修复",
+                value: "拼多多 ~6 倍 / 阿里核心 8.4 倍 / 美团 9.9 倍",
+                text: "亚马逊在北美没有拼多多、抖音、美团三路围剿，所以值 24 倍；中国电商必须打竞争折价，只在恐慌杀到个位数市盈率时出手，赚均值回归和现金流重估的钱。",
+              },
+            ],
+          },
+        ],
+      },
+      en: {
+        title: "China's 5-Giant E-Commerce Endgame: Why No Single Monopoly Will Return",
+        stance: "Post-subsidy China e-commerce settles into a 5-pillar oligopoly—never pay perpetual monopoly multiples; buy panic troughs at 6x–10x ex-SBC earnings",
+        summary:
+          "After 2025–2026's brutal low-price and instant-commerce wars, China's >50% single-marketplace era is over. Retail's five dimensions—cheap, entertaining, fast, reliable, and comprehensive—conflict structurally, locking five giants into distinct physical moats.",
+        sheet: {
+          caption: "Year-End 2026 China E-Commerce Five-Giant Scorecard & Endgame Positioning",
+          kpis: [
+            { label: "Taobao/Tmall (BABA)", value: "EBITA +243%", note: "Q2 ¥38.85B; brand flagship + 88VIP core", tone: "good" },
+            { label: "PDD Holdings", value: "Rev +0.06%", note: "First flat quarter, still ¥31.02B Adj. NI", tone: "warn" },
+            { label: "Meituan Instashopping", value: "Rev +21.6%", note: "Core local commerce back to +¥5.70B OP", tone: "good" },
+            { label: "JD.com", value: "Rev +3.5%", note: "JD Retail OP ¥15.1B (5.8% OPM)", tone: "neutral" },
+          ],
+          headers: ["2026 Q3 Pulse & Signals", "Irreplaceable Physical Moat", "Ceiling & Endgame Niche"],
+          rows: [
+            {
+              label: "Taobao & Tmall (Alibaba)",
+              badge: "Brand Commerce Base",
+              tone: "good",
+              cells: [
+                "Subsidy inflection: E-Commerce EBITA +243% to ¥38.85B; Taobao Instant fills near-field",
+                "Broadest official brand flagships + 88VIP affluent base + Alibaba Cloud / Qwen AI stack",
+                "Weaker organic traffic than Douyin/WeChat; shelf share stable ~35% | Full-category brand anchor",
+              ],
+            },
+            {
+              label: "PDD Holdings (PDD)",
+              badge: "Hard-Discount Cow",
+              tone: "good",
+              cells: [
+                "Q3 rev ¥108.34B (+0.06%, first flat print) yet Non-GAAP NI ¥31.02B (28.8% OPM)",
+                "Direct-from-factory/farm ultra-low-price mindshare + lean Costco-like efficiency",
+                "Domestic ceiling + US/EU tariffs cap Temu (~6x P/E) | Global efficiency cash cow",
+              ],
+            },
+            {
+              label: "Douyin E-Commerce",
+              badge: "Content Discovery",
+              tone: "info",
+              cells: [
+                "Content commerce share holds >20%, harvesting apparel, beauty, and impulse food",
+                "700M+ DAU entertainment time sink turning short-video scrolling into instant checkout",
+                "40%–60% apparel return rates; weak search-repeat mindshare | Content & viral launch hub",
+              ],
+            },
+            {
+              label: "JD.com (JD)",
+              badge: "Heavy Fulfillment",
+              tone: "neutral",
+              cells: [
+                "Q3 rev ¥309.6B (+3.5%) returns to growth; JD Retail OP ¥15.1B; new-biz loss -39%",
+                "1P warehousing + 3C/appliance delivery-and-install certainty (€1.335B CECONOMY stake)",
+                "Asset-heavy 2.7% net margin; food delivery cannot unseat Meituan | Big-ticket 3C & logistics leader",
+              ],
+            },
+            {
+              label: "Meituan Instashopping",
+              badge: "30-Min Infra",
+              tone: "good",
+              cells: [
+                "3Q26 rev ¥115.56B (+21.6%), withstanding two-front war; core local OP back to +¥5.70B",
+                "Millions of riders in real-time dispatch + local store 30-minute everything-to-door",
+                "Permanent Alibaba/JD competition ends past monopoly super-margins | Near-field instant infra",
+              ],
+            },
+          ],
+          callout: {
+            title: "AI Agent Shopping & Valuation Discipline",
+            body: "As AI agents erode pure search-ad tolls, Alibaba is the lone Chinese player combining full brand SKUs, near-field instant fulfillment, and a top open-source LLM + cloud stack. Still, five-way rivalry caps multiples—only buy China e-commerce at 6x–10x ex-SBC panic troughs.",
+            tone: "info",
+          },
+        },
+        deepDives: [
+          {
+            tag: "Endgame & Valuation Rule",
+            prompt: "Unpack the 5–10 year winners: why can't China e-commerce trade at Amazon's 25x multiple?",
+            summary: "Bottom line: PDD remains the unit-profitability king (¥31B/qtr, nearly 4x JD), but in the AI-agent era Alibaba holds the most complete brand + instant-delivery + cloud/LLM stack. Because five-way rivalry far exceeds North America, disciplined investors only buy at 6x–10x ex-SBC earnings.",
+            points: [
+              {
+                label: "Why no winner takes all: five retail dimensions are structurally mutually exclusive",
+                value: "Cheap (PDD) · Browse (Douyin) · Fast (Meituan) · Reliable (JD) · Broad (Taobao)",
+                text: "Ultra-low white-label pricing clashes with brand prestige, 1P warehouses cap net margins, and impulse video drives high returns—locking each player into its own moat.",
+              },
+              {
+                label: "Buy-side valuation rule: skip monopoly multiples, harvest mean reversion",
+                value: "PDD ~6x / Alibaba Core 8.4x / Meituan 9.9x",
+                text: "Amazon faces no PDD, Douyin, or Meituan simultaneously in North America. China e-commerce demands a permanent competition discount—enter only at single-digit ex-SBC multiples.",
+              },
+            ],
+          },
+        ],
       },
     },
 
