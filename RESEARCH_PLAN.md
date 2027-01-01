@@ -233,9 +233,9 @@
 | P1 | `gev.ts`（GE Vernova GEV） | 待试读 | [x] | [x] | [x] | [x] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过）；2027-01-01 补齐 en/ja/ko 三语出库 |
 | P1 | `amphenol.ts`（安费诺 APH） | 待试读 | [x] | [x] | [x] | [x] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过）；2027-01-01 补齐 en/ja/ko 三语出库 |
 | P1 | `advantest.ts`（爱德万测试 6857.T） | 待试读 | [x] | [x] | [x] | [x] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过）；2027-01-01 补齐 en/ja/ko 三语出库 |
-| P1 | `crowdstrike.ts`（CrowdStrike CRWD） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
-| P1 | `meta.ts`（Meta META） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
-| P1 | `csu.ts`（Constellation Software CSU.TO） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `crowdstrike.ts`（CrowdStrike CRWD） | 待试读 | [x] | [x] | [x] | [x] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过）；2027-01-01 补齐 en/ja/ko 三语出库 |
+| P1 | `meta.ts`（Meta META） | 待试读 | [x] | [x] | [x] | [x] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过）；2027-01-01 补齐 en/ja/ko 三语出库 |
+| P1 | `csu.ts`（Constellation Software CSU.TO） | 待试读 | [x] | [x] | [x] | [x] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过）；2027-01-01 补齐 en/ja/ko 三语出库 |
 | P1 | `wanhua.ts`（万华化学 600309.SH） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 3 章 `deepDives`，`tsc` 通过） |
 | P1 | `sailun.ts`（赛轮轮胎 601058.SH） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
 | P1 | `yangnong.ts`（扬农化工 600486.SH） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
