@@ -22,22 +22,199 @@ function shortUuid(uuid: string): string {
   return `${uuid.slice(0, 8)}…${uuid.slice(-4)}`;
 }
 
-function authErrorMessage(code: string, isZh: boolean): string {
+type UserMenuCopy = {
+  errNotConfigured: string;
+  errCancelled: string;
+  errInvalidState: string;
+  errGoogleFailed: string;
+  errGoogleFailedCode: (code: string) => string;
+  errGuestFailed: string;
+  errNetwork: string;
+  errSignOutFailed: string;
+  guest: string;
+  signedInFallback: string;
+  signIn: string;
+  triggerAria: string;
+  accountLoading: string;
+  popoverAria: string;
+  guestAccountTitle: string;
+  readerAccountTitle: string;
+  signInTitle: string;
+  closeAria: string;
+  checkingStatus: string;
+  signInHint: string;
+  continueGoogle: string;
+  continueGuest: string;
+  googleConfigNote: string;
+  visitorUuid: string;
+  copied: string;
+  guestModeActive: string;
+  guestUpgradeHint: string;
+  linkGoogle: string;
+  signOutGuest: string;
+  freePlan: string;
+  signOut: string;
+};
+
+const USER_MENU_COPY: Record<Locale, UserMenuCopy> = {
+  zh: {
+    errNotConfigured: "服务端尚未配置 GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET",
+    errCancelled: "已取消 Google 登录",
+    errInvalidState: "登录校验已过期，请重试",
+    errGoogleFailed: "Google 登录失败，请稍后重试",
+    errGoogleFailedCode: (code) => `Google 登录失败，请稍后重试（${code}）`,
+    errGuestFailed: "游客登录失败，请稍后重试",
+    errNetwork: "网络异常，请稍后重试",
+    errSignOutFailed: "退出失败，请重试",
+    guest: "游客",
+    signedInFallback: "已登录",
+    signIn: "登录",
+    triggerAria: "账号与登录",
+    accountLoading: "账号",
+    popoverAria: "读者账号",
+    guestAccountTitle: "游客账号",
+    readerAccountTitle: "读者账号",
+    signInTitle: "登录 Alan 手撕财报",
+    closeAria: "关闭",
+    checkingStatus: "正在检查登录状态…",
+    signInHint:
+      "支持 Google 邮箱一键登录，或先以游客身份使用（自动分配唯一 UUID，后续可无缝绑定 Google 升级）。",
+    continueGoogle: "使用 Google 邮箱登录",
+    continueGuest: "以游客身份继续",
+    googleConfigNote:
+      "提示：配置环境变量 GOOGLE_CLIENT_ID 与 GOOGLE_CLIENT_SECRET 后即可启用 Google 登录。",
+    visitorUuid: "访客 UUID",
+    copied: "已复制",
+    guestModeActive: "游客模式 · 已激活",
+    guestUpgradeHint:
+      "绑定 Google 邮箱后将保留当前 UUID 与全部记录，方便跨设备同步与后续会员权益。",
+    linkGoogle: "绑定 Google 邮箱升级",
+    signOutGuest: "退出游客状态",
+    freePlan: "免费版 · Free",
+    signOut: "退出登录",
+  },
+  en: {
+    errNotConfigured: "Google OAuth is not configured on the server yet.",
+    errCancelled: "Google sign-in was cancelled.",
+    errInvalidState: "Sign-in state expired. Please try again.",
+    errGoogleFailed: "Google sign-in failed. Please try again.",
+    errGoogleFailedCode: (code) => `Google sign-in failed (${code}). Please try again.`,
+    errGuestFailed: "Guest sign-in failed. Please try again.",
+    errNetwork: "Network error. Please try again.",
+    errSignOutFailed: "Sign-out failed. Please try again.",
+    guest: "Guest",
+    signedInFallback: "Account",
+    signIn: "Sign in",
+    triggerAria: "Account and sign in",
+    accountLoading: "Account",
+    popoverAria: "Reader account",
+    guestAccountTitle: "Guest Account",
+    readerAccountTitle: "Reader Account",
+    signInTitle: "Sign in to Alan Research",
+    closeAria: "Close",
+    checkingStatus: "Checking account status…",
+    signInHint:
+      "Sign in with Google, or continue as a guest with an assigned UUID that can be linked to Google anytime.",
+    continueGoogle: "Continue with Google",
+    continueGuest: "Continue as Guest",
+    googleConfigNote:
+      "Note: Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to enable Google sign-in.",
+    visitorUuid: "Visitor UUID",
+    copied: "Copied",
+    guestModeActive: "Guest Mode · Active",
+    guestUpgradeHint:
+      "Link a Google account to upgrade in place while keeping your current UUID and data.",
+    linkGoogle: "Link Google Account",
+    signOutGuest: "Sign out",
+    freePlan: "Free Plan",
+    signOut: "Sign out",
+  },
+  ja: {
+    errNotConfigured: "サーバー側で Google OAuth がまだ設定されていません。",
+    errCancelled: "Google ログインがキャンセルされました。",
+    errInvalidState: "ログイン認証の有効期限が切れました。もう一度お試しください。",
+    errGoogleFailed: "Google ログインに失敗しました。しばらくしてからお試しください。",
+    errGoogleFailedCode: (code) => `Google ログインに失敗しました（${code}）。もう一度お試しください。`,
+    errGuestFailed: "ゲストログインに失敗しました。もう一度お試しください。",
+    errNetwork: "ネットワークエラーが発生しました。もう一度お試しください。",
+    errSignOutFailed: "ログアウトに失敗しました。もう一度お試しください。",
+    guest: "ゲスト",
+    signedInFallback: "アカウント",
+    signIn: "ログイン",
+    triggerAria: "アカウントとログイン",
+    accountLoading: "アカウント",
+    popoverAria: "読者アカウント",
+    guestAccountTitle: "ゲストアカウント",
+    readerAccountTitle: "読者アカウント",
+    signInTitle: "Alan Research にログイン",
+    closeAria: "閉じる",
+    checkingStatus: "ログイン状態を確認中…",
+    signInHint:
+      "Google アカウントでワンクリックログイン、またはゲストとして利用できます（固有の UUID が発行され、後から Google 連携で引き継げます）。",
+    continueGoogle: "Google でログイン",
+    continueGuest: "ゲストとして続ける",
+    googleConfigNote:
+      "注：環境変数 GOOGLE_CLIENT_ID と GOOGLE_CLIENT_SECRET を設定すると Google ログインが有効になります。",
+    visitorUuid: "ゲスト UUID",
+    copied: "コピー済",
+    guestModeActive: "ゲストモード · 有効",
+    guestUpgradeHint:
+      "Google アカウントを連携すると、現在の UUID とブックマーク・履歴をそのまま引き継げます。",
+    linkGoogle: "Google アカウントを連携",
+    signOutGuest: "ゲストを終了",
+    freePlan: "無料プラン",
+    signOut: "ログアウト",
+  },
+  ko: {
+    errNotConfigured: "서버에 Google OAuth가 아직 설정되지 않았습니다.",
+    errCancelled: "Google 로그인이 취소되었습니다.",
+    errInvalidState: "로그인 인증이 만료되었습니다. 다시 시도해 주세요.",
+    errGoogleFailed: "Google 로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    errGoogleFailedCode: (code) => `Google 로그인에 실패했습니다 (${code}). 다시 시도해 주세요.`,
+    errGuestFailed: "게스트 로그인에 실패했습니다. 다시 시도해 주세요.",
+    errNetwork: "네트워크 오류가 발생했습니다. 다시 시도해 주세요.",
+    errSignOutFailed: "로그아웃에 실패했습니다. 다시 시도해 주세요.",
+    guest: "게스트",
+    signedInFallback: "계정",
+    signIn: "로그인",
+    triggerAria: "계정 및 로그인",
+    accountLoading: "계정",
+    popoverAria: "독자 계정",
+    guestAccountTitle: "게스트 계정",
+    readerAccountTitle: "독자 계정",
+    signInTitle: "Alan Research 로그인",
+    closeAria: "닫기",
+    checkingStatus: "로그인 상태 확인 중…",
+    signInHint:
+      "Google 계정으로 간편 로그인하거나 게스트로 바로 이용할 수 있습니다(고유 UUID가 부여되며 나중에 Google 계정을 연동해 기록을 그대로 유지할 수 있습니다).",
+    continueGoogle: "Google 계정으로 계속",
+    continueGuest: "게스트로 계속하기",
+    googleConfigNote:
+      "참고: 환경 변수 GOOGLE_CLIENT_ID 및 GOOGLE_CLIENT_SECRET을 설정하면 Google 로그인이 활성화됩니다.",
+    visitorUuid: "방문자 UUID",
+    copied: "복사됨",
+    guestModeActive: "게스트 모드 · 활성화됨",
+    guestUpgradeHint:
+      "Google 계정을 연동하면 현재 UUID와 저장된 북마크·기록을 그대로 유지하며 기기 간 동기화할 수 있습니다.",
+    linkGoogle: "Google 계정 연동",
+    signOutGuest: "게스트 종료",
+    freePlan: "무료 플랜",
+    signOut: "로그아웃",
+  },
+};
+
+function authErrorMessage(code: string, copy: UserMenuCopy): string {
   switch (code) {
     case "google_not_configured":
-      return isZh
-        ? "服务端尚未配置 GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET"
-        : "Google OAuth is not configured on the server yet.";
+      return copy.errNotConfigured;
     case "cancelled":
-      return isZh ? "已取消 Google 登录" : "Google sign-in was cancelled.";
+      return copy.errCancelled;
     case "invalid_state":
-      return isZh ? "登录校验已过期，请重试" : "Sign-in state expired. Please try again.";
+      return copy.errInvalidState;
     case "google_login_failed":
-      return isZh ? "Google 登录失败，请稍后重试" : "Google sign-in failed. Please try again.";
+      return copy.errGoogleFailed;
     default:
-      return isZh
-        ? `Google 登录失败，请稍后重试（${code}）`
-        : `Google sign-in failed (${code}). Please try again.`;
+      return copy.errGoogleFailedCode(code);
   }
 }
 
@@ -48,7 +225,7 @@ export function UserMenu({
   locale: Locale;
   bookTitles?: Record<string, string>;
 }) {
-  const isZh = locale === "zh";
+  const copy = USER_MENU_COPY[locale];
   const ui = copyOf(locale);
   const { favorites, history, bookmarks } = useBookInteractions();
   const [open, setOpen] = useState(false);
@@ -122,7 +299,7 @@ export function UserMenu({
       const url = new URL(window.location.href);
       const errCode = url.searchParams.get("auth_error");
       if (errCode) {
-        setError(authErrorMessage(errCode, isZh));
+        setError(authErrorMessage(errCode, copy));
         setOpen(true);
         void loadMe();
         url.searchParams.delete("auth_error");
@@ -137,7 +314,7 @@ export function UserMenu({
       flushLoadMeRef.current = null;
       cancelScheduled();
     };
-  }, [isZh]);
+  }, [copy]);
 
   useEffect(() => {
     if (open && loading) {
@@ -165,7 +342,7 @@ export function UserMenu({
 
   function startGoogleLogin() {
     if (!googleEnabled) {
-      setError(authErrorMessage("google_not_configured", isZh));
+      setError(authErrorMessage("google_not_configured", copy));
       return;
     }
     const returnTo = `${window.location.pathname}${window.location.search}`;
@@ -182,14 +359,14 @@ export function UserMenu({
       });
       const data = (await res.json()) as { user?: PublicUser; error?: string };
       if (!res.ok || !data.user) {
-        setError(isZh ? "游客登录失败，请稍后重试" : "Guest sign-in failed. Please try again.");
+        setError(copy.errGuestFailed);
         return;
       }
       setUser(data.user);
       setGuestUuid(data.user.id);
       void refreshBookInteractions();
     } catch {
-      setError(isZh ? "网络异常，请稍后重试" : "Network error. Please try again.");
+      setError(copy.errNetwork);
     } finally {
       setBusy(false);
     }
@@ -207,7 +384,7 @@ export function UserMenu({
       setOpen(false);
       void refreshBookInteractions();
     } catch {
-      setError(isZh ? "退出失败，请重试" : "Sign-out failed. Please try again.");
+      setError(copy.errSignOutFailed);
     } finally {
       setBusy(false);
     }
@@ -226,13 +403,9 @@ export function UserMenu({
 
   const displayName = user
     ? user.isGuest
-      ? isZh
-        ? "游客"
-        : "Guest"
-      : user.name || user.email?.split("@")[0] || (isZh ? "已登录" : "Account")
-    : isZh
-      ? "登录"
-      : "Sign in";
+      ? copy.guest
+      : user.name || user.email?.split("@")[0] || copy.signedInFallback
+    : copy.signIn;
 
   const initial = (user?.name || user?.email || "U").slice(0, 1).toUpperCase();
   const activeUuid = user?.id || guestUuid;
@@ -244,7 +417,7 @@ export function UserMenu({
         className={open ? "settings-trigger user-trigger is-open" : "settings-trigger user-trigger"}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label={isZh ? "账号与登录" : "Account and sign in"}
+        aria-label={copy.triggerAria}
         onClick={() => {
           setError(null);
           setOpen((prev) => !prev);
@@ -276,7 +449,7 @@ export function UserMenu({
             />
           </svg>
         )}
-        <span className="user-trigger-label">{loading ? (isZh ? "账号" : "Account") : displayName}</span>
+        <span className="user-trigger-label">{loading ? copy.accountLoading : displayName}</span>
         {user?.isGuest ? <span className="user-guest-dot" aria-hidden="true" /> : null}
       </button>
 
@@ -284,26 +457,20 @@ export function UserMenu({
         <div
           className="settings-popover user-popover"
           role="dialog"
-          aria-label={isZh ? "读者账号" : "Reader account"}
+          aria-label={copy.popoverAria}
         >
           <div className="settings-head">
             <span className="settings-title">
               {user
                 ? user.isGuest
-                  ? isZh
-                    ? "游客账号"
-                    : "Guest Account"
-                  : isZh
-                    ? "读者账号"
-                    : "Reader Account"
-                : isZh
-                  ? "登录 Alan 手撕财报"
-                  : "Sign in to Alan Research"}
+                  ? copy.guestAccountTitle
+                  : copy.readerAccountTitle
+                : copy.signInTitle}
             </span>
             <button
               type="button"
               className="settings-close"
-              aria-label={isZh ? "关闭" : "Close"}
+              aria-label={copy.closeAria}
               onClick={() => setOpen(false)}
             >
               ×
@@ -355,16 +522,10 @@ export function UserMenu({
             </div>
 
             {loading && !user ? (
-              <p className="user-hint">
-                {isZh ? "正在检查登录状态…" : "Checking account status…"}
-              </p>
+              <p className="user-hint">{copy.checkingStatus}</p>
             ) : !user ? (
               <>
-                <p className="user-hint">
-                  {isZh
-                    ? "支持 Google 邮箱一键登录，或先以游客身份使用（自动分配唯一 UUID，后续可无缝绑定 Google 升级）。"
-                    : "Sign in with Google, or continue as a guest with an assigned UUID that can be linked to Google anytime."}
-                </p>
+                <p className="user-hint">{copy.signInHint}</p>
 
                 <button
                   type="button"
@@ -373,7 +534,7 @@ export function UserMenu({
                   onClick={startGoogleLogin}
                 >
                   <GoogleIcon />
-                  <span>{isZh ? "使用 Google 邮箱登录" : "Continue with Google"}</span>
+                  <span>{copy.continueGoogle}</span>
                 </button>
 
                 <button
@@ -382,27 +543,23 @@ export function UserMenu({
                   disabled={busy}
                   onClick={handleGuestLogin}
                 >
-                  <span>{isZh ? "以游客身份继续" : "Continue as Guest"}</span>
+                  <span>{copy.continueGuest}</span>
                 </button>
 
                 {!googleEnabled ? (
-                  <p className="user-config-note">
-                    {isZh
-                      ? "提示：配置环境变量 GOOGLE_CLIENT_ID 与 GOOGLE_CLIENT_SECRET 后即可启用 Google 登录。"
-                      : "Note: Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to enable Google sign-in."}
-                  </p>
+                  <p className="user-config-note">{copy.googleConfigNote}</p>
                 ) : null}
 
                 {activeUuid ? (
                   <div className="user-uuid-row">
-                    <span className="user-uuid-label">{isZh ? "访客 UUID" : "Visitor UUID"}</span>
+                    <span className="user-uuid-label">{copy.visitorUuid}</span>
                     <button
                       type="button"
                       className="user-uuid-val"
                       title={activeUuid}
                       onClick={() => copyUuid(activeUuid)}
                     >
-                      {copied ? (isZh ? "已复制" : "Copied") : shortUuid(activeUuid)}
+                      {copied ? copy.copied : shortUuid(activeUuid)}
                     </button>
                   </div>
                 ) : null}
@@ -410,14 +567,8 @@ export function UserMenu({
             ) : user.isGuest ? (
               <>
                 <div className="user-profile-card">
-                  <div className="user-profile-badge is-guest">
-                    {isZh ? "游客模式 · 已激活" : "Guest Mode · Active"}
-                  </div>
-                  <p className="user-hint">
-                    {isZh
-                      ? "绑定 Google 邮箱后将保留当前 UUID 与全部记录，方便跨设备同步与后续会员权益。"
-                      : "Link a Google account to upgrade in place while keeping your current UUID and data."}
-                  </p>
+                  <div className="user-profile-badge is-guest">{copy.guestModeActive}</div>
+                  <p className="user-hint">{copy.guestUpgradeHint}</p>
                 </div>
 
                 <div className="user-uuid-row">
@@ -428,7 +579,7 @@ export function UserMenu({
                     title={user.id}
                     onClick={() => copyUuid(user.id)}
                   >
-                    {copied ? (isZh ? "已复制" : "Copied") : shortUuid(user.id)}
+                    {copied ? copy.copied : shortUuid(user.id)}
                   </button>
                 </div>
 
@@ -439,7 +590,7 @@ export function UserMenu({
                   onClick={startGoogleLogin}
                 >
                   <GoogleIcon />
-                  <span>{isZh ? "绑定 Google 邮箱升级" : "Link Google Account"}</span>
+                  <span>{copy.linkGoogle}</span>
                 </button>
 
                 <button
@@ -448,7 +599,7 @@ export function UserMenu({
                   disabled={busy}
                   onClick={handleLogout}
                 >
-                  <span>{isZh ? "退出游客状态" : "Sign out"}</span>
+                  <span>{copy.signOutGuest}</span>
                 </button>
               </>
             ) : (
@@ -468,7 +619,7 @@ export function UserMenu({
                   <div className="user-profile-meta">
                     <div className="user-profile-name">{user.name || displayName}</div>
                     {user.email ? <div className="user-profile-email">{user.email}</div> : null}
-                    <div className="user-profile-badge">{isZh ? "免费版 · Free" : "Free Plan"}</div>
+                    <div className="user-profile-badge">{copy.freePlan}</div>
                   </div>
                 </div>
 
@@ -480,7 +631,7 @@ export function UserMenu({
                     title={user.id}
                     onClick={() => copyUuid(user.id)}
                   >
-                    {copied ? (isZh ? "已复制" : "Copied") : shortUuid(user.id)}
+                    {copied ? copy.copied : shortUuid(user.id)}
                   </button>
                 </div>
 
@@ -490,7 +641,7 @@ export function UserMenu({
                   disabled={busy}
                   onClick={handleLogout}
                 >
-                  <span>{isZh ? "退出登录" : "Sign out"}</span>
+                  <span>{copy.signOut}</span>
                 </button>
               </>
             )}

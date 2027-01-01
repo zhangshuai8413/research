@@ -20,6 +20,141 @@ import {
   type ThemeId,
 } from "@/lib/themes";
 
+const SETTINGS_COPY: Record<
+  Locale,
+  {
+    triggerAria: string;
+    trigger: string;
+    popoverAria: string;
+    title: string;
+    closeAria: string;
+    themeLabel: string;
+    autoDark: string;
+    themeGroupAria: string;
+    textSizeLabel: string;
+    textSizeGroupAria: string;
+    textStandard: string;
+    textLarge: string;
+    layoutLabel: string;
+    widthGroupAria: string;
+    widthStandard: string;
+    widthWide: string;
+    fontGroupAria: string;
+    fontSerif: string;
+    fontSans: string;
+    aboutSectionLabel: string;
+    feedbackTitle: string;
+    feedbackHint: string;
+    aboutTitle: string;
+    aboutHint: string;
+  }
+> = {
+  zh: {
+    triggerAria: "阅读设置",
+    trigger: "设置",
+    popoverAria: "阅读偏好设置",
+    title: "阅读设置",
+    closeAria: "关闭设置",
+    themeLabel: "阅读主题 · 财报护眼色板",
+    autoDark: "跟随系统深色",
+    themeGroupAria: "选择阅读主题",
+    textSizeLabel: "正文字号",
+    textSizeGroupAria: "选择正文字号",
+    textStandard: "标准字",
+    textLarge: "大字版",
+    layoutLabel: "版心宽度与字体",
+    widthGroupAria: "版心宽度",
+    widthStandard: "标准栏宽",
+    widthWide: "宽栏看表",
+    fontGroupAria: "字体风格",
+    fontSerif: "书卷衬线",
+    fontSans: "清晰无衬线",
+    aboutSectionLabel: "关于与反馈",
+    feedbackTitle: "提交用户反馈",
+    feedbackHint: "支持文字、截图与文件上传",
+    aboutTitle: "关于本站",
+    aboutHint: "投资分享初心与联系邮箱",
+  },
+  en: {
+    triggerAria: "Reading settings",
+    trigger: "Settings",
+    popoverAria: "Reading preferences",
+    title: "Reading Settings",
+    closeAria: "Close settings",
+    themeLabel: "Reading Theme",
+    autoDark: "Auto dark",
+    themeGroupAria: "Select reading theme",
+    textSizeLabel: "Text Size",
+    textSizeGroupAria: "Select text size",
+    textStandard: "Standard",
+    textLarge: "Large",
+    layoutLabel: "Layout & Typography",
+    widthGroupAria: "Reading width",
+    widthStandard: "Standard",
+    widthWide: "Wide",
+    fontGroupAria: "Font style",
+    fontSerif: "Serif",
+    fontSans: "Sans",
+    aboutSectionLabel: "About & Feedback",
+    feedbackTitle: "Send User Feedback",
+    feedbackHint: "Text, images & files supported",
+    aboutTitle: "About Alan Research",
+    aboutHint: "Mission, sharing & contact email",
+  },
+  ja: {
+    triggerAria: "閲覧設定",
+    trigger: "設定",
+    popoverAria: "閲覧環境の設定",
+    title: "閲覧設定",
+    closeAria: "設定を閉じる",
+    themeLabel: "カラーテーマ",
+    autoDark: "システム連動ダーク",
+    themeGroupAria: "カラーテーマを選択",
+    textSizeLabel: "文字サイズ",
+    textSizeGroupAria: "文字サイズを選択",
+    textStandard: "標準",
+    textLarge: "大きめ",
+    layoutLabel: "本文幅とフォント",
+    widthGroupAria: "本文幅",
+    widthStandard: "標準幅",
+    widthWide: "ワイド（表向け）",
+    fontGroupAria: "フォント",
+    fontSerif: "明朝体",
+    fontSans: "ゴシック体",
+    aboutSectionLabel: "サイト情報・フィードバック",
+    feedbackTitle: "フィードバックを送る",
+    feedbackHint: "テキスト・画像・ファイル添付対応",
+    aboutTitle: "Alan Research について",
+    aboutHint: "運営方針と連絡先メール",
+  },
+  ko: {
+    triggerAria: "읽기 설정",
+    trigger: "설정",
+    popoverAria: "읽기 환경 설정",
+    title: "읽기 설정",
+    closeAria: "설정 닫기",
+    themeLabel: "읽기 테마",
+    autoDark: "시스템 다크 연동",
+    themeGroupAria: "읽기 테마 선택",
+    textSizeLabel: "글자 크기",
+    textSizeGroupAria: "글자 크기 선택",
+    textStandard: "보통",
+    textLarge: "크게",
+    layoutLabel: "본문 너비 및 글꼴",
+    widthGroupAria: "본문 너비",
+    widthStandard: "표준 폭",
+    widthWide: "넓게 (표 보기)",
+    fontGroupAria: "글꼴 스타일",
+    fontSerif: "명조체",
+    fontSans: "고딕체",
+    aboutSectionLabel: "소개 및 피드백",
+    feedbackTitle: "피드백 보내기",
+    feedbackHint: "텍스트·스크린샷·파일 첨부 지원",
+    aboutTitle: "Alan Research 소개",
+    aboutHint: "운영 원칙 및 문의 이메일",
+  },
+};
+
 export function SettingsMenu({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
@@ -197,7 +332,7 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
     }
   }
 
-  const isZh = locale === "zh";
+  const copy = SETTINGS_COPY[locale];
 
   return (
     <div className="settings-wrap" ref={wrapRef}>
@@ -206,7 +341,7 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
         className={open ? "settings-trigger is-open" : "settings-trigger"}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label={isZh ? "阅读设置" : "Reading settings"}
+        aria-label={copy.triggerAria}
         onClick={() => setOpen((prev) => !prev)}
       >
         <svg className="settings-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -220,7 +355,7 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
             strokeLinejoin="round"
           />
         </svg>
-        <span>{isZh ? "设置" : "Settings"}</span>
+        <span>{copy.trigger}</span>
         <span className="settings-dot" aria-hidden="true" />
       </button>
 
@@ -228,14 +363,14 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
         <div
           className="settings-popover"
           role="dialog"
-          aria-label={isZh ? "阅读偏好设置" : "Reading preferences"}
+          aria-label={copy.popoverAria}
         >
           <div className="settings-head">
-            <span className="settings-title">{isZh ? "阅读设置" : "Reading Settings"}</span>
+            <span className="settings-title">{copy.title}</span>
             <button
               type="button"
               className="settings-close"
-              aria-label={isZh ? "关闭设置" : "Close settings"}
+              aria-label={copy.closeAria}
               onClick={() => setOpen(false)}
             >
               ×
@@ -244,20 +379,20 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
 
           <div className="settings-section">
             <div className="settings-label-row">
-              <div className="settings-label">{isZh ? "阅读主题 · 财报护眼色板" : "Reading Theme"}</div>
+              <div className="settings-label">{copy.themeLabel}</div>
               <button
                 type="button"
                 className={autoDark ? "settings-auto-btn is-active" : "settings-auto-btn"}
                 aria-pressed={autoDark}
                 onClick={toggleAutoDark}
               >
-                {isZh ? "跟随系统深色" : "Auto dark"}
+                {copy.autoDark}
               </button>
             </div>
             <div
               className="theme-list"
               role="radiogroup"
-              aria-label={isZh ? "选择阅读主题" : "Select reading theme"}
+              aria-label={copy.themeGroupAria}
             >
               {THEMES.map((item) => {
                 const active = item.id === theme;
@@ -310,11 +445,11 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
           </div>
 
           <div className="settings-section is-divider">
-            <div className="settings-label">{isZh ? "正文字号" : "Text Size"}</div>
+            <div className="settings-label">{copy.textSizeLabel}</div>
             <div
               className="size-segmented"
               role="radiogroup"
-              aria-label={isZh ? "选择正文字号" : "Select text size"}
+              aria-label={copy.textSizeGroupAria}
             >
               <button
                 type="button"
@@ -324,7 +459,7 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
                 onClick={() => selectTextSize(false)}
               >
                 <span className="size-sample">Aa</span>
-                <span>{isZh ? "标准字" : "Standard"}</span>
+                <span>{copy.textStandard}</span>
               </button>
               <button
                 type="button"
@@ -334,14 +469,14 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
                 onClick={() => selectTextSize(true)}
               >
                 <span className="size-sample is-large">Aa</span>
-                <span>{isZh ? "大字版" : "Large"}</span>
+                <span>{copy.textLarge}</span>
               </button>
             </div>
           </div>
 
           <div className="settings-section is-divider">
-            <div className="settings-label">{isZh ? "版心宽度与字体" : "Layout & Typography"}</div>
-            <div className="size-segmented" role="radiogroup" aria-label={isZh ? "版心宽度" : "Reading width"}>
+            <div className="settings-label">{copy.layoutLabel}</div>
+            <div className="size-segmented" role="radiogroup" aria-label={copy.widthGroupAria}>
               <button
                 type="button"
                 role="radio"
@@ -349,7 +484,7 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
                 className={!wideMeasure ? "size-btn is-active" : "size-btn"}
                 onClick={() => selectMeasure(false)}
               >
-                <span>{isZh ? "标准栏宽" : "Standard"}</span>
+                <span>{copy.widthStandard}</span>
               </button>
               <button
                 type="button"
@@ -358,14 +493,14 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
                 className={wideMeasure ? "size-btn is-active" : "size-btn"}
                 onClick={() => selectMeasure(true)}
               >
-                <span>{isZh ? "宽栏看表" : "Wide"}</span>
+                <span>{copy.widthWide}</span>
               </button>
             </div>
             <div
               className="size-segmented"
               style={{ marginTop: "8px" }}
               role="radiogroup"
-              aria-label={isZh ? "字体风格" : "Font style"}
+              aria-label={copy.fontGroupAria}
             >
               <button
                 type="button"
@@ -374,7 +509,7 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
                 className={!sansFont ? "size-btn is-active" : "size-btn"}
                 onClick={() => selectFontStyle(false)}
               >
-                <span>{isZh ? "书卷衬线" : "Serif"}</span>
+                <span>{copy.fontSerif}</span>
               </button>
               <button
                 type="button"
@@ -383,13 +518,13 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
                 className={sansFont ? "size-btn is-active" : "size-btn"}
                 onClick={() => selectFontStyle(true)}
               >
-                <span>{isZh ? "清晰无衬线" : "Sans"}</span>
+                <span>{copy.fontSans}</span>
               </button>
             </div>
           </div>
 
           <div className="settings-section is-divider">
-            <div className="settings-label">{isZh ? "关于与反馈" : "About & Feedback"}</div>
+            <div className="settings-label">{copy.aboutSectionLabel}</div>
             <div className="settings-action-list">
               <button
                 type="button"
@@ -412,12 +547,8 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
                   </svg>
                 </span>
                 <span className="settings-feedback-main">
-                  <span className="settings-feedback-title">
-                    {isZh ? "提交用户反馈" : "Send User Feedback"}
-                  </span>
-                  <span className="settings-feedback-hint">
-                    {isZh ? "支持文字、截图与文件上传" : "Text, images & files supported"}
-                  </span>
+                  <span className="settings-feedback-title">{copy.feedbackTitle}</span>
+                  <span className="settings-feedback-hint">{copy.feedbackHint}</span>
                 </span>
                 <span className="settings-feedback-arrow" aria-hidden="true">→</span>
               </button>
@@ -434,12 +565,8 @@ export function SettingsMenu({ locale }: { locale: Locale }) {
                   </svg>
                 </span>
                 <span className="settings-feedback-main">
-                  <span className="settings-feedback-title">
-                    {isZh ? "关于本站" : "About Alan Research"}
-                  </span>
-                  <span className="settings-feedback-hint">
-                    {isZh ? "投资分享初心与联系邮箱" : "Mission, sharing & contact email"}
-                  </span>
+                  <span className="settings-feedback-title">{copy.aboutTitle}</span>
+                  <span className="settings-feedback-hint">{copy.aboutHint}</span>
                 </span>
                 <span className="settings-feedback-arrow" aria-hidden="true">→</span>
               </a>

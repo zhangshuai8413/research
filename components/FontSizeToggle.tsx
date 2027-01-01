@@ -35,14 +35,13 @@ export function FontSizeToggle({ locale }: { locale: Locale }) {
     }
   }
 
-  const label =
-    locale === "zh"
-      ? large
-        ? "标准字"
-        : "大字版"
-      : large
-        ? "Normal text"
-        : "Large text";
+  const labels: Record<Locale, { normal: string; large: string }> = {
+    zh: { normal: "标准字", large: "大字版" },
+    en: { normal: "Normal text", large: "Large text" },
+    ja: { normal: "標準サイズ", large: "大きい文字" },
+    ko: { normal: "보통 글자", large: "큰 글자" },
+  };
+  const label = large ? labels[locale].normal : labels[locale].large;
 
   return (
     <button

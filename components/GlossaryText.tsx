@@ -93,7 +93,15 @@ export function GlossaryText({
           <button
             type="button"
             className="glossary-close"
-            aria-label={locale === "zh" ? "关闭解释" : "Close"}
+            aria-label={
+              locale === "zh"
+                ? "关闭解释"
+                : locale === "ja"
+                  ? "説明を閉じる"
+                  : locale === "ko"
+                    ? "설명 닫기"
+                    : "Close"
+            }
             onClick={() => setActive(null)}
           >
             ×

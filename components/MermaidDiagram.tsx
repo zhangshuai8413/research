@@ -180,6 +180,101 @@ function buildMermaidThemeConfig(themeId: ThemeId) {
   };
 }
 
+const MERMAID_COPY: Record<
+  Locale,
+  {
+    renderFailFallback: string;
+    cardAria: string;
+    sketch: string;
+    classic: string;
+    zoomOut: string;
+    zoomReset: string;
+    zoomIn: string;
+    copied: string;
+    copy: string;
+    expand: string;
+    rendering: string;
+    renderErrTitle: string;
+    viewingFullscreen: string;
+    fullscreenAria: string;
+    diagramTitleFallback: string;
+    closeEsc: string;
+  }
+> = {
+  zh: {
+    renderFailFallback: "Mermaid 图表语法解析失败",
+    cardAria: "Mermaid 逻辑图解",
+    sketch: "手绘风",
+    classic: "标准风",
+    zoomOut: "缩小",
+    zoomReset: "重置缩放",
+    zoomIn: "放大",
+    copied: "已复制",
+    copy: "复制代码",
+    expand: "全屏",
+    rendering: "正在渲染图表…",
+    renderErrTitle: "图表渲染失败",
+    viewingFullscreen: "正在全屏查看…",
+    fullscreenAria: "全屏查看图表",
+    diagramTitleFallback: "逻辑图解",
+    closeEsc: "关闭 (Esc)",
+  },
+  en: {
+    renderFailFallback: "Failed to render Mermaid diagram",
+    cardAria: "Mermaid Diagram",
+    sketch: "Sketch",
+    classic: "Classic",
+    zoomOut: "Zoom out",
+    zoomReset: "Reset zoom",
+    zoomIn: "Zoom in",
+    copied: "Copied",
+    copy: "Copy",
+    expand: "Expand",
+    rendering: "Rendering diagram…",
+    renderErrTitle: "Diagram render error",
+    viewingFullscreen: "Viewing in fullscreen…",
+    fullscreenAria: "Fullscreen diagram",
+    diagramTitleFallback: "Diagram",
+    closeEsc: "Close (Esc)",
+  },
+  ja: {
+    renderFailFallback: "Mermaid 図の構文解析に失敗しました",
+    cardAria: "Mermaid ロジック図",
+    sketch: "手描き風",
+    classic: "標準",
+    zoomOut: "縮小",
+    zoomReset: "倍率リセット",
+    zoomIn: "拡大",
+    copied: "コピー済",
+    copy: "コードをコピー",
+    expand: "全画面",
+    rendering: "図を描画中…",
+    renderErrTitle: "図の描画に失敗しました",
+    viewingFullscreen: "全画面で表示中…",
+    fullscreenAria: "図を全画面表示",
+    diagramTitleFallback: "ロジック図",
+    closeEsc: "閉じる (Esc)",
+  },
+  ko: {
+    renderFailFallback: "Mermaid 다이어그램 구문 분석에 실패했습니다",
+    cardAria: "Mermaid 로직 다이어그램",
+    sketch: "스케치",
+    classic: "기본",
+    zoomOut: "축소",
+    zoomReset: "배율 초기화",
+    zoomIn: "확대",
+    copied: "복사됨",
+    copy: "코드 복사",
+    expand: "전체 화면",
+    rendering: "다이어그램 렌더링 중…",
+    renderErrTitle: "다이어그램 렌더링 실패",
+    viewingFullscreen: "전체 화면으로 보는 중…",
+    fullscreenAria: "다이어그램 전체 화면",
+    diagramTitleFallback: "로직 다이어그램",
+    closeEsc: "닫기 (Esc)",
+  },
+};
+
 export function MermaidDiagram({
   data,
   locale,
@@ -189,7 +284,7 @@ export function MermaidDiagram({
   locale: Locale;
   supplementary?: boolean;
 }) {
-  const isZh = locale === "zh";
+  const copy = MERMAID_COPY[locale];
   const reactId = useId();
   const baseId = useMemo(() => `cl-mmd-${reactId.replace(/[^a-zA-Z0-9_-]/g, "")}`, [reactId]);
   const [themeId, setThemeId] = useState<ThemeId>(DEFAULT_THEME);
@@ -284,7 +379,7 @@ export function MermaidDiagram({
         }
         if (!cancelled) {
           const msg = err instanceof Error ? err.message : String(err);
-          setError(msg || (isZh ? "Mermaid 图表语法解析失败" : "Failed to render Mermaid diagram"));
+          setError(msg || copy.renderFailFallback);
           setSvg("");
           setRendering(false);
         }
@@ -295,7 +390,7 @@ export function MermaidDiagram({
     return () => {
       cancelled = true;
     };
-  }, [data.code, themeId, look, baseId, isZh]);
+  }, [data.code, themeId, look, baseId, copy.renderFailFallback]);
 
   async function handleCopySource() {
     try {
@@ -310,7 +405,7 @@ export function MermaidDiagram({
   return (
     <section
       className={supplementary ? "mermaid-card is-supplementary" : "mermaid-card"}
-      aria-label={data.title || (isZh ? "Mermaid 逻辑图解" : "Mermaid Diagram")}
+      aria-label={data.title || copy.cardAria}
     >
       <div className="mermaid-head">
         <div className="mermaid-head-meta">
@@ -323,12 +418,12 @@ export function MermaidDiagram({
             className="mermaid-tool-btn"
             onClick={() => setLook((prev) => (prev === "handDrawn" ? "classic" : "handDrawn"))}
           >
-            {look === "handDrawn" ? (isZh ? "手绘风" : "Sketch") : isZh ? "标准风" : "Classic"}
+            {look === "handDrawn" ? copy.sketch : copy.classic}
           </button>
           <button
             type="button"
             className="mermaid-tool-btn"
-            aria-label={isZh ? "缩小" : "Zoom out"}
+            aria-label={copy.zoomOut}
             disabled={zoom <= 60}
             onClick={() => setZoom((z) => Math.max(60, z - 15))}
           >
@@ -337,7 +432,7 @@ export function MermaidDiagram({
           <button
             type="button"
             className="mermaid-tool-btn is-zoom"
-            aria-label={isZh ? "重置缩放" : "Reset zoom"}
+            aria-label={copy.zoomReset}
             onClick={() => setZoom(100)}
           >
             {zoom}%
@@ -345,7 +440,7 @@ export function MermaidDiagram({
           <button
             type="button"
             className="mermaid-tool-btn"
-            aria-label={isZh ? "放大" : "Zoom in"}
+            aria-label={copy.zoomIn}
             disabled={zoom >= 180}
             onClick={() => setZoom((z) => Math.min(180, z + 15))}
           >
@@ -356,7 +451,7 @@ export function MermaidDiagram({
             className="mermaid-tool-btn"
             onClick={handleCopySource}
           >
-            {copied ? (isZh ? "已复制" : "Copied") : isZh ? "复制代码" : "Copy"}
+            {copied ? copy.copied : copy.copy}
           </button>
           {svg ? (
             <button
@@ -364,7 +459,7 @@ export function MermaidDiagram({
               className="mermaid-tool-btn"
               onClick={() => setExpanded(true)}
             >
-              {isZh ? "全屏" : "Expand"}
+              {copy.expand}
             </button>
           ) : null}
         </div>
@@ -378,20 +473,14 @@ export function MermaidDiagram({
 
       <div className="mermaid-stage">
         {rendering && !svg ? (
-          <div className="mermaid-loading">
-            {isZh ? "正在渲染图表…" : "Rendering diagram…"}
-          </div>
+          <div className="mermaid-loading">{copy.rendering}</div>
         ) : error ? (
           <div className="mermaid-error" role="alert">
-            <div className="mermaid-error-title">
-              {isZh ? "图表渲染失败" : "Diagram render error"}
-            </div>
+            <div className="mermaid-error-title">{copy.renderErrTitle}</div>
             <pre className="mermaid-error-code">{error}</pre>
           </div>
         ) : expanded ? (
-          <div className="mermaid-loading">
-            {isZh ? "正在全屏查看…" : "Viewing in fullscreen…"}
-          </div>
+          <div className="mermaid-loading">{copy.viewingFullscreen}</div>
         ) : (
           <div
             className="mermaid-svg-wrap"
@@ -417,20 +506,20 @@ export function MermaidDiagram({
           className="mermaid-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={data.title || (isZh ? "全屏查看图表" : "Fullscreen diagram")}
+          aria-label={data.title || copy.fullscreenAria}
           onClick={() => setExpanded(false)}
         >
           <div className="mermaid-lightbox-inner" onClick={(e) => e.stopPropagation()}>
             <div className="mermaid-lightbox-head">
               <span className="mermaid-title">
-                {data.title || (isZh ? "逻辑图解" : "Diagram")}
+                {data.title || copy.diagramTitleFallback}
               </span>
               <button
                 type="button"
                 className="mermaid-tool-btn"
                 onClick={() => setExpanded(false)}
               >
-                {isZh ? "关闭 (Esc)" : "Close (Esc)"}
+                {copy.closeEsc}
               </button>
             </div>
             <div

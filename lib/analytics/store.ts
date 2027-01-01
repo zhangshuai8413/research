@@ -226,7 +226,10 @@ function profileOf(appId: string): RangeSummary["profile"] {
 function parseRoute(pathname: string): RouteInfo {
   const parts = pathname.split("?")[0].split("/").filter(Boolean);
   if (parts.length === 0) return { kind: "other" };
-  const locale = parts[0] === "zh" || parts[0] === "en" ? parts[0] : undefined;
+  const locale =
+    parts[0] === "zh" || parts[0] === "en" || parts[0] === "ja" || parts[0] === "ko"
+      ? parts[0]
+      : undefined;
   if (!locale) return { kind: "other" };
   if (parts.length === 1) return { locale, kind: "hall" };
   if (parts.length === 2) return { locale, kind: "book", bookId: parts[1] };

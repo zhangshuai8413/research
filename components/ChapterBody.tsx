@@ -56,6 +56,86 @@ function FormulaBlock({
   );
 }
 
+const CHAPTER_UI: Record<
+  Locale,
+  {
+    footnotesAria: string;
+    dimension: string;
+    bridgeBase: string;
+    bridgeAdd: string;
+    bridgeSub: string;
+    bridgeTotal: string;
+    flowWarnKickers: [string, string, string];
+    flowDefaultKickers: [string, string, string];
+    flowAnchor: string;
+    scenarioPremise: string;
+    horizonUnlock: string;
+    diagramRelationsTitle: string;
+    sheetFirstCol: string;
+  }
+> = {
+  zh: {
+    footnotesAria: "口径与脚注",
+    dimension: "维度",
+    bridgeBase: "主业起点",
+    bridgeAdd: "非经营增益",
+    bridgeSub: "扣减项",
+    bridgeTotal: "合计口径",
+    flowWarnKickers: ["治理约束", "现实摩擦", "股东影响"],
+    flowDefaultKickers: ["现状卡点", "合并拆墙", "提速结果"],
+    flowAnchor: "核对锚点",
+    scenarioPremise: "前提：",
+    horizonUnlock: "解锁前提",
+    diagramRelationsTitle: "核心传导与关系链路",
+    sheetFirstCol: "项目 / 实体",
+  },
+  en: {
+    footnotesAria: "Footnotes",
+    dimension: "Dimension",
+    bridgeBase: "Core base",
+    bridgeAdd: "Non-op add",
+    bridgeSub: "Deduction",
+    bridgeTotal: "Total",
+    flowWarnKickers: ["Governance limit", "Friction", "Investor impact"],
+    flowDefaultKickers: ["Bottleneck", "Post-merger shift", "Acceleration"],
+    flowAnchor: "Anchor",
+    scenarioPremise: "Premise: ",
+    horizonUnlock: "Unlock gate",
+    diagramRelationsTitle: "Key flows & relationships",
+    sheetFirstCol: "Item / Entity",
+  },
+  ja: {
+    footnotesAria: "注記・定義",
+    dimension: "項目",
+    bridgeBase: "本業ベース",
+    bridgeAdd: "営業外・加算",
+    bridgeSub: "控除項目",
+    bridgeTotal: "合計",
+    flowWarnKickers: ["ガバナンス制約", "現実の摩擦", "株主への影響"],
+    flowDefaultKickers: ["現状のボトルネック", "構造転換", "加速結果"],
+    flowAnchor: "検証指標",
+    scenarioPremise: "前提：",
+    horizonUnlock: "達成条件",
+    diagramRelationsTitle: "主要な因果・連動関係",
+    sheetFirstCol: "項目 / 対象",
+  },
+  ko: {
+    footnotesAria: "기준 및 각주",
+    dimension: "구분",
+    bridgeBase: "본업 기준",
+    bridgeAdd: "영업외 가산",
+    bridgeSub: "차감 항목",
+    bridgeTotal: "합계 기준",
+    flowWarnKickers: ["거버넌스 제약", "현실적 마찰", "주주 영향"],
+    flowDefaultKickers: ["현재 병목", "구조 전환", "가속 결과"],
+    flowAnchor: "검증 지표",
+    scenarioPremise: "전제: ",
+    horizonUnlock: "달성 조건",
+    diagramRelationsTitle: "핵심 전이 및 관계 흐름",
+    sheetFirstCol: "항목 / 대상",
+  },
+};
+
 function FootnotesBlock({
   footnotes,
   locale,
@@ -64,7 +144,7 @@ function FootnotesBlock({
   locale: Locale;
 }) {
   return (
-    <footer className="chapter-footnotes" aria-label={locale === "zh" ? "口径与脚注" : "Footnotes"}>
+    <footer className="chapter-footnotes" aria-label={CHAPTER_UI[locale].footnotesAria}>
       <ol className="chapter-footnotes-list">
         {footnotes.map((fn) => (
           <li key={fn.id}>
@@ -311,7 +391,7 @@ function ChapterBodyMain({
           <table className="matrix">
             <thead>
               <tr>
-                <th scope="col">{locale === "zh" ? "维度" : "Dimension"}</th>
+                <th scope="col">{CHAPTER_UI[locale].dimension}</th>
                 {copy.matrix.headers.map((header) => (
                   <th key={header} scope="col">
                     {header}
@@ -366,17 +446,17 @@ function ChapterBodyMain({
     const hasNegative = scaleMin < 0;
     const zeroPct = ((0 - scaleMin) / scaleSpan) * 100;
     const hasSub = computed.some((item) => item.kind === "sub");
-    const zh = locale === "zh";
+    const ui = CHAPTER_UI[locale];
 
     return (
       <figure className="bridge-card" aria-label={copy.bridge.caption}>
         <div className="bridge-top">
           <figcaption className="chart-caption">{copy.bridge.caption}</figcaption>
           <div className="bridge-legend" aria-hidden="true">
-            <span><i className="bridge-dot is-base" />{zh ? "主业起点" : "Core base"}</span>
-            <span><i className="bridge-dot is-add" />{zh ? "非经营增益" : "Non-op add"}</span>
-            {hasSub ? <span><i className="bridge-dot is-sub" />{zh ? "扣减项" : "Deduction"}</span> : null}
-            <span><i className="bridge-dot is-total" />{zh ? "合计口径" : "Total"}</span>
+            <span><i className="bridge-dot is-base" />{ui.bridgeBase}</span>
+            <span><i className="bridge-dot is-add" />{ui.bridgeAdd}</span>
+            {hasSub ? <span><i className="bridge-dot is-sub" />{ui.bridgeSub}</span> : null}
+            <span><i className="bridge-dot is-total" />{ui.bridgeTotal}</span>
           </div>
         </div>
         <ol className="bridge-rows">
@@ -411,7 +491,7 @@ function ChapterBodyMain({
   }
 
   if (layout === "flow" && copy.flow) {
-    const zh = locale === "zh";
+    const ui = CHAPTER_UI[locale];
     let stepIndex = 0;
     return (
       <section className="flow-wrap" aria-label={copy.flow.caption ?? copy.title}>
@@ -422,13 +502,8 @@ function ChapterBodyMain({
             if (!isWarn) stepIndex += 1;
             const marker = isWarn ? "!" : String(stepIndex);
             const kickers = isWarn
-              ? zh
-                ? ["治理约束", "现实摩擦", "股东影响"]
-                : ["Governance limit", "Friction", "Investor impact"]
-              : (copy.flow?.kickers ??
-                (zh
-                  ? ["现状卡点", "合并拆墙", "提速结果"]
-                  : ["Bottleneck", "Post-merger shift", "Acceleration"]));
+              ? ui.flowWarnKickers
+              : (copy.flow?.kickers ?? ui.flowDefaultKickers);
             return (
               <li key={stage.title} className={`flow-card is-${stage.tone ?? "fast"}`}>
                 <div className="flow-head">
@@ -463,7 +538,7 @@ function ChapterBodyMain({
                   </div>
                 </div>
                 <p className="flow-metric">
-                  <span className="flow-metric-tag">{zh ? "核对锚点" : "Anchor"}</span>
+                  <span className="flow-metric-tag">{ui.flowAnchor}</span>
                   <span>
                     <GlossaryText text={stage.metric} locale={locale} />
                   </span>
@@ -477,7 +552,7 @@ function ChapterBodyMain({
   }
 
   if (layout === "scenarios" && copy.scenarios) {
-    const zh = locale === "zh";
+    const ui = CHAPTER_UI[locale];
     return (
       <section className="scenarios-wrap" aria-label={copy.scenarios.caption ?? copy.title}>
         {copy.scenarios.caption ? <p className="scenarios-caption">{copy.scenarios.caption}</p> : null}
@@ -566,7 +641,7 @@ function ChapterBodyMain({
                 </dl>
 
                 <p className="scenario-premise">
-                  <span className="scenario-kicker">{zh ? "前提：" : "Premise: "}</span>
+                  <span className="scenario-kicker">{ui.scenarioPremise}</span>
                   <GlossaryText text={card.premise} locale={locale} />
                 </p>
                 <p className="scenario-verdict">
@@ -599,7 +674,7 @@ function ChapterBodyMain({
   }
 
   if (layout === "horizons" && copy.horizons) {
-    const zh = locale === "zh";
+    const ui = CHAPTER_UI[locale];
     return (
       <section className="horizons-wrap" aria-label={copy.horizons.caption ?? copy.title}>
         {copy.horizons.caption ? <p className="horizons-caption">{copy.horizons.caption}</p> : null}
@@ -629,7 +704,7 @@ function ChapterBodyMain({
                 ))}
               </ul>
               <p className="horizon-unlock">
-                <span className="horizon-unlock-tag">{zh ? "解锁前提" : "Unlock gate"}</span>
+                <span className="horizon-unlock-tag">{ui.horizonUnlock}</span>
                 <span>
                   <GlossaryText text={tier.unlock} locale={locale} />
                 </span>
@@ -643,7 +718,7 @@ function ChapterBodyMain({
 
   if (layout === "diagram" && copy.diagram) {
     const { mode, caption, groups, relations, tracks, callout } = copy.diagram;
-    const zh = locale === "zh";
+    const ui = CHAPTER_UI[locale];
     return (
       <section className="diagram-wrap" aria-label={caption ?? copy.title}>
         {caption ? <p className="diagram-caption">{caption}</p> : null}
@@ -678,7 +753,7 @@ function ChapterBodyMain({
         {mode === "architecture" && relations?.length ? (
           <div className="diagram-relations">
             <div className="diagram-relations-title">
-              {zh ? "核心传导与关系链路" : "Key flows & relationships"}
+              {ui.diagramRelationsTitle}
             </div>
             <ul className="diagram-relations-list">
               {relations.map((rel) => (
@@ -742,7 +817,7 @@ function ChapterBodyMain({
 
   if (layout === "sheet" && copy.sheet) {
     const { caption, kpis, headers, rows, callout } = copy.sheet;
-    const zh = locale === "zh";
+    const ui = CHAPTER_UI[locale];
     return (
       <section className="sheet-wrap" aria-label={caption ?? copy.title}>
         {caption ? <p className="sheet-caption">{caption}</p> : null}
@@ -769,7 +844,7 @@ function ChapterBodyMain({
             <table className="sheet-table">
               <thead>
                 <tr>
-                  <th scope="col">{zh ? "项目 / 实体" : "Item / Entity"}</th>
+                  <th scope="col">{ui.sheetFirstCol}</th>
                   {headers.map((header) => (
                     <th key={header} scope="col">
                       {header}
