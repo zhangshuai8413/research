@@ -48,6 +48,10 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   cmb: "招商银行（600036.SH / 3968.HK）：0.93% 存款护城河与 4.89% 股息，穿透信用卡暗雷",
   mindray: "迈瑞医疗（300760.SZ）：国际占比破 53% + 国内转正，剔除 9 亿汇兑看穿真拐点",
   naura: "北方华创（002371.SZ）：65 倍表观藏 118 倍真实估值，穿透 29% 研发资本化与 Q3 失速",
+  nongfu: "农夫山泉（9633.HK）：东方树叶撑起半壁江山，28 倍对齐可口可乐还便宜吗？",
+  shenhua: "中国神华（601088.SH / 1088.HK）：千亿重组转为净债与 40.6% 溢价，坚决买 H 弃 A",
+  trip: "携程集团（9961.HK / TCOM）：反垄断大跌 46% 砸出 9 倍真主业，暴力缩股+出海 50% 强买窗口",
+  keyence: "基恩士（6861.T）：85.7% 毛利与零工厂直销神话，3.2 万亿囤现悖论下的买点",
 };
 
 export function resolveBookTitle(bookId: string): string {

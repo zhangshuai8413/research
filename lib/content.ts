@@ -39,6 +39,10 @@ import { innolightBook } from "./books/innolight";
 import { cmbBook } from "./books/cmb";
 import { mindrayBook } from "./books/mindray";
 import { nauraBook } from "./books/naura";
+import { nongfuBook } from "./books/nongfu";
+import { shenhuaBook } from "./books/shenhua";
+import { tripBook } from "./books/trip";
+import { keyenceBook } from "./books/keyence";
 
 function draft(id: string, zh: string, en: string): Chapter {
   return { id, released: false, zh: { title: zh }, en: { title: en } };
@@ -2341,6 +2345,10 @@ export const books: Book[] = [
   cmbBook,
   mindrayBook,
   nauraBook,
+  nongfuBook,
+  shenhuaBook,
+  tripBook,
+  keyenceBook,
   alibabaBook,
   shoshaBook,
   amazonBook,

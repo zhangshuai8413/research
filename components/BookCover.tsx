@@ -822,6 +822,64 @@ export function BookCover({ id }: { id: string }) {
     );
   }
 
+  if (id === "nongfu") {
+    return (
+      <Frame spine="#D91E2A" ticker="9633.HK">
+        <g transform="translate(0, 2)">
+          <path
+            d="M47 21 C47 21, 62 38, 62 47 A15 15 0 0 1 32 47 C32 38, 47 21, 47 21 Z"
+            fill="#D91E2A"
+          />
+          <path d="M40 48 Q47 41 54 48" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "shenhua") {
+    return (
+      <Frame spine="#B91C1C" ticker="1088.HK">
+        <g transform="translate(0, 2)">
+          <polygon points="47,21 65,33 65,51 47,61 29,51 29,33" fill="none" stroke="#B91C1C" strokeWidth="2.6" />
+          <path d="M35 46 L47 30 L59 46 Z" fill="#B91C1C" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "trip") {
+    return (
+      <Frame spine="#2563EB" ticker="9961.HK">
+        <g transform="translate(0, 2)">
+          <circle cx="47" cy="41" r="18" fill="none" stroke="#2563EB" strokeWidth="2.4" />
+          <path d="M34 45 L58 33 L49 52 L45 43 Z" fill="#2563EB" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "keyence") {
+    return (
+      <Frame spine="#CC0000" ticker="6861.T">
+        <g transform="translate(0, 2)">
+          <rect x="25" y="29" width="44" height="24" rx="3" fill="#CC0000" />
+          <text
+            x="47"
+            y="45"
+            textAnchor="middle"
+            fill="#ffffff"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="10.5"
+            fontWeight="800"
+            letterSpacing="0.04em"
+          >
+            KEYENCE
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
   // ── Industry & Allocation Reports (Crisp Editorial Industry Icons) ────────
   if (id === "mining") {
     return (

@@ -564,6 +564,70 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "Soft assets at 49.3% of equity create future amortization drag; any fab-order pause risks sharp multiple compression.",
     },
   },
+  nongfu: {
+    zh: {
+      oneLiner: "东方树叶以 48.8% 利润率撑起半壁江山，但扣掉 8 月实付 111 亿股息后净现金缩水，现价 28 倍已对齐可口可乐。",
+      what: "中国软饮绝对龙头，手握 17 大天然水源地与东方树叶、茶π、尖叫、NFC 果汁等国民大单品。",
+      money: "26H1 营收 297.18 亿（+16.0%）、毛利率 60.9% / 净利率 29.9%，茶饮料贡献 51.6% 分部利润。",
+      watch: "茶饮料增速能否守住 15%+、包装水盈利何时恢复至 2023 年巅峰，以及电解质水 2027 夏季复购率。",
+      risk: "无糖茶大瓶化与竞品围剿拉低 48.8% 利润率，或包装水长期停留在低价心智。",
+    },
+    en: {
+      oneLiner: "Oriental Leaf's 48.8% margin carries over half of profits, but at 28x P/E matching Coca-Cola, upside is capped.",
+      what: "China's premier beverage giant owning 17 natural water sources and blockbuster unsweetened tea brand Oriental Leaf.",
+      money: "26H1 revenue grew +16.0% to RMB 29.72B with a 60.9% gross margin and 29.9% net margin; tea generates 51.6% of segment profit.",
+      watch: "Tea growth holding >15%, bottled-water margin recovery, and electrolyte drink repeat purchases in summer 2027.",
+      risk: "Large-bottle pricing dilution in unsweetened tea, prolonged bottled-water discounting, and founder-linked PR risk.",
+    },
+  },
+  shenhua: {
+    zh: {
+      oneLiner: "千亿重组后从净现金转为 897 亿严苛净债，A 股比 H 股贵出 40.6%——算完红利税，坚决买 H 弃 A。",
+      what: "全球罕见的煤+电+路+港+航+煤化工六位一体能源巨头，拥有 157.5 元/吨地板级自产煤成本与自有运煤铁路。",
+      money: "9M26 营收 2,960 亿、自由现金流 +455 亿，但煤电互吞 79% 煤炭增量，铁路（112 亿利润）与煤化工才是压舱石。",
+      watch: "2027 年 3 月年报每股分红能否守住 ¥2.01（股本已扩 +10.1%）、自产煤成本 180 元红线及 10 年国债收益率。",
+      risk: "为偿还 620 亿短期并购贷将派息率压回 65% 下限，或宏观再通胀推高长债利率刺破 A 股红利抱团。",
+    },
+    en: {
+      oneLiner: "A RMB 133.6B acquisition flipped Shenhua into RMB 89.7B strict net debt, while A-shares trade 40.6% above H-shares—buy H, skip A.",
+      what: "China's integrated coal, power, rail, port, shipping, and coal-chemical titan with a RMB 157.5/t mining cost floor.",
+      money: "9M26 generated RMB 45.5B FCF, with owned railways (RMB 11.2B profit) and coal chemicals cushioning power-segment margin compression.",
+      watch: "FY26 dividend holding RMB 2.01/share after +10.1% share dilution, mining cost staying <RMB 180/t, and China 10Y bond yields.",
+      risk: "Cutting payout back to the 65% floor to pay down M&A debt, or rising bond yields deflating crowded A-share dividend multiples.",
+    },
+  },
+  trip: {
+    zh: {
+      oneLiner: "51.8 亿反垄断罚单砸出 -46% 错杀：扣完浮存金仍剩 418 亿自由净现金，主业仅售 8.2 倍 + 出海狂飙 50%。",
+      what: "中国中高端酒旅绝对龙头，连接 170 万家住宿与 680 家航司，海外平台 Trip.com 正在亚太高速扩张。",
+      money: "9M26 毛利率仍稳守 80.2%（Q3 81.1%），9 个月暴力缩股 -5.72%，还有 30 亿美元回购弹药托底。",
+      watch: "2027 下半年反垄断高基数出清后国内增速拐点、Trip.com 维持 35%+ 高增，以及 2027 年 6 月可转债现金回售。",
+      risk: "国内高星酒店抽佣永久性下滑导致毛利率破 77%，或第三方 AI Agent 截流自有 App 直客订单。",
+    },
+    en: {
+      oneLiner: "A RMB 5.18B antitrust fine sparked a 46% selloff—leaving RMB 41.8B free net cash, an 8.2x core multiple, and +50% overseas Trip.com growth.",
+      what: "China's dominant high-end OTA connecting 1.7M hotels and 680+ airlines, scaling internationally via Trip.com.",
+      money: "Q3 gross margin held 81.1% while aggressive buybacks shrank basic shares -5.72% in 9 months with ~$3B authorization left.",
+      watch: "Domestic growth inflection in 2H27 as SAMR comps clear, Trip.com >35% expansion, and June 2027 CB put settlement.",
+      risk: "Permanent domestic take-rate erosion pushing gross margin below 77%, or AI agents disintermediating direct app bookings.",
+    },
+  },
+  keyence: {
+    zh: {
+      oneLiner: "不建一座工厂却做到 85.7% 毛利率、55.5% 营利率，唯一扣分项是 3.2 万亿现金只分 26% 且零回购。",
+      what: "全球工业传感器与机器视觉绝对霸主，100% 顾问式全球直销 + 全部外包代工的极致轻资产印钞机。",
+      money: "1H FY27 营收 +34.9%、净利 +49.4%，核心经营 ROIC 超 105%，账上零负债且握有 2.915 万亿日元自由净现金。",
+      watch: "2027 年 4 月年报是否历史首次宣布股票回购或提息、毛利率守住 81.5%，以及日元汇率波动。",
+      risk: "55.5% 营利率处于 AI 产线与弱日元共振峰，日元暴力升值至 135–140 或扩产放缓将带来盈利回落。",
+    },
+    en: {
+      oneLiner: "Zero factories yet 85.7% gross margin and 55.5% operating margin—held back only by hoarding JPY 3.2T cash with zero buybacks.",
+      what: "The global machine-vision and industrial sensor leader built on a fabless model and 100% consultative direct sales.",
+      money: "1H FY27 revenue jumped +34.9% and net profit +49.4% with >105% operating ROIC and JPY 2.915T strict excess cash.",
+      watch: "FY27 annual report for a potential inaugural buyback or payout hike, gross margin >81.5%, and USD/JPY moves.",
+      risk: "Peak 55.5% OPM reverting if AI factory CapEx cools or the yen strengthens sharply toward 135–140.",
+    },
+  },
 };
 
 export function plainCardOf(bookId: string, locale: Locale): PlainCard | null {
