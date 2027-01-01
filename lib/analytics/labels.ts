@@ -59,6 +59,9 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   linde: "林德集团（LIN）：35.1% 美洲营利率与 110 亿在手积压，美股最强“类债券复利机器”",
   synopsys: "新思科技（SNPS）：100 倍市盈率是会计假象，21.6 倍抄底“芯片到系统”软件霸主",
   isrg: "直觉外科（ISRG）：da Vinci 5 换代引爆 41.7% 营利率，管理层砸 29.4 亿抄底自家股票",
+  spgi: "标普全球（SPGI）：剥离终端回归 71.9% 指数收费站，云巨头 AI 发债潮最大收税官",
+  costco: "好市多（COST）：零售史上最伟大会员复利神兽，但 48.1 倍估值透支三年空间",
+  booking: "Booking（BKNG）：47% 利润率与年缩股 7.5% 却仅卖 15.8 倍，被 AI 恐慌错杀的超级现金牛",
 };
 
 export function resolveBookTitle(bookId: string): string {

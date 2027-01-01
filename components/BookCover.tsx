@@ -994,6 +994,86 @@ export function BookCover({ id }: { id: string }) {
     );
   }
 
+  if (id === "spgi") {
+    return (
+      <Frame spine="#CC0000" ticker="SPGI">
+        <g transform="translate(0, 2)">
+          <rect x="26" y="25" width="42" height="4" rx="1.5" fill="#CC0000" />
+          <text
+            x="47"
+            y="47"
+            textAnchor="middle"
+            fill={coverInk}
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="16"
+            fontWeight="800"
+            letterSpacing="0.02em"
+          >
+            S&amp;P
+          </text>
+          <text
+            x="47"
+            y="58"
+            textAnchor="middle"
+            fill="#CC0000"
+            fontFamily="var(--font-data), monospace"
+            fontSize="7"
+            fontWeight="700"
+            letterSpacing="0.14em"
+          >
+            GLOBAL
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "costco") {
+    return (
+      <Frame spine="#E31837" ticker="COST">
+        <g transform="translate(0, 2)">
+          <text
+            x="47"
+            y="44"
+            textAnchor="middle"
+            fill="#E31837"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="14"
+            fontWeight="900"
+            fontStyle="italic"
+            letterSpacing="0.02em"
+          >
+            COSTCO
+          </text>
+          <rect x="24" y="49" width="46" height="3.2" rx="1.2" fill="#005DAA" />
+          <rect x="24" y="54" width="46" height="2" rx="1" fill="#E31837" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "booking") {
+    return (
+      <Frame spine="#003580" ticker="BKNG">
+        <g transform="translate(0, 2)">
+          <rect x="27" y="24" width="40" height="34" rx="6" fill="#003580" />
+          <text
+            x="47"
+            y="47"
+            textAnchor="middle"
+            fill="#ffffff"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="19"
+            fontWeight="800"
+          >
+            B.
+          </text>
+          <circle cx="57" cy="46" r="2.6" fill="#00AEEF" />
+        </g>
+      </Frame>
+    );
+  }
+
   // ── Industry & Allocation Reports (Crisp Editorial Industry Icons) ────────
   if (id === "mining") {
     return (

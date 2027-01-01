@@ -740,6 +740,54 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "Third-party remanufactured instruments eroding I&A revenue post-settlement, or Medtronic/J&J gaining US general-surgery share.",
     },
   },
+  spgi: {
+    zh: {
+      oneLiner: "主动剥离 Capital IQ 终端回归 71.9% 指数收费站，云巨头 AI 发债潮隐形最大收税官，回购翻倍破 70 亿。",
+      what: "垄断全球债券信用评级、标普 500 指数授权与普氏能源基准三大特许收费站的金融基础设施巨头。",
+      money: "Q3 调整后营利率 53.5%、指数业务 71.9% 且续约 Cboe 至 2051 年，严口径净负债仅 1.2 倍 EBITDA。",
+      watch: "2027 年 2 月年报公布 Capital IQ 分拆方案、Cboe 新分成条款生效与云巨头 AI 发债潮延续度。",
+      risk: "全球信用市场冻结导致评级发债锐减、美股深熊打压 6.5 万亿 ETF 规模，或分拆估值不及预期。",
+    },
+    en: {
+      oneLiner: "Spinning off Capital IQ to refocus on 71.9%-margin indices and ratings—the quiet toll collector on hyperscaler AI bond issuance.",
+      what: "Global financial infrastructure leader owning credit ratings, S&P Dow Jones Indices, and Platts commodity benchmarks.",
+      money: "53.5% Adj OPM (71.9% in Indices), Cboe extended to 2051, and >$7B doubled FY26 buybacks at just 1.2x net debt/EBITDA.",
+      watch: "Feb 2027 Capital IQ spin-off update, Cboe renewal uplift from Q1 2027, and corporate refinancing wall.",
+      risk: "Credit freeze cutting billed issuance, a deep equity bear market shrinking $6.5T ETF AUM, or messy spin-off execution.",
+    },
+  },
+  costco: {
+    zh: {
+      oneLiner: "零售史上最伟大会员复利神兽：商品毛利封顶 11.23% 换来 92.4% 续费率，但 48.1 倍透支三年空间。",
+      what: "全球会员制仓储零售绝对霸主，拥有 8,460 万付费会员，会员费贡献集团 48.4% 营业利润。",
+      money: "Q1 FY27 同店大增 11.0%、核心内生 EPS 增 13.6%，扣 133.1 亿特别股息后真实净现金仍余 28.6 亿美元。",
+      watch: "每月首周同店客流与数字化销售、美加续费率守住 90% 红线，以及能否回调至 $780–$850 击球区。",
+      risk: "48.1 倍信仰估值遇轻微逆风即面临 20%+ 均值回归（赔率仅 0.12:1），另须防山姆会员店数字化分流。",
+    },
+    en: {
+      oneLiner: "Retail's greatest membership compounder—11.23% capped merchandise margin and 92.4% renewals—but 48.1x P/E prices in three years ahead.",
+      what: "Global warehouse-club leader with 84.6M paid households where membership fees generate 48.4% of operating profit.",
+      money: "Q1 FY27 comps rose +11.0% with +13.6% core EPS growth and +$2.86B post-special-dividend net cash.",
+      watch: "Monthly comp traffic and digital sales, US/Canada renewals holding >90%, and a pullback toward $780–$850.",
+      risk: "Sharp multiple reversion from 48.1x P/E (0.12:1 risk-reward) if comps slow, plus Sam's Club digital competition.",
+    },
+  },
+  booking: {
+    zh: {
+      oneLiner: "47% EBITDA 利润率 + 年缩股 7.5% 却仅卖 15.8 倍，比爱彼迎便宜一半以上的超级现金牛。",
+      what: "全球欧美及跨国在线旅游（OTA）绝对霸主，掌控数百万家欧洲及全球独立单体酒店与非标民宿供给网。",
+      money: "Q3 调整后 EPS 暴增 17%、TTM 自由现金流 92 亿美元，手握 124 亿剩余回购弹药支撑超 7.5% 综合股东回报。",
+      watch: "2027 年 2 月底 FY27 间夜指引重回 5%–7%、营销费率守住 5.8% 以内，以及直客占比稳在 50% 以上。",
+      risk: "AI Agent 推高流量获客成本、欧盟 DMA 取消价格一致性条款侵蚀佣金，或欧美旅游陷入深度衰退。",
+    },
+    en: {
+      oneLiner: "47% EBITDA margin and -7.5% annual share shrinkage at just 15.8x P/E—less than half Airbnb's multiple.",
+      what: "Global OTA leader (Booking.com, Agoda, Priceline) anchored in millions of independent European and global hotels.",
+      money: "Q3 Adj EPS jumped +17% with $9.2B TTM FCF and $12.4B buyback authorization driving >7.5% total shareholder yield.",
+      watch: "Late-Feb 2027 FY27 room-night guide (5%–7%), marketing spend staying <5.8% of gross bookings, and direct mix >50%.",
+      risk: "AI agents inflating traffic acquisition costs, EU DMA take-rate pressure, or a prolonged European travel downturn.",
+    },
+  },
 };
 
 export function plainCardOf(bookId: string, locale: Locale): PlainCard | null {

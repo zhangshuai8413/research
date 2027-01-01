@@ -50,6 +50,9 @@ import { geBook } from "./books/ge";
 import { lindeBook } from "./books/linde";
 import { synopsysBook } from "./books/synopsys";
 import { isrgBook } from "./books/isrg";
+import { spgiBook } from "./books/spgi";
+import { costcoBook } from "./books/costco";
+import { bookingBook } from "./books/booking";
 
 function draft(id: string, zh: string, en: string): Chapter {
   return { id, released: false, zh: { title: zh }, en: { title: en } };
@@ -2363,6 +2366,9 @@ export const books: Book[] = [
   lindeBook,
   synopsysBook,
   isrgBook,
+  spgiBook,
+  costcoBook,
+  bookingBook,
   alibabaBook,
   shoshaBook,
   amazonBook,
