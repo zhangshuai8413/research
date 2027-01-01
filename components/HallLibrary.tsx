@@ -322,6 +322,12 @@ export function HallLibrary({
       hasChapterProgress && resolvedHistory
         ? Math.min(100, Math.round((currentChapterNum / resolvedHistory.totalChapters) * 100))
         : 0;
+    const updatedMs = Date.parse(`${book.updated}T23:59:59Z`);
+    const hasUpdateSinceRead =
+      isFavorited &&
+      Boolean(resolvedHistory?.lastViewedAt) &&
+      Number.isFinite(updatedMs) &&
+      updatedMs > (resolvedHistory?.lastViewedAt ?? 0);
 
     return (
       <li key={book.id}>
@@ -359,6 +365,9 @@ export function HallLibrary({
               <div className="kicker-row">
                 <span className="kicker">{book.metaText}</span>
                 {book.isNew ? <span className="badge is-new">{labels.newBadge}</span> : null}
+                {hasUpdateSinceRead ? (
+                  <span className="card-updated-badge">{ui.bookUpdatedBadge}</span>
+                ) : null}
                 {book.beginnerPick ? <span className="badge">{labels.beginnerPick}</span> : null}
                 {hasChapterProgress && resolvedHistory ? (
                   isFinishedBook ? (

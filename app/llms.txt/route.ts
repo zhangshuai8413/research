@@ -50,6 +50,7 @@ export async function GET() {
     `- [Japanese Home (日本語)](${toAbsoluteUrl("/ja")})`,
     `- [Korean Home (한국어)](${toAbsoluteUrl("/ko")})`,
     `- [Updates & Research Archive](${toAbsoluteUrl("/zh/updates")})`,
+    `- [Peer Compare (公司横向对比)](${toAbsoluteUrl("/zh/compare")})`,
     `- [About Alan Research](${toAbsoluteUrl("/zh/about")})`,
     `- [Sitemap XML](${toAbsoluteUrl("/sitemap.xml")})`,
     `- [RSS Feed](${toAbsoluteUrl("/rss.xml")})`,

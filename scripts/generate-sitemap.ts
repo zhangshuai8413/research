@@ -81,16 +81,27 @@ function buildSitemapXml(): { xml: string; count: number } {
     });
   }
 
-  // 3. About pages (/zh/about, /en/about — distinct language content only)
-  const aboutLocales: readonly Locale[] = ["zh", "en"];
-  const aboutAlternates = buildHreflangMap(aboutLocales, (loc) => `/${loc}/about`);
-  for (const loc of aboutLocales) {
+  // 3. About pages (/zh/about, /en/about, /ja/about, /ko/about)
+  const aboutAlternates = buildHreflangMap(ACTIVE_LOCALES, (loc) => `/${loc}/about`);
+  for (const loc of ACTIVE_LOCALES) {
     entries.push({
       loc: toAbsoluteUrl(`/${loc}/about`),
       lastmod: latestUpdated,
       changefreq: "monthly",
       priority: "0.4",
       alternates: aboutAlternates,
+    });
+  }
+
+  // 3b. Peer Compare pages (/zh/compare, /en/compare, /ja/compare, /ko/compare)
+  const compareAlternates = buildHreflangMap(ACTIVE_LOCALES, (loc) => `/${loc}/compare`);
+  for (const loc of ACTIVE_LOCALES) {
+    entries.push({
+      loc: toAbsoluteUrl(`/${loc}/compare`),
+      lastmod: latestUpdated,
+      changefreq: "weekly",
+      priority: "0.7",
+      alternates: compareAlternates,
     });
   }
 

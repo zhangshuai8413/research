@@ -183,6 +183,18 @@ export function ChapterReader({
   const [bmDraft, setBmDraft] = useState<BookmarkDraft | null>(null);
   const [quoteCard, setQuoteCard] = useState<QuoteCardPayload | null>(null);
   const [exportModalOpen, setExportModalOpen] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
+
+  useEffect(() => {
+    if (focusMode) {
+      document.documentElement.dataset.focusMode = "on";
+    } else {
+      delete document.documentElement.dataset.focusMode;
+    }
+    return () => {
+      delete document.documentElement.dataset.focusMode;
+    };
+  }, [focusMode]);
 
   const exportPayload = useMemo<ChapterExportPayload | null>(() => {
     const first = items[0];
@@ -734,6 +746,48 @@ export function ChapterReader({
       }
     };
   }, []);
+
+  const handleCopySummaryMd = useCallback(async () => {
+    const url = `${window.location.origin}/${locale}/${bookId}`;
+    const lines: string[] = [`# ${bookTitle}`, ""];
+    if (overview?.stance) {
+      lines.push(`> ${overview.stance}`, "");
+    }
+    if (overview?.plain) {
+      lines.push(
+        `## ${ui.plainCardTitle}`,
+        `- **${ui.plainWhat}**: ${overview.plain.what}`,
+        `- **${ui.plainMoney}**: ${overview.plain.money}`,
+        `- **${ui.plainWatch}**: ${overview.plain.watch}`,
+        `- **${ui.plainRisk}**: ${overview.plain.risk}`,
+        ""
+      );
+    }
+    if (overview?.frame?.points?.length) {
+      lines.push(`## ${overview.frame.title}`);
+      for (const pt of overview.frame.points) {
+        lines.push(`- ${pt}`);
+      }
+      lines.push("");
+    }
+    if (items.length > 0) {
+      lines.push(`## ${ui.tocLabel}`);
+      items.forEach((entry, idx) => {
+        lines.push(`${idx + 1}. ${entry.copy.title}`);
+      });
+      lines.push("");
+    }
+    lines.push(`Source: [${bookTitle}](${url})`);
+    const markdown = lines.join("\n");
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(markdown);
+        showShareToast(ui.copySummaryCopied);
+      }
+    } catch {
+      // ignore clipboard errors
+    }
+  }, [bookId, bookTitle, items, locale, overview, showShareToast, ui]);
 
   const handleShareChapter = useCallback(async () => {
     const activeItem = activeIndex >= 0 ? items[activeIndex] : null;
@@ -1436,11 +1490,24 @@ export function ChapterReader({
           setTtsScriptOpen(false);
           return;
         }
+        if (focusMode) {
+          event.preventDefault();
+          setFocusMode(false);
+          return;
+        }
         if (pickMode) {
           event.preventDefault();
           setPickMode(false);
           return;
         }
+        return;
+      }
+
+      if (event.key === "f" || event.key === "F") {
+        event.preventDefault();
+        setTocOpen(false);
+        setBmPopoverOpen(false);
+        setFocusMode((prev) => !prev);
         return;
       }
 
@@ -1495,10 +1562,11 @@ export function ChapterReader({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeIndex, bmDraft, hasOverview, items.length, pickMode, quoteCard, shortcutsOpen, ttsScriptOpen]);
+  }, [activeIndex, bmDraft, focusMode, hasOverview, items.length, pickMode, quoteCard, shortcutsOpen, ttsScriptOpen]);
 
   const inOverview = hasOverview && activeIndex < 0;
   const initialRatio = !inOverview && items.length > 0 ? (activeIndex + 1) / items.length : 0;
+  const remainingMinutes = Math.max(1, Math.round((items.length - Math.max(0, activeIndex)) * 0.8));
   const prevHiddenItem = startIndex > 0 ? items[startIndex - 1] : null;
   const nextHiddenItem = endIndex < items.length - 1 ? items[endIndex + 1] : null;
   const visibleSlice = items.slice(startIndex, endIndex + 1);
@@ -1617,6 +1685,17 @@ export function ChapterReader({
                 <button
                   type="button"
                   className="reader-export-btn"
+                  aria-label={ui.copySummaryMd}
+                  title={ui.copySummaryMd}
+                  onClick={() => void handleCopySummaryMd()}
+                >
+                  <span className="reader-export-label">{ui.copySummaryMd}</span>
+                </button>
+              ) : null}
+              {items.length > 0 ? (
+                <button
+                  type="button"
+                  className="reader-export-btn"
                   aria-label={ui.exportPosterBtn}
                   title={ui.exportPosterCta}
                   onClick={() => setExportModalOpen(true)}
@@ -1696,6 +1775,17 @@ export function ChapterReader({
                 <button
                   type="button"
                   className="reader-export-btn"
+                  aria-label={ui.copySummaryMd}
+                  title={ui.copySummaryMd}
+                  onClick={() => void handleCopySummaryMd()}
+                >
+                  <span className="reader-export-label">{ui.copySummaryMd}</span>
+                </button>
+              ) : null}
+              {items.length > 0 ? (
+                <button
+                  type="button"
+                  className="reader-export-btn"
                   aria-label={ui.exportPosterBtn}
                   title={ui.exportPosterCta}
                   onClick={() => setExportModalOpen(true)}
@@ -1704,6 +1794,34 @@ export function ChapterReader({
                   <span className="reader-export-label">{ui.exportPosterBtn}</span>
                 </button>
               ) : null}
+
+              <button
+                type="button"
+                className="reader-export-btn"
+                aria-label={ui.copySummaryMd}
+                title={ui.copySummaryMd}
+                onClick={() => void handleCopySummaryMd()}
+              >
+                <span className="reader-export-label">{ui.copySummaryMd}</span>
+              </button>
+
+              <button
+                type="button"
+                className="reader-export-btn"
+                aria-label={ui.shortcutFocus}
+                title={`${ui.shortcutFocus} (F)`}
+                onClick={() => {
+                  setTocOpen(false);
+                  setBmPopoverOpen(false);
+                  setFocusMode(true);
+                }}
+              >
+                <span className="reader-export-label">{ui.focusEnter}</span>
+              </button>
+
+              <span className="reader-eta-pill" aria-hidden="true">
+                {ui.remainingMinutes(remainingMinutes)}
+              </span>
 
               <button
                 type="button"
@@ -2732,6 +2850,12 @@ export function ChapterReader({
               </div>
               <div className="reader-shortcut-row">
                 <dt>
+                  <kbd>F</kbd>
+                </dt>
+                <dd>{ui.shortcutFocus}</dd>
+              </div>
+              <div className="reader-shortcut-row">
+                <dt>
                   <kbd>?</kbd>
                 </dt>
                 <dd>{ui.shortcutHelp}</dd>
@@ -2745,6 +2869,24 @@ export function ChapterReader({
             </dl>
           </div>
         </div>
+      ) : null}
+
+      {focusMode ? (
+        <>
+          <div className="reader-focus-bar" aria-hidden="true">
+            <div
+              className="reader-focus-bar-fill"
+              style={{ width: `${Math.round(initialRatio * 100)}%` }}
+            />
+          </div>
+          <button
+            type="button"
+            className="reader-focus-exit"
+            onClick={() => setFocusMode(false)}
+          >
+            {ui.focusExit}
+          </button>
+        </>
       ) : null}
     </main>
   );

@@ -1,3 +1,4 @@
+import { plainCardsI18n } from "./plain-cards-i18n";
 import type { Locale } from "./types";
 
 export type PlainCard = {
@@ -504,5 +505,8 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
 export function plainCardOf(bookId: string, locale: Locale): PlainCard | null {
   const card = plainCards[bookId];
   if (!card) return null;
+  if (locale === "ja" || locale === "ko") {
+    return card[locale] ?? plainCardsI18n[bookId]?.[locale] ?? card.en ?? card.zh;
+  }
   return card[locale] ?? (locale === "zh" ? card.zh : card.en) ?? card.zh;
 }

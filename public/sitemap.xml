@@ -95,6 +95,8 @@
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/about" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/about" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/about" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/about" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/about" />
   </url>
   <url>
@@ -104,7 +106,75 @@
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/about" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/about" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/about" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/about" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/about" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/about</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/about" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/about" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/about" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/about</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/about" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/about" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/about" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/zh/compare</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/compare" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/compare" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/compare" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/compare" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/compare" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/en/compare</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/compare" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/compare" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/compare" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/compare" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/compare" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/compare</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/compare" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/compare" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/compare" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/compare" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/compare" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/compare</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/compare" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/compare" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/compare" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/compare" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/compare" />
   </url>
   <url>
     <loc>https://research.alan-design.win/zh/moutai</loc>
@@ -3337,6 +3407,8 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027" />
   </url>
   <url>
@@ -3346,6 +3418,30 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/roadmap2027</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/roadmap2027</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027" />
   </url>
   <url>
@@ -3355,6 +3451,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/macro-erp" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/macro-erp" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/macro-erp" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/macro-erp" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/macro-erp" />
   </url>
   <url>
@@ -3364,6 +3462,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/macro-erp" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/macro-erp" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/macro-erp" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/macro-erp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/macro-erp" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/roadmap2027/macro-erp</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/macro-erp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/macro-erp" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/macro-erp" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/macro-erp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/macro-erp" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/roadmap2027/macro-erp</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/macro-erp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/macro-erp" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/macro-erp" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/macro-erp" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/macro-erp" />
   </url>
   <url>
@@ -3373,6 +3495,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/gene-ladder" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/gene-ladder" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/gene-ladder" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/gene-ladder" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/gene-ladder" />
   </url>
   <url>
@@ -3382,6 +3506,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/gene-ladder" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/gene-ladder" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/gene-ladder" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/gene-ladder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/gene-ladder" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/roadmap2027/gene-ladder</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/gene-ladder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/gene-ladder" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/gene-ladder" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/gene-ladder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/gene-ladder" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/roadmap2027/gene-ladder</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/gene-ladder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/gene-ladder" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/gene-ladder" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/gene-ladder" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/gene-ladder" />
   </url>
   <url>
@@ -3391,6 +3539,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/three-portfolios" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/three-portfolios" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/three-portfolios" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/three-portfolios" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/three-portfolios" />
   </url>
   <url>
@@ -3400,6 +3550,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/three-portfolios" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/three-portfolios" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/three-portfolios" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/three-portfolios" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/three-portfolios" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/roadmap2027/three-portfolios</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/three-portfolios" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/three-portfolios" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/three-portfolios" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/three-portfolios" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/three-portfolios" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/roadmap2027/three-portfolios</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/three-portfolios" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/three-portfolios" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/three-portfolios" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/three-portfolios" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/three-portfolios" />
   </url>
   <url>
@@ -3409,6 +3583,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/erp-contrast" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/erp-contrast" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/erp-contrast" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/erp-contrast" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/erp-contrast" />
   </url>
   <url>
@@ -3418,6 +3594,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/erp-contrast" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/erp-contrast" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/erp-contrast" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/erp-contrast" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/erp-contrast" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/roadmap2027/erp-contrast</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/erp-contrast" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/erp-contrast" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/erp-contrast" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/erp-contrast" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/erp-contrast" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/roadmap2027/erp-contrast</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/roadmap2027/erp-contrast" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/roadmap2027/erp-contrast" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/roadmap2027/erp-contrast" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/roadmap2027/erp-contrast" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/roadmap2027/erp-contrast" />
   </url>
   <url>
@@ -5671,6 +5871,8 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon" />
   </url>
   <url>
@@ -5680,6 +5882,30 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amazon</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amazon</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon" />
   </url>
   <url>
@@ -5689,6 +5915,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/verdict" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/verdict" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/verdict" />
   </url>
   <url>
@@ -5698,6 +5926,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/verdict" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/verdict" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/verdict" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amazon/verdict</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/verdict" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/verdict" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/verdict" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amazon/verdict</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/verdict" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/verdict" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/verdict" />
   </url>
   <url>
@@ -5707,6 +5959,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/segments" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/segments" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/segments" />
   </url>
   <url>
@@ -5716,6 +5970,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/segments" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/segments" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/segments" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amazon/segments</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/segments" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/segments" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/segments" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amazon/segments</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/segments" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/segments" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/segments" />
   </url>
   <url>
@@ -5725,6 +6003,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/capex-valley" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/capex-valley" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/capex-valley" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/capex-valley" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/capex-valley" />
   </url>
   <url>
@@ -5734,6 +6014,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/capex-valley" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/capex-valley" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/capex-valley" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/capex-valley" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/capex-valley" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amazon/capex-valley</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/capex-valley" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/capex-valley" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/capex-valley" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/capex-valley" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/capex-valley" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amazon/capex-valley</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/capex-valley" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/capex-valley" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/capex-valley" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/capex-valley" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/capex-valley" />
   </url>
   <url>
@@ -5743,6 +6047,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/peers" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/peers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/peers" />
   </url>
   <url>
@@ -5752,6 +6058,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/peers" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/peers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/peers" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amazon/peers</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/peers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/peers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/peers" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amazon/peers</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/peers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/peers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/peers" />
   </url>
   <url>
@@ -5761,6 +6091,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/flywheel" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/flywheel" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/flywheel" />
   </url>
   <url>
@@ -5770,6 +6102,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/flywheel" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/flywheel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/flywheel" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amazon/flywheel</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/flywheel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/flywheel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/flywheel" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amazon/flywheel</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/flywheel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/flywheel" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/flywheel" />
   </url>
   <url>
@@ -5779,6 +6135,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/anthropic-shadow" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/anthropic-shadow" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/anthropic-shadow" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/anthropic-shadow" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/anthropic-shadow" />
   </url>
   <url>
@@ -5788,6 +6146,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/anthropic-shadow" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/anthropic-shadow" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/anthropic-shadow" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/anthropic-shadow" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/anthropic-shadow" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amazon/anthropic-shadow</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/anthropic-shadow" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/anthropic-shadow" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/anthropic-shadow" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/anthropic-shadow" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/anthropic-shadow" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amazon/anthropic-shadow</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/anthropic-shadow" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/anthropic-shadow" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/anthropic-shadow" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/anthropic-shadow" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/anthropic-shadow" />
   </url>
   <url>
@@ -5797,6 +6179,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/governance-debt" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/governance-debt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/governance-debt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/governance-debt" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/governance-debt" />
   </url>
   <url>
@@ -5806,6 +6190,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/governance-debt" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/governance-debt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/governance-debt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/governance-debt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/governance-debt" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amazon/governance-debt</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/governance-debt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/governance-debt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/governance-debt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/governance-debt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/governance-debt" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amazon/governance-debt</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/governance-debt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/governance-debt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/governance-debt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/governance-debt" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/governance-debt" />
   </url>
   <url>
@@ -5815,6 +6223,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/risks-flow" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/risks-flow" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/risks-flow" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/risks-flow" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/risks-flow" />
   </url>
   <url>
@@ -5824,6 +6234,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/risks-flow" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/risks-flow" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/risks-flow" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/risks-flow" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/risks-flow" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amazon/risks-flow</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/risks-flow" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/risks-flow" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/risks-flow" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/risks-flow" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/risks-flow" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amazon/risks-flow</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/risks-flow" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/risks-flow" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/risks-flow" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/risks-flow" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/risks-flow" />
   </url>
   <url>
@@ -5833,6 +6267,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/valuation" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/valuation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/valuation" />
   </url>
   <url>
@@ -5842,6 +6278,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/valuation" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/valuation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/valuation" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amazon/valuation</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/valuation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/valuation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/valuation" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amazon/valuation</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amazon/valuation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amazon/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amazon/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amazon/valuation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amazon/valuation" />
   </url>
   <url>
@@ -5851,6 +6311,8 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd" />
   </url>
   <url>
@@ -5860,6 +6322,30 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amd</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amd</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd" />
   </url>
   <url>
@@ -5869,6 +6355,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/verdict" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/verdict" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/verdict" />
   </url>
   <url>
@@ -5878,6 +6366,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/verdict" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/verdict" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/verdict" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amd/verdict</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/verdict" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/verdict" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/verdict" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amd/verdict</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/verdict" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/verdict" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/verdict" />
   </url>
   <url>
@@ -5887,6 +6399,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/pnl-sankey" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/pnl-sankey" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/pnl-sankey" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/pnl-sankey" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/pnl-sankey" />
   </url>
   <url>
@@ -5896,6 +6410,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/pnl-sankey" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/pnl-sankey" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/pnl-sankey" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/pnl-sankey" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/pnl-sankey" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amd/pnl-sankey</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/pnl-sankey" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/pnl-sankey" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/pnl-sankey" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/pnl-sankey" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/pnl-sankey" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amd/pnl-sankey</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/pnl-sankey" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/pnl-sankey" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/pnl-sankey" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/pnl-sankey" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/pnl-sankey" />
   </url>
   <url>
@@ -5905,6 +6443,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/ramp-combo" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/ramp-combo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/ramp-combo" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/ramp-combo" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/ramp-combo" />
   </url>
   <url>
@@ -5914,6 +6454,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/ramp-combo" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/ramp-combo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/ramp-combo" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/ramp-combo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/ramp-combo" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amd/ramp-combo</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/ramp-combo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/ramp-combo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/ramp-combo" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/ramp-combo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/ramp-combo" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amd/ramp-combo</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/ramp-combo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/ramp-combo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/ramp-combo" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/ramp-combo" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/ramp-combo" />
   </url>
   <url>
@@ -5923,6 +6487,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/peer-scatter" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/peer-scatter" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/peer-scatter" />
   </url>
   <url>
@@ -5932,6 +6498,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/peer-scatter" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/peer-scatter" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amd/peer-scatter</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/peer-scatter" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amd/peer-scatter</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/peer-scatter" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/peer-scatter" />
   </url>
   <url>
@@ -5941,6 +6531,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/helios-vs-rubin" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/helios-vs-rubin" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/helios-vs-rubin" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/helios-vs-rubin" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/helios-vs-rubin" />
   </url>
   <url>
@@ -5950,6 +6542,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/helios-vs-rubin" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/helios-vs-rubin" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/helios-vs-rubin" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/helios-vs-rubin" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/helios-vs-rubin" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amd/helios-vs-rubin</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/helios-vs-rubin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/helios-vs-rubin" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/helios-vs-rubin" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/helios-vs-rubin" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/helios-vs-rubin" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amd/helios-vs-rubin</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/helios-vs-rubin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/helios-vs-rubin" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/helios-vs-rubin" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/helios-vs-rubin" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/helios-vs-rubin" />
   </url>
   <url>
@@ -5959,6 +6575,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/warrant-bridge" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/warrant-bridge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/warrant-bridge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/warrant-bridge" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/warrant-bridge" />
   </url>
   <url>
@@ -5968,6 +6586,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/warrant-bridge" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/warrant-bridge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/warrant-bridge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/warrant-bridge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/warrant-bridge" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amd/warrant-bridge</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/warrant-bridge" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/warrant-bridge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/warrant-bridge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/warrant-bridge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/warrant-bridge" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amd/warrant-bridge</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/warrant-bridge" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/warrant-bridge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/warrant-bridge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/warrant-bridge" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/warrant-bridge" />
   </url>
   <url>
@@ -5977,6 +6619,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/supply-geo" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/supply-geo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/supply-geo" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/supply-geo" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/supply-geo" />
   </url>
   <url>
@@ -5986,6 +6630,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/supply-geo" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/supply-geo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/supply-geo" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/supply-geo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/supply-geo" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amd/supply-geo</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/supply-geo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/supply-geo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/supply-geo" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/supply-geo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/supply-geo" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amd/supply-geo</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/supply-geo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/supply-geo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/supply-geo" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/supply-geo" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/supply-geo" />
   </url>
   <url>
@@ -5995,6 +6663,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/ecosystem-mermaid" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/ecosystem-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/ecosystem-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/ecosystem-mermaid" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/ecosystem-mermaid" />
   </url>
   <url>
@@ -6004,6 +6674,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/ecosystem-mermaid" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/ecosystem-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/ecosystem-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/ecosystem-mermaid" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/ecosystem-mermaid" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amd/ecosystem-mermaid</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/ecosystem-mermaid" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/ecosystem-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/ecosystem-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/ecosystem-mermaid" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/ecosystem-mermaid" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amd/ecosystem-mermaid</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/ecosystem-mermaid" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/ecosystem-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/ecosystem-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/ecosystem-mermaid" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/ecosystem-mermaid" />
   </url>
   <url>
@@ -6013,6 +6707,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/valuation" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/valuation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/valuation" />
   </url>
   <url>
@@ -6022,6 +6718,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/valuation" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/valuation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/valuation" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/amd/valuation</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/valuation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/valuation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/valuation" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/amd/valuation</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/amd/valuation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/amd/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/amd/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/amd/valuation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/amd/valuation" />
   </url>
   <url>
@@ -6031,6 +6751,8 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc" />
   </url>
   <url>
@@ -6040,6 +6762,30 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/cnooc</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/cnooc</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc" />
   </url>
   <url>
@@ -6049,6 +6795,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/verdict" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/verdict" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/verdict" />
   </url>
   <url>
@@ -6058,6 +6806,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/verdict" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/verdict" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/verdict" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/cnooc/verdict</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/verdict" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/verdict" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/verdict" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/cnooc/verdict</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/verdict" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/verdict" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/verdict" />
   </url>
   <url>
@@ -6067,6 +6839,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/segments" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/segments" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/segments" />
   </url>
   <url>
@@ -6076,6 +6850,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/segments" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/segments" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/segments" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/cnooc/segments</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/segments" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/segments" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/segments" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/cnooc/segments</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/segments" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/segments" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/segments" />
   </url>
   <url>
@@ -6085,6 +6883,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/quarterly-combo" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/quarterly-combo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/quarterly-combo" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/quarterly-combo" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/quarterly-combo" />
   </url>
   <url>
@@ -6094,6 +6894,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/quarterly-combo" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/quarterly-combo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/quarterly-combo" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/quarterly-combo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/quarterly-combo" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/cnooc/quarterly-combo</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/quarterly-combo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/quarterly-combo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/quarterly-combo" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/quarterly-combo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/quarterly-combo" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/cnooc/quarterly-combo</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/quarterly-combo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/quarterly-combo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/quarterly-combo" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/quarterly-combo" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/quarterly-combo" />
   </url>
   <url>
@@ -6103,6 +6927,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/peer-scatter" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/peer-scatter" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/peer-scatter" />
   </url>
   <url>
@@ -6112,6 +6938,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/peer-scatter" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/peer-scatter" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/cnooc/peer-scatter</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/peer-scatter" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/cnooc/peer-scatter</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/peer-scatter" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/peer-scatter" />
   </url>
   <url>
@@ -6121,6 +6971,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/sensitivity-sheet" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/sensitivity-sheet" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/sensitivity-sheet" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/sensitivity-sheet" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/sensitivity-sheet" />
   </url>
   <url>
@@ -6130,6 +6982,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/sensitivity-sheet" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/sensitivity-sheet" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/sensitivity-sheet" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/sensitivity-sheet" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/sensitivity-sheet" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/cnooc/sensitivity-sheet</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/sensitivity-sheet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/sensitivity-sheet" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/sensitivity-sheet" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/sensitivity-sheet" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/sensitivity-sheet" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/cnooc/sensitivity-sheet</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/sensitivity-sheet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/sensitivity-sheet" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/sensitivity-sheet" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/sensitivity-sheet" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/sensitivity-sheet" />
   </url>
   <url>
@@ -6139,6 +7015,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/aro-bridge" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/aro-bridge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/aro-bridge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/aro-bridge" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/aro-bridge" />
   </url>
   <url>
@@ -6148,6 +7026,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/aro-bridge" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/aro-bridge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/aro-bridge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/aro-bridge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/aro-bridge" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/cnooc/aro-bridge</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/aro-bridge" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/aro-bridge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/aro-bridge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/aro-bridge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/aro-bridge" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/cnooc/aro-bridge</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/aro-bridge" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/aro-bridge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/aro-bridge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/aro-bridge" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/aro-bridge" />
   </url>
   <url>
@@ -6157,6 +7059,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/flywheel-mermaid" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/flywheel-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/flywheel-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/flywheel-mermaid" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/flywheel-mermaid" />
   </url>
   <url>
@@ -6166,6 +7070,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/flywheel-mermaid" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/flywheel-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/flywheel-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/flywheel-mermaid" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/flywheel-mermaid" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/cnooc/flywheel-mermaid</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/flywheel-mermaid" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/flywheel-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/flywheel-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/flywheel-mermaid" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/flywheel-mermaid" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/cnooc/flywheel-mermaid</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/flywheel-mermaid" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/flywheel-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/flywheel-mermaid" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/flywheel-mermaid" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/flywheel-mermaid" />
   </url>
   <url>
@@ -6175,6 +7103,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/ah-governance" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/ah-governance" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/ah-governance" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/ah-governance" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/ah-governance" />
   </url>
   <url>
@@ -6184,6 +7114,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/ah-governance" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/ah-governance" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/ah-governance" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/ah-governance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/ah-governance" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/cnooc/ah-governance</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/ah-governance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/ah-governance" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/ah-governance" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/ah-governance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/ah-governance" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/cnooc/ah-governance</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/ah-governance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/ah-governance" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/ah-governance" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/ah-governance" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/ah-governance" />
   </url>
   <url>
@@ -6193,6 +7147,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/valuation" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/valuation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/valuation" />
   </url>
   <url>
@@ -6202,6 +7158,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/valuation" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/valuation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/valuation" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/cnooc/valuation</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/valuation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/valuation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/valuation" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/cnooc/valuation</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/cnooc/valuation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/cnooc/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/cnooc/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/cnooc/valuation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/cnooc/valuation" />
   </url>
   <url>
@@ -6593,6 +7573,8 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl" />
   </url>
   <url>
@@ -6602,6 +7584,30 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/catl</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/catl</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl" />
   </url>
   <url>
@@ -6611,6 +7617,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/verdict" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/verdict" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/verdict" />
   </url>
   <url>
@@ -6620,6 +7628,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/verdict" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/verdict" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/verdict" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/catl/verdict</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/verdict" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/verdict" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/verdict" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/catl/verdict</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/verdict" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/verdict" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/verdict" />
   </url>
   <url>
@@ -6629,6 +7661,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/segments" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/segments" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/segments" />
   </url>
   <url>
@@ -6638,6 +7672,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/segments" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/segments" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/segments" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/catl/segments</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/segments" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/segments" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/segments" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/catl/segments</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/segments" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/segments" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/segments" />
   </url>
   <url>
@@ -6647,6 +7705,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/quarterly" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/quarterly" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/quarterly" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/quarterly" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/quarterly" />
   </url>
   <url>
@@ -6656,6 +7716,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/quarterly" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/quarterly" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/quarterly" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/quarterly" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/quarterly" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/catl/quarterly</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/quarterly" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/quarterly" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/quarterly" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/quarterly" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/quarterly" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/catl/quarterly</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/quarterly" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/quarterly" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/quarterly" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/quarterly" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/quarterly" />
   </url>
   <url>
@@ -6665,6 +7749,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/peers" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/peers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/peers" />
   </url>
   <url>
@@ -6674,6 +7760,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/peers" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/peers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/peers" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/catl/peers</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/peers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/peers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/peers" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/catl/peers</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/peers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/peers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/peers" />
   </url>
   <url>
@@ -6683,6 +7793,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/hegemony" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/hegemony" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/hegemony" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/hegemony" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/hegemony" />
   </url>
   <url>
@@ -6692,6 +7804,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/hegemony" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/hegemony" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/hegemony" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/hegemony" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/hegemony" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/catl/hegemony</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/hegemony" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/hegemony" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/hegemony" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/hegemony" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/hegemony" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/catl/hegemony</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/hegemony" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/hegemony" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/hegemony" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/hegemony" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/hegemony" />
   </url>
   <url>
@@ -6701,6 +7837,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/governance" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/governance" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/governance" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/governance" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/governance" />
   </url>
   <url>
@@ -6710,6 +7848,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/governance" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/governance" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/governance" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/governance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/governance" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/catl/governance</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/governance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/governance" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/governance" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/governance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/governance" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/catl/governance</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/governance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/governance" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/governance" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/governance" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/governance" />
   </url>
   <url>
@@ -6719,6 +7881,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/tech-shield" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/tech-shield" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/tech-shield" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/tech-shield" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/tech-shield" />
   </url>
   <url>
@@ -6728,6 +7892,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/tech-shield" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/tech-shield" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/tech-shield" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/tech-shield" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/tech-shield" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/catl/tech-shield</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/tech-shield" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/tech-shield" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/tech-shield" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/tech-shield" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/tech-shield" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/catl/tech-shield</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/tech-shield" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/tech-shield" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/tech-shield" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/tech-shield" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/tech-shield" />
   </url>
   <url>
@@ -6737,6 +7925,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/cash-stress" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/cash-stress" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/cash-stress" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/cash-stress" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/cash-stress" />
   </url>
   <url>
@@ -6746,6 +7936,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/cash-stress" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/cash-stress" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/cash-stress" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/cash-stress" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/cash-stress" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/catl/cash-stress</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/cash-stress" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/cash-stress" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/cash-stress" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/cash-stress" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/cash-stress" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/catl/cash-stress</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/cash-stress" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/cash-stress" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/cash-stress" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/cash-stress" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/cash-stress" />
   </url>
   <url>
@@ -6755,6 +7969,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/valuation" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/valuation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/valuation" />
   </url>
   <url>
@@ -6764,6 +7980,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/valuation" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/valuation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/valuation" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/catl/valuation</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/valuation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/valuation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/valuation" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/catl/valuation</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/catl/valuation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/catl/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/catl/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/catl/valuation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/catl/valuation" />
   </url>
   <url>
@@ -6953,6 +8193,8 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare" />
   </url>
   <url>
@@ -6962,6 +8204,30 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/luxshare</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/luxshare</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare" />
   </url>
   <url>
@@ -6971,6 +8237,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/verdict" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/verdict" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/verdict" />
   </url>
   <url>
@@ -6980,6 +8248,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/verdict" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/verdict" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/verdict" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/luxshare/verdict</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/verdict" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/verdict" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/verdict" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/luxshare/verdict</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/verdict" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/verdict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/verdict" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/verdict" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/verdict" />
   </url>
   <url>
@@ -6989,6 +8281,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/segments" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/segments" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/segments" />
   </url>
   <url>
@@ -6998,6 +8292,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/segments" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/segments" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/segments" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/luxshare/segments</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/segments" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/segments" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/segments" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/luxshare/segments</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/segments" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/segments" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/segments" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/segments" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/segments" />
   </url>
   <url>
@@ -7007,6 +8325,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/profit-bridge" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/profit-bridge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/profit-bridge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/profit-bridge" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/profit-bridge" />
   </url>
   <url>
@@ -7016,6 +8336,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/profit-bridge" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/profit-bridge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/profit-bridge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/profit-bridge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/profit-bridge" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/luxshare/profit-bridge</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/profit-bridge" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/profit-bridge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/profit-bridge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/profit-bridge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/profit-bridge" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/luxshare/profit-bridge</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/profit-bridge" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/profit-bridge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/profit-bridge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/profit-bridge" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/profit-bridge" />
   </url>
   <url>
@@ -7025,6 +8369,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/peers" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/peers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/peers" />
   </url>
   <url>
@@ -7034,6 +8380,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/peers" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/peers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/peers" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/luxshare/peers</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/peers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/peers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/peers" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/luxshare/peers</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/peers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/peers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/peers" />
   </url>
   <url>
@@ -7043,6 +8413,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/peer-scatter" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/peer-scatter" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/peer-scatter" />
   </url>
   <url>
@@ -7052,6 +8424,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/peer-scatter" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/peer-scatter" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/luxshare/peer-scatter</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/peer-scatter" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/luxshare/peer-scatter</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/peer-scatter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/peer-scatter" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/peer-scatter" />
   </url>
   <url>
@@ -7061,6 +8457,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/engines" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/engines" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/engines" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/engines" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/engines" />
   </url>
   <url>
@@ -7070,6 +8468,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/engines" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/engines" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/engines" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/engines" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/engines" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/luxshare/engines</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/engines" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/engines" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/engines" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/engines" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/engines" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/luxshare/engines</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/engines" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/engines" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/engines" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/engines" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/engines" />
   </url>
   <url>
@@ -7079,6 +8501,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/cash-audit" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/cash-audit" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/cash-audit" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/cash-audit" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/cash-audit" />
   </url>
   <url>
@@ -7088,6 +8512,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/cash-audit" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/cash-audit" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/cash-audit" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/cash-audit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/cash-audit" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/luxshare/cash-audit</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/cash-audit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/cash-audit" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/cash-audit" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/cash-audit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/cash-audit" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/luxshare/cash-audit</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/cash-audit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/cash-audit" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/cash-audit" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/cash-audit" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/cash-audit" />
   </url>
   <url>
@@ -7097,6 +8545,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/governance-stress" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/governance-stress" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/governance-stress" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/governance-stress" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/governance-stress" />
   </url>
   <url>
@@ -7106,6 +8556,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/governance-stress" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/governance-stress" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/governance-stress" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/governance-stress" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/governance-stress" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/luxshare/governance-stress</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/governance-stress" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/governance-stress" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/governance-stress" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/governance-stress" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/governance-stress" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/luxshare/governance-stress</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/governance-stress" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/governance-stress" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/governance-stress" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/governance-stress" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/governance-stress" />
   </url>
   <url>
@@ -7115,6 +8589,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/valuation" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/valuation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/valuation" />
   </url>
   <url>
@@ -7124,6 +8600,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/valuation" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/valuation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/valuation" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/luxshare/valuation</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/valuation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/valuation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/valuation" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/luxshare/valuation</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/luxshare/valuation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/luxshare/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/luxshare/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/luxshare/valuation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/luxshare/valuation" />
   </url>
   <url>
@@ -8141,6 +9641,8 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel" />
   </url>
   <url>
@@ -8150,6 +9652,30 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel" />
   </url>
   <url>
@@ -8159,6 +9685,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/flywheel" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/flywheel" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/flywheel" />
   </url>
   <url>
@@ -8168,6 +9696,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/flywheel" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/flywheel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/flywheel" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel/flywheel</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/flywheel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/flywheel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/flywheel" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel/flywheel</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/flywheel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/flywheel" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/flywheel" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/flywheel" />
   </url>
   <url>
@@ -8177,6 +9729,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/reconcile" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/reconcile" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/reconcile" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/reconcile" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/reconcile" />
   </url>
   <url>
@@ -8186,6 +9740,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/reconcile" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/reconcile" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/reconcile" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/reconcile" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/reconcile" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel/reconcile</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/reconcile" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/reconcile" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/reconcile" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/reconcile" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/reconcile" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel/reconcile</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/reconcile" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/reconcile" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/reconcile" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/reconcile" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/reconcile" />
   </url>
   <url>
@@ -8195,6 +9773,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/peers" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/peers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/peers" />
   </url>
   <url>
@@ -8204,6 +9784,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/peers" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/peers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/peers" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel/peers</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/peers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/peers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/peers" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel/peers</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/peers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/peers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/peers" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/peers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/peers" />
   </url>
   <url>
@@ -8213,6 +9817,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/governance" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/governance" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/governance" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/governance" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/governance" />
   </url>
   <url>
@@ -8222,6 +9828,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/governance" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/governance" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/governance" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/governance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/governance" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel/governance</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/governance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/governance" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/governance" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/governance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/governance" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel/governance</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/governance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/governance" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/governance" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/governance" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/governance" />
   </url>
   <url>
@@ -8231,6 +9861,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/nodes" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/nodes" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/nodes" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/nodes" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/nodes" />
   </url>
   <url>
@@ -8240,6 +9872,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/nodes" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/nodes" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/nodes" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/nodes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/nodes" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel/nodes</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/nodes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/nodes" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/nodes" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/nodes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/nodes" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel/nodes</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/nodes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/nodes" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/nodes" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/nodes" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/nodes" />
   </url>
   <url>
@@ -8249,6 +9905,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/pipeline" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/pipeline" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/pipeline" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/pipeline" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/pipeline" />
   </url>
   <url>
@@ -8258,6 +9916,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/pipeline" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/pipeline" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/pipeline" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/pipeline" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/pipeline" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel/pipeline</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/pipeline" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/pipeline" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/pipeline" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/pipeline" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/pipeline" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel/pipeline</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/pipeline" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/pipeline" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/pipeline" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/pipeline" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/pipeline" />
   </url>
   <url>
@@ -8267,6 +9949,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/agent-cpu" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/agent-cpu" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/agent-cpu" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/agent-cpu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/agent-cpu" />
   </url>
   <url>
@@ -8276,6 +9960,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/agent-cpu" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/agent-cpu" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/agent-cpu" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/agent-cpu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/agent-cpu" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel/agent-cpu</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/agent-cpu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/agent-cpu" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/agent-cpu" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/agent-cpu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/agent-cpu" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel/agent-cpu</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/agent-cpu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/agent-cpu" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/agent-cpu" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/agent-cpu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/agent-cpu" />
   </url>
   <url>
@@ -8285,6 +9993,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/crash" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/crash" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/crash" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/crash" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/crash" />
   </url>
   <url>
@@ -8294,6 +10004,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/crash" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/crash" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/crash" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/crash" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/crash" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel/crash</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/crash" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/crash" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/crash" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/crash" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/crash" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel/crash</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/crash" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/crash" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/crash" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/crash" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/crash" />
   </url>
   <url>
@@ -8303,6 +10037,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/cash-china" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/cash-china" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/cash-china" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/cash-china" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/cash-china" />
   </url>
   <url>
@@ -8312,6 +10048,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/cash-china" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/cash-china" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/cash-china" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/cash-china" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/cash-china" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel/cash-china</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/cash-china" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/cash-china" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/cash-china" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/cash-china" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/cash-china" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel/cash-china</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/cash-china" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/cash-china" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/cash-china" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/cash-china" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/cash-china" />
   </url>
   <url>
@@ -8321,6 +10081,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/holders" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/holders" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/holders" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/holders" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/holders" />
   </url>
   <url>
@@ -8330,6 +10092,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/holders" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/holders" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/holders" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/holders" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/holders" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel/holders</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/holders" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/holders" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/holders" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/holders" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/holders" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel/holders</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/holders" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/holders" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/holders" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/holders" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/holders" />
   </url>
   <url>
@@ -8339,6 +10125,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/valuation" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/valuation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/valuation" />
   </url>
   <url>
@@ -8348,6 +10136,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/valuation" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/valuation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/valuation" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel/valuation</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/valuation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/valuation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/valuation" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel/valuation</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/valuation" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/valuation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/valuation" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/valuation" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/valuation" />
   </url>
   <url>
@@ -8357,6 +10169,8 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/trillion" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/trillion" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/trillion" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/trillion" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/trillion" />
   </url>
   <url>
@@ -8366,6 +10180,30 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/trillion" />
     <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/trillion" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/trillion" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/trillion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/trillion" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ja/intel/trillion</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/trillion" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/trillion" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/trillion" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/trillion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/trillion" />
+  </url>
+  <url>
+    <loc>https://research.alan-design.win/ko/intel/trillion</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://research.alan-design.win/zh/intel/trillion" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://research.alan-design.win/en/intel/trillion" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://research.alan-design.win/ja/intel/trillion" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://research.alan-design.win/ko/intel/trillion" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://research.alan-design.win/en/intel/trillion" />
   </url>
   <url>

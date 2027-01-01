@@ -236,6 +236,7 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
             ))}
           </ul>
           <nav className="hall-meta-nav" aria-label={copy.updatesPageTitle}>
+            <a href={`/${locale}/compare`}>{copy.compareNav} →</a>
             <a href={`/${locale}/updates`}>{copy.updatesNavLink} →</a>
             <a href={`/rss.xml?locale=${locale}`}>RSS</a>
           </nav>
