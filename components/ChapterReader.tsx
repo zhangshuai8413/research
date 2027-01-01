@@ -589,13 +589,16 @@ export function ChapterReader({
             articleEl.querySelectorAll<HTMLElement>(
               "h1.chapter-heading, h2.chapter-heading, p.stance, .chapter-summary, p.lead, .feishu-callout-body",
             ),
-          ).filter((el) => {
-            const text = extractCleanParagraphText(el).trim();
-            return text.length >= 4 && !el.closest("dialog") && !el.closest("table");
-          });
+          )
+            .filter(
+              (el) =>
+                !el.closest("dialog, table, [popover], .glossary-popover, details:not([open])"),
+            )
+            .map((el) => ({ el, text: extractCleanParagraphText(el) }))
+            .filter((item) => item.text.length >= 4);
           queue =
             nodes.length > 0
-              ? nodes.map((el) => ({ el, text: extractCleanParagraphText(el) }))
+              ? nodes
               : [{ el: articleEl, text: `${entry.copy.title}。${entry.copy.stance ?? ""}` }];
         } else {
           queue = [
@@ -628,12 +631,15 @@ export function ChapterReader({
         const startParaIdx = Math.max(0, Math.min(draft.paragraphIndex, allParagraphs.length - 1));
         const remaining = allParagraphs
           .slice(startParaIdx)
-          .filter((el) => !el.closest("dialog") && !el.closest("table"));
+          .filter(
+            (el) =>
+              !el.closest("dialog, table, [popover], .glossary-popover, details:not([open])"),
+          );
         const needle = draft.excerpt.replace(/\s+/g, " ").trim();
 
         queue = remaining
           .map((el, idx) => {
-            let text = extractCleanParagraphText(el).replace(/\s+/g, " ").trim();
+            let text = extractCleanParagraphText(el);
             if (idx === 0 && needle.length >= 2) {
               const offset = text.indexOf(needle);
               if (offset > 0) {
@@ -972,7 +978,7 @@ export function ChapterReader({
           ? (containerNode as HTMLElement)
           : containerNode.parentElement;
       const articleEl = containerEl?.closest<HTMLElement>("article.chapter-stream-item");
-      if (!articleEl) {
+      if (!articleEl || containerEl?.closest("[popover], .glossary-popover")) {
         setSelectionPill(null);
         return;
       }

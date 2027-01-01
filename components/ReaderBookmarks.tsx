@@ -25,15 +25,27 @@ const EXCLUDE_CLOSEST_SELECTOR = [
   ".chapter-eyebrow",
   ".chapter-stream-divider",
   ".glossary-tip",
+  ".glossary-popover",
+  "[popover]",
   ".question-box",
   ".chapter-footnotes",
   "button",
   "dialog",
 ].join(", ");
 
+const NON_PROSE_SELECTOR = [
+  ".bm-inline-chip",
+  "[popover]",
+  ".glossary-popover",
+  ".glossary-pop",
+  "dialog",
+  "[hidden]",
+  ".sr-only",
+].join(", ");
+
 export function extractCleanParagraphText(el: HTMLElement): string {
   const clone = el.cloneNode(true) as HTMLElement;
-  clone.querySelectorAll(".bm-inline-chip").forEach((node) => node.remove());
+  clone.querySelectorAll(NON_PROSE_SELECTOR).forEach((node) => node.remove());
   return (clone.textContent ?? "").replace(/\s+/g, " ").trim();
 }
 
@@ -71,13 +83,13 @@ export function findBookmarkTargetElement(
   const direct = paragraphs[bookmark.paragraphIndex];
   if (direct) {
     if (!snippet) return direct;
-    const directText = (direct.textContent ?? "").replace(/\s+/g, " ");
+    const directText = extractCleanParagraphText(direct);
     if (directText.includes(snippet)) return direct;
   }
 
   if (snippet.length >= 6) {
     const matched = paragraphs.find((el) =>
-      (el.textContent ?? "").replace(/\s+/g, " ").includes(snippet),
+      extractCleanParagraphText(el).includes(snippet),
     );
     if (matched) return matched;
   }
