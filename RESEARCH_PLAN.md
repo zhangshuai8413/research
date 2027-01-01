@@ -214,8 +214,8 @@
 
 ### T2 存量书库（13 本，均已中英双语稳定，列为第三批按需补齐 `ja`/`ko`）
 
-- 已出库（2026-12-31）：`amazon.ts`、`amd.ts`、`intel.ts`、`catl.ts`、`cnooc.ts`、`luxshare.ts`（`zh/en/ja/ko` 全四语 + `deepDives`）。
-- 待按需出库：`wuxi.ts`、`midea.ts`、`baijiu.ts`、`hog.ts`、`pharma.ts`、`semiconductor.ts`（全部 `zh [x]`、`en [x]`、`ja [ ]`、`ko [ ]`）。
+- 已出库（2026-12-31）：`amazon.ts`、`amd.ts`、`intel.ts`、`catl.ts`、`cnooc.ts`、`luxshare.ts`、`wuxi.ts`、`midea.ts`、`baijiu.ts`（`zh/en/ja/ko` 全四语 + `deepDives`）。
+- 待按需出库：`hog.ts`、`pharma.ts`、`semiconductor.ts`（全部 `zh [x]`、`en [x]`、`ja [ ]`、`ko [ ]`）。
 
 ---
 
@@ -348,7 +348,7 @@ hynix/yangtze/fuyao 需补齐 en、ja、ko；moutai 仅补 ja、ko；alibaba 需
 - [x] `amazon.ts`：2026-12-31 已补齐 `ja` / `ko`（含 3 章 `deepDives`）
 - [x] `amd.ts`、`intel.ts`：2026-12-31 已补齐 `ja` / `ko`（含全部 `deepDives`，`tsc` 通过）
 - [x] `catl.ts`、`cnooc.ts`、`luxshare.ts`：2026-12-31 已补齐 `ja` / `ko`（含全部 `deepDives`）
-- [ ] `wuxi.ts`、`midea.ts`、`baijiu.ts`：补 `ja` / `ko`
+- [x] `wuxi.ts`、`midea.ts`、`baijiu.ts`：2026-12-31 已补齐 `ja` / `ko`（含全部 `deepDives`）
 - [ ] `hog.ts`、`pharma.ts`、`semiconductor.ts`：补 `ja` / `ko`
 
 **提示词 G3：** 同 G2，改为“仅补 ja、ko”，每次 3 本，按上方分组顺序执行。
