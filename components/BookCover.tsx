@@ -880,6 +880,45 @@ export function BookCover({ id }: { id: string }) {
     );
   }
 
+  if (id === "nintendo") {
+    return (
+      <svg {...svgProps}>
+        <rect width="160" height="112" rx="10" fill="#1C1414" />
+        <rect x="28" y="28" width="104" height="56" rx="12" fill="#2A1D1D" stroke="#EF4444" strokeWidth="1.8" />
+        <rect x="28" y="28" width="22" height="56" rx="10" fill="#DC2626" opacity="0.9" />
+        <rect x="110" y="28" width="22" height="56" rx="10" fill="#2563EB" opacity="0.9" />
+        <circle cx="39" cy="46" r="4" fill="#FEE2E2" />
+        <circle cx="121" cy="64" r="4" fill="#DBEAFE" />
+        <text x="80" y="60" textAnchor="middle" fill="#F8FAFC" fontSize="13" fontWeight="700">60.7%</text>
+        <text x="80" y="99" textAnchor="middle" fill="#FCA5A5" fontSize="9.5">Switch 2 数字收割 · 7974.T</text>
+      </svg>
+    );
+  }
+  if (id === "shinetsu") {
+    return (
+      <svg {...svgProps}>
+        <rect width="160" height="112" rx="10" fill="#0F172A" />
+        <circle cx="58" cy="52" r="24" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.8" />
+        <circle cx="58" cy="52" r="14" fill="none" stroke="#0EA5E9" strokeWidth="1" strokeDasharray="3 2" />
+        <circle cx="106" cy="52" r="20" fill="#1E293B" stroke="#10B981" strokeWidth="1.8" />
+        <text x="58" y="56" textAnchor="middle" fill="#E0F2FE" fontSize="10" fontWeight="700">300mm</text>
+        <text x="106" y="56" textAnchor="middle" fill="#D1FAE5" fontSize="10" fontWeight="700">PVC</text>
+        <text x="80" y="99" textAnchor="middle" fill="#7DD3FC" fontSize="9.5">双寡头 17.8x · 4063.T</text>
+      </svg>
+    );
+  }
+  if (id === "sambio") {
+    return (
+      <svg {...svgProps}>
+        <rect width="160" height="112" rx="10" fill="#0B192C" />
+        <rect x="26" y="34" width="26" height="44" rx="6" fill="#1E3A5F" stroke="#38BDF8" strokeWidth="1.5" />
+        <rect x="67" y="24" width="26" height="54" rx="6" fill="#1D4ED8" stroke="#93C5FD" strokeWidth="1.5" />
+        <rect x="108" y="30" width="26" height="48" rx="6" fill="#0F766E" stroke="#5EEAD4" strokeWidth="1.5" />
+        <text x="80" y="56" textAnchor="middle" fill="#F8FAFC" fontSize="11" fontWeight="700">845kL</text>
+        <text x="80" y="99" textAnchor="middle" fill="#93C5FD" fontSize="9.5">纯 CDMO 44.4% · 207940.KS</text>
+      </svg>
+    );
+  }
   // ── Industry & Allocation Reports (Crisp Editorial Industry Icons) ────────
   if (id === "mining") {
     return (

@@ -628,6 +628,42 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "Peak 55.5% OPM reverting if AI factory CapEx cools or the yen strengthens sharply toward 135–140.",
     },
   },
+  nintendo: {
+    zh: {
+      who: "全球唯一拥有封闭主机生态、顶级第一方 IP 与电影乐园全闭环的娱乐平台，Switch 2 上市 16 个月累计卖出 2,635 万台。",
+      money: "从硬件冲量切换至 85% 毛利数字软件收割期：1H FY27 数字占比首破 60.7%，IP 电影收入暴涨 87.9%，扣 1.54 万亿自由净现金后核心市盈率 20.1 倍。",
+      worry: "9 月欧美提价对圣诞假日季装机量的真实影响、1,000 亿日元内存与关税缓冲上限，以及海外占比超 75% 带来的日元升值敏感度。",
+    },
+    en: {
+      who: "The only global entertainment platform uniting closed consoles, premier first-party IP, and theme-park/film flywheels, with 26.35M Switch 2 units sold in 16 months.",
+      money: "Transitioning to high-margin digital software harvest: 1H FY27 digital share topped 60.7%, IP revenue surged 87.9%, trading at 20.1x FY28E ex-cash core P/E.",
+      worry: "Holiday demand elasticity after September price hikes, the ¥100B memory/tariff buffer ceiling, and JPY appreciation risk on 75%+ overseas sales.",
+    },
+  },
+  shinetsu: {
+    zh: {
+      who: "全球 300mm 半导体硅片与美国页岩气 PVC 双料第一霸主，靠反周期现金流穿越化工与半导体周期。",
+      money: "1H FY27 电子材料营利率飙至 37.89%（同行 SUMCO 仍在亏损），PVC 单季环比反弹 47.7%；18 个月豪掷 6,500 亿回购，扣现金核心市盈率仅 17.8 倍。",
+      worry: "300mm 硅片长协松动风险、北美高利率拖累地产补库，以及 34 亿美元美国扩产会否挤占年度回购力度。",
+    },
+    en: {
+      who: "Global #1 in both 300mm semiconductor silicon wafers and low-cost US shale-gas PVC (Shintech), compounding across cycles.",
+      money: "1H FY27 electronic materials OPM hit 37.89% while rival SUMCO posted losses; ¥650B buybacks in 18 months at just 17.8x ex-cash core P/E.",
+      worry: "300mm wafer LTA pricing discipline, prolonged US housing rate drag on PVC, and whether $3.4B US capex crowds out annual buybacks.",
+    },
+  },
+  sambio: {
+    zh: {
+      who: "完成 Bioepis 分拆的 100% 纯生物制药 CDMO 龙头，全球产能 84.5 万升第一，手握 120 亿美元在手需求订单。",
+      money: "前 9 个月纯 CDMO 营利率高达 44.4%，并斥资 18 亿美元收购瑞士 GLP-1 多肽龙头 PolyPeptide 打通“韩+美+欧”多模态闭环。",
+      worry: "12 月底暴涨后市值 579 亿美元已追平瑞士 Lonza，2027 年并表多肽与 5 号厂折旧将短期拉低利润率，现价赔率仅 0.76:1 不宜追高。",
+    },
+    en: {
+      who: "A 100% pure-play biologics CDMO post-Bioepis spin-off with global #1 845kL capacity and a $12B demand-based backlog.",
+      money: "Delivered an industry-leading 44.4% 9M operating margin and acquired Swiss GLP-1 peptide leader PolyPeptide for $1.8B to build a Korea-US-EU multi-modal network.",
+      worry: "At $57.9B market cap (matching Lonza), 2027 PolyPeptide consolidation and Plant 5 depreciation dilute near-term margins, leaving a 0.76:1 risk-reward.",
+    },
+  },
 };
 
 export function plainCardOf(bookId: string, locale: Locale): PlainCard | null {

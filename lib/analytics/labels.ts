@@ -52,6 +52,9 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   shenhua: "中国神华（601088.SH / 1088.HK）：千亿重组转为净债与 40.6% 溢价，坚决买 H 弃 A",
   trip: "携程集团（9961.HK / TCOM）：反垄断大跌 46% 砸出 9 倍真主业，暴力缩股+出海 50% 强买窗口",
   keyence: "基恩士（6861.T）：85.7% 毛利与零工厂直销神话，3.2 万亿囤现悖论下的买点",
+  nintendo: "任天堂（7974.T）：Switch 2 提价换利润与数字占比首破 60.7%，扣现金后仅 20.1 倍",
+  shinetsu: "信越化学（4063.T）：高位跌 29.5% 砸出黄金坑，17.8 倍买 AI 硅片与 PVC 双霸主",
+  sambio: "三星生物（207940.KS）：剥离 Bioepis 与吞并多肽龙头，44.4% 营利率但暴涨后暂不追高",
 };
 
 export function resolveBookTitle(bookId: string): string {
