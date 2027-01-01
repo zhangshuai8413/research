@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Newsreader, Noto_Serif_SC } from "next/font/google";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { EnvTestBanner } from "@/components/EnvTestBanner";
+import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import { appEnv } from "@/lib/env";
 import { SITE_URL } from "@/lib/seo";
 import {
@@ -125,6 +126,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <EnvTestBanner initialShow={showTestBanner} />
         {children}
         <AnalyticsTracker />
+        <ServiceWorkerRegistrar />
       </body>
     </html>
   );

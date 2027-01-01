@@ -1,4 +1,5 @@
 import { bookCopy, books, chapterCopy, visibleChapters } from "@/lib/content";
+import { taxonomyOf } from "@/lib/book-taxonomy";
 import type { Book, Locale } from "@/lib/types";
 import { copyOf } from "@/lib/ui";
 
@@ -10,12 +11,28 @@ export type NextBookSummary = {
 };
 
 const INDUSTRY_CLUSTERS: readonly (readonly string[])[] = [
-  ["nvda", "tsmc", "hynix", "micron", "broadcom", "amd", "vrt", "intel", "semiconductor", "luxshare"],
-  ["microsoft", "amazon", "apple", "nvda", "broadcom", "us-h2"],
-  ["tencent", "alibaba", "meituan", "hkex"],
-  ["jpm", "visa", "hkex", "shosha", "us-h2", "roadmap2027"],
-  ["zijin", "cnooc", "yangtze", "fuyao", "catl", "midea", "luxshare", "shosha"],
-  ["lilly", "pharma", "wuxi", "moutai", "baijiu", "hog"],
+  // AI Silicon, Foundry, Lithography & EDA/Test Equipment
+  ["nvda", "tsmc", "asml", "broadcom", "amd", "synopsys", "advantest", "naura", "intel", "semiconductor"],
+  // HBM Memory, Optical Transceivers, Interconnects & Display
+  ["hynix", "micron", "innolight", "amphenol", "luxshare", "boe", "tsmc", "nvda"],
+  // AI Power, Liquid Cooling, Turbines & Baseload Utilities
+  ["vrt", "gev", "yangtze", "shenhua", "ge", "cnooc"],
+  // US Big Tech, Cloud, Enterprise Software & Cybersecurity
+  ["microsoft", "apple", "amazon", "google", "meta", "anthropic", "crowdstrike", "csu", "spacex-tesla"],
+  // China Internet Platforms & Global OTA Mirrors
+  ["tencent", "alibaba", "meituan", "trip", "booking", "hkex"],
+  // Global Banking, Payment Rails, Exchanges & Credit Ratings
+  ["jpm", "cmb", "visa", "spgi", "hkex", "berkshire", "shosha"],
+  // Pharma, Surgical Robotics, MedTech & Biologics CDMO
+  ["lilly", "isrg", "mindray", "sambio", "wuxi", "pharma"],
+  // Global Consumer Moats, Membership Retail & IP
+  ["costco", "moutai", "nongfu", "nintendo", "baijiu", "midea", "hog"],
+  // Precision Automation, Aerospace, Auto Outbound & Machinery
+  ["keyence", "ge", "fuyao", "sailun", "sany", "hikvision", "catl", "robots", "amphenol", "midea"],
+  // Industrial Gases, Semiconductor Materials, Chemicals & Resources
+  ["linde", "shinetsu", "wanhua", "yangnong", "zijin", "cnooc", "shenhua", "mining", "solar", "shosha"],
+  // Macro & Multi-Asset Allocation
+  ["roadmap2027", "us-h2", "roadmap", "h1", "shosha", "berkshire"],
 ];
 
 function summarizeBook(candidate: Book, locale: Locale): NextBookSummary {
@@ -83,6 +100,16 @@ export function pickRelatedBooks(
       }
     }
     if (picked.length >= limit) break;
+  }
+
+  if (picked.length < limit) {
+    const bookSector = taxonomyOf(book.id).sector;
+    for (const candidate of releasedBooks) {
+      if (seen.has(candidate.id) || taxonomyOf(candidate.id).sector !== bookSector) continue;
+      picked.push(candidate);
+      seen.add(candidate.id);
+      if (picked.length >= limit) break;
+    }
   }
 
   if (picked.length < limit) {

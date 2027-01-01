@@ -212,3 +212,24 @@
 
 7. [x] **虚线术语词典补齐日/韩词条（`lib/glossary.ts`）**：为日/韩正文补充常用财经术语（如 FCF、营业利润率、ROIC、毛利率、指引等）的本地化词条，让日/韩读者也能享受点击虚线词看白话解释的阅读体验。
 8. [x] **30 秒大白话名片补齐日/韩版本（`lib/plain-cards.ts` + `lib/plain-cards-i18n.ts`）**：为全站 29 本书目补齐 `ja` / `ko` 大白话名片，消除日/韩页面首屏名片回退英文的割裂感。
+
+## 12. 74 本书规模化阅读体验升级清单（反重力工程侧 · 2027-01-01）
+
+> **分工约定（对齐 `agent.md` 第 12.6 节）**：本节仅列**前端架构与阅读交互工程任务（由 Antigravity 执行）**；所有多语言翻译、名片补齐/翻译（13 本中英 + 44 本日韩）、四语术语词典扩充与听书口播稿均已写入 `RESEARCH_PLAN.md` 第七节 **G7**，交由 **Gemini Task** 执行。
+
+### P0 · 扩库后关联推荐断层修复
+
+1. [x] **产业链关联推荐集群扩充（`lib/next-book.ts` + `lib/book-taxonomy.ts`）**：将 Sprint 5–9 新增的 31 本书全部纳入 `INDUSTRY_CLUSTERS`（如 `ASML ↔ TSM/北方华创/爱德万/新思`、`Booking ↔ 携程`、`GEV ↔ Vertiv`、`招行 ↔ 摩根大通`、`礼来 ↔ 直觉外科/迈瑞/三星生物`、`福耀 ↔ 赛轮/三一`），并新增同赛道自动兜底，消除读完新书后文末推荐退化为普通顺序兜底的问题。
+
+### P1 · 70+ 本书规模化找书、对比与精读升级
+
+2. [x] **大厅书架二级筛选（`components/HallLibrary.tsx` + `app/[locale]/page.tsx`）**：在全站书架增加轻量筛选胶囊——**市场（美股 / 港股 / A 股 / 日股 / 韩股 / 全球）**、**赛道（AI 与半导体 / 科技与软件 / 金融与平台 / 医药与医疗 / 消费与品牌 / 工业与制造 / 能源与资源）**与**阅读状态（未读 / 在读 / 已读完）**，带实时计数、卡片市场角标与 `hall_filter` 埋点。
+3. [x] **`/compare` 对比页选股器与预设升级（`components/PeerCompareClient.tsx`）**：将 74 项扁平原生 `<select>` 升级为可搜索选股器（支持搜代码/名称/赛道 + 键盘导航）+ 一键互换前两列 + 清空第三槽，并扩充至 10 组覆盖新书的高频对比预设，同步补齐 `compare_preset` / `compare_select` 埋点。
+4. [x] **术语解释就近浮层交互（`components/GlossaryText.tsx`）**：基于原生 HTML Popover API（`popover="auto"`）与 CSS Anchor Positioning 升级为就近贴词浮层（视口边缘自动翻转、不支持锚点定位浏览器优雅降级固定底卡、原生点击外部与 `Esc` 轻关闭、零段落排布抖动）。
+5. [x] **`⌘K` 全局搜索增强（`components/GlobalSearchModal.tsx` + `app/api/search/route.ts`）**：新增搜索结果关键词 `<mark>` 高亮、本地最近搜索记录（带一键清空），并接入 `lib/glossary.ts` 术语白话直出卡（搜索 `CoWoS` / `SBC` / `FCF` 等术语时顶部直接展示大白话解释），补齐 `global_search_select` 埋点。
+
+### P2 · 进阶阅读质感与移动端打磨
+
+6. [x] **PWA 离线阅读缓存（`public/sw.js` + `components/ServiceWorkerRegistrar.tsx`）**：注册轻量生产环境 Service Worker，对静态资源启用 Stale-While-Revalidate、对书籍/章节 HTML 启用 Network-First + 离线缓存回退，手机主屏安装后支持离线回看已读研报。
+7. [x] **图表交互 Tooltip 与宽表列排序（`components/Chart.tsx` + `components/ChapterBody.tsx`）**：为饼图/折线/双轴组合/堆叠柱图/估值散点图增加悬停与点击精确读数浮窗与图例联动高亮；为 `matrix` 及平铺型 `sheet` 宽表增加符合无障碍规范的列头点击排序（智能识别财经金额/单位/百分比排序，自动跳过含小计/缩进的层级利润表），补齐 `table_sort` 埋点。
+8. [ ] **新增 31 本书定制章节示意图（`components/ChapterSketch.tsx`）**：按热读优先级逐步为重点新书补齐带核心数字的定制章节 SVG 示意图。

@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Chart, Sparkline } from "@/components/Chart";
 import { DeepDiveSection } from "@/components/DeepDiveSection";
 import { GlossaryText } from "@/components/GlossaryText";
 import { MermaidDiagramClient } from "@/components/MermaidDiagramClient";
 import { ZoomableBlock } from "@/components/ZoomableBlock";
+import { trackEvent } from "@/lib/analytics/client";
 
 const SankeyDrilldown = dynamic(
   () => import("@/components/SankeyDrilldown").then((m) => m.SankeyDrilldown),
@@ -72,6 +73,8 @@ const CHAPTER_UI: Record<
     horizonUnlock: string;
     diagramRelationsTitle: string;
     sheetFirstCol: string;
+    sortableDesc: string;
+    sortedStatus: (col: string, dir: "ascending" | "descending", count: number) => string;
   }
 > = {
   zh: {
@@ -88,6 +91,9 @@ const CHAPTER_UI: Record<
     horizonUnlock: "解锁前提",
     diagramRelationsTitle: "核心传导与关系链路",
     sheetFirstCol: "项目 / 实体",
+    sortableDesc: "点击可按该列排序",
+    sortedStatus: (col, dir, count) =>
+      `已按「${col}」${dir === "ascending" ? "升序" : "降序"}排列，共 ${count} 行`,
   },
   en: {
     footnotesAria: "Footnotes",
@@ -103,6 +109,8 @@ const CHAPTER_UI: Record<
     horizonUnlock: "Unlock gate",
     diagramRelationsTitle: "Key flows & relationships",
     sheetFirstCol: "Item / Entity",
+    sortableDesc: "Sortable column",
+    sortedStatus: (col, dir, count) => `Sorted by ${col}, ${dir}, ${count} rows`,
   },
   ja: {
     footnotesAria: "注記・定義",
@@ -118,6 +126,9 @@ const CHAPTER_UI: Record<
     horizonUnlock: "達成条件",
     diagramRelationsTitle: "主要な因果・連動関係",
     sheetFirstCol: "項目 / 対象",
+    sortableDesc: "クリックで並び替え",
+    sortedStatus: (col, dir, count) =>
+      `${col} で${dir === "ascending" ? "昇順" : "降順"}に並び替えました（${count}行）`,
   },
   ko: {
     footnotesAria: "기준 및 각주",
@@ -133,8 +144,316 @@ const CHAPTER_UI: Record<
     horizonUnlock: "달성 조건",
     diagramRelationsTitle: "핵심 전이 및 관계 흐름",
     sheetFirstCol: "항목 / 대상",
+    sortableDesc: "클릭하여 정렬",
+    sortedStatus: (col, dir, count) =>
+      `${col} 기준 ${dir === "ascending" ? "오름차순" : "내림차순"} 정렬 (${count}행)`,
   },
 };
+
+function sheetCellRawText(cell: SheetCellValue | undefined): string {
+  if (!cell) return "";
+  return typeof cell === "string" ? cell : cell.text;
+}
+
+/** Extract a comparable numeric value from formatted financial text (e.g. "$1,158亿", "-45.4%", "23.1x"). */
+function parseFinancialNumber(raw: string): number | null {
+  const clean = raw.replace(/,/g, "").replace(/−/g, "-").trim();
+  const m = clean.match(/([+-]?\d+(?:\.\d+)?)\s*(万亿|亿|百万|万|千|T|B|M|K|%|x|倍)?/i);
+  if (!m) return null;
+  const num = Number(m[1]);
+  if (!Number.isFinite(num)) return null;
+  const unit = (m[2] ?? "").toLowerCase();
+  if (unit === "万亿" || unit === "t") return num * 1e12;
+  if (unit === "b") return num * 1e9;
+  if (unit === "亿") return num * 1e8;
+  if (unit === "百万" || unit === "m") return num * 1e6;
+  if (unit === "万") return num * 1e4;
+  if (unit === "千" || unit === "k") return num * 1e3;
+  return num;
+}
+
+function compareCellValues(
+  aText: string,
+  bText: string,
+  isNumericCol: boolean,
+  collator: Intl.Collator,
+): number {
+  if (isNumericCol) {
+    const aNum = parseFinancialNumber(aText);
+    const bNum = parseFinancialNumber(bText);
+    if (aNum !== null && bNum !== null && aNum !== bNum) return aNum - bNum;
+    if (aNum !== null && bNum === null) return -1;
+    if (aNum === null && bNum !== null) return 1;
+  }
+  return collator.compare(aText, bText);
+}
+
+function SortableMatrixTable({
+  headers,
+  rows,
+  title,
+  locale,
+}: {
+  headers: string[];
+  rows: Array<{ label: string; cells: string[] }>;
+  title: string;
+  locale: Locale;
+}) {
+  const ui = CHAPTER_UI[locale];
+  const [sortState, setSortState] = useState<{
+    colIndex: number;
+    dir: "ascending" | "descending";
+  } | null>(null);
+  const [statusMsg, setStatusMsg] = useState("");
+  const canSort = rows.length >= 2;
+
+  const collator = useMemo(
+    () => new Intl.Collator(locale, { numeric: true, sensitivity: "base" }),
+    [locale],
+  );
+
+  const displayRows = useMemo(() => {
+    if (!sortState) return rows;
+    const { colIndex, dir } = sortState;
+    const factor = dir === "ascending" ? 1 : -1;
+    const getVal = (row: { label: string; cells: string[] }) =>
+      colIndex === 0 ? row.label : (row.cells[colIndex - 1] ?? "");
+    const numericCount = rows.filter((r) => parseFinancialNumber(getVal(r)) !== null).length;
+    const isNumericCol = colIndex > 0 && numericCount >= Math.ceil(rows.length * 0.5);
+    return [...rows].sort(
+      (a, b) => factor * compareCellValues(getVal(a), getVal(b), isNumericCol, collator),
+    );
+  }, [collator, rows, sortState]);
+
+  function toggleSort(colIndex: number, colName: string) {
+    const nextDir: "ascending" | "descending" =
+      sortState && sortState.colIndex === colIndex && sortState.dir === "ascending"
+        ? "descending"
+        : "ascending";
+    setSortState({ colIndex, dir: nextDir });
+    setStatusMsg(ui.sortedStatus(colName, nextDir, rows.length));
+    trackEvent("table_sort", { kind: "matrix", column: colName.slice(0, 32), dir: nextDir, locale });
+  }
+
+  return (
+    <>
+      <span className="sr-only" role="status">
+        {statusMsg}
+      </span>
+      <table className="matrix">
+        <caption className="sr-only">{title}</caption>
+        <thead>
+          <tr>
+            <th
+              scope="col"
+              aria-sort={sortState?.colIndex === 0 ? sortState.dir : undefined}
+            >
+              {canSort ? (
+                <button
+                  type="button"
+                  className="table-sort-btn"
+                  aria-description={ui.sortableDesc}
+                  onClick={() => toggleSort(0, ui.dimension)}
+                >
+                  <span>{ui.dimension}</span>
+                  <span className="table-sort-icon" aria-hidden="true" />
+                </button>
+              ) : (
+                ui.dimension
+              )}
+            </th>
+            {headers.map((header, idx) => {
+              const colIndex = idx + 1;
+              return (
+                <th
+                  key={`${header}-${idx}`}
+                  scope="col"
+                  aria-sort={sortState?.colIndex === colIndex ? sortState.dir : undefined}
+                >
+                  {canSort ? (
+                    <button
+                      type="button"
+                      className="table-sort-btn"
+                      aria-description={ui.sortableDesc}
+                      onClick={() => toggleSort(colIndex, header)}
+                    >
+                      <span>{header}</span>
+                      <span className="table-sort-icon" aria-hidden="true" />
+                    </button>
+                  ) : (
+                    header
+                  )}
+                </th>
+              );
+            })}
+          </tr>
+        </thead>
+        <tbody>
+          {displayRows.map((row) => (
+            <tr key={row.label}>
+              <th scope="row">{row.label}</th>
+              {row.cells.map((cell, index) => (
+                <td key={`${row.label}-${index}`}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+function SortableSheetTable({
+  headers,
+  rows,
+  title,
+  locale,
+}: {
+  headers: string[];
+  rows: NonNullable<ChapterCopy["sheet"]>["rows"];
+  title: string;
+  locale: Locale;
+}) {
+  const ui = CHAPTER_UI[locale];
+  const [sortState, setSortState] = useState<{
+    colIndex: number;
+    dir: "ascending" | "descending";
+  } | null>(null);
+  const [statusMsg, setStatusMsg] = useState("");
+
+  // Only allow sorting flat peer/comparison sheets (never scramble hierarchical P&L subtotals)
+  const isHierarchical = useMemo(
+    () =>
+      rows.some(
+        (r) =>
+          (r.rowKind && r.rowKind !== "normal") ||
+          (typeof r.indent === "number" && r.indent > 0),
+      ),
+    [rows],
+  );
+  const canSort = rows.length >= 2 && !isHierarchical;
+
+  const collator = useMemo(
+    () => new Intl.Collator(locale, { numeric: true, sensitivity: "base" }),
+    [locale],
+  );
+
+  const displayRows = useMemo(() => {
+    if (!canSort || !sortState) return rows;
+    const { colIndex, dir } = sortState;
+    const factor = dir === "ascending" ? 1 : -1;
+    const getVal = (row: (typeof rows)[number]) =>
+      colIndex === 0 ? row.label : sheetCellRawText(row.cells[colIndex - 1]);
+    const numericCount = rows.filter((r) => parseFinancialNumber(getVal(r)) !== null).length;
+    const isNumericCol = colIndex > 0 && numericCount >= Math.ceil(rows.length * 0.5);
+    return [...rows].sort(
+      (a, b) => factor * compareCellValues(getVal(a), getVal(b), isNumericCol, collator),
+    );
+  }, [canSort, collator, rows, sortState]);
+
+  function toggleSort(colIndex: number, colName: string) {
+    const nextDir: "ascending" | "descending" =
+      sortState && sortState.colIndex === colIndex && sortState.dir === "ascending"
+        ? "descending"
+        : "ascending";
+    setSortState({ colIndex, dir: nextDir });
+    setStatusMsg(ui.sortedStatus(colName, nextDir, rows.length));
+    trackEvent("table_sort", { kind: "sheet", column: colName.slice(0, 32), dir: nextDir, locale });
+  }
+
+  return (
+    <>
+      {canSort ? (
+        <span className="sr-only" role="status">
+          {statusMsg}
+        </span>
+      ) : null}
+      <table className="sheet-table">
+        <caption className="sr-only">{title}</caption>
+        <thead>
+          <tr>
+            <th
+              scope="col"
+              aria-sort={canSort && sortState?.colIndex === 0 ? sortState.dir : undefined}
+            >
+              {canSort ? (
+                <button
+                  type="button"
+                  className="table-sort-btn"
+                  aria-description={ui.sortableDesc}
+                  onClick={() => toggleSort(0, ui.sheetFirstCol)}
+                >
+                  <span>{ui.sheetFirstCol}</span>
+                  <span className="table-sort-icon" aria-hidden="true" />
+                </button>
+              ) : (
+                ui.sheetFirstCol
+              )}
+            </th>
+            {headers.map((header, idx) => {
+              const colIndex = idx + 1;
+              return (
+                <th
+                  key={`${header}-${idx}`}
+                  scope="col"
+                  aria-sort={canSort && sortState?.colIndex === colIndex ? sortState.dir : undefined}
+                >
+                  {canSort ? (
+                    <button
+                      type="button"
+                      className="table-sort-btn"
+                      aria-description={ui.sortableDesc}
+                      onClick={() => toggleSort(colIndex, header)}
+                    >
+                      <span>{header}</span>
+                      <span className="table-sort-icon" aria-hidden="true" />
+                    </button>
+                  ) : (
+                    header
+                  )}
+                </th>
+              );
+            })}
+          </tr>
+        </thead>
+        <tbody>
+          {displayRows.map((row) => {
+            const rowClasses = [
+              row.rowKind && row.rowKind !== "normal" ? `is-${row.rowKind}` : "",
+              row.indent ? `is-indent-${row.indent}` : "",
+            ]
+              .filter(Boolean)
+              .join(" ");
+            return (
+              <tr key={`${row.label}-${row.sublabel ?? ""}`} className={rowClasses || undefined}>
+                <th scope="row" className="sheet-row-head">
+                  <div className="sheet-row-title">
+                    <span>{row.label}</span>
+                    {row.badge ? (
+                      <span className={`sheet-pill is-${row.tone ?? "neutral"}`}>{row.badge}</span>
+                    ) : null}
+                  </div>
+                  {row.sublabel ? <div className="sheet-row-sub">{row.sublabel}</div> : null}
+                </th>
+                {row.cells.map((cell, index) => {
+                  const cellTone = typeof cell === "string" ? undefined : cell.tone;
+                  return (
+                    <td
+                      key={`${row.label}-${index}`}
+                      className={cellTone ? `sheet-cell is-tone-${cellTone}` : undefined}
+                    >
+                      {renderSheetCell(cell, locale)}
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </>
+  );
+}
 
 function FootnotesBlock({
   footnotes,
@@ -388,28 +707,12 @@ function ChapterBodyMain({
           role="region"
           aria-label={copy.title}
         >
-          <table className="matrix">
-            <thead>
-              <tr>
-                <th scope="col">{CHAPTER_UI[locale].dimension}</th>
-                {copy.matrix.headers.map((header) => (
-                  <th key={header} scope="col">
-                    {header}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {copy.matrix.rows.map((row) => (
-                <tr key={row.label}>
-                  <th scope="row">{row.label}</th>
-                  {row.cells.map((cell, index) => (
-                    <td key={`${row.label}-${index}`}>{cell}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <SortableMatrixTable
+            headers={copy.matrix.headers}
+            rows={copy.matrix.rows}
+            title={copy.title}
+            locale={locale}
+          />
         </div>
       </ZoomableBlock>
     );
@@ -817,7 +1120,6 @@ function ChapterBodyMain({
 
   if (layout === "sheet" && copy.sheet) {
     const { caption, kpis, headers, rows, callout } = copy.sheet;
-    const ui = CHAPTER_UI[locale];
     return (
       <section className="sheet-wrap" aria-label={caption ?? copy.title}>
         {caption ? <p className="sheet-caption">{caption}</p> : null}
@@ -841,52 +1143,12 @@ function ChapterBodyMain({
             role="region"
             aria-label={caption ?? copy.title}
           >
-            <table className="sheet-table">
-              <thead>
-                <tr>
-                  <th scope="col">{ui.sheetFirstCol}</th>
-                  {headers.map((header) => (
-                    <th key={header} scope="col">
-                      {header}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => {
-                  const rowClasses = [
-                    row.rowKind && row.rowKind !== "normal" ? `is-${row.rowKind}` : "",
-                    row.indent ? `is-indent-${row.indent}` : "",
-                  ]
-                    .filter(Boolean)
-                    .join(" ");
-                  return (
-                    <tr key={`${row.label}-${row.sublabel ?? ""}`} className={rowClasses || undefined}>
-                      <th scope="row" className="sheet-row-head">
-                        <div className="sheet-row-title">
-                          <span>{row.label}</span>
-                          {row.badge ? (
-                            <span className={`sheet-pill is-${row.tone ?? "neutral"}`}>{row.badge}</span>
-                          ) : null}
-                        </div>
-                        {row.sublabel ? <div className="sheet-row-sub">{row.sublabel}</div> : null}
-                      </th>
-                      {row.cells.map((cell, index) => {
-                        const cellTone = typeof cell === "string" ? undefined : cell.tone;
-                        return (
-                          <td
-                            key={`${row.label}-${index}`}
-                            className={cellTone ? `sheet-cell is-tone-${cellTone}` : undefined}
-                          >
-                            {renderSheetCell(cell, locale)}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <SortableSheetTable
+              headers={headers}
+              rows={rows}
+              title={caption ?? copy.title}
+              locale={locale}
+            />
           </div>
         </ZoomableBlock>
 

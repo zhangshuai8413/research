@@ -444,6 +444,51 @@ hynix/yangtze/fuyao 需补齐 en、ja、ko；moutai 仅补 ja、ko；alibaba 需
 - [ ] **Sprint 10（Day 52–56 · 5 项）**：Alphabet（GOOGL）、伯克希尔（BRK.B）、特斯拉/SpaceX 2027 专题、Anthropic/大模型商业化格局、《2027 全年跨市场配置路线图（65 标的升级版）》
 - [ ] **Sprint 11（Day 57–64 · 8 项）**：三星电子（005930.KS）、Palantir（PLTR）、Constellation Energy（CEG/CCJ）、东京电子（8035.T）、诺和诺德（NVO）、爱马仕（RMS.PA/RACE）、Freeport-McMoRan（FCX/SCCO）、2027 人形机器人核心供应链专题（三花智控/绿的谐波）
 
+### G7：阅读体验配套内容与多语言补齐（全量交由 Gemini Task 执行）· P0/P1
+
+> **协作说明**：依据 `agent.md` 第 0 节与第 12.6 节硬分工，所有名片内容补写、日/韩/英翻译、多语术语词典扩充与口播稿均由 Gemini Task 批量执行，不占用 Antigravity 额度；前端交互与架构改造由 Antigravity 另行推进（见 `PLAN.md` 第 12 节）。
+
+- [ ] **G7-1 · 补齐 13 本核心书缺失的「30 秒大白话名片」（`lib/plain-cards.ts` · `zh` + `en`）· P0**
+  - 缺失名单（13 本）：`nvda`、`amd`、`amazon`、`microsoft`、`visa`、`hkex`、`intel`、`catl`、`cnooc`、`wuxi`、`luxshare`、`baijiu`、`us-h2`
+  - 验收要求：修复 `/compare` 默认首屏「AI 芯片三强（`nvda`/`amd`/`broadcom`）」前两列空白问题，每本补齐 `oneLiner` / `what` / `money` / `watch` / `risk` 五字段（数值与对应 `lib/books/*.ts` 100% 一致，中文禁用 `M/B/bps/YoY`）。
+- [ ] **G7-2 · 补齐 44 本缺失的日/韩「30 秒大白话名片」（`lib/plain-cards-i18n.ts` · `ja` + `ko`）· P0**
+  - 缺失名单（44 本）：G7-1 的 13 本 + Sprint 5–9 新增的 31 本（`innolight`、`cmb`、`mindray`、`naura`、`nongfu`、`shenhua`、`trip`、`keyence`、`nintendo`、`shinetsu`、`sambio`、`ge`、`linde`、`synopsys`、`isrg`、`spgi`、`costco`、`booking`、`asml`、`gev`、`amphenol`、`advantest`、`crowdstrike`、`meta`、`csu`、`wanhua`、`sailun`、`yangnong`、`boe`、`hikvision`、`sany`），消除日/韩页面首屏名片与 `/compare` 表格回退英文的割裂感。
+- [ ] **G7-3 · 扩充全站四语专业术语词典（`lib/glossary.ts` · `zh` / `en` / `ja` / `ko`）· P1**
+  - 补充 Sprint 5–9 新行业高频专业词（`EUV`、`High-NA EUV`、`EDA`、`Take-or-Pay`、`ARR`、`NDR`、`MDI`、`VMS`、`8.6 代 OLED`、`净息差`、`拨备覆盖率`、`达芬奇机器人`、`长协煤`、`双反关税`等），并将 `en`（当前 67 条）、`ja`/`ko`（当前各 39 条）核心财经高频词条扩充至 ≥100 条对齐体验。
+- [ ] **G7-4 · 听书文稿（`audioScript`）全库分批补齐（`lib/books/*.ts` · 先中文后多语）· P1/P2**
+  - 当前进度：全库 74 本中仅 `nvda.ts` 已配专属口播稿 `audioScript`（其余 73 本走 DOM 文本兜底朗读）；后续所有听书文稿撰写与多语翻译一律交由 Gemini Task 执行。
+  - **第一批（高流量 12 强优先）**：`tsmc`、`apple`、`microsoft`、`tencent`、`alibaba`、`broadcom`、`lilly`、`asml`、`moutai`、`shosha`、`hynix`、`micron`
+  - **第二批（其余 61 本按批次推进）**：先补中文 `zh.audioScript`（每章 3–4 段自然口播，数字口语化、跳过密表符号），再按需补 `en` / `ja` / `ko` 对应 `audioScript`。
+
+**提示词 G7-1 & G7-2（复制发给 Gemini Task，建议分批：先跑 G7-1 13 本中英，再分 2–3 批跑 G7-2 44 本日韩）：**
+```text
+请先阅读 agent.md（第 0 节第一性原理、第 12.6 节分工）与 RESEARCH_PLAN.md 第七节 G7。
+本次执行：<填写 G7-1（13 本中英 plain-cards.ts） 或 G7-2 前 15 本日韩 plain-cards-i18n.ts>。
+要求：
+1. 严禁改动 components/、app/、lib/types.ts 或任何图表数值；只编辑 lib/plain-cards.ts / lib/plain-cards-i18n.ts；
+2. 每条名片的数字与结论必须严格核对对应 lib/books/<slug>.ts 正文，中文版严禁出现 M/B/T/bps/YoY/QoQ 等英文缩写，日/韩译文地道自然；
+3. 完成后运行 npx tsc --noEmit 确认零报错，并在 RESEARCH_PLAN.md 第七节 G7 勾选对应子项与记录批次进度。
+```
+
+**提示词 G7-3（术语词典扩充，发给 Gemini Task）：**
+```text
+请阅读 agent.md 第 0 节与 RESEARCH_PLAN.md 第七节 G7-3，扩充 lib/glossary.ts：
+1. 为 Sprint 5–9 新增 31 本书补充缺失的高频行业/财务术语（zh），确保大白话一眼看懂且与现有词条不重复；
+2. 将 en / ja / ko 词典补齐至至少 100 条核心高频财经与行业术语，提升英/日/韩读者的划词解释覆盖率；
+3. 完成后运行 npx tsc --noEmit 校验，并在 RESEARCH_PLAN.md 第七节 G7-3 打勾 [x]。
+```
+
+**提示词 G7-4（听书文稿 `audioScript` 批量补齐，建议每次发 2–3 本给 Gemini Task）：**
+```text
+请先阅读 agent.md（第 0 节与第 12.6 节）及 lib/books/nvda.ts 中的 audioScript 样板（第 74–79、425–430 行）。
+本次请为以下书籍补齐听书专属口播文稿（audioScript）：<填入 2–3 本，如 tsmc.ts、apple.ts、microsoft.ts>（本次补齐语言：<zh，或 zh + en/ja/ko>）。
+要求：
+1. 只在对应章节的 zh（及指定语种）对象中新增 audioScript: string[] 字段，严禁改动任何正文数值、图表、结构或 components/；
+2. 每章 3–4 段，采用“边听边看”播客导览口吻，跳过表格符号与括号堆砌，直接讲清“这一章屏幕上的图/表想说明哪 1–2 个反常识信号”；
+3. 中文口播中将关键数字与百分比转为自然读法（如“一千亿美元”“百分之一点五”“十三点五倍”），不念英文缩写（M/B/bps/YoY/SBC 均转白话读法），核心数据与本章正文 100% 一致；
+4. 完成后运行 npx tsc --noEmit 确认零报错，并在 RESEARCH_PLAN.md 第七节 G7-4 记录已完成的书目。
+```
+
 > **2027 Q1–Q2 关键存量刷新窗口提醒（动态插队触发器）**：
 > - **2027 年 1 月**：DOJ 诉谷歌 TAC 反垄断裁决落地 → 联动刷新 `GOOGL` 与 `AAPL` 服务毛利模型；
 > - **2027 年 1–2 月**：美股 Q4 财报季 → 核验 `NVDA`、`MSFT`、`META`、`TSM`、`MU`、`SK 海力士` 2027 CapEx 指引与毛利保卫战；

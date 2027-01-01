@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type {
   ChartKind,
   ComboChartData,
@@ -91,6 +94,7 @@ function PieChart({
   seriesName: string;
   suffix: string;
 }) {
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const total = values.reduce((sum, value) => sum + Math.abs(value), 0) || 1;
   const cx = 110;
   const cy = 110;
@@ -119,20 +123,50 @@ function PieChart({
       portion,
     };
   });
+  const activeSlice = activeIdx !== null ? slices[activeIdx] : null;
 
   return (
     <figure className="chart pie-chart" aria-label={seriesName}>
       <figcaption className="chart-caption">{seriesName}</figcaption>
       <div className="pie-body">
-        <svg viewBox="0 0 220 220" className="pie-svg" aria-hidden="true">
-          {slices.map((slice) => (
-            <path key={slice.name} d={slice.path} fill={slice.color} />
+        <svg
+          viewBox="0 0 220 220"
+          className="pie-svg"
+          aria-hidden="true"
+          onMouseLeave={() => setActiveIdx(null)}
+        >
+          {slices.map((slice, idx) => (
+            <path
+              key={slice.name}
+              d={slice.path}
+              fill={slice.color}
+              opacity={activeIdx === null || activeIdx === idx ? 1 : 0.42}
+              style={{ cursor: "pointer", transition: "opacity 140ms ease" }}
+              onMouseEnter={() => setActiveIdx(idx)}
+              onClick={() => setActiveIdx(activeIdx === idx ? null : idx)}
+            />
           ))}
           <circle cx={cx} cy={cy} r="42" fill="var(--paper)" />
+          {activeSlice ? (
+            <>
+              <text x={cx} y={cy - 3} textAnchor="middle" className="pie-center-pct">
+                {Math.round(activeSlice.portion * 100)}%
+              </text>
+              <text x={cx} y={cy + 14} textAnchor="middle" className="pie-center-val">
+                {formatValue(activeSlice.value, suffix)}
+              </text>
+            </>
+          ) : null}
         </svg>
         <ul className="pie-legend">
-          {slices.map((slice) => (
-            <li key={slice.name}>
+          {slices.map((slice, idx) => (
+            <li
+              key={slice.name}
+              className={activeIdx === idx ? "is-chart-active" : undefined}
+              onMouseEnter={() => setActiveIdx(idx)}
+              onMouseLeave={() => setActiveIdx(null)}
+              onClick={() => setActiveIdx(activeIdx === idx ? null : idx)}
+            >
               <span className="swatch" style={{ background: slice.color }} />
               <span className="chart-name">{slice.name}</span>
               <span className="chart-value">
@@ -158,6 +192,7 @@ function LineChart({
   seriesName: string;
   suffix: string;
 }) {
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const width = 320;
   const height = 160;
   const padX = 28;
@@ -175,11 +210,25 @@ function LineChart({
     return { x, y, value, name: categories[index] ?? String(index) };
   });
   const polyline = points.map((point) => `${point.x},${point.y}`).join(" ");
+  const activePoint = activeIdx !== null ? points[activeIdx] : null;
 
   return (
     <figure className="chart line-chart" aria-label={seriesName}>
-      <figcaption className="chart-caption">{seriesName}</figcaption>
-      <svg viewBox={`0 0 ${width} ${height}`} className="line-svg" role="img">
+      <div className="chart-head-row">
+        <figcaption className="chart-caption">{seriesName}</figcaption>
+        {activePoint ? (
+          <div className="chart-live-readout" aria-live="polite">
+            <strong>{activePoint.name}</strong>
+            <span>{formatValue(activePoint.value, suffix)}</span>
+          </div>
+        ) : null}
+      </div>
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="line-svg"
+        role="img"
+        onMouseLeave={() => setActiveIdx(null)}
+      >
         <line
           x1={padX}
           y1={height - padBottom}
@@ -188,22 +237,56 @@ function LineChart({
           stroke="var(--line-strong)"
           strokeWidth="1"
         />
+        {activePoint ? (
+          <line
+            x1={activePoint.x}
+            y1={padTop}
+            x2={activePoint.x}
+            y2={height - padBottom}
+            stroke="var(--copper)"
+            strokeDasharray="3 3"
+            strokeWidth="1"
+            opacity="0.7"
+          />
+        ) : null}
         <polyline fill="none" stroke="var(--accent)" strokeWidth="3" points={polyline} />
-        {points.map((point) => (
-          <g key={point.name}>
-            <circle cx={point.x} cy={point.y} r="4.5" fill="var(--copper)" />
-            <text x={point.x} y={Math.max(12, point.y - 8)} textAnchor="middle" className="line-val">
-              {formatValue(point.value, suffix)}
-            </text>
-            <text x={point.x} y={height - 8} textAnchor="middle" className="line-label">
-              {point.name}
-            </text>
-          </g>
-        ))}
+        {points.map((point, idx) => {
+          const isActive = activeIdx === idx;
+          return (
+            <g
+              key={point.name}
+              style={{ cursor: "pointer" }}
+              onMouseEnter={() => setActiveIdx(idx)}
+              onClick={() => setActiveIdx(isActive ? null : idx)}
+            >
+              <circle cx={point.x} cy={point.y} r="14" fill="transparent" />
+              <circle
+                cx={point.x}
+                cy={point.y}
+                r={isActive ? "6.2" : "4.5"}
+                fill={isActive ? "var(--accent)" : "var(--copper)"}
+                stroke={isActive ? "var(--surface)" : "none"}
+                strokeWidth={isActive ? "2" : "0"}
+              />
+              <text x={point.x} y={Math.max(12, point.y - 8)} textAnchor="middle" className="line-val">
+                {formatValue(point.value, suffix)}
+              </text>
+              <text x={point.x} y={height - 8} textAnchor="middle" className="line-label">
+                {point.name}
+              </text>
+            </g>
+          );
+        })}
       </svg>
       <ul className="line-legend">
-        {points.map((point) => (
-          <li key={point.name}>
+        {points.map((point, idx) => (
+          <li
+            key={point.name}
+            className={activeIdx === idx ? "is-chart-active" : undefined}
+            onMouseEnter={() => setActiveIdx(idx)}
+            onMouseLeave={() => setActiveIdx(null)}
+            onClick={() => setActiveIdx(activeIdx === idx ? null : idx)}
+          >
             <span className="chart-name">{point.name}</span>
             <span className="chart-value">{formatValue(point.value, suffix)}</span>
           </li>
@@ -221,6 +304,7 @@ export function ComboChart({
   data: ComboChartData;
   fallbackTitle: string;
 }) {
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const { categories, barName, barValues, barSuffix, lineName, lineValues, lineSuffix } = data;
   const caption = data.caption ?? fallbackTitle;
   const count = Math.max(categories.length, 1);
@@ -260,6 +344,7 @@ export function ComboChart({
   });
 
   const polyline = items.map((it) => `${it.cx},${it.lineY}`).join(" ");
+  const activeItem = activeIdx !== null ? items[activeIdx] : null;
 
   return (
     <figure className="chart combo-chart" aria-label={caption}>
@@ -277,8 +362,25 @@ export function ComboChart({
         </div>
       </div>
 
+      {activeItem ? (
+        <div className="chart-live-readout is-block" aria-live="polite">
+          <strong>{activeItem.cat}</strong>
+          <span>
+            {barName}: <b>{formatValue(activeItem.bv, barSuffix)}</b>
+          </span>
+          <span>
+            {lineName}: <b>{formatValue(activeItem.lv, lineSuffix)}</b>
+          </span>
+        </div>
+      ) : null}
+
       <div className="chart-svg-scroll">
-        <svg viewBox={`0 0 ${width} ${height}`} className="combo-svg" role="img">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="combo-svg"
+          role="img"
+          onMouseLeave={() => setActiveIdx(null)}
+        >
           {/* Horizontal reference grid */}
           {[0, 0.5, 1].map((t) => {
             const y = padTop + t * plotH;
@@ -300,41 +402,78 @@ export function ComboChart({
           {/* Zero baseline */}
           <line x1={padLeft} y1={barZeroY} x2={width - padRight} y2={barZeroY} stroke="var(--line-strong)" strokeWidth="1.2" />
 
-          {/* Bars */}
-          {items.map((it) => (
-            <g key={`bar-${it.cat}`}>
-              <rect
-                x={it.cx - barW / 2}
-                y={it.barTop}
-                width={barW}
-                height={it.barH}
-                rx="4"
-                fill={it.bv < 0 ? "var(--copper-soft)" : "var(--accent)"}
-                stroke={it.bv < 0 ? "var(--copper)" : "none"}
-                opacity="0.88"
-              />
-              <text x={it.cx} y={height - 10} textAnchor="middle" className="line-label">
-                {it.cat}
-              </text>
-            </g>
-          ))}
+          {/* Hover bands & Bars */}
+          {items.map((it, idx) => {
+            const isActive = activeIdx === idx;
+            return (
+              <g
+                key={`bar-${it.cat}`}
+                style={{ cursor: "pointer" }}
+                onMouseEnter={() => setActiveIdx(idx)}
+                onClick={() => setActiveIdx(isActive ? null : idx)}
+              >
+                <rect
+                  x={it.cx - slotW / 2}
+                  y={padTop}
+                  width={slotW}
+                  height={plotH}
+                  fill={isActive ? "var(--accent-soft)" : "transparent"}
+                  opacity={isActive ? "0.45" : "0"}
+                />
+                <rect
+                  x={it.cx - barW / 2}
+                  y={it.barTop}
+                  width={barW}
+                  height={it.barH}
+                  rx="4"
+                  fill={it.bv < 0 ? "var(--copper-soft)" : "var(--accent)"}
+                  stroke={it.bv < 0 ? "var(--copper)" : "none"}
+                  opacity={activeIdx === null || isActive ? "0.9" : "0.42"}
+                />
+                <text x={it.cx} y={height - 10} textAnchor="middle" className="line-label">
+                  {it.cat}
+                </text>
+              </g>
+            );
+          })}
 
           {/* Line overlay */}
           <polyline fill="none" stroke="var(--copper)" strokeWidth="2.6" strokeLinejoin="round" points={polyline} />
-          {items.map((it) => (
-            <g key={`pt-${it.cat}`}>
-              <circle cx={it.cx} cy={it.lineY} r="4" fill="var(--surface)" stroke="var(--copper)" strokeWidth="2.2" />
-              <text x={it.cx} y={Math.max(13, it.lineY - 9)} textAnchor="middle" className="combo-line-val">
-                {formatValue(it.lv, lineSuffix)}
-              </text>
-            </g>
-          ))}
+          {items.map((it, idx) => {
+            const isActive = activeIdx === idx;
+            return (
+              <g
+                key={`pt-${it.cat}`}
+                style={{ cursor: "pointer" }}
+                onMouseEnter={() => setActiveIdx(idx)}
+                onClick={() => setActiveIdx(isActive ? null : idx)}
+              >
+                <circle
+                  cx={it.cx}
+                  cy={it.lineY}
+                  r={isActive ? "5.8" : "4"}
+                  fill={isActive ? "var(--copper)" : "var(--surface)"}
+                  stroke="var(--copper)"
+                  strokeWidth="2.2"
+                />
+                <text x={it.cx} y={Math.max(13, it.lineY - 9)} textAnchor="middle" className="combo-line-val">
+                  {formatValue(it.lv, lineSuffix)}
+                </text>
+              </g>
+            );
+          })}
         </svg>
       </div>
 
       <ul className="combo-summary-grid">
-        {items.map((it) => (
-          <li key={it.cat}>
+        {items.map((it, idx) => (
+          <li
+            key={it.cat}
+            className={activeIdx === idx ? "is-chart-active" : undefined}
+            onMouseEnter={() => setActiveIdx(idx)}
+            onMouseLeave={() => setActiveIdx(null)}
+            onClick={() => setActiveIdx(activeIdx === idx ? null : idx)}
+          >
             <span className="chart-name">{it.cat}</span>
             <span className="chart-value">
               {formatValue(it.bv, barSuffix)}
@@ -355,6 +494,7 @@ export function StackedBarChart({
   data: StackedChartData;
   fallbackTitle: string;
 }) {
+  const [activeCol, setActiveCol] = useState<number | null>(null);
   const { categories, series, suffix, asPercent } = data;
   const caption = data.caption ?? fallbackTitle;
   const count = Math.max(categories.length, 1);
@@ -388,8 +528,29 @@ export function StackedBarChart({
         </div>
       </div>
 
+      {activeCol !== null && categories[activeCol] ? (
+        <div className="chart-live-readout is-block" aria-live="polite">
+          <strong>{categories[activeCol]}</strong>
+          {series.map((s, si) => {
+            const raw = Math.max(s.values[activeCol] ?? 0, 0);
+            const pct = totals[activeCol] ? Math.round((raw / totals[activeCol]) * 100) : 0;
+            return (
+              <span key={s.name} className="chart-live-item">
+                <i className="legend-dot" style={{ background: palette[si % palette.length] }} />
+                {s.name}: <b>{formatValue(raw, suffix)}</b> ({pct}%)
+              </span>
+            );
+          })}
+        </div>
+      ) : null}
+
       <div className="chart-svg-scroll">
-        <svg viewBox={`0 0 ${width} ${height}`} className="stacked-svg" role="img">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="stacked-svg"
+          role="img"
+          onMouseLeave={() => setActiveCol(null)}
+        >
           {[0, 0.5, 1].map((t) => {
             const y = padTop + t * plotH;
             const tickVal = maxVal * (1 - t);
@@ -407,9 +568,23 @@ export function StackedBarChart({
           {categories.map((cat, ci) => {
             const cx = padLeft + slotW * (ci + 0.5);
             const colTotal = totals[ci] || 1;
+            const isActive = activeCol === ci;
             let cursorY = height - padBottom;
             return (
-              <g key={cat}>
+              <g
+                key={cat}
+                style={{ cursor: "pointer" }}
+                onMouseEnter={() => setActiveCol(ci)}
+                onClick={() => setActiveCol(isActive ? null : ci)}
+              >
+                <rect
+                  x={cx - slotW / 2}
+                  y={padTop}
+                  width={slotW}
+                  height={plotH}
+                  fill={isActive ? "var(--accent-soft)" : "transparent"}
+                  opacity={isActive ? "0.4" : "0"}
+                />
                 {series.map((s, si) => {
                   const raw = Math.max(s.values[ci] ?? 0, 0);
                   const norm = asPercent ? (raw / colTotal) * 100 : raw;
@@ -423,6 +598,7 @@ export function StackedBarChart({
                       width={barW}
                       height={Math.max(segH, 0)}
                       fill={palette[si % palette.length]}
+                      opacity={activeCol === null || isActive ? "1" : "0.45"}
                     >
                       <title>{`${cat} · ${s.name}: ${formatValue(raw, suffix)}`}</title>
                     </rect>
@@ -460,6 +636,7 @@ export function ScatterChart({
   data: ScatterChartData;
   fallbackTitle: string;
 }) {
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const { xLabel, xSuffix = "", yLabel, ySuffix = "", xMid, yMid, quadrants, points } = data;
   const caption = data.caption ?? fallbackTitle;
   const width = 560;
@@ -589,18 +766,15 @@ export function ScatterChart({
 
     for (const cand of candidates) {
       let score = cand.bias;
-      // Penalize leaving plot interior
       if (cand.box.x1 < padLeft + 4) score += (padLeft + 4 - cand.box.x1) * 40;
       if (cand.box.x2 > padLeft + plotW - 4) score += (cand.box.x2 - (padLeft + plotW - 4)) * 40;
       if (cand.box.y1 < padTop + 4) score += (padTop + 4 - cand.box.y1) * 50;
       if (cand.box.y2 > padTop + plotH - 4) score += (cand.box.y2 - (padTop + plotH - 4)) * 50;
 
-      // Penalize overlapping quadrant corner labels
       for (const qb of quadBoxes) {
         score += rectOverlapArea(cand.box, qb) * 18;
       }
 
-      // Penalize overlapping any circle (with margin)
       for (let j = 0; j < circles.length; j++) {
         if (j === idx) continue;
         const c = circles[j];
@@ -608,7 +782,6 @@ export function ScatterChart({
         score += rectOverlapArea(cand.box, cb) * 35;
       }
 
-      // Penalize overlapping already-placed point labels
       for (const pb of placedBoxes) {
         score += rectOverlapArea(cand.box, pb) * 30;
       }
@@ -623,11 +796,30 @@ export function ScatterChart({
     return best;
   });
 
+  const activeCircle = activeIdx !== null ? circles[activeIdx] : null;
+
   return (
     <figure className="chart scatter-chart" aria-label={caption}>
       <figcaption className="chart-caption">{caption}</figcaption>
+      {activeCircle ? (
+        <div className="chart-live-readout is-block" aria-live="polite">
+          <strong>{activeCircle.pt.label}</strong>
+          <span>
+            {xLabel}: <b>{formatValue(activeCircle.pt.x, xSuffix)}</b>
+          </span>
+          <span>
+            {yLabel}: <b>{formatValue(activeCircle.pt.y, ySuffix)}</b>
+          </span>
+          {activeCircle.pt.note ? <span className="muted-inline">· {activeCircle.pt.note}</span> : null}
+        </div>
+      ) : null}
       <div className="chart-svg-scroll">
-        <svg viewBox={`0 0 ${width} ${height}`} className="scatter-svg" role="img">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="scatter-svg"
+          role="img"
+          onMouseLeave={() => setActiveIdx(null)}
+        >
           <rect x={padLeft} y={padTop} width={plotW} height={plotH} fill="var(--surface)" stroke="var(--line)" rx="6" />
 
           {/* Quadrant crosshairs */}
@@ -650,6 +842,32 @@ export function ScatterChart({
               stroke="var(--line-strong)"
               strokeDasharray="4 4"
             />
+          ) : null}
+
+          {/* Active point guides */}
+          {activeCircle ? (
+            <>
+              <line
+                x1={activeCircle.cx}
+                y1={activeCircle.cy}
+                x2={activeCircle.cx}
+                y2={padTop + plotH}
+                stroke="var(--accent)"
+                strokeDasharray="2 3"
+                strokeWidth="1.2"
+                opacity="0.7"
+              />
+              <line
+                x1={padLeft}
+                y1={activeCircle.cy}
+                x2={activeCircle.cx}
+                y2={activeCircle.cy}
+                stroke="var(--accent)"
+                strokeDasharray="2 3"
+                strokeWidth="1.2"
+                opacity="0.7"
+              />
+            </>
           ) : null}
 
           {/* Quadrant labels */}
@@ -697,29 +915,46 @@ export function ScatterChart({
           </text>
 
           {/* Circles */}
-          {circles.map(({ pt, cx, cy, r }) => (
-            <circle
-              key={`c-${pt.label}`}
-              cx={cx}
-              cy={cy}
-              r={r}
-              fill={pt.highlight ? "var(--accent)" : "var(--copper)"}
-              fillOpacity={pt.highlight ? "0.92" : "0.72"}
-              stroke={pt.highlight ? "var(--ink)" : "var(--surface)"}
-              strokeWidth={pt.highlight ? "2" : "1.5"}
-            />
-          ))}
+          {circles.map(({ pt, cx, cy, r }, idx) => {
+            const isActive = activeIdx === idx;
+            const dimmed = activeIdx !== null && !isActive;
+            return (
+              <g
+                key={`c-${pt.label}`}
+                style={{ cursor: "pointer" }}
+                onMouseEnter={() => setActiveIdx(idx)}
+                onClick={() => setActiveIdx(isActive ? null : idx)}
+              >
+                <circle cx={cx} cy={cy} r={Math.max(r + 6, 12)} fill="transparent" />
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={isActive ? r + 2 : r}
+                  fill={pt.highlight || isActive ? "var(--accent)" : "var(--copper)"}
+                  fillOpacity={dimmed ? "0.28" : pt.highlight || isActive ? "0.96" : "0.78"}
+                  stroke={pt.highlight || isActive ? "var(--ink)" : "var(--surface)"}
+                  strokeWidth={pt.highlight || isActive ? "2" : "1.5"}
+                />
+              </g>
+            );
+          })}
 
           {/* Collision-aware labels rendered on top */}
           {circles.map(({ pt }, i) => {
             const pos = labelLayouts[i];
+            const isActive = activeIdx === i;
+            const dimmed = activeIdx !== null && !isActive;
             return (
               <text
                 key={`t-${pt.label}`}
                 x={pos.x}
                 y={pos.y}
                 textAnchor={pos.anchor}
-                className={pt.highlight ? "scatter-label is-focus" : "scatter-label"}
+                opacity={dimmed ? "0.38" : "1"}
+                style={{ cursor: "pointer" }}
+                onMouseEnter={() => setActiveIdx(i)}
+                onClick={() => setActiveIdx(isActive ? null : i)}
+                className={pt.highlight || isActive ? "scatter-label is-focus" : "scatter-label"}
               >
                 {pt.label}
               </text>
@@ -729,8 +964,19 @@ export function ScatterChart({
       </div>
 
       <ul className="scatter-summary-list">
-        {points.map((pt) => (
-          <li key={pt.label} className={pt.highlight ? "is-focus" : undefined}>
+        {points.map((pt, idx) => (
+          <li
+            key={pt.label}
+            className={[
+              pt.highlight ? "is-focus" : "",
+              activeIdx === idx ? "is-chart-active" : "",
+            ]
+              .filter(Boolean)
+              .join(" ") || undefined}
+            onMouseEnter={() => setActiveIdx(idx)}
+            onMouseLeave={() => setActiveIdx(null)}
+            onClick={() => setActiveIdx(activeIdx === idx ? null : idx)}
+          >
             <div className="scatter-summary-head">
               <span className="scatter-item-name">
                 <span className={pt.highlight ? "scatter-dot is-focus" : "scatter-dot"} aria-hidden="true" />

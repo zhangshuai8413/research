@@ -4,6 +4,7 @@ import { HallLibrary, type HallBookCard, type HallShelfMeta } from "@/components
 import { HeroLocalePanel } from "@/components/HeroLocalePanel";
 import { SubscribeBox } from "@/components/SubscribeBox";
 import { bookCopy, books, visibleChapters } from "@/lib/content";
+import { MARKET_LABELS, SECTOR_LABELS, taxonomyOf } from "@/lib/book-taxonomy";
 import { plainCardOf } from "@/lib/plain-cards";
 import { buildHallJsonLd, buildHallMetadata, serializeJsonLd } from "@/lib/seo";
 import { copyOf, isLocale } from "@/lib/ui";
@@ -29,12 +30,15 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
   const cards: HallBookCard[] = books.map((book) => {
     const text = bookCopy(book, locale);
     const plain = plainCardOf(book.id, locale);
+    const tax = taxonomyOf(book.id);
     const releasedCount = visibleChapters(book, locale).filter((ch) => ch.released).length;
     const minutes = Math.max(2, Math.round(releasedCount * 0.8));
     const summary = plain ? plain.oneLiner : text.blurb;
     return {
       id: book.id,
       shelf: book.shelf,
+      market: tax.market,
+      sector: tax.sector,
       updated: book.updated,
       isNew: book.updated === latestUpdated,
       beginnerPick: Boolean(book.beginnerPick),
@@ -44,7 +48,7 @@ export default async function HallPage({ params }: { params: Promise<{ locale: s
       chapters: releasedCount,
       minutes,
       metaText: copy.bookMeta(releasedCount, minutes),
-      searchText: `${book.id} ${text.title} ${text.stance} ${summary} ${text.blurb}`.toLowerCase(),
+      searchText: `${book.id} ${text.title} ${text.stance} ${summary} ${text.blurb} ${MARKET_LABELS[locale][tax.market]} ${SECTOR_LABELS[locale][tax.sector]}`.toLowerCase(),
     };
   });
 

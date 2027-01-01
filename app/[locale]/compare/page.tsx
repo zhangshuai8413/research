@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PeerCompareClient, type CompareBookItem } from "@/components/PeerCompareClient";
 import { bookCopy, books, chapterCopy, visibleChapters } from "@/lib/content";
+import { MARKET_LABELS, SECTOR_LABELS, taxonomyOf } from "@/lib/book-taxonomy";
 import { ACTIVE_LOCALES } from "@/lib/locales";
 import { plainCardOf } from "@/lib/plain-cards";
 import { brandNameOf, buildHreflangMap, formatMetaDescription, ogLocaleOf, toAbsoluteUrl } from "@/lib/seo";
@@ -97,11 +98,15 @@ export default async function ComparePage({
     .map((book) => {
       const text = bookCopy(book, locale);
       const plain = plainCardOf(book.id, locale);
+      const tax = taxonomyOf(book.id);
       const released = visibleChapters(book, locale).filter((ch) => ch.released);
       const minutes = Math.max(2, Math.round(released.length * 0.8));
       return {
         id: book.id,
         shelf: book.shelf,
+        marketLabel: MARKET_LABELS[locale][tax.market],
+        sectorLabel: SECTOR_LABELS[locale][tax.sector],
+        searchText: `${book.id} ${text.title} ${MARKET_LABELS[locale][tax.market]} ${SECTOR_LABELS[locale][tax.sector]}`.toLowerCase(),
         title: text.title,
         stance: text.stance,
         summary: plain?.oneLiner || text.blurb,

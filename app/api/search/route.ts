@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { bookCopy, books, chapterCopy, visibleChapters } from "@/lib/content";
+import { glossary } from "@/lib/glossary";
 import { plainCardOf } from "@/lib/plain-cards";
 import { isLocale } from "@/lib/ui";
 import type { Locale } from "@/lib/types";
@@ -7,7 +8,7 @@ import type { Locale } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export type GlobalSearchResult = {
-  type: "book" | "chapter";
+  type: "book" | "chapter" | "glossary";
   bookId: string;
   bookTitle: string;
   chapterId?: string;
@@ -63,6 +64,38 @@ export async function GET(request: Request) {
 
     const terms = normalized.split(/\s+/).filter(Boolean).slice(0, 5);
     const results: GlobalSearchResult[] = [];
+
+    // Direct glossary term hits (up to 2) so beginners see instant plain-language definitions
+    const glossaryPool = [
+      ...(glossary[locale] ?? []),
+      ...(locale !== "en" ? (glossary.en ?? []) : []),
+    ];
+    const seenGlossary = new Set<string>();
+    const glossaryHits: GlobalSearchResult[] = [];
+    for (const entry of glossaryPool) {
+      const termLower = entry.term.toLowerCase();
+      if (seenGlossary.has(termLower)) continue;
+      const combined = `${entry.term} ${entry.plain}`.toLowerCase();
+      if (!terms.every((t) => combined.includes(t))) continue;
+      seenGlossary.add(termLower);
+
+      let score = 45;
+      if (termLower === normalized) score = 160;
+      else if (termLower.startsWith(normalized) || normalized.includes(termLower)) score = 135;
+      else if (termLower.includes(normalized)) score = 115;
+
+      glossaryHits.push({
+        type: "glossary",
+        bookId: `glossary:${entry.term}`,
+        bookTitle: entry.term,
+        title: entry.term,
+        snippet: entry.plain,
+        href: "",
+        score,
+      });
+    }
+    glossaryHits.sort((a, b) => b.score - a.score);
+    results.push(...glossaryHits.slice(0, 2));
 
     for (const book of books) {
       const bCopy = bookCopy(book, locale);

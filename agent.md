@@ -20,6 +20,7 @@
   - 禁止裸丢未解释的金融/行业术语（如 `HBM4`、`DRAM`、`SBC`、`DSO`、`CDS`、`ICFR` 等），必须配大白话解释或收录进 `lib/glossary.ts` 词典实现虚线下划线点击弹窗。
 - **硬核不丢、分层折叠**：财务零差额核验必须在后台严丝合缝，但**冗长的利润表调节、资产负债表明细与四年预测表一律收进文末 `<details>` 折叠附表**——让普通人 3–5 分钟顺畅看完正文，让专业读者随时点开核验数据。
 - **新功能必加埋点铁律**：**每次新增前端交互功能或可点击模块，必须同步接入 `trackEvent(...)`（`lib/analytics/client.ts`）埋点，并在 `app/monitor/page.tsx` 的 `EVENT_LABELS` 补齐中文事件标签**，确保 `monitor` 后台可量化追踪真实读者行为。
+- **双端硬分工铁律（调研、翻译与听书文稿一律归 Gemini Task）**：**所有公司/行业深度调研、财报刷新、红队复核、多语言翻译（含 `en` / `ja` / `ko` 章节译文、`lib/plain-cards.ts` / `lib/plain-cards-i18n.ts` 大白话名片补齐与翻译、`lib/glossary.ts` 多语词典翻译）以及全库听书口播文稿（`audioScript`）撰写，一律交由 Gemini Task 执行。** 反重力（Antigravity）严禁消耗自身额度直接执行调研、批量翻译或听书文稿撰写，遇到此类需求必须登记进 `RESEARCH_PLAN.md` 第七节队列并给出可直接复制的 Gemini Task 提示词；反重力专注于**前端工程架构、阅读交互体验升级、组件/样式/埋点/性能改造与线上发布**（详规见第 12.6 节）。
 
 ---
 
@@ -391,18 +392,18 @@
    - 核验零差额勾稽、SOTP 无重复计价、所有正文/表格 `$` 已转义为 `\$`。
 3. **HTML / 网页版门禁（仅生成独立网页版时执行）**：验证 HTML 标签闭合、DOM `id` 零重复、JS 语法无错、无硬编码颜色、窄屏表格可横向滚动。
 
-### 12.6 双端协作边界：Gemini Task（研报调研 + 多语言翻译）↔ 反重力 Antigravity（中文网页书与工程发布）
+### 12.6 双端协作边界：Gemini Task（研报调研 + 多语言翻译 + 听书文稿）↔ 反重力 Antigravity（前端工程与阅读体验发布）
 
-本项目采用**调研/翻译与工程解耦**的双端流水线，既保证工程质量，又最大化节省 Antigravity Token 额度、提升内容产能：
+本项目严格执行**「调研、翻译与听书文稿归 Gemini Task，前端工程与体验归 Antigravity」**的双端硬分工，既保证工程质量，又最大化节省 Antigravity Token 额度、提升内容产能：
 
 | 协作端 | 核心职责 | 严守边界（默认不做） | 对应内置 Skills |
 | :--- | :--- | :--- | :--- |
-| **Gemini Task（深度调研 + 财报分析 + 多语言翻译）** | ① 联网核验一手 SEC/港/A 股财报、第一性原理追根、红队独立复核、撰写/更新 `content/memos/*.md`、打卡 `RESEARCH_PLAN.md`、沉淀 `industry-playbooks.md`；<br>② **多语言批量翻译**：待中文版 `lib/books/<slug>.ts` 验收定稿后，按 `book-i18n-translate` 补齐 `en` / `ja` / `ko` 译文（及可选 `plain-cards.ts` / `glossary.ts` 译文） | 不改 UI 组件与路由（不碰 `components/`、`app/`、`middleware.ts`、`lib/types.ts`、`lib/content.ts`），不篡改任何财务数值或结构字段，不跑 `wrangler deploy` / 不擅自 `git push`（除非用户明确指令） | `company-earnings-research`、`earnings-red-team-audit`、`quarterly-earnings-flash`、`industry-chain-compare`、`book-i18n-translate` |
-| **反重力 Antigravity（中文 Web Book、多语言底座与上站部署）** | 读取已通过红队 Review 的 `content/memos/*.md`，按 `memo-to-web-book` 先高质量蒸馏中文版（`zh`）`lib/books/<slug>.ts`、绘制 SVG 封面与章节草图、维护四语下拉与前端架构、跑类型检查/QA 门禁与发布 | 不在网页蒸馏阶段凭空编造未出现在 memo 中的财报数字；新书可先只产出 `zh` 验真，其余 `en`/`ja`/`ko` 交由 Gemini Task 翻译以节省额度 | `memo-to-web-book` |
+| **Gemini Task（全部调研 + 全部多语言翻译 + 听书文稿与内容批量补齐）** | ① **深度调研与财报刷新**：联网核验一手 SEC/港/A/日/韩股财报、第一性原理追根、红队独立复核、撰写/更新 `content/memos/*.md`、打卡 `RESEARCH_PLAN.md`、沉淀 `industry-playbooks.md`；<br>② **全部多语言翻译与内容补齐**：负责 `lib/books/<slug>.ts` 的 `en` / `ja` / `ko` 译文、`lib/plain-cards.ts` 与 `lib/plain-cards-i18n.ts` 四语大白话名片、`lib/glossary.ts` 四语术语词条、`deepDives` 可读性批量改造；<br>③ **听书文稿（`audioScript`）批量撰写**：参照 `lib/books/nvda.ts` 样板，为各章节补齐自然口语化听书脚本（含 `zh` 及多语 `en`/`ja`/`ko` 版本） | 不改 UI 组件与路由（不碰 `components/`、`app/`、`middleware.ts`、`lib/types.ts`、`lib/content.ts`），不篡改任何财务数值或结构字段，不跑 `wrangler deploy` / 不擅自 `git push`（除非用户明确指令） | `company-earnings-research`、`earnings-red-team-audit`、`quarterly-earnings-flash`、`industry-chain-compare`、`book-i18n-translate`、`book-readability-polish` |
+| **反重力 Antigravity（前端架构、阅读交互体验与上站部署）** | ① 设计与实现阅读器交互、大厅筛选、横向对比、搜索、术语浮层、离线缓存、图表交互、SVG 封面/示意图与埋点监控；<br>② 制定/维护执行队列与样板标准，把所有调研、多语言翻译与听书文稿任务登记进 `RESEARCH_PLAN.md` 交由 Gemini Task 执行；<br>③ 负责类型检查、QA 门禁、构建与 Cloudflare Workers 发布 | **严禁直接消耗反重力额度执行公司调研、批量多语言翻译（尤其是日/韩/英全量译文、名片与词典翻译）或批量撰写听书文稿（`audioScript`）**；遇到此类需求，一律拆成任务包写入 `RESEARCH_PLAN.md` 第七节由 Gemini Task 承接 | `memo-to-web-book` |
 
 **跨端交接约定（Handoff Contract）**：
-- **调研 → 上站**：上游定稿的每份 `content/memos/*.md` 在通过 `earnings-red-team-audit` 后，即视为“可交付反重力上站”的唯一事实源；建议保留清晰的**「核心三问（Frame）+ 关键数字锚点 + 风险/Kill Switch」**结构。
-- **中文定稿 → 待出库队列（i18n Outbox）**：反重力每上站一本新书（可先只出 `zh` 省额度），通过 `tsc`/`next build` 后，**自动登记到 `RESEARCH_PLAN.md`「五、多语言待出库队列」**（标明缺失的 `en`/`ja`/`ko`）；用户次日线上试读满意后，直接指令 Gemini Task 读取该队列并按 `book-i18n-translate` 批量出库、自动打卡 `[x]`。前端内置 `ja/ko → en → zh` 优雅回退，未出库书目不阻塞上线。
+- **调研 → 上站**：所有公司/行业调研与财报刷新均由 Gemini Task 产出并通过 `earnings-red-team-audit` 写入 `content/memos/*.md`，作为唯一事实源；需保留清晰的**「核心三问（Frame）+ 关键数字锚点 + 风险/Kill Switch」**结构。
+- **翻译/内容补齐 → Gemini Task 队列**：凡涉及日/韩/英多语言翻译、`plain-cards` / `plain-cards-i18n` 名片补齐、`glossary` 词典扩充或口播稿批量撰写，反重力一律登记到 `RESEARCH_PLAN.md` 第五节/第七节并附现成提示词，交由 Gemini Task 批量执行与打卡 `[x]`。前端已内置 `ja/ko → en → zh` 优雅回退，未出库翻译不阻塞工程上线。
 
 ---
 

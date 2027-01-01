@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { trackEvent } from "@/lib/analytics/client";
 import { glossary, type GlossaryEntry } from "@/lib/glossary";
 import type { Locale } from "@/lib/types";
@@ -47,6 +47,79 @@ function splitWithGlossary(text: string, entries: GlossaryEntry[], locale: Local
   return segments.length > 0 ? segments : [{ text }];
 }
 
+function closeLabelOf(locale: Locale): string {
+  if (locale === "zh") return "关闭解释";
+  if (locale === "ja") return "説明を閉じる";
+  if (locale === "ko") return "설명 닫기";
+  return "Close";
+}
+
+function kickerLabelOf(locale: Locale): string {
+  if (locale === "zh") return "大白话词典";
+  if (locale === "ja") return "用語のかみ砕き解説";
+  if (locale === "ko") return "쉬운 용어 해설";
+  return "Plain-English Glossary";
+}
+
+function GlossaryTermItem({
+  matchedText,
+  entry,
+  locale,
+}: {
+  matchedText: string;
+  entry: GlossaryEntry;
+  locale: Locale;
+}) {
+  const uid = useId();
+  const popId = `gl-${uid.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <button
+        type="button"
+        className={isOpen ? "glossary-term is-open" : "glossary-term"}
+        aria-expanded={isOpen}
+        aria-controls={popId}
+        popoverTarget={popId}
+      >
+        {matchedText}
+      </button>
+      <span
+        id={popId}
+        popover="auto"
+        className="glossary-popover"
+        role="note"
+        onToggle={(event) => {
+          const raw = event.nativeEvent as ToggleEvent | undefined;
+          const nextOpen = raw?.newState === "open";
+          setIsOpen(nextOpen);
+          if (nextOpen) {
+            trackEvent("glossary_click", { term: entry.term, locale });
+          }
+        }}
+      >
+        <span className="glossary-popover-head">
+          <span className="glossary-popover-kicker">{kickerLabelOf(locale)}</span>
+          <button
+            type="button"
+            className="glossary-close"
+            popoverTarget={popId}
+            popoverTargetAction="hide"
+            aria-label={closeLabelOf(locale)}
+          >
+            ×
+          </button>
+        </span>
+        <span className="glossary-popover-body">
+          <strong className="glossary-popover-term">{entry.term}</strong>
+          <span className="glossary-popover-plain">{entry.plain}</span>
+        </span>
+      </span>
+    </>
+  );
+}
+
 export function GlossaryText({
   text,
   locale,
@@ -54,60 +127,31 @@ export function GlossaryText({
   text: string;
   locale: Locale;
 }) {
-  const [active, setActive] = useState<GlossaryEntry | null>(null);
   const hasExactGlossary = Boolean(glossary[locale]);
-  const effectiveLocale: Locale = hasExactGlossary ? locale : locale === "ja" || locale === "ko" ? "en" : locale;
+  const effectiveLocale: Locale = hasExactGlossary
+    ? locale
+    : locale === "ja" || locale === "ko"
+      ? "en"
+      : locale;
   const entries = glossary[effectiveLocale] ?? [];
   const segments = useMemo(
     () => splitWithGlossary(text, entries, effectiveLocale),
-    [text, entries, effectiveLocale]
+    [text, entries, effectiveLocale],
   );
 
   return (
     <>
       {segments.map((segment, index) => {
         if (!segment.entry) return <span key={index}>{segment.text}</span>;
-        const entry = segment.entry;
-        const isOpen = active?.term === entry.term;
         return (
-          <button
-            key={`${entry.term}-${index}`}
-            type="button"
-            className={isOpen ? "glossary-term is-open" : "glossary-term"}
-            aria-expanded={isOpen}
-            onClick={() => {
-              if (!isOpen) {
-                trackEvent("glossary_click", { term: entry.term, locale });
-              }
-              setActive(isOpen ? null : entry);
-            }}
-          >
-            {segment.text}
-          </button>
+          <GlossaryTermItem
+            key={`${segment.entry.term}-${index}`}
+            matchedText={segment.text}
+            entry={segment.entry}
+            locale={locale}
+          />
         );
       })}
-      {active ? (
-        <span className="glossary-pop" role="note">
-          <strong>{active.term}：</strong>
-          {active.plain}
-          <button
-            type="button"
-            className="glossary-close"
-            aria-label={
-              locale === "zh"
-                ? "关闭解释"
-                : locale === "ja"
-                  ? "説明を閉じる"
-                  : locale === "ko"
-                    ? "설명 닫기"
-                    : "Close"
-            }
-            onClick={() => setActive(null)}
-          >
-            ×
-          </button>
-        </span>
-      ) : null}
     </>
   );
 }

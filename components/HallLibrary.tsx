@@ -16,6 +16,15 @@ import {
   useBookInteractions,
   type BookHistoryEntry,
 } from "@/lib/book-interactions";
+import { trackEvent } from "@/lib/analytics/client";
+import {
+  MARKET_LABELS,
+  MARKET_ORDER,
+  SECTOR_LABELS,
+  SECTOR_ORDER,
+  type BookMarket,
+  type BookSector,
+} from "@/lib/book-taxonomy";
 import type { Locale, Shelf } from "@/lib/types";
 import { copyOf } from "@/lib/ui";
 
@@ -24,6 +33,8 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 export type HallBookCard = {
   id: string;
   shelf: Shelf;
+  market: BookMarket;
+  sector: BookSector;
   updated: string;
   isNew: boolean;
   beginnerPick: boolean;
@@ -88,6 +99,77 @@ function formatRelativeViewed(timestamp: number, locale: Locale): string {
 }
 
 type SortKey = "default" | "updated" | "title";
+type ReadStatusKey = "all" | "unread" | "reading" | "finished";
+
+const FACET_COPY: Record<
+  Locale,
+  {
+    marketLabel: string;
+    sectorLabel: string;
+    statusLabel: string;
+    allMarkets: string;
+    allSectors: string;
+    statusAll: string;
+    statusUnread: string;
+    statusReading: string;
+    statusFinished: string;
+    resetFacets: string;
+    toggleFacets: string;
+  }
+> = {
+  zh: {
+    marketLabel: "市场",
+    sectorLabel: "赛道",
+    statusLabel: "进度",
+    allMarkets: "全部市场",
+    allSectors: "全部赛道",
+    statusAll: "全部",
+    statusUnread: "未读",
+    statusReading: "在读",
+    statusFinished: "已读完",
+    resetFacets: "重置筛选",
+    toggleFacets: "筛选",
+  },
+  en: {
+    marketLabel: "Market",
+    sectorLabel: "Sector",
+    statusLabel: "Status",
+    allMarkets: "All markets",
+    allSectors: "All sectors",
+    statusAll: "All",
+    statusUnread: "Unread",
+    statusReading: "In progress",
+    statusFinished: "Finished",
+    resetFacets: "Reset filters",
+    toggleFacets: "Filters",
+  },
+  ja: {
+    marketLabel: "市場",
+    sectorLabel: "セクター",
+    statusLabel: "読書状況",
+    allMarkets: "全市場",
+    allSectors: "全セクター",
+    statusAll: "すべて",
+    statusUnread: "未読",
+    statusReading: "読書中",
+    statusFinished: "読了",
+    resetFacets: "絞込リセット",
+    toggleFacets: "絞り込み",
+  },
+  ko: {
+    marketLabel: "시장",
+    sectorLabel: "섹터",
+    statusLabel: "읽기 상태",
+    allMarkets: "전체 시장",
+    allSectors: "전체 섹터",
+    statusAll: "전체",
+    statusUnread: "미열독",
+    statusReading: "읽는 중",
+    statusFinished: "완독",
+    resetFacets: "필터 초기화",
+    toggleFacets: "필터",
+  },
+};
 
 const SORT_COPY: Record<
   Locale,
@@ -116,8 +198,14 @@ export function HallLibrary({
   const [filter, setFilter] = useState<FilterKey>("all");
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortKey>("default");
+  const [marketFilter, setMarketFilter] = useState<"all" | BookMarket>("all");
+  const [sectorFilter, setSectorFilter] = useState<"all" | BookSector>("all");
+  const [statusFilter, setStatusFilter] = useState<ReadStatusKey>("all");
   const [isStuck, setIsStuck] = useState(false);
   const [tabsOverflow, setTabsOverflow] = useState({ left: false, right: false });
+  const facetUi = FACET_COPY[locale];
+  const hasActiveFacet =
+    marketFilter !== "all" || sectorFilter !== "all" || statusFilter !== "all";
 
   // Support deep-linking directly to ?tab=favorites|history|bookmarks from UserMenu
   useEffect(() => {
@@ -296,9 +384,60 @@ export function HallLibrary({
     return queryMatched.filter((card) => {
       if (filter === "beginner" && !card.beginnerPick) return false;
       if (filter !== "all" && filter !== "beginner" && card.shelf !== filter) return false;
+      if (marketFilter !== "all" && card.market !== marketFilter) return false;
+      if (sectorFilter !== "all" && card.sector !== sectorFilter) return false;
+      if (statusFilter !== "all") {
+        const h = historyByBookId.get(card.id);
+        const hasProgress =
+          Boolean(h?.lastChapterId) && typeof h?.totalChapters === "number" && h.totalChapters > 0;
+        const finished =
+          hasProgress && h !== undefined && Math.min(h.chapterIndex + 1, h.totalChapters) >= h.totalChapters;
+        if (statusFilter === "unread" && hasProgress) return false;
+        if (statusFilter === "reading" && (!hasProgress || finished)) return false;
+        if (statusFilter === "finished" && !finished) return false;
+      }
       return true;
     });
-  }, [queryMatched, filter]);
+  }, [queryMatched, filter, marketFilter, sectorFilter, statusFilter, historyByBookId]);
+
+  const facetBaseCards = useMemo(() => {
+    if (filter === "favorites" || filter === "history" || filter === "bookmarks") return [];
+    return queryMatched.filter((card) => {
+      if (filter === "beginner" && !card.beginnerPick) return false;
+      if (filter !== "all" && filter !== "beginner" && card.shelf !== filter) return false;
+      if (statusFilter !== "all") {
+        const h = historyByBookId.get(card.id);
+        const hasProgress =
+          Boolean(h?.lastChapterId) && typeof h?.totalChapters === "number" && h.totalChapters > 0;
+        const finished =
+          hasProgress &&
+          h !== undefined &&
+          Math.min(h.chapterIndex + 1, h.totalChapters) >= h.totalChapters;
+        if (statusFilter === "unread" && hasProgress) return false;
+        if (statusFilter === "reading" && (!hasProgress || finished)) return false;
+        if (statusFilter === "finished" && !finished) return false;
+      }
+      return true;
+    });
+  }, [queryMatched, filter, statusFilter, historyByBookId]);
+
+  const marketCounts = useMemo(() => {
+    const map: Partial<Record<BookMarket, number>> = {};
+    for (const card of facetBaseCards) {
+      if (sectorFilter !== "all" && card.sector !== sectorFilter) continue;
+      map[card.market] = (map[card.market] ?? 0) + 1;
+    }
+    return map;
+  }, [facetBaseCards, sectorFilter]);
+
+  const sectorCounts = useMemo(() => {
+    const map: Partial<Record<BookSector, number>> = {};
+    for (const card of facetBaseCards) {
+      if (marketFilter !== "all" && card.market !== marketFilter) continue;
+      map[card.sector] = (map[card.sector] ?? 0) + 1;
+    }
+    return map;
+  }, [facetBaseCards, marketFilter]);
 
   const visibleShelves = useMemo(() => {
     return shelves
@@ -385,6 +524,9 @@ export function HallLibrary({
             <div className="book-card-head">
               <div className="kicker-row">
                 <span className="kicker">{book.metaText}</span>
+                {book.shelf === "company" ? (
+                  <span className="kicker-market">{MARKET_LABELS[locale][book.market]}</span>
+                ) : null}
                 {book.isNew ? <span className="badge is-new">{labels.newBadge}</span> : null}
                 {hasUpdateSinceRead ? (
                   <span className="card-updated-badge">{ui.bookUpdatedBadge}</span>
@@ -674,6 +816,130 @@ export function HallLibrary({
         ) : null}
       </div>
 
+      {filter !== "favorites" && filter !== "history" && filter !== "bookmarks" ? (
+        <div className="hall-facets" role="region" aria-label={facetUi.toggleFacets}>
+          <div className="hall-facet-row">
+            <span className="hall-facet-label">{facetUi.marketLabel}</span>
+            <div className="hall-facet-pills" role="group" aria-label={facetUi.marketLabel}>
+              <button
+                type="button"
+                aria-pressed={marketFilter === "all"}
+                className={marketFilter === "all" ? "hall-facet-chip is-active" : "hall-facet-chip"}
+                onClick={() => {
+                  setMarketFilter("all");
+                  trackEvent("hall_filter", { kind: "market", value: "all", locale });
+                }}
+              >
+                {facetUi.allMarkets}
+              </button>
+              {MARKET_ORDER.map((mk) => {
+                const count = marketCounts[mk] ?? 0;
+                if (count === 0 && marketFilter !== mk) return null;
+                const active = marketFilter === mk;
+                return (
+                  <button
+                    key={mk}
+                    type="button"
+                    aria-pressed={active}
+                    className={active ? "hall-facet-chip is-active" : "hall-facet-chip"}
+                    onClick={() => {
+                      const next = active ? "all" : mk;
+                      setMarketFilter(next);
+                      trackEvent("hall_filter", { kind: "market", value: next, locale });
+                    }}
+                  >
+                    {MARKET_LABELS[locale][mk]}
+                    <span className="hall-facet-count">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="hall-facet-row">
+            <span className="hall-facet-label">{facetUi.sectorLabel}</span>
+            <div className="hall-facet-pills" role="group" aria-label={facetUi.sectorLabel}>
+              <button
+                type="button"
+                aria-pressed={sectorFilter === "all"}
+                className={sectorFilter === "all" ? "hall-facet-chip is-active" : "hall-facet-chip"}
+                onClick={() => {
+                  setSectorFilter("all");
+                  trackEvent("hall_filter", { kind: "sector", value: "all", locale });
+                }}
+              >
+                {facetUi.allSectors}
+              </button>
+              {SECTOR_ORDER.map((sec) => {
+                const count = sectorCounts[sec] ?? 0;
+                if (count === 0 && sectorFilter !== sec) return null;
+                const active = sectorFilter === sec;
+                return (
+                  <button
+                    key={sec}
+                    type="button"
+                    aria-pressed={active}
+                    className={active ? "hall-facet-chip is-active" : "hall-facet-chip"}
+                    onClick={() => {
+                      const next = active ? "all" : sec;
+                      setSectorFilter(next);
+                      trackEvent("hall_filter", { kind: "sector", value: next, locale });
+                    }}
+                  >
+                    {SECTOR_LABELS[locale][sec]}
+                    <span className="hall-facet-count">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="hall-facet-row is-compact">
+            <span className="hall-facet-label">{facetUi.statusLabel}</span>
+            <div className="hall-facet-pills" role="group" aria-label={facetUi.statusLabel}>
+              {(
+                [
+                  ["all", facetUi.statusAll],
+                  ["unread", facetUi.statusUnread],
+                  ["reading", facetUi.statusReading],
+                  ["finished", facetUi.statusFinished],
+                ] as const
+              ).map(([key, label]) => {
+                const active = statusFilter === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-pressed={active}
+                    className={active ? "hall-facet-chip is-active" : "hall-facet-chip"}
+                    onClick={() => {
+                      setStatusFilter(key);
+                      trackEvent("hall_filter", { kind: "status", value: key, locale });
+                    }}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+            {hasActiveFacet ? (
+              <button
+                type="button"
+                className="hall-facet-reset"
+                onClick={() => {
+                  setMarketFilter("all");
+                  setSectorFilter("all");
+                  setStatusFilter("all");
+                  trackEvent("hall_filter", { kind: "reset", value: "all", locale });
+                }}
+              >
+                {facetUi.resetFacets}
+              </button>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
       {filter === "favorites" ? (
         favoriteCards.length === 0 ? (
           <div className="hall-empty">
@@ -830,10 +1096,13 @@ export function HallLibrary({
             onClick={() => {
               setFilter("all");
               setQuery("");
+              setMarketFilter("all");
+              setSectorFilter("all");
+              setStatusFilter("all");
               tabsRef.current?.scrollTo({ left: 0, behavior: "smooth" });
             }}
           >
-            {labels.filterAll}
+            {hasActiveFacet ? facetUi.resetFacets : labels.filterAll}
           </button>
         </div>
       ) : (
