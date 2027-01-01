@@ -207,9 +207,9 @@
 | P1 | `hkex.ts`（香港交易所 0388.HK） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-16 完成中英日韩四语 Web Book（含三层 deepDives，`tsc` + 结构审计通过） |
 | P1 | `roadmap2027.ts`（2027 Q1 跨市场路线图） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-31 Gemini Task 完成 `ja`/`ko` 出库（含 `deepDives`，`tsc` + 四语结构 QA 通过） |
 | P2 | `vrt.ts` / `jpm.ts` / `meituan.ts` / `zijin.ts` / `us_h2.ts` | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-17 Gemini Task 完成第二批 5 本 `ja`/`ko` 出库（含 `deepDives`，`tsc` + 四语结构/数值 QA 0 报错） |
-| P0 | `hynix.ts`（SK 海力士 000660.KS） | 待线上试读 | [x] | [ ] | [ ] | [ ] | 2026-12-18 中文优先上站，待试读放行后由 Gemini Task 补齐 `en`/`ja`/`ko`（韩语引流核心标的） |
-| P1 | `yangtze.ts`（长江电力 600900.SH） | 待线上试读 | [x] | [ ] | [ ] | [ ] | 2026-12-18 中文优先上站，待试读放行后由 Gemini Task 补齐 `en`/`ja`/`ko` |
-| P1 | `fuyao.ts`（福耀玻璃 600660.SH / 3606.HK） | 待线上试读 | [x] | [ ] | [ ] | [ ] | 2026-12-18 中文优先上站，待试读放行后由 Gemini Task 补齐 `en`/`ja`/`ko` |
+| P0 | `hynix.ts`（SK 海力士 000660.KS） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-31 Gemini Task 完成 `en`/`ja`/`ko` 三语出库（含 3 章 `deepDives`，`tsc` 通过） |
+| P1 | `yangtze.ts`（长江电力 600900.SH） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-31 Gemini Task 完成 `en`/`ja`/`ko` 三语出库（含 3 章 `deepDives`，`tsc` 通过） |
+| P1 | `fuyao.ts`（福耀玻璃 600660.SH / 3606.HK） | **✅ 放行** | [x] | [x] | [x] | [x] | 2026-12-31 Gemini Task 完成 `en`/`ja`/`ko` 三语出库（含 3 章 `deepDives`，`tsc` 通过） |
 | P0 | `moutai.ts`（贵州茅台 600519.SH · 年终重构版） | 待线上试读 | [x] | [x] | [ ] | [ ] | 2026-12-30 全量重构（22亿募资vs4000亿分红宣言、人口变局与唯一破戒权、外层极简+折叠账本），中英已同步，待试读后补 `ja`/`ko` |
 
 ### T2 存量书库（13 本，均已中英双语稳定，列为第三批按需补齐 `ja`/`ko`）
@@ -327,9 +327,9 @@
 
 > 前置：G1 完成 + 你线上试读确认无误（把第五节「线上验收」改为 `✅ 放行`）。
 
-- [ ] `hynix.ts`：补 `en` / `ja` / `ko`（韩语引流核心标的，优先）
-- [ ] `yangtze.ts`：补 `en` / `ja` / `ko`
-- [ ] `fuyao.ts`：补 `en` / `ja` / `ko`
+- [x] `hynix.ts`：2026-12-31 已补齐 `en` / `ja` / `ko`（含 3 章 `deepDives`，`tsc` 通过）
+- [x] `yangtze.ts`：2026-12-31 已补齐 `en` / `ja` / `ko`（含 3 章 `deepDives`，`tsc` 通过）
+- [x] `fuyao.ts`：2026-12-31 已补齐 `en` / `ja` / `ko`（含 3 章 `deepDives`，`tsc` 通过）
 - [ ] `moutai.ts`（12/30 年终重构版）：补 `ja` / `ko`
 - [ ] `alibaba.ts`：先把 `content/memos/china_ecommerce_deep_research_report.md` 3.3 节（中国电商五强终局）同步进 Web Book（zh + en），再补 `ja` / `ko`
 
