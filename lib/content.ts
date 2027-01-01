@@ -46,6 +46,10 @@ import { keyenceBook } from "./books/keyence";
 import { nintendoBook } from "./books/nintendo";
 import { shinetsuBook } from "./books/shinetsu";
 import { sambioBook } from "./books/sambio";
+import { geBook } from "./books/ge";
+import { lindeBook } from "./books/linde";
+import { synopsysBook } from "./books/synopsys";
+import { isrgBook } from "./books/isrg";
 
 function draft(id: string, zh: string, en: string): Chapter {
   return { id, released: false, zh: { title: zh }, en: { title: en } };
@@ -2355,6 +2359,10 @@ export const books: Book[] = [
   nintendoBook,
   shinetsuBook,
   sambioBook,
+  geBook,
+  lindeBook,
+  synopsysBook,
+  isrgBook,
   alibabaBook,
   shoshaBook,
   amazonBook,

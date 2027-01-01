@@ -882,43 +882,118 @@ export function BookCover({ id }: { id: string }) {
 
   if (id === "nintendo") {
     return (
-      <svg {...svgProps}>
-        <rect width="160" height="112" rx="10" fill="#1C1414" />
-        <rect x="28" y="28" width="104" height="56" rx="12" fill="#2A1D1D" stroke="#EF4444" strokeWidth="1.8" />
-        <rect x="28" y="28" width="22" height="56" rx="10" fill="#DC2626" opacity="0.9" />
-        <rect x="110" y="28" width="22" height="56" rx="10" fill="#2563EB" opacity="0.9" />
-        <circle cx="39" cy="46" r="4" fill="#FEE2E2" />
-        <circle cx="121" cy="64" r="4" fill="#DBEAFE" />
-        <text x="80" y="60" textAnchor="middle" fill="#F8FAFC" fontSize="13" fontWeight="700">60.7%</text>
-        <text x="80" y="99" textAnchor="middle" fill="#FCA5A5" fontSize="9.5">Switch 2 数字收割 · 7974.T</text>
-      </svg>
+      <Frame spine="#E60012" ticker="7974.T">
+        <g transform="translate(0, 2)">
+          <rect x="24" y="29" width="46" height="24" rx="12" fill="none" stroke="#E60012" strokeWidth="2.8" />
+          <circle cx="37" cy="41" r="4.5" fill="#E60012" />
+          <circle cx="57" cy="41" r="4.5" fill="#2563EB" />
+        </g>
+      </Frame>
     );
   }
+
   if (id === "shinetsu") {
     return (
-      <svg {...svgProps}>
-        <rect width="160" height="112" rx="10" fill="#0F172A" />
-        <circle cx="58" cy="52" r="24" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.8" />
-        <circle cx="58" cy="52" r="14" fill="none" stroke="#0EA5E9" strokeWidth="1" strokeDasharray="3 2" />
-        <circle cx="106" cy="52" r="20" fill="#1E293B" stroke="#10B981" strokeWidth="1.8" />
-        <text x="58" y="56" textAnchor="middle" fill="#E0F2FE" fontSize="10" fontWeight="700">300mm</text>
-        <text x="106" y="56" textAnchor="middle" fill="#D1FAE5" fontSize="10" fontWeight="700">PVC</text>
-        <text x="80" y="99" textAnchor="middle" fill="#7DD3FC" fontSize="9.5">双寡头 17.8x · 4063.T</text>
-      </svg>
+      <Frame spine="#004B97" ticker="4063.T">
+        <g transform="translate(0, 2)">
+          <circle cx="41" cy="41" r="14" fill="none" stroke="#004B97" strokeWidth="2.4" />
+          <circle cx="55" cy="41" r="11" fill="none" stroke="#0F766E" strokeWidth="2.2" />
+          <circle cx="41" cy="41" r="4" fill="#004B97" />
+        </g>
+      </Frame>
     );
   }
+
   if (id === "sambio") {
     return (
-      <svg {...svgProps}>
-        <rect width="160" height="112" rx="10" fill="#0B192C" />
-        <rect x="26" y="34" width="26" height="44" rx="6" fill="#1E3A5F" stroke="#38BDF8" strokeWidth="1.5" />
-        <rect x="67" y="24" width="26" height="54" rx="6" fill="#1D4ED8" stroke="#93C5FD" strokeWidth="1.5" />
-        <rect x="108" y="30" width="26" height="48" rx="6" fill="#0F766E" stroke="#5EEAD4" strokeWidth="1.5" />
-        <text x="80" y="56" textAnchor="middle" fill="#F8FAFC" fontSize="11" fontWeight="700">845kL</text>
-        <text x="80" y="99" textAnchor="middle" fill="#93C5FD" fontSize="9.5">纯 CDMO 44.4% · 207940.KS</text>
-      </svg>
+      <Frame spine="#1428A0" ticker="207940">
+        <g transform="translate(0, 2)">
+          <rect x="28" y="28" width="10" height="28" rx="3" fill="#1428A0" />
+          <rect x="42" y="22" width="10" height="34" rx="3" fill="#0EA5E9" />
+          <rect x="56" y="26" width="10" height="30" rx="3" fill="#0F766E" />
+        </g>
+      </Frame>
     );
   }
+
+  if (id === "ge") {
+    return (
+      <Frame spine="#0038A8" ticker="GE">
+        <g transform="translate(0, 2)">
+          <circle cx="47" cy="41" r="19" fill="none" stroke="#0038A8" strokeWidth="2.6" />
+          <text
+            x="47"
+            y="47"
+            textAnchor="middle"
+            fill="#0038A8"
+            fontFamily="var(--font-editorial), Georgia, serif"
+            fontSize="17"
+            fontWeight="700"
+            fontStyle="italic"
+          >
+            GE
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "linde") {
+    return (
+      <Frame spine="#005596" ticker="LIN">
+        <g transform="translate(0, 2)">
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#005596"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="16"
+            fontWeight="800"
+            letterSpacing="0.02em"
+          >
+            Linde
+          </text>
+          <path d="M27 53 H67" stroke="#00A0DF" strokeWidth="2.6" strokeLinecap="round" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "synopsys") {
+    return (
+      <Frame spine="#5B21B6" ticker="SNPS">
+        <g transform="translate(0, 2)">
+          <rect x="27" y="26" width="40" height="30" rx="5" fill="#5B21B6" />
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#ffffff"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="13.5"
+            fontWeight="800"
+            letterSpacing="0.04em"
+          >
+            SNPS
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "isrg") {
+    return (
+      <Frame spine="#0369A1" ticker="ISRG">
+        <g transform="translate(0, 2)">
+          <circle cx="47" cy="41" r="18" fill="none" stroke="#0369A1" strokeWidth="2.4" />
+          <path d="M37 41 H57 M47 31 V51" stroke="#0EA5E9" strokeWidth="2.8" strokeLinecap="round" />
+          <circle cx="47" cy="41" r="4" fill="#0369A1" />
+        </g>
+      </Frame>
+    );
+  }
+
   // ── Industry & Allocation Reports (Crisp Editorial Industry Icons) ────────
   if (id === "mining") {
     return (

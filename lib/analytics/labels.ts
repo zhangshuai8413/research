@@ -55,6 +55,10 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   nintendo: "任天堂（7974.T）：Switch 2 提价换利润与数字占比首破 60.7%，扣现金后仅 20.1 倍",
   shinetsu: "信越化学（4063.T）：高位跌 29.5% 砸出黄金坑，17.8 倍买 AI 硅片与 PVC 双霸主",
   sambio: "三星生物（207940.KS）：剥离 Bioepis 与吞并多肽龙头，44.4% 营利率但暴涨后暂不追高",
+  ge: "GE Aerospace（GE）：1,700 亿美元后市场垄断印钞机，但 43.7 倍定价过满等回调",
+  linde: "林德集团（LIN）：35.1% 美洲营利率与 110 亿在手积压，美股最强“类债券复利机器”",
+  synopsys: "新思科技（SNPS）：100 倍市盈率是会计假象，21.6 倍抄底“芯片到系统”软件霸主",
+  isrg: "直觉外科（ISRG）：da Vinci 5 换代引爆 41.7% 营利率，管理层砸 29.4 亿抄底自家股票",
 };
 
 export function resolveBookTitle(bookId: string): string {
