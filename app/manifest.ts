@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Alan 手撕财报 · PeelLedger",
+    name: "Alan 手撕财报 · Alan Research",
     short_name: "Alan 手撕财报",
     description: "手撕百页财报，用结构图表讲明白。",
     start_url: "/",

@@ -790,7 +790,7 @@ export function downloadBookmarksMarkdown(
   }
 
   const lines: string[] = [
-    `# PeelLedger · Bookmarks & Notes (${dateStr})`,
+    `# Alan Research · Bookmarks & Notes (${dateStr})`,
     "",
   ];
 

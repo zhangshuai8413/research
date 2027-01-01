@@ -209,7 +209,7 @@ export function QuoteShareCardModal({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const link = document.createElement("a");
-    link.download = `peelledger-quote-${Date.now()}.png`;
+    link.download = `alan-research-quote-${Date.now()}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   }

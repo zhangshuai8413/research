@@ -39,7 +39,7 @@ export async function GET() {
   const allocationBooks = ordered.filter((b) => b.shelf === "allocation");
 
   const lines: string[] = [
-    "# Alan 手撕财报 · PeelLedger",
+    "# Alan 手撕财报 · Alan Research",
     "",
     "> Plain-language earnings analysis, SEC/HKEX/A-share filing breakdowns, and visual equity research books across 40+ global companies and industry chains.",
     "> 免费阅读美股、港股与 A 股上市公司财报分析、招股书拆解与行业深度研报，用一手财报数据与可视化图表拆清商业模式、自由现金流与估值风险。",
@@ -50,7 +50,7 @@ export async function GET() {
     `- [Japanese Home (日本語)](${toAbsoluteUrl("/ja")})`,
     `- [Korean Home (한국어)](${toAbsoluteUrl("/ko")})`,
     `- [Updates & Research Archive](${toAbsoluteUrl("/zh/updates")})`,
-    `- [About PeelLedger](${toAbsoluteUrl("/zh/about")})`,
+    `- [About Alan Research](${toAbsoluteUrl("/zh/about")})`,
     `- [Sitemap XML](${toAbsoluteUrl("/sitemap.xml")})`,
     `- [RSS Feed](${toAbsoluteUrl("/rss.xml")})`,
     "",

@@ -50,7 +50,7 @@ export function brandNameOf(locale: Locale): string {
     case "zh":
       return "Alan 手撕财报";
     default:
-      return "PeelLedger";
+      return "Alan Research";
   }
 }
 
@@ -512,7 +512,7 @@ export function buildHallMetadata(locale: Locale): Metadata {
       keywords = [
         "Alan 手撕财报",
         "手撕财报",
-        "PeelLedger",
+        "Alan Research",
         "财报分析",
         "上市公司财报",
         "美股财报分析",
@@ -532,7 +532,7 @@ export function buildHallMetadata(locale: Locale): Metadata {
       rawDescription =
         "NVIDIA、TSMC、Apple、Tencentなど40超の企業・業界特集を一次決算資料から図解で解説。ビジネスモデル、フリーキャッシュフロー、バリュエーションリスクを整理します。";
       keywords = [
-        "PeelLedger",
+        "Alan Research",
         "米国株 決算分析",
         "香港株 決算",
         "中国株 決算",
@@ -547,7 +547,7 @@ export function buildHallMetadata(locale: Locale): Metadata {
       rawDescription =
         "엔비디아, TSMC, 애플, 텐센트 등 40여 개 기업·산업 특집의 1차 공시와 실적을 차트로 쉽게 풀어냅니다. 수익 구조, 잉여현금흐름, 밸류에이션 리스크를 한눈에 확인하세요.";
       keywords = [
-        "PeelLedger",
+        "Alan Research",
         "미국 주식 실적 분석",
         "홍콩 주식 실적",
         "산업 리포트",
@@ -561,7 +561,7 @@ export function buildHallMetadata(locale: Locale): Metadata {
       rawDescription =
         "Free visual earnings analysis & SEC filing breakdowns for 40+ US, HK & China stocks—Nvidia, TSMC, Apple, Tencent & more—covering cash flow and risk.";
       keywords = [
-        "PeelLedger",
+        "Alan Research",
         "earnings analysis",
         "equity research",
         "SEC filing breakdown",
@@ -614,7 +614,7 @@ export function buildHallJsonLd(locale: Locale, catalog?: readonly Book[]) {
     "@type": "WebSite",
     "@id": `${canonicalUrl}#website`,
     name: brand,
-    alternateName: locale === "zh" ? "PeelLedger" : "Alan 手撕财报",
+    alternateName: locale === "zh" ? "Alan Research" : "Alan 手撕财报",
     description: typeof hallMeta.description === "string" ? hallMeta.description : undefined,
     url: canonicalUrl,
     inLanguage: hreflangOf(locale),
@@ -642,10 +642,10 @@ export function buildHallJsonLd(locale: Locale, catalog?: readonly Book[]) {
       locale === "zh"
         ? "Alan 手撕财报全部公司与行业专题"
         : locale === "ja"
-          ? "PeelLedger 企業・業界レポート一覧"
+          ? "Alan Research 企業・業界レポート一覧"
           : locale === "ko"
-            ? "PeelLedger 기업·산업 리포트 목록"
-            : "PeelLedger Company & Industry Research Books",
+            ? "Alan Research 기업·산업 리포트 목록"
+            : "Alan Research Company & Industry Research Books",
     numberOfItems: catalog.length,
     itemListElement: catalog.map((book, index) => {
       const contentLocale = resolvedBookLocale(book, locale);

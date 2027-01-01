@@ -298,7 +298,7 @@ export function UserMenu({
                     : "Reader Account"
                 : isZh
                   ? "登录 Alan 手撕财报"
-                  : "Sign in to PeelLedger"}
+                  : "Sign in to Alan Research"}
             </span>
             <button
               type="button"

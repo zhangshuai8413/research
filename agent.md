@@ -1,4 +1,4 @@
-# Alan 手撕财报（PeelLedger）· Agent 工作约定
+# Alan 手撕财报（Alan Research）· Agent 工作约定
 
 给后续 AI / 协作者看的项目要求摘要。细节以代码与 `content/memos/` 为准；本文件只记**稳定规则**和**内容蒸馏标准**。
 

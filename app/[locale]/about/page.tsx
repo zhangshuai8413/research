@@ -19,11 +19,11 @@ export async function generateMetadata({
   const title =
     contentLocale === "zh"
       ? `关于 Alan 手撕财报：让普通人也能看懂公开财报与行业研报 | ${brand}`
-      : `About PeelLedger: Making Public Filings & Equity Research Clear | ${brand}`;
+      : `About Alan Research: Making Public Filings & Equity Research Clear | ${brand}`;
   const description = formatMetaDescription(
     contentLocale === "zh"
-      ? "Alan 手撕财报（PeelLedger）持续拆解全球头部公司财报、招股书与核心产业链，剔除晦涩行话与一次性噪音，用一手数据与可视化图表帮你手撕财报、看清商业本质。"
-      : "PeelLedger unpacks public filings, prospectuses, and industry chains into plain-language visual books—stripping one-off noise with sourced primary figures.",
+      ? "Alan 手撕财报（Alan Research）持续拆解全球头部公司财报、招股书与核心产业链，剔除晦涩行话与一次性噪音，用一手数据与可视化图表帮你手撕财报、看清商业本质。"
+      : "Alan Research unpacks public filings, prospectuses, and industry chains into plain-language visual books—stripping one-off noise with sourced primary figures.",
     contentLocale,
   );
   const canonicalUrl = toAbsoluteUrl(`/${contentLocale}/about`);

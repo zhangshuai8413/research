@@ -630,7 +630,7 @@ export default function AdminAnalyticsPage() {
     return (
       <main className="admin">
         <h1>访问监控</h1>
-        <p className="muted">Alan 手撕财报（PeelLedger）与设计站共用管理员账号，进门后按项目切换视图。</p>
+        <p className="muted">Alan 手撕财报（Alan Research）与设计站共用管理员账号，进门后按项目切换视图。</p>
         <form className="admin-login" onSubmit={onLogin} style={{ flexWrap: "wrap" }}>
           <input
             type="text"

@@ -656,7 +656,7 @@ export function ChapterExportModal({
     if (!canvas || rendering) return;
     const link = document.createElement("a");
     const suffix = mode === "long" ? "ch1-poster" : "x-card";
-    link.download = `peelledger-${resolvedPayload.bookId}-${suffix}.png`;
+    link.download = `alan-research-${resolvedPayload.bookId}-${suffix}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Alan 手撕财报 / PeelLedger · 本地零依赖 MCP Server (stdio)
+ * Alan 手撕财报 / Alan Research · 本地零依赖 MCP Server (stdio)
  *
  * 用于在 Antigravity / Cursor / Claude Desktop 中直接查询线上运营与研究数据：
  * - 全站访问统计（支持 research 与 logoDesign）
@@ -18,7 +18,7 @@ import path from "node:path";
 import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
-const SERVER_NAME = "research-peelledger";
+const SERVER_NAME = "alan-research";
 const SERVER_VERSION = "1.0.0";
 const DEFAULT_SITE_URL = "https://research.alan-design.win";
 const REQUEST_TIMEOUT_MS = 30_000;

@@ -64,7 +64,7 @@ export const viewport: Viewport = {
 export function generateMetadata(): Metadata {
   return {
     metadataBase: new URL(SITE_URL),
-    title: "Alan 手撕财报 · PeelLedger",
+    title: "Alan 手撕财报 · Alan Research",
     robots: appEnv() === "test" ? { index: false, follow: false } : undefined,
     icons: {
       icon: [
@@ -80,10 +80,10 @@ export function generateMetadata(): Metadata {
       statusBarStyle: "default",
     },
     openGraph: {
-      siteName: "Alan 手撕财报 · PeelLedger",
+      siteName: "Alan 手撕财报 · Alan Research",
       images: [
-        { url: `${SITE_URL}/og-cover.png`, width: 1200, height: 630, alt: "Alan 手撕财报 · PeelLedger" },
-        { url: `${SITE_URL}/icon-512.png`, width: 512, height: 512, alt: "Alan 手撕财报 · PeelLedger" },
+        { url: `${SITE_URL}/og-cover.png`, width: 1200, height: 630, alt: "Alan 手撕财报 · Alan Research" },
+        { url: `${SITE_URL}/icon-512.png`, width: 512, height: 512, alt: "Alan 手撕财报 · Alan Research" },
       ],
     },
     twitter: {
@@ -102,7 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link
           rel="alternate"
           type="application/rss+xml"
-          title="PeelLedger RSS"
+          title="Alan Research RSS"
           href="/rss.xml"
         />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

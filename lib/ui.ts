@@ -5,7 +5,7 @@ import { isActiveLocale } from "./locales";
 export const ui = {
   zh: {
     site: "Alan 手撕财报",
-    siteSub: "PeelLedger",
+    siteSub: "Alan Research",
     heroKicker: "美股 · 港股 · A股 · 图解手撕财报",
     heroTitle: "手撕百页财报，用结构图表讲明白。",
     heroLead:
@@ -247,7 +247,7 @@ export const ui = {
     mobileMenuListen: "听书",
   },
   en: {
-    site: "PeelLedger",
+    site: "Alan Research",
     siteSub: "",
     heroKicker: "Primary Filings & Industry Charts · Plain-Language Business Ledger",
     heroTitle: "100-page filings & industry reports, unpacked into illustrated books you can finish.",
@@ -490,7 +490,7 @@ export const ui = {
     mobileMenuListen: "Listen",
   },
   ja: {
-    site: "PeelLedger",
+    site: "Alan Research",
     siteSub: "",
     heroKicker: "一次決算資料・業界図解 · わかりやすいビジネス帳簿",
     heroTitle: "百ページの決算書と業界レポートを、読み切れる図解ブックに。",
@@ -733,7 +733,7 @@ export const ui = {
     mobileMenuListen: "聴く",
   },
   ko: {
-    site: "PeelLedger",
+    site: "Alan Research",
     siteSub: "",
     heroKicker: "1차 공시·산업 도해 · 누구나 이해하는 비즈니스 장부",
     heroTitle: "수백 페이지 사업보고서와 산업 리포트를 끝까지 읽히는 도해 책으로.",

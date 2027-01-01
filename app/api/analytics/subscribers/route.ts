@@ -42,7 +42,7 @@ export async function GET(request: Request) {
       status: 200,
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="peelledger-subscribers-${dateStr}.csv"`,
+        "Content-Disposition": `attachment; filename="alan-research-subscribers-${dateStr}.csv"`,
         "Cache-Control": "no-store",
       },
     });
