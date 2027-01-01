@@ -1,4 +1,4 @@
-# 明账（Clear Ledger）股票深度调研执行计划（2026.12 – 2027.01）
+# 明账（Clear Ledger）股票深度调研执行计划（2026.12 – 2027.Q2）
 
 > **制定日期**：2026 年 12 月 9 日  
 > **执行节奏**：每个工作日早上启动，按队列顺序推进（**1 天 1 只标的**，或重磅标的 2 天 1 只）  
@@ -54,7 +54,7 @@
 
 ---
 
-## 三、调研推进队列（9 个 Sprint · 共 51 个工作单元）
+## 三、调研推进队列（11 个 Sprint · 共 64 个工作单元）
 
 > 组合角色说明：**A 类** = 时代级颠覆 / 高赔率成长；**B 类** = 稳健复利现金牛；**C 类** = 周期资源 / 困境反转。
 
@@ -169,6 +169,33 @@
 | [x] | Day 49 | **京东方 A（000725.SZ）** *(附 TCL 科技 000100.SZ 对标)* | C 类 | 日韩退出后中国 LCD 双寡头 >70% 份额与“按需生产”纪律、Q3 单季亏损情绪底穿透、LCD 折旧到期释放 vs. 8.6 代 OLED 高额 CapEx/折旧包袱剪刀差与真实 FCF | 美光科技、SK 海力士、苹果 | `boe_000725_deep_research_report.md` | **2026-12-31 完成**（¥4.20，-55.8%）：Q3 归母 -¥9.96 亿（存储涨价+浮亏），但 9M OCF ¥322 亿且 LCD 折旧已达峰转下行（附 12/30 墨西哥工厂火灾排雷）；Base ¥5.20。 |
 | [x] | Day 50 | **海康威视（002415.SZ）** | B 类 | 全球安防与智能物联绝对第一、3 年政企去库周期反转（9M26 净利 +38.6% 却仅 17x P/E）、政企应收账款回款质量、创新业务（机器人/热成像/汽车电子）利润率与海外新兴市场增速 | 美的集团、立讯精密、基恩士 | `hikvision_002415_deep_research_report.md` | **2026-12-31 完成**（¥37.77，19.5x P/E，股息率 3.44%）：9M 扣非净利 +41.5% 创五年新高，应收账款逆势压降 -¥14.5 亿彻底排雷；Base ¥46.5 [+23.1%]（赔率 1.65:1），**买入**。 |
 | [x] | Day 51 | **三一重工（600031.SH）** *(附恒立液压 601100.SH 对标)* | B/C 类 | 国内地产挖机周期彻底出清 + 海外（亚非拉/欧洲）高毛利占比 >60% 的全球替代、对标卡特彼勒（CAT）估值与盈利质量、海外应收/融资租赁表外担保排雷 | 紫金矿业、福耀玻璃、GE Vernova | `sany_heavy_600031_deep_research_report.md` | **2026-12-31 完成**（¥19.26，18.9x P/E）：9M 营收 +18.6%、应收骤降 -29.4%（排雷：扣非差 12.8 亿），12/30 承诺 2027 分红率 ≥50%；Base ¥24.0 [+24.6%]（赔率 1.60:1），**买入**。 |
+
+---
+
+### Sprint 10：2027 开年重磅刷新与全库总纲（Day 52–56 · 旧版重磅 Memo 升级转书 + 65 标的总纲）
+
+| 进度 | Day | 标的（代码） | 角色 | 核心排雷抓手与必答问题 | 联动存量研报 | 目标 Memo 文件 | 核心结论打卡（完成后填） |
+| :---: | :---: | :--- | :---: | :--- | :--- | :--- | :--- |
+| [ ] | Day 52 | **Alphabet / Google（GOOGL）刷新 + 转书** | A/B 类 | 2027.01 DOJ 诉谷歌 TAC 反垄断裁决落地影响、AI Overviews 与搜索变现韧性、Google Cloud 增速与自研 TPU 算力成本优势、CapEx 折旧斜率，联动校准苹果 | 苹果、微软、Meta、博通、旧版 Google Memo | `alphabet_google_deep_research_report.md` | |
+| [ ] | Day 53 | **伯克希尔·哈撒韦（BRK.B）刷新 + 转书** | B+ 类 | 2027 Greg Abel 掌舵首完整财年资本配置考验、巨额美债现金蓄水池部署与利率下行敏感性、保险承保/浮存金质量、BNSF/能源与日本五大商社协同及 SOTP 安全垫 | 苹果、日本五大商社、摩根大通、旧版伯克希尔 Memo | `berkshire_hathaway_buffett_deep_research_report.md` | |
+| [ ] | Day 54 | **特斯拉 / SpaceX 与人形机器人 2027 专题刷新 + 转书** | A 类 | 2027 Optimus 工厂小批量量产毛利与 BOM 成本验真、Robotaxi 商业化监管/单车 UE、汽车主业毛利底与储能第二曲线、SpaceX/Starlink 估值锚与治理风险 | 宁德时代、福耀玻璃、宇树/机器人旧 Memo | `spacex_tesla_merger_deep_research_report.md` | |
+| [ ] | Day 55 | **Anthropic / 全球 AI 大模型商业化格局刷新 + 转书** | A 类 | 2027 企业级 Agent 收费变现与 ARR 增速验证、推理算力毛利边界与模型商品化风险、Anthropic vs. OpenAI 营收分化、对云三巨头（AWS/Azure/GCP）与算力链的传导验证 | 微软、亚马逊、Google、英伟达、旧版 Anthropic Memo | `anthropic_claude_deep_research_report.md` | |
+| [ ] | Day 56 | **《2027 全年跨市场配置路线图（65 标的升级版）》** | 策略 | 拉通全库 65+ 本标的重新排座（统一归一化基因评分与扣 SBC/去重估值）、更新 Top 10 重仓伏击清单、刷新 5 大低相关因子桶权重与 2027 Q1–Q2 催化剂/Kill Switch 日历 | 全库（65+ 标的） | `2027_full_year_portfolio_allocation_roadmap.md` | |
+
+---
+
+### Sprint 11：2027 空白赛道皇冠明珠（Day 57–64 · AI 落地 / 核电铀矿 / 欧日韩定价权与铜矿镜像）
+
+| 进度 | Day | 标的（代码） | 角色 | 核心排雷抓手与必答问题 | 联动存量研报 | 目标 Memo 文件 | 核心结论打卡（完成后填） |
+| :---: | :---: | :--- | :---: | :--- | :--- | :--- | :--- |
+| [ ] | Day 57 | **三星电子（005930.KS）** | C+ 类 | 补齐全球存储三寡头最后一块拼图（vs. 美光/SK 海力士）：2027 HBM4 认证翻盘与良率检验、晶圆代工（Foundry）止血边界、手机/家电现金流压舱与韩国治理重估 | 美光科技、SK 海力士、台积电、英伟达 | `samsung_electronics_005930_deep_research_report.md` | |
+| [ ] | Day 58 | **Palantir（PLTR）** | A 类 | 2027 企业级 AI 软件/Agent 商业化收费大考：美国商业客户增速 vs. 政府国防合同粘性、AIP 真实净留存率（NDR）、极高估值倍数与 SBC 稀释排雷 | 微软、CrowdStrike、Constellation Software | `palantir_pltr_deep_research_report.md` | |
+| [ ] | Day 59 | **Constellation Energy（CEG）** *(附 Cameco CCJ 核电/铀矿对标)* | B/C+ 类 | 全美最大核电运营商的数据中心基荷电力 PPA 定价权、长协锁价期限与容量电价弹性、独立于 AI 芯片周期的能源安全因子与核电维护 CapEx；**沉淀核电与铀矿基荷能源 Playbook** | Vertiv、GE Vernova、长江电力、中国神华 | `constellation_energy_ceg_deep_research_report.md` | |
+| [ ] | Day 60 | **东京电子（Tokyo Electron, 8035.T）** | A/B 类 | 与 ASML/爱德万/信越组成日欧半导体设备材料四巨头：涂胶显影（Coater/Developer）近 90% 绝对垄断、高深宽比刻蚀突破、2027 晶圆厂扩产周期与对华出口管制边界 | ASML、爱德万测试、信越化学、北方华创、台积电 | `tokyo_electron_8035_deep_research_report.md` | |
+| [ ] | Day 61 | **诺和诺德（Novo Nordisk, NVO）** | B+ 类 | 与礼来（LLY）形成 GLP-1 双寡头镜像：2027 口服药与新一代管线（CagriSema 等）临床/商业决战、产能爬坡与价格战压力、美国药价政策与深度回调后的左侧黄金坑检验 | 礼来、三星生物、药明康德 | `novo_nordisk_nvo_deep_research_report.md` | |
+| [ ] | Day 62 | **爱马仕（Hermès, RMS.PA）** *(附法拉利 RACE 对标)* | B+ 类 | 全球顶级奢侈品超级定价权与配货稀缺机制、穿越经济周期的 >40% 营业利润率与零负债现金牛、产能克制下的内生复利天花板，跨市场对标贵州茅台与 Costco | 贵州茅台、Costco、农夫山泉 | `hermes_rms_deep_research_report.md` | |
+| [ ] | Day 63 | **Freeport-McMoRan（FCX）** *(附南方铜业 SCCO 对标)* | C+ 类 | 中美铜矿双镜像（vs. 紫金矿业）：Grasberg 印尼矿权/税费与地下采矿成本曲线、北美低品位浸出技术增量、2027 全球电网改造与 AI 算力缺铜主线下的自由现金流弹性 | 紫金矿业、全球矿业（铜为王）、GE Vernova | `freeport_mcmoran_fcx_deep_research_report.md` | |
+| [ ] | Day 64 | **2027 人形机器人核心供应链专题（三花智控 / 绿的谐波）** | A/C+ 类 | 打通特斯拉 Optimus / 宇树与 A 股执行器/谐波减速器核心供应链：2027 小批量量产真实订单、良率爬坡、降本压力下的毛利率底线与高估值泡沫排雷 | 特斯拉/SpaceX、立讯精密、福耀玻璃、基恩士 | `humanoid_robot_supply_chain_2027_research_report.md` | |
 
 ---
 
@@ -408,6 +435,19 @@ hynix/yangtze/fuyao 需补齐 en、ja、ko；moutai 仅补 ja、ko；alibaba 需
 完成后：再按 .agents/skills/earnings-red-team-audit/SKILL.md 自查一轮并修正；将新发现的方法沉淀进 playbook；在 RESEARCH_PLAN.md 第三节对应行打勾 [x] 并填写「核心结论打卡」（同前文格式），同时在第七节 G5 更新进度。
 如当天还有余量，再按 .agents/skills/memo-to-web-book/SKILL.md 转为 lib/books/<名称>.ts（仅 zh，含 deepDives），注册后跑 npx tsc --noEmit，并在第五节多语言队列新增一行。
 ```
+
+### G6：2027 新队列（Day 52–64）与历史残余补齐 · 新主线
+
+> 面向 2027 年的下一阶段主线：先清零 `alibaba.ts` 历史多语言残余，再推进 Sprint 10（4 篇旧版重磅 Memo 刷新转书 + 65 标的年度总纲）与 Sprint 11（8 项空白赛道皇冠明珠）。
+
+- [ ] `alibaba.ts` 历史残余补齐：补齐旧版前 6 个模块缺失的 `ja` / `ko` 译文（当前 `zh/en` 7 块 vs `ja/ko` 1 块），实现全站 65/65 本 100% 全区块四语对齐
+- [ ] **Sprint 10（Day 52–56 · 5 项）**：Alphabet（GOOGL）、伯克希尔（BRK.B）、特斯拉/SpaceX 2027 专题、Anthropic/大模型商业化格局、《2027 全年跨市场配置路线图（65 标的升级版）》
+- [ ] **Sprint 11（Day 57–64 · 8 项）**：三星电子（005930.KS）、Palantir（PLTR）、Constellation Energy（CEG/CCJ）、东京电子（8035.T）、诺和诺德（NVO）、爱马仕（RMS.PA/RACE）、Freeport-McMoRan（FCX/SCCO）、2027 人形机器人核心供应链专题（三花智控/绿的谐波）
+
+> **2027 Q1–Q2 关键存量刷新窗口提醒（动态插队触发器）**：
+> - **2027 年 1 月**：DOJ 诉谷歌 TAC 反垄断裁决落地 → 联动刷新 `GOOGL` 与 `AAPL` 服务毛利模型；
+> - **2027 年 1–2 月**：美股 Q4 财报季 → 核验 `NVDA`、`MSFT`、`META`、`TSM`、`MU`、`SK 海力士` 2027 CapEx 指引与毛利保卫战；
+> - **2027 年 3–4 月**：A/H 股 2026 年报季 → 核验腾讯、阿里、宁德、紫金、茅台、招行、中际旭创的分红承诺与现金流兑现。
 
 ### 需要你本人处理（Gemini 做不了）
 
