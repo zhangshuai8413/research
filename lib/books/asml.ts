@@ -13,12 +13,51 @@ export const asmlBook: Book = {
         "3. 中国区出货占比降到 23% 意味着大雷爆完了吗？基本消化干净了！FY26 全年中国区占比回落至约 20%，台积电/三星/SK 海力士/美光合计占 76%；2027 年 EUV 产能还要再扩 30%，现价仅 24.2 倍 FY27 核心市盈率，基准目标 $1,720（+25.7%），赔率 1.88:1！",
       ],
     },
+    en: {
+      "title": "To understand ASML (ASML), start with 3 plain questions",
+      "points": [
+        "1. Shares plunged 31.6% from $2,000 to $1,368—are lithography tools stalling? Quite the opposite! Q3 revenue surged 55.2% to €11.662B and full-year guidance jumped to €44B–€45B, hitting its 2030 revenue floor 4 years early—pure sentiment mispricing.",
+        "2. Is the €12.7B cash on the balance sheet all free cash? Don't be fooled! Deduct €4.7B in debt and €9.3B in long-term customer prepayments wired in to lock 2027–2028 EUV slots, and strict free net cash is -€1.3B—yet that is the ultimate monopoly privilege of expanding capacity on customers' interest-free money.",
+        "3. Does China dropping to 23% of shipments mean the overhang is cleared? Largely yes! FY26 China share normalizes to ~20%, with TSMC/Samsung/SK Hynix/Micron taking 76%; EUV capacity expands another 30% in 2027. At 24.2x FY27 core P/E, base target is $1,720 (+25.7%), 1.88:1 risk/reward!"
+      ]
+    },
+    ja: {
+      "title": "ASML（ASML）を読み解く3つの核心的問い",
+      "points": [
+        "1. 株価が$2,000から31.6%急落し$1,368に——露光装置が売れなくなったのか？全く逆だ。Q3売上高は55.2%急増の116.62億ユーロ、通期ガイダンスは440〜450億ユーロへ引き上げられ、2030年目標下限を4年前倒しで達成した純粋なセンチメント誤売りだ。",
+        "2. 帳簿上の現金127億ユーロはすべて自由資金なのか？表面数字に騙されるな。有利子負債47億ユーロと、2027〜2028年のEUV枠確保のため顧客が振り込んだ長期前受金93億ユーロを控除すると、厳格純現金は-13億ユーロ。だがこれは「顧客の無利子資金で増産できる」究極の独占特権の証だ。",
+        "3. 中国向け比率23%への低下で懸念は出尽くしたか？ほぼ消化済みだ。FY26通期の中国比率は約20%へ正常化し、TSMC・サムスン・SKハイニックス・マイクロンが76%を占める。2027年もEUV生産能力をさらに30%拡大。現値はFY27コアPER24.2倍、基本目標$1,720（+25.7%）、リスクリワード1.88:1だ。"
+      ]
+    },
+    ko: {
+      "title": "ASML(ASML)을 이해하는 3가지 핵심 질문",
+      "points": [
+        "1. 주가가 $2,000에서 31.6% 급락해 $1,368이 됐는데 노광장비가 안 팔리는가? 정반대다! 3분기 매출은 55.2% 폭증한 116.62억 유로, 연간 가이던스는 440~450억 유로로 급상향돼 2030년 매출 하한 목표를 4년 앞당겨 달성한 순수 심리적 오매도다.",
+        "2. 장부상 현금 127억 유로가 모두 여유자금인가? 겉모습에 속지 마라! 이자부 부채 47억 유로와 2027~2028년 EUV 물량 선점을 위해 고객이 보낸 장기 선수금 93억 유로를 빼면 엄격 자유 순현금은 -13억 유로다. 하지만 이는 '고객의 무이자 자금으로 증설하는' 최상급 독점 특권이다.",
+        "3. 중국 출하 비중 23% 하락으로 악재는 끝났는가? 사실상 소화됐다! FY26 연간 중국 비중은 약 20%로 정상화되고 TSMC·삼성·SK하이닉스·마이크론이 76%를 차지한다. 2027년 EUV 생산능력도 30% 추가 증설되며 현재가는 FY27 핵심 PER 24.2배, 기준 목표가 $1,720(+25.7%), 손익비 1.88:1이다."
+      ]
+    },
   },
   zh: {
     title: "ASML（ASML）：提前 4 年兑现 2030 营收目标却暴跌 32%，24 倍抄底全球唯一 EUV 垄断者",
     stance: "Q3 营收暴增 55.2%、核心净利翻倍（+109.5%），FY26 冲刺 440–450 亿欧元；现价 $1,368 对应 FY27E 核心仅 24.2 倍，基准目标 $1,720（+25.7%），赔率 1.88:1",
     blurb:
       "基于 2026 年 12 月 31 日 $1,368.07 报价与 Q3 2026 季报，拆清四笔明账：① 剥离 5.10 亿欧元 Mistral AI 账面浮盈后的真实主业盈利爆发力；② 严口径剥离 93 亿欧元客户长期预付款后的真实净现金真相；③ 2027 年 EUV 产能再扩 30% 与中国占比降至 20% 后的确定性；④ 五大否决红线与三情景目标价。",
+  },
+  en: {
+    "title": "ASML (ASML): Hitting Its 2030 Target 4 Years Early Yet Down 32%—Buying the Sole EUV Monopoly at 24x",
+    "stance": "Q3 revenue +55.2%, core net income doubled (+109.5%), FY26 racing to €44B–€45B; at $1,368 (24.2x FY27E core P/E), base target $1,720 (+25.7%), 1.88:1 risk/reward",
+    "blurb": "Based on Dec 31, 2026 pricing ($1,368.07) and Q3 2026 earnings, four clear ledgers: (1) true core earnings power ex-€510M Mistral AI paper gain; (2) strict net cash after stripping €9.3B customer prepayments; (3) 2027 visibility with +30% EUV capacity and China normalized to ~20%; (4) five red lines and three-scenario targets."
+  },
+  ja: {
+    "title": "ASML（ASML）：2030年目標を4年前倒し達成も32%急落、世界唯一のEUV独占企業を24倍で拾う",
+    "stance": "Q3売上+55.2%・コア純利益倍増（+109.5%）、FY26は440〜450億ユーロへ；現値$1,368はFY27EコアPER 24.2倍、基本目標$1,720（+25.7%）、リスクリワード1.88:1",
+    "blurb": "2026年12月31日株価$1,368.07と2026年Q3決算に基づき4点を徹底検証：①Mistral AI評価益5.10億ユーロ除きの本業爆発力、②顧客長期前受金93億ユーロを控除した実質純現金の真相、③2027年EUV生産能力+30%と中国比率20%正常化後の確実性、④5大レッドラインと3シナリオ目標株価。"
+  },
+  ko: {
+    "title": "ASML(ASML): 2030년 매출 목표 4년 조기 달성에도 32% 급락, 유일무이 EUV 독점주를 24배에 매수",
+    "stance": "3분기 매출 +55.2%·핵심 순이익 2배(+109.5%), FY26 440~450억 유로 질주; 현재가 $1,368은 FY27E 핵심 PER 24.2배, 기준 목표가 $1,720(+25.7%), 손익비 1.88:1",
+    "blurb": "2026년 12월 31일 주가 $1,368.07과 2026년 3분기 실적을 바탕으로 4가지 핵심을 해부한다: ① 5.10억 유로 Mistral AI 평가이익 제외 본업 폭발력, ② 93억 유로 고객 장기 선수금 차감 후 실질 순현금 진실, ③ 2027년 EUV 생산능력 30% 증설과 중국 비중 20% 정상화 가시성, ④ 5대 레드라인과 3개 시나리오 목표가."
   },
   chapters: [
     {
@@ -100,6 +139,276 @@ export const asmlBook: Book = {
           },
         ],
       },
+      en: {
+        "title": "One-Page Verdict: Fundamentals Cross the Finish Line 4 Years Early, Valuation Drops Into a 24x Sweet Spot",
+        "stance": "Down 31.6% from its 52-week high ($1,999.96), trading at 24.2x FY27E core P/E—$1,368 sits squarely in the $1,250–$1,400 left-side buy zone",
+        "summary": "ASML is the world's sole manufacturer of extreme ultraviolet (EUV) lithography systems. Q3 2026 revenue surged 55.2% to €11.662B, gross margin jumped 5.9 ppt to 57.5%, and full-year guidance rose to €44B–€45B—reaching its original 2030 floor four years ahead of schedule. A 31.6% pullback offers a rare left-side entry.",
+        "points": [
+          {
+            "judge": "Core Thesis 1: Even stripping €510M Mistral AI paper gain, core net income still doubled",
+            "contrast": {
+              "left": "€4.451B (+109.5%)",
+              "leftLabel": "Q3 core net income ex-Mistral AI gain (38.2% core net margin)",
+              "right": "57.5% (+5.9 ppt)",
+              "rightLabel": "Q3 gross margin, powered by scale & high-margin IBM services"
+            },
+            "anchor": "Q3 net system sales rose 50.8% to €8.373B (121 tools shipped vs. 72 a year ago), Installed Base Management (IBM) surged 67.6% to €3.289B, and operating profit doubled to €5.173B (44.36% OPM). Excluding the €509.7M Mistral AI fair-value gain, core execution is extraordinary.",
+            "so": "No financial engineering—this is genuine monopoly volume and pricing power firing on all cylinders."
+          },
+          {
+            "judge": "Core Thesis 2: Customers wired €5.7B in Q3 prepayments to lock 2027–2028 EUV capacity",
+            "contrast": {
+              "left": "€9.3B Prepayments",
+              "leftLabel": "Long-term customer deposits (up €5.7B in Q3 alone)",
+              "right": "+30% EUV Expansion",
+              "rightLabel": "2027 EUV capacity ramps further after ~65 units (+50%) in 2026"
+            },
+            "anchor": "TSMC, SK Hynix, Samsung, and Micron wired €5.7B in interest-free deposits in a single quarter to lock scarce 2027–2028 EUV and NXE:3800F (260 wafers/hour) slots. Meanwhile, China's share normalized to 23% (~20% full-year), with Taiwan/Korea/US core customers at 76%.",
+            "so": "The feared \"China high-base cliff\" is largely cleared, locking in exceptional 2-year visibility."
+          },
+          {
+            "judge": "Core Thesis 3: Expanding on customer cash while deploying €4.1B in single-quarter buybacks",
+            "contrast": {
+              "left": "24.2x (FY27E Core P/E)",
+              "leftLabel": "Forward multiple on ~$57.5 FY27E core EPS",
+              "right": "1.88 : 1 Risk/Reward",
+              "rightLabel": "Base $1,720 (+25.7%) vs. Bear $1,180 (-13.7%)"
+            },
+            "anchor": "ASML repurchased €4.1B of stock in Q3 alone alongside a €1.88 interim dividend (0.68% yield). At a $500.94B market cap, it trades at ~29.5x FY26E and just 24.2x FY27E core P/E—well below its 30x–35x historical median.",
+            "so": "Buying the planet's sole EUV monopoly at 24x forward earnings combines high win-rate and strong asymmetry."
+          }
+        ],
+        "deepDives": [
+          {
+            "tag": "Strict Net Cash & Paper Gain Audit",
+            "prompt": "Check the math: how does €12.7B in balance-sheet cash become -€1.3B in strict net cash?",
+            "summary": "Bottom line: cash jumped €5.1B QoQ to €12.7B (headline net cash +€8.0B), but €9.3B is long-term customer prepayments for 2027–2028 EUV tools—excluded from free cash, yet the strongest possible order proof.",
+            "points": [
+              {
+                "label": "Strictly deduct €9.3B long-term customer prepayments",
+                "value": "€12.7B cash − €4.7B debt − €9.3B prepayments = -€1.3B",
+                "text": "Prepayments carry delivery obligations and cannot count as surplus net cash—yet economically they mean fabs are funding ASML's expansion interest-free."
+              },
+              {
+                "label": "Strip €509.7M Mistral AI non-operating fair-value gain",
+                "value": "GAAP net income €4.960B vs. Core net income €4.451B",
+                "text": "Headline GAAP net income (+133.5%) includes €509.7M of Mistral AI revaluation; ex-gain core profit still grew 109.5% and anchors our valuation."
+              }
+            ],
+            "more": {
+              "buttonLabel": "View Q3 2026 cash audit & regional mix",
+              "title": "ASML Q3 2026 Strict Cash Audit & Core Metrics",
+              "items": [
+                {
+                  "label": "Total Cash & Equivalents",
+                  "value": "+€12.7B",
+                  "note": "Up €5.1B QoQ"
+                },
+                {
+                  "label": "Less: Total Interest-Bearing Debt",
+                  "value": "-€4.7B",
+                  "note": "Headline net cash +€8.0B"
+                },
+                {
+                  "label": "Less: Long-Term Customer Prepayments",
+                  "value": "-€9.3B",
+                  "note": "+€5.7B in Q3 alone, locking 2027–2028 slots"
+                },
+                {
+                  "label": "Strict Free Net Cash",
+                  "value": "-€1.3B",
+                  "note": "Classic negative-working-capital monopoly"
+                },
+                {
+                  "label": "Regional Mix (Systems)",
+                  "value": "TW/KR/US 76% · China 23%",
+                  "note": "FY26E China normalizes to ~20%"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      ja: {
+        "title": "結論：業績は4年前倒しでゴール突破、バリュエーションは24倍の黄金買い場へ",
+        "stance": "52週高値$1,999.96から31.6%調整しFY27EコアPER 24.2倍。現値$1,368は$1,250–$1,400の押し目買いゾーン",
+        "summary": "ASMLは極端紫外線（EUV）露光装置を製造できる世界唯一の独占企業。2026年Q3売上は55.2%増の116.62億ユーロ、粗利率57.5%（+5.9pt）、通期見通しは440〜450億ユーロと2030年目標下限を4年前倒しで達成した。全体相場調整による31.6%下落は希少な押し目買い好機だ。",
+        "points": [
+          {
+            "judge": "核心判断1：5.10億ユーロのAI評価益を除いても本業コア純利益は倍増",
+            "contrast": {
+              "left": "44.51億ユーロ（+109.5%）",
+              "leftLabel": "Q3 Mistral AI評価益除きコア純利益（コア純利益率38.2%）",
+              "right": "57.5%（+5.9pt）",
+              "rightLabel": "Q3粗利率、規模効果と高採算IBMサービスが牽引"
+            },
+            "anchor": "Q3システム売上83.73億ユーロ（+50.8%、出荷121台 vs 前年72台）、既設保守サービス（IBM）は67.6%増の32.89億ユーロ、営業利益は倍増の51.73億ユーロ（営業利益率44.36%）。5.097億ユーロのMistral AI評価益を除いても本業の質は圧倒的だ。",
+            "so": "一過性の投資益で作られた決算ではなく、独占装置の数量・単価同時拡大による本物の爆発力だ。"
+          },
+          {
+            "judge": "核心判断2：顧客がQ3単独で57億ユーロ前受金を投入、2028年まで生産枠を囲い込み",
+            "contrast": {
+              "left": "93億ユーロ前受金",
+              "leftLabel": "顧客長期前受金（Q3単独で57億ユーロ急増）",
+              "right": "+30% EUV増産",
+              "rightLabel": "2027年EUV生産能力をさらに拡大（2026年は約65台・+50%）"
+            },
+            "anchor": "TSMC・SKハイニックス・サムスン・マイクロンが2027〜2028年のEUVおよびNXE:3800F（毎時260枚）の希少枠を確保するため、1四半期で57億ユーロの無利子前受金を振り込んだ。中国比率は23%（通期約20%）へ正常化し、台韓米が76%を占める。",
+            "so": "地政学面で懸念された「中国高ベースの崖」はほぼ出尽くし、今後2年の視界は極めて良好。"
+          },
+          {
+            "judge": "核心判断3：顧客の無利子資金で増産しつつ、Q3単独で41億ユーロの自社株買い",
+            "contrast": {
+              "left": "24.2x（FY27EコアPER）",
+              "leftLabel": "FY27EコアEPS約$57.5基準の予想バリュエーション",
+              "right": "1.88 : 1 リスクリワード",
+              "rightLabel": "基本目標$1,720（+25.7%）vs 弱気下値$1,180（-13.7%）"
+            },
+            "anchor": "Q3単独で41億ユーロの自社株買いと1.88ユーロの中間配当（利回り0.68%）を実施。時価総額5,009.4億ドルはFY26EコアPER約29.5倍、FY27Eは24.2倍と歴史的中枢30〜35倍を大きく下回る。",
+            "so": "世界唯一の露光装置独占企業を予想24倍で買える勝率・妙味兼備の好機だ。"
+          }
+        ],
+        "deepDives": [
+          {
+            "tag": "厳格純現金・評価益の検証",
+            "prompt": "財務チェック：現金127億ユーロがなぜ厳格純現金-13億ユーロになるのか？",
+            "summary": "結論：現金は前四半期比51億ユーロ増の127億ユーロ（表面純現金+80億ユーロ）だが、93億ユーロは2027〜2028年EUV向けの顧客長期前受金。自由資金には数えないが最強の受注裏付けだ。",
+            "points": [
+              {
+                "label": "93億ユーロの顧客長期前受金を厳格控除",
+                "value": "現金127.0億 − 負債47.0億 − 前受金93.0億 = -13.0億ユーロ",
+                "text": "将来の装置納入義務を伴うため自由純現金から全額控除するが、実質的には顧客がASMLの増産を無利子融資している形だ。"
+              },
+              {
+                "label": "5.097億ユーロのMistral AI非営業評価益を除外",
+                "value": "GAAP純利益49.60億 vs コア純利益44.51億ユーロ",
+                "text": "GAAP純利益+133.5%にはMistral AI評価益が含まれるが、除外後も+109.5%と絶好調。バリュエーションは厳格にコア基準で算出する。"
+              }
+            ],
+            "more": {
+              "buttonLabel": "2026年Q3現金内訳と地域別構成を見る",
+              "title": "ASML 2026年Q3 厳格現金監査と主要指標",
+              "items": [
+                {
+                  "label": "帳簿上の現金・現金同等物",
+                  "value": "+127.0億ユーロ",
+                  "note": "前四半期比+51億ユーロ急増"
+                },
+                {
+                  "label": "控除：総有利子負債",
+                  "value": "-47.0億ユーロ",
+                  "note": "表面純現金+80.0億ユーロ"
+                },
+                {
+                  "label": "控除：顧客長期前受金",
+                  "value": "-93.0億ユーロ",
+                  "note": "Q3単独+57億ユーロ、27–28年枠をロック"
+                },
+                {
+                  "label": "厳格自由純現金",
+                  "value": "-13.0億ユーロ",
+                  "note": "典型的な負の運転資本独占モデル"
+                },
+                {
+                  "label": "地域別売上構成（システム）",
+                  "value": "台/韓/米 76%・中国 23%",
+                  "note": "FY26E中国比率は約20%へ正常化"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      ko: {
+        "title": "핵심 결론: 펀더멘털은 4년 조기 결승선 통과, 밸류에이션은 24배 황금 구간 하락",
+        "stance": "52주 고점($1,999.96) 대비 31.6% 조정, FY27E 핵심 PER 24.2배로 현재가 $1,368은 $1,250–$1,400 좌측 매수 구간에 정확히 안착",
+        "summary": "ASML은 극자외선(EUV) 노광장비를 생산하는 전 세계 유일 독점 기업이다. 2026년 3분기 매출은 55.2% 급증한 116.62억 유로, 매출총이익률은 57.5%(+5.9%p)로 치솟았고 연간 가이던스는 440~450억 유로로 원래 2030년 하한 목표를 4년 앞당겼다. 31.6% 급락은 드문 좌측 매수 기회다.",
+        "points": [
+          {
+            "judge": "핵심 판단 1: 5.10억 유로 AI 평가이익 제외해도 본업 핵심 순이익 2배 급증",
+            "contrast": {
+              "left": "44.51억 유로 (+109.5%)",
+              "leftLabel": "3분기 Mistral AI 평가이익 제외 핵심 순이익 (순이익률 38.2%)",
+              "right": "57.5% (+5.9%p)",
+              "rightLabel": "3분기 매출총이익률, 규모의 경제와 고마진 IBM 서비스 견인"
+            },
+            "anchor": "3분기 시스템 순매출은 83.73억 유로(+50.8%, 121대 인도 vs 전년 72대), 설치기반 관리서비스(IBM)는 67.6% 폭증한 32.89억 유로, 영업이익은 51.73억 유로(OPM 44.36%)로 2배 늘었다. 5.097억 유로 Mistral AI 평가이익을 제외해도 본업 실적의 질이 압도적이다.",
+            "so": "일회성 투자이익으로 꾸민 실적이 아니라 독점 장비의 물량·가격 동반 상승이 만든 진짜 폭발력이다."
+          },
+          {
+            "judge": "핵심 판단 2: 고객이 3분기에만 57억 유로 선수금 송금, 2028년까지 물량 선점",
+            "contrast": {
+              "left": "93억 유로 선수금",
+              "leftLabel": "장기 고객 선수금 (3분기 단독 57억 유로 급증)",
+              "right": "+30% EUV 증설",
+              "rightLabel": "2027년 EUV 생산능력 추가 확대 (2026년 약 65대, +50%)"
+            },
+            "anchor": "TSMC·SK하이닉스·삼성·마이크론이 2027~2028년 EUV 및 NXE:3800F(시간당 260장) 희소 물량을 선점하려 한 분기에 57억 유로 무이자 선수금을 보냈다. 중국 비중은 23%(연간 약 20%)로 정상화됐고 대만·한국·미국 고객 비중이 76%에 달한다.",
+            "so": "지정학적으로 가장 우려하던 '중국 고기저 절벽'이 사실상 해소돼 향후 2년 가시성이 극도로 높다."
+          },
+          {
+            "judge": "핵심 판단 3: 고객 무이자 자금으로 증설하며 분기 41억 유로 자사주 매입",
+            "contrast": {
+              "left": "24.2배 (FY27E 핵심 PER)",
+              "leftLabel": "FY27E 핵심 EPS 약 $57.5 기준 선행 밸류에이션",
+              "right": "1.88 : 1 손익비",
+              "rightLabel": "기준 목표가 $1,720(+25.7%) vs 약세 바닥 $1,180(-13.7%)"
+            },
+            "anchor": "3분기에만 41억 유로 자사주 매입과 1.88유로 중간배당(배당수익률 0.68%)을 실시했다. 시가총액 5,009.4억 달러는 FY26E 핵심 PER 약 29.5배, FY27E 24.2배로 역사적 중위 30~35배를 크게 밑돈다.",
+            "so": "전 세계 유일 EUV 독점 현금 인쇄기를 선행 24배에 담는 승률과 손익비 겸비 기회다."
+          }
+        ],
+        "deepDives": [
+          {
+            "tag": "엄격 순현금 및 평가이익 검증",
+            "prompt": "재무 점검: 장부 현금 127억 유로가 왜 엄격 순현금 -13억 유로로 바뀌는가?",
+            "summary": "핵심 결론: 현금이 전분기 대비 51억 유로 급증해 127억 유로(표면 순현금 +80억 유로)가 됐지만 그중 93억 유로가 2027~2028년 EUV 고객 장기 선수금이다. 자유현금으로 치지 않되 최강의 수주 보증서다.",
+            "points": [
+              {
+                "label": "93억 유로 고객 장기 선수금 엄격 차감",
+                "value": "현금 127.0억 − 부채 47.0억 − 선수금 93.0억 = -13.0억 유로",
+                "text": "향후 장비 인도 의무가 따르므로 자유 순현금에서 전액 제외하지만, 본질적으로 파운드리 고객이 무이자로 증설 자금을 대주는 구조다."
+              },
+              {
+                "label": "5.097억 유로 Mistral AI 비영업 평가이익 제외",
+                "value": "GAAP 순이익 49.60억 vs 핵심 순이익 44.51억 유로",
+                "text": "GAAP 순이익(+133.5%)에는 Mistral AI 공정가치 재평가이익이 포함돼 있으나, 제외해도 본업 순이익이 109.5% 급증했다."
+              }
+            ],
+            "more": {
+              "buttonLabel": "2026년 3분기 현금 감사 및 지역 비중 보기",
+              "title": "ASML 2026년 3분기 엄격 현금 감사 및 핵심 지표",
+              "items": [
+                {
+                  "label": "장부상 총현금 및 현금성자산",
+                  "value": "+127.0억 유로",
+                  "note": "전분기 대비 +51억 유로 급증"
+                },
+                {
+                  "label": "차감: 총 이자부 부채",
+                  "value": "-47.0억 유로",
+                  "note": "표면 순현금 +80.0억 유로"
+                },
+                {
+                  "label": "차감: 장기 고객 선수금",
+                  "value": "-93.0억 유로",
+                  "note": "3분기 단독 +57억 유로, 27–28년 물량 선점"
+                },
+                {
+                  "label": "엄격 자유 순현금",
+                  "value": "-13.0억 유로",
+                  "note": "전형적 음(-)의 운전자본 독점 비즈니스"
+                },
+                {
+                  "label": "지역별 매출 비중 (시스템)",
+                  "value": "대만/한국/미국 76% · 중국 23%",
+                  "note": "FY26E 중국 비중 ~20% 정상화"
+                }
+              ]
+            }
+          }
+        ]
+      },
     },
     {
       id: "results",
@@ -129,6 +438,300 @@ export const asmlBook: Book = {
             { label: "核心净利润（剔除浮盈）", cells: ["4,450.7（38.2%）", "+109.5%", "基本 EPS €12.95（+136.3%），Q3 回购 41 亿欧元"], rowKind: "total" },
           ],
         },
+      },
+      en: {
+        "title": "Q3 Results Overview: 121 Tools Shipped, Hitting 2030 Target 4 Years Ahead of Schedule",
+        "stance": "Systems +50.8%, IBM services +67.6%, operating profit doubled to €5.173B; Q4 guidance leaps again to €14.2B–€15.2B",
+        "summary": "Q3 2026 marked an earnings inflection: lithography shipments jumped from 72 to 121 units while high-margin Installed Base Management (IBM) surged 67.6%, driving gross margin to 57.5%.",
+        "sheet": {
+          "caption": "ASML Q3 2026 Core Financials & Full-Year Guidance (€M, unless noted)",
+          "kpis": [
+            {
+              "label": "Q3 Total Net Sales",
+              "value": "€11.662B",
+              "note": "+55.2% YoY, Q4 guide €14.2B–€15.2B",
+              "tone": "good"
+            },
+            {
+              "label": "Q3 Gross Margin",
+              "value": "57.5%",
+              "note": "+5.9 ppt YoY expansion",
+              "tone": "good"
+            },
+            {
+              "label": "Q3 Core Net Income",
+              "value": "€4.451B",
+              "note": "+109.5% YoY (ex-€510M AI paper gain)",
+              "tone": "good"
+            }
+          ],
+          "headers": [
+            "Q3 2026 Actual",
+            "YoY Change",
+            "Buy-Side Quality Breakdown"
+          ],
+          "rows": [
+            {
+              "label": "Net System Sales (121 Tools)",
+              "cells": [
+                "8,373.2",
+                "+50.8%",
+                "vs. 72 units YoY; ~65 EUVs in FY26 (+50%)"
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Installed Base Management (IBM)",
+              "cells": [
+                "3,288.8",
+                "+67.6%",
+                "Booming upgrades & services, ultra-high margin"
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Total Net Sales",
+              "cells": [
+                "11,662.0",
+                "+55.2%",
+                "FY guidance raised to €44B–€45B"
+              ],
+              "rowKind": "total"
+            },
+            {
+              "label": "Gross Profit (Margin)",
+              "cells": [
+                "6,705.7 (57.5%)",
+                "+5.9 ppt",
+                "Scale leverage + higher NXE:3800F mix"
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "Operating Profit (OPM)",
+              "cells": [
+                "5,172.8 (44.36%)",
+                "+109.6%",
+                "Core operating leverage fully unleashed"
+              ],
+              "rowKind": "total"
+            },
+            {
+              "label": "GAAP Net Income (Incl. Gain)",
+              "cells": [
+                "4,960.4",
+                "+133.5%",
+                "Includes €509.7M Mistral AI fair-value gain"
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "Core Net Income (Ex-Gain)",
+              "cells": [
+                "4,450.7 (38.2%)",
+                "+109.5%",
+                "Basic EPS €12.95 (+136.3%), €4.1B Q3 buybacks"
+              ],
+              "rowKind": "total"
+            }
+          ]
+        }
+      },
+      ja: {
+        "title": "Q3業績全景：四半期121台を出荷、通期で2030年目標を4年前倒し達成",
+        "stance": "システム売上+50.8%・IBMサービス+67.6%・営業利益倍増の51.73億ユーロ、Q4ガイダンスは142〜152億ユーロへ一段と跳躍",
+        "summary": "2026年Q3はASMLの業績爆発の転換点。出荷台数が前年72台から121台へ急増しただけでなく、高採算の既設保守・アップグレード（IBM）が67.6%急伸し、粗利率を57.5%へ押し上げた。",
+        "sheet": {
+          "caption": "ASML 2026年Q3主要財務指標および通期ガイダンス（単位：百万ユーロ、特記除く）",
+          "kpis": [
+            {
+              "label": "Q3総売上高",
+              "value": "116.62億ユーロ",
+              "note": "前年比+55.2%、Q4予想142〜152億",
+              "tone": "good"
+            },
+            {
+              "label": "Q3粗利率",
+              "value": "57.5%",
+              "note": "前年比+5.9ptの大幅改善",
+              "tone": "good"
+            },
+            {
+              "label": "Q3コア純利益",
+              "value": "44.51億ユーロ",
+              "note": "前年比+109.5%（5.10億AI評価益除外）",
+              "tone": "good"
+            }
+          ],
+          "headers": [
+            "Q3 2026実績",
+            "前年比",
+            "買方クオリティ分析"
+          ],
+          "rows": [
+            {
+              "label": "システム純売上高（121台）",
+              "cells": [
+                "8,373.2",
+                "+50.8%",
+                "前年同期72台；2026年通期EUV約65台（+50%）"
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "既設保守サービス（IBM）",
+              "cells": [
+                "3,288.8",
+                "+67.6%",
+                "既設装置のアップグレード・保守が急増、高採算"
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "総純売上高",
+              "cells": [
+                "11,662.0",
+                "+55.2%",
+                "通期ガイダンス440〜450億ユーロへ引き上げ"
+              ],
+              "rowKind": "total"
+            },
+            {
+              "label": "売上総利益（粗利率）",
+              "cells": [
+                "6,705.7（57.5%）",
+                "+5.9pt",
+                "規模効果＋NXE:3800F高位機種比率上昇"
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "営業利益（営業利益率）",
+              "cells": [
+                "5,172.8（44.36%）",
+                "+109.6%",
+                "本業の営業レバレッジが全面開花"
+              ],
+              "rowKind": "total"
+            },
+            {
+              "label": "GAAP純利益（評価益含）",
+              "cells": [
+                "4,960.4",
+                "+133.5%",
+                "Mistral AI公正価値評価益509.7百万ユーロ含む"
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "コア純利益（評価益除）",
+              "cells": [
+                "4,450.7（38.2%）",
+                "+109.5%",
+                "基本EPS €12.95（+136.3%）、Q3自社株買い41億ユーロ"
+              ],
+              "rowKind": "total"
+            }
+          ]
+        }
+      },
+      ko: {
+        "title": "3분기 실적 전경: 분기 121대 인도, 연간 기준 2030년 목표 4년 조기 달성",
+        "stance": "시스템 매출 +50.8%·IBM 서비스 +67.6%·영업이익 2배(51.73억 유로), 4분기 가이던스 142~152억 유로로 추가 도약",
+        "summary": "2026년 3분기는 ASML 실적 폭발의 변곡점이다. 장비 출하 대수가 전년 72대에서 121대로 급증했을 뿐 아니라 고마진 설치기반 관리(IBM) 서비스가 67.6% 폭증하며 매출총이익률을 57.5%로 끌어올렸다.",
+        "sheet": {
+          "caption": "ASML 2026년 3분기 핵심 재무지표 및 연간 가이던스 (단위: 백만 유로, 별도 표기 제외)",
+          "kpis": [
+            {
+              "label": "3분기 총 순매출",
+              "value": "116.62억 유로",
+              "note": "YoY +55.2%, 4분기 가이던스 142–152억",
+              "tone": "good"
+            },
+            {
+              "label": "3분기 매출총이익률",
+              "value": "57.5%",
+              "note": "YoY +5.9%p 대폭 개선",
+              "tone": "good"
+            },
+            {
+              "label": "3분기 핵심 순이익",
+              "value": "44.51억 유로",
+              "note": "YoY +109.5% (5.10억 AI 평가이익 제외)",
+              "tone": "good"
+            }
+          ],
+          "headers": [
+            "2026년 3분기 실적",
+            "전년 대비",
+            "바이사이드 품질 분석"
+          ],
+          "rows": [
+            {
+              "label": "순 시스템 매출 (121대)",
+              "cells": [
+                "8,373.2",
+                "+50.8%",
+                "전년 동기 72대; 2026년 EUV 약 65대(+50%)"
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "설치기반 관리 (IBM)",
+              "cells": [
+                "3,288.8",
+                "+67.6%",
+                "기존 장비 업그레이드·서비스 폭발, 초고마진"
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "총 순매출",
+              "cells": [
+                "11,662.0",
+                "+55.2%",
+                "연간 가이던스 440–450억 유로 상향"
+              ],
+              "rowKind": "total"
+            },
+            {
+              "label": "매출총이익 (마진율)",
+              "cells": [
+                "6,705.7 (57.5%)",
+                "+5.9%p",
+                "규모의 경제 + NXE:3800F 하이엔드 비중 확대"
+              ],
+              "tone": "good"
+            },
+            {
+              "label": "영업이익 (영업이익률)",
+              "cells": [
+                "5,172.8 (44.36%)",
+                "+109.6%",
+                "본업 영업 레버리지 전면 발휘"
+              ],
+              "rowKind": "total"
+            },
+            {
+              "label": "GAAP 순이익 (평가이익 포함)",
+              "cells": [
+                "4,960.4",
+                "+133.5%",
+                "Mistral AI 공정가치 평가이익 509.7백만 유로 포함"
+              ],
+              "tone": "warn"
+            },
+            {
+              "label": "핵심 순이익 (평가이익 제외)",
+              "cells": [
+                "4,450.7 (38.2%)",
+                "+109.5%",
+                "기본 EPS €12.95(+136.3%), 3분기 자사주 매입 41억 유로"
+              ],
+              "rowKind": "total"
+            }
+          ]
+        }
       },
     },
     {
@@ -160,6 +763,90 @@ export const asmlBook: Book = {
   C --> D["毛利率稳守 57.5% + IBM 服务暴增 67.6%"]
   D --> E["FY27E 核心 EPS ~$57.5 · 单季回购 41 亿欧元"]`,
         },
+      },
+      en: {
+        "title": "Earnings Trajectory: +30% FY27 Capacity Expansion Drives Core EPS Toward $57.5",
+        "stance": "Revenue projected to climb 20% from €44.5B in FY26E to €53.4B in FY27E, lifting core EPS from ~$46.4 to ~$57.5",
+        "summary": "As AI logic chips and HBM memory enter denser EUV multi-patterning nodes, ASML is ramping 2027 EUV capacity by another 30%, pairing 260-wafer/hour NXE:3800F systems with High-NA adoption for clear earnings visibility.",
+        "comboChart": {
+          "caption": "ASML Revenue Forecast (Bars, €B) & Implied Core P/E at $1,368 (Line, x)",
+          "categories": [
+            "FY26E Est.",
+            "FY27E Est."
+          ],
+          "barName": "Total Revenue",
+          "barValues": [
+            445,
+            534
+          ],
+          "barSuffix": " €B",
+          "lineName": "Implied Core P/E",
+          "lineValues": [
+            29.5,
+            24.2
+          ],
+          "lineSuffix": "x"
+        },
+        "mermaid": {
+          "caption": "ASML's Flywheel: Sole EUV Monopoly + Interest-Free Prepayments + IBM Services Compounding",
+          "code": "flowchart LR\n  A[\"AI Logic + HBM Expansion Drives 2nm/A16 Demand\"] --> B[\"TW/KR/US Fabs Wire €9.3B Interest-Free Prepayments\"]\n  B --> C[\"~65 EUVs in 2026 · +30% Capacity Ramp in 2027\"]\n  C --> D[\"57.5% Gross Margin + 67.6% IBM Service Surge\"]\n  D --> E[\"FY27E Core EPS ~$57.5 · €4.1B Q3 Buybacks\"]"
+        }
+      },
+      ja: {
+        "title": "業績カーブ：FY27生産能力+30%拡大でコアEPSは$57.5へ",
+        "stance": "売上高はFY26E 445億ユーロからFY27E 534億ユーロ（+20%）へ伸長、コアEPSは~$46.4から~$57.5へ躍進",
+        "summary": "AIロジック半導体とHBMがより高密度なEUV多重露光ノードへ移行する中、ASMLは2027年EUV生産能力30%増強計画を始動。毎時260枚のNXE:3800FとHigh-NA投入が明確な増益傾斜を支える。",
+        "comboChart": {
+          "caption": "ASML売上高予想（棒・億ユーロ）と現値$1,368基準コアPER（折れ線・倍）",
+          "categories": [
+            "FY26E予想",
+            "FY27E予想"
+          ],
+          "barName": "総売上高",
+          "barValues": [
+            445,
+            534
+          ],
+          "barSuffix": " 億ユーロ",
+          "lineName": "現値基準コアPER",
+          "lineValues": [
+            29.5,
+            24.2
+          ],
+          "lineSuffix": "x"
+        },
+        "mermaid": {
+          "caption": "ASML「EUV独占＋無利子前受金＋既設サービス複利」フライホイール",
+          "code": "flowchart LR\n  A[\"AIロジック＋HBM拡大が2nm/A16需要を牽引\"] --> B[\"台韓米大手が93億ユーロ無利子前受金で枠確保\"]\n  B --> C[\"2026年EUV約65台・2027年生産能力+30%\"]\n  C --> D[\"粗利率57.5%維持＋IBMサービス+67.6%\"]\n  D --> E[\"FY27EコアEPS ~$57.5・Q3自社株買い41億ユーロ\"]"
+        }
+      },
+      ko: {
+        "title": "이익 궤적: FY27 생산능력 30% 추가 증설로 핵심 EPS $57.5 돌파",
+        "stance": "매출이 FY26E 445억 유로에서 FY27E 534억 유로(+20%)로 늘고 핵심 EPS는 ~$46.4에서 ~$57.5로 도약 전망",
+        "summary": "AI 로직 칩과 HBM이 더 조밀한 EUV 다중패터닝 공정으로 진입하면서 ASML은 2027년 EUV 생산능력 30% 추가 증설에 돌입했다. 시간당 260장 NXE:3800F와 High-NA 도입이 뚜렷한 이익 성장 기울기를 보장한다.",
+        "comboChart": {
+          "caption": "ASML 매출 전망(막대, 억 유로) 및 현재가 $1,368 기준 내재 핵심 PER(선, 배)",
+          "categories": [
+            "FY26E 전망",
+            "FY27E 전망"
+          ],
+          "barName": "총매출",
+          "barValues": [
+            445,
+            534
+          ],
+          "barSuffix": " 억 유로",
+          "lineName": "현재가 내재 핵심 PER",
+          "lineValues": [
+            29.5,
+            24.2
+          ],
+          "lineSuffix": "x"
+        },
+        "mermaid": {
+          "caption": "ASML 'EUV 독점 + 무이자 선수금 + 설치 서비스 복리' 플라이휠",
+          "code": "flowchart LR\n  A[\"AI 로직 + HBM 확장으로 2nm/A16 수요 급증\"] --> B[\"대만·한국·미국 빅테크 93억 유로 무이자 선수금\"]\n  B --> C[\"2026년 EUV ~65대 · 2027년 생산능력 +30%\"]\n  C --> D[\"매출총이익률 57.5% + IBM 서비스 +67.6%\"]\n  D --> E[\"FY27E 핵심 EPS ~$57.5 · 분기 자사주 매입 41억 유로\"]"
+        }
       },
     },
     {
@@ -204,6 +891,117 @@ export const asmlBook: Book = {
             },
           ],
         },
+      },
+      en: {
+        "title": "Three Risk Checks: AI CapEx Slowdown, High-NA Delays & China Legacy Service Bans",
+        "stance": "Geopolitical risk has narrowed from new-tool bans to legacy DUV servicing; on technology, watch High-NA acceptance milestones",
+        "summary": "Even the world's sole EUV monopoly faces three variables: fab capex cycles, cutting-edge High-NA yields, and US/Dutch export controls. Setting clear watchlines separates sentiment mispricing from thesis breakage.",
+        "flow": {
+          "caption": "ASML Three Core Risk Audits",
+          "stages": [
+            {
+              "title": "Check 1: Hyperscalers cut AI capex and fabs defer EUV deliveries",
+              "badge": "Top Cyclical Variable",
+              "tone": "warn",
+              "bottleneck": "If cloud giants slash AI capex and TSMC/SK Hynix push out shipments, 2027's €53.4B revenue outlook takes a direct hit.",
+              "catalyst": "Customers just wired €5.7B in Q3 prepayments to lock 2027–2028 slots, making near-term cancellations highly unlikely.",
+              "result": "Watch TSMC and SK Hynix Q1 2027 CapEx guidance closely.",
+              "metric": "Key Milestone: Q1 2027 Customer CapEx"
+            },
+            {
+              "title": "Check 2: High-NA (EXE:5200) volume yield slips >12 months",
+              "badge": "Next-Gen Monopoly Gap",
+              "tone": "mid",
+              "bottleneck": "At €350M+ per tool, a >12-month High-NA mass-production delay would flatten post-2028 margin expansion.",
+              "catalyst": "Low-NA NXE:3800F (260 wph) covers core 2nm volume demand, providing a solid bridge.",
+              "result": "Track 2H 2027 High-NA formal customer acceptance milestones.",
+              "metric": "Key Milestone: 2H 2027 Acceptance"
+            },
+            {
+              "title": "Check 3: US/Netherlands ban servicing & upgrades on China's installed DUV base",
+              "badge": "Geopolitical Tail Line",
+              "tone": "fast",
+              "bottleneck": "While China new tools normalized to ~20%, a total service ban would hit high-margin IBM revenue and compress blended gross margin.",
+              "catalyst": "Taiwan/Korea/US already represent 76% of system revenue, absorbing new capacity.",
+              "result": "Use 53.0% blended gross margin as the hard floor (currently 57.5%).",
+              "metric": "Gross Margin Red Line: 53.0% (Now 57.5%)"
+            }
+          ]
+        }
+      },
+      ja: {
+        "title": "3大リスク検証：AI設備投資減速、High-NA遅延、中国既設保守の全面禁止",
+        "stance": "地政学リスクは「新機種禁輸」から「既設DUV保守」へ収斂、技術面ではHigh-NA検収ペースを注視",
+        "summary": "世界唯一のEUV独占企業でも、ファウンドリ設備投資循環、最先端High-NAの歩留まり、欧米輸出規制の3変数は避けられない。監視ラインを明確にし誤売りと前提崩壊を切り分ける。",
+        "flow": {
+          "caption": "ASML 3大リスクの貫通検証",
+          "stages": [
+            {
+              "title": "検証1：AI設備投資削減でファウンドリがEUV引渡しを延期",
+              "badge": "最大の循環変数",
+              "tone": "warn",
+              "bottleneck": "クラウド巨人がAI投資を絞りTSMC・SKハイニックスが納入を遅らせれば、2027年売上534億ユーロ予想を直撃する。",
+              "catalyst": "顧客はQ3単独で57億ユーロの前受金を投じて27–28年枠をロックしたばかりで、短期解約確率は極めて低い。",
+              "result": "2027年2〜3月のTSMC・SKハイニックス最新CapEx計画を注視する。",
+              "metric": "重要節目：2027年Q1顧客CapEx"
+            },
+            {
+              "title": "検証2：High-NA（EXE:5200）の量産歩留まりが12カ月超遅延",
+              "badge": "次世代独占ギャップ",
+              "tone": "mid",
+              "bottleneck": "1台3.5億ユーロ超のHigh-NA導入が12カ月超遅れれば、2028年以降の高粗利成長傾斜が鈍化する。",
+              "catalyst": "現行NXE:3800F（毎時260枚）が2nm主力需要を受け止め、移行期の緩衝材となる。",
+              "result": "2027年下期のHigh-NA正式顧客検収マイルストーンを追跡する。",
+              "metric": "重要節目：2027年下期検収"
+            },
+            {
+              "title": "検証3：米蘭が中国既設DUV装置の保守・アップグレードを全面禁止",
+              "badge": "地政学テールリスク",
+              "tone": "fast",
+              "bottleneck": "中国向け新機種は約20%へ低下済みだが、既設保守まで全面禁止されると高採算IBMと粗利率が圧迫される。",
+              "catalyst": "台韓米が既にシステム売上の76%を占め、非中国需要が増産分を吸収可能。",
+              "result": "総合粗利率53%を下限レッドラインとし、割らなければ中核前提は健在。",
+              "metric": "粗利率レッドライン：53.0%（現在57.5%）"
+            }
+          ]
+        }
+      },
+      ko: {
+        "title": "3대 리스크 점검: AI 설비투자 둔화, High-NA 지연, 중국 기존 장비 서비스 금지",
+        "stance": "지정학 리스크는 '신규 장비 금수'에서 '기존 DUV 유지보수'로 좁혀졌으며, 기술적으로는 High-NA 검수 속도가 관건이다",
+        "summary": "전 세계 유일 EUV 독점 기업이라도 파운드리 설비투자 사이클, 최첨단 High-NA 수율, 미국·네덜란드 수출 통제라는 3대 변수를 피할 수 없다. 기준선을 미리 그어두면 심리적 오매도와 논리 훼손을 구분할 수 있다.",
+        "flow": {
+          "caption": "ASML 3대 핵심 리스크 검증",
+          "stages": [
+            {
+              "title": "검증 1: AI 설비투자 축소로 파운드리가 EUV 인도를 연기",
+              "badge": "최대 사이클 변수",
+              "tone": "warn",
+              "bottleneck": "클라우드 빅테크가 AI CapEx를 줄여 TSMC·SK하이닉스가 장비 반입을 미루면 2027년 534억 유로 매출 전망이 타격받는다.",
+              "catalyst": "고객이 3분기에만 57억 유로 선수금으로 27~28년 물량을 잠가둬 단기 취소 확률은 매우 낮다.",
+              "result": "2027년 2~3월 TSMC·SK하이닉스의 최신 CapEx 가이던스를 주시한다.",
+              "metric": "핵심 시점: 2027년 1분기 고객 CapEx"
+            },
+            {
+              "title": "검증 2: High-NA(EXE:5200) 양산 수율이 12개월 이상 지연",
+              "badge": "차세대 독점 격차",
+              "tone": "mid",
+              "bottleneck": "대당 3.5억 유로가 넘는 High-NA 양산 도입이 12개월 넘게 늦어지면 2028년 이후 고마진 성장 기울기가 낮아진다.",
+              "catalyst": "기존 NXE:3800F(시간당 260장)가 2nm 주력 수요를 감당하며 과도기 완충 역할을 한다.",
+              "result": "2027년 하반기 High-NA 공식 고객 검수 마일스톤을 추적한다.",
+              "metric": "핵심 시점: 2027년 하반기 검수"
+            },
+            {
+              "title": "검증 3: 미국·네덜란드가 중국 기존 DUV 장비 유지보수·업그레이드 전면 금지",
+              "badge": "지정학 꼬리 리스크",
+              "tone": "fast",
+              "bottleneck": "중국 신규 장비 비중은 약 20%로 낮아졌으나 기존 장비 유지보수까지 막히면 고마진 IBM과 매출총이익률이 압박받는다.",
+              "catalyst": "대만·한국·미국이 이미 시스템 매출의 76%를 차지해 비중국 수요가 증설 물량을 소화한다.",
+              "result": "종합 매출총이익률 53%를 마지노선으로 삼아 방어 시 핵심 논리는 유효하다.",
+              "metric": "매출총이익률 레드라인: 53.0% (현재 57.5%)"
+            }
+          ]
+        }
       },
     },
     {
@@ -289,6 +1087,417 @@ export const asmlBook: Book = {
             ],
           },
         ],
+      },
+      en: {
+        "title": "Valuation & Entry Zone: Base Target $1,720 (+25.7%), Already in the Left-Side Buy Zone",
+        "stance": "At $1,368.07, bear/base/bull targets of $1,180 / $1,720 / $2,050 yield a 1.88:1 risk/reward—squarely inside the $1,250–$1,400 buy zone",
+        "summary": "After a 31.6% pullback, ASML trades at just 24.2x FY27E core earnings (~23.8x on $57.5 core EPS). Applying its 30x historical median yields $1,720 (+25.7%) against -13.7% downside, placing $1,368 right inside the $1,250–$1,400 left-side accumulation zone.",
+        "scenarios": {
+          "caption": "Anchored at $1,368.07: 12-Month Three-Scenario Target Ruler",
+          "cards": [
+            {
+              "tag": "Bear Case · Cyclical Reset",
+              "title": "AI CapEx Slowdown + Tougher Controls + Multiple Compression",
+              "headline": "$1,180 (-13.7%)",
+              "tone": "bear",
+              "range": {
+                "min": 1180,
+                "max": 1180,
+                "scaleMax": 2150,
+                "baseline": 1368.07,
+                "baselineLabel": "Current $1,368",
+                "unit": "USD"
+              },
+              "metrics": [
+                {
+                  "label": "Core Premise",
+                  "value": "Slower Ramp / Margin Pressure"
+                },
+                {
+                  "label": "Downside",
+                  "value": "-13.7%"
+                }
+              ],
+              "premise": "Fab deferrals paired with service restrictions trim earnings and compress multiples to trough levels.",
+              "verdict": "Sole monopoly status and heavy buybacks provide firm floor support."
+            },
+            {
+              "tag": "Base Case · Multiple Recovery",
+              "title": "FY27 Rev €53.4B + 57.5% GM + Re-Rating to 30x",
+              "headline": "$1,720 (+25.7%)",
+              "tone": "base",
+              "range": {
+                "min": 1720,
+                "max": 1720,
+                "scaleMax": 2150,
+                "baseline": 1368.07,
+                "baselineLabel": "Current $1,368",
+                "unit": "USD"
+              },
+              "metrics": [
+                {
+                  "label": "FY27E Core EPS",
+                  "value": "~$57.5"
+                },
+                {
+                  "label": "Target P/E",
+                  "value": "~30.0x P/E"
+                }
+              ],
+              "premise": "2027 EUV capacity ramps 30% smoothly, restoring the multiple to its 30x median.",
+              "verdict": "1.88:1 risk/reward—staged left-side buying warranted at $1,368."
+            },
+            {
+              "tag": "Bull Case · Davis Double Play",
+              "title": "Early High-NA Volume + AI Supercycle + 35x+ Re-Rating",
+              "headline": "$2,050 (+49.8%)",
+              "tone": "bull",
+              "range": {
+                "min": 2050,
+                "max": 2050,
+                "scaleMax": 2150,
+                "baseline": 1368.07,
+                "baselineLabel": "Current $1,368",
+                "unit": "USD"
+              },
+              "metrics": [
+                {
+                  "label": "Core Driver",
+                  "value": "High-NA Acceptance Beat"
+                },
+                {
+                  "label": "Upside",
+                  "value": "+49.8%"
+                }
+              ],
+              "premise": "Sustained AI logic & HBM surge lifts valuation back toward prior highs.",
+              "verdict": "Recovers the entire drawdown and sets new all-time highs."
+            }
+          ],
+          "gauges": {
+            "title": "5 Core Falsification Red Lines (Reassess if Triggered)",
+            "items": [
+              {
+                "index": "01",
+                "label": "Fab Order Cuts",
+                "signal": "Leading foundries sharply cut AI capex and defer EUV deliveries"
+              },
+              {
+                "index": "02",
+                "label": "High-NA Stalls",
+                "signal": "EXE:5200 yield ramp & customer acceptance slip >12 months"
+              },
+              {
+                "index": "03",
+                "label": "Total Service Ban",
+                "signal": "US/Netherlands ban all servicing & upgrades on China's installed DUV base"
+              },
+              {
+                "index": "04",
+                "label": "Margin Floor Breached",
+                "signal": "Blended gross margin breaks below 53% (currently 57.5%)"
+              },
+              {
+                "index": "05",
+                "label": "Capital Drift",
+                "signal": "Abandoning large buybacks for overpriced, low-synergy M&A"
+              }
+            ]
+          }
+        },
+        "deepDives": [
+          {
+            "tag": "12-Month Catalyst Calendar",
+            "prompt": "Calendar check: which four 2027 milestones determine whether ASML reaches $1,720?",
+            "summary": "Bottom line: from Jan 2027 Q4 earnings through 2H High-NA acceptance, four consecutive quarterly checkpoints verify capacity ramp and demand resilience.",
+            "points": [
+              {
+                "label": "Jan & Feb–Mar 2027: Q4 Annual Report + TSMC/SK Hynix CapEx",
+                "value": "Verify Q4 €14.2B–€15.2B delivery",
+                "text": "Confirms a clean 2026 finish and locks in 2027 order visibility from top fab budgets."
+              },
+              {
+                "label": "Apr & 2H 2027: Q1 Capacity Ramp + Formal High-NA Acceptance",
+                "value": "Deliver +30% 2027 EUV capacity",
+                "text": "Verifies expansion preserves 57.5% gross margins while High-NA enters commercial acceptance."
+              }
+            ]
+          }
+        ]
+      },
+      ja: {
+        "title": "バリュエーションと買い場：基本目標$1,720（+25.7%）、現値は既に押し目買いゾーン",
+        "stance": "現値$1,368.07に対し弱気・基本・強気目標は$1,180 / $1,720 / $2,050、リスクリワード1.88:1、押し目買い圏$1,250–$1,400",
+        "summary": "31.6%の急落を経て、現値はFY27Eコア利益の24.2倍（コアEPS $57.5基準で約23.8倍）。歴史的中枢の30倍へ戻るだけで基本目標$1,720（+25.7%）、下値は-13.7%にとどまり、$1,250–$1,400の分割買い圏に収まっている。",
+        "scenarios": {
+          "caption": "現値$1,368.07基準：今後12カ月の3シナリオ目標株価レンジ",
+          "cards": [
+            {
+              "tag": "弱気シナリオ・循環調整",
+              "title": "AI設備投資減速＋輸出規制強化＋PER圧縮",
+              "headline": "$1,180（-13.7%）",
+              "tone": "bear",
+              "range": {
+                "min": 1180,
+                "max": 1180,
+                "scaleMax": 2150,
+                "baseline": 1368.07,
+                "baselineLabel": "現値 $1,368",
+                "unit": "ドル"
+              },
+              "metrics": [
+                {
+                  "label": "核心前提",
+                  "value": "増産鈍化／粗利圧迫"
+                },
+                {
+                  "label": "下値余地",
+                  "value": "-13.7%"
+                }
+              ],
+              "premise": "ファウンドリの発注減と保守規制が重なり、減益修正とマルチプル低下が進行。",
+              "verdict": "独占障壁と巨額自社株買いが強固な下値支持線となる。"
+            },
+            {
+              "tag": "基本シナリオ・評価修復",
+              "title": "FY27売上534億ユーロ＋粗利率57.5%＋PER30倍回帰",
+              "headline": "$1,720（+25.7%）",
+              "tone": "base",
+              "range": {
+                "min": 1720,
+                "max": 1720,
+                "scaleMax": 2150,
+                "baseline": 1368.07,
+                "baselineLabel": "現値 $1,368",
+                "unit": "ドル"
+              },
+              "metrics": [
+                {
+                  "label": "FY27EコアEPS",
+                  "value": "~$57.5"
+                },
+                {
+                  "label": "目標PER",
+                  "value": "~30.0x P/E"
+                }
+              ],
+              "premise": "2027年EUV生産能力30%増強が順調に進み、高収益の定着でPER30倍へ回復。",
+              "verdict": "リスクリワード1.88:1。現値$1,368で分割押し目買いが妥当。"
+            },
+            {
+              "tag": "強気シナリオ・ダブル上昇",
+              "title": "High-NA早期量産＋AIスーパーサイクル継続＋PER35倍超",
+              "headline": "$2,050（+49.8%）",
+              "tone": "bull",
+              "range": {
+                "min": 2050,
+                "max": 2050,
+                "scaleMax": 2150,
+                "baseline": 1368.07,
+                "baselineLabel": "現値 $1,368",
+                "unit": "ドル"
+              },
+              "metrics": [
+                {
+                  "label": "核心ドライバー",
+                  "value": "High-NA検収上振れ"
+                },
+                {
+                  "label": "上値余地",
+                  "value": "+49.8%"
+                }
+              ],
+              "premise": "AIロジック・HBM需要が爆発継続し、バリュエーションが前回高値圏へ回帰。",
+              "verdict": "下落分を全額奪回し上場来高値を更新する展開。"
+            }
+          ],
+          "gauges": {
+            "title": "5つの核心的検証レッドライン（抵触時は再評価）",
+            "items": [
+              {
+                "index": "01",
+                "label": "顧客の発注延期",
+                "signal": "大手ファウンドリがAI設備投資を大幅削減しEUV納入を延期"
+              },
+              {
+                "index": "02",
+                "label": "High-NAの難航",
+                "signal": "EXE:5200の歩留まり改善と顧客検収が12カ月超遅延"
+              },
+              {
+                "index": "03",
+                "label": "保守規制の全面化",
+                "signal": "米蘭が中国既設DUV装置の保守・アップグレードを全面禁止"
+              },
+              {
+                "index": "04",
+                "label": "粗利率の防衛線割れ",
+                "signal": "総合粗利率が53%を下回る（現在57.5%）"
+              },
+              {
+                "index": "05",
+                "label": "資本配分の逸脱",
+                "signal": "大型自社株買いを放棄し低シナジーの高値買収へ走る"
+              }
+            ]
+          }
+        },
+        "deepDives": [
+          {
+            "tag": "今後12カ月のカタリスト予定",
+            "prompt": "カレンダー確認：2027年に$1,720達成を左右する4つの節目は？",
+            "summary": "結論：2027年1月のQ4決算から下期のHigh-NA検収まで、4四半期連続で増産と需要の強さを検証するリレーとなる。",
+            "points": [
+              {
+                "label": "2027年1月＆2〜3月：Q4年次決算＋TSMC/SKハイニックスCapEx計画",
+                "value": "Q4 142〜152億ユーロ達成を検証",
+                "text": "2026年通期の完遂を確認し、主要顧客の設備投資予算から2027年受注視界を固める。"
+              },
+              {
+                "label": "2027年4月＆下期：Q1増産立ち上げ＋High-NA正式検収",
+                "value": "2027年EUV生産能力+30%の実現",
+                "text": "増産下でも粗利率57.5%を維持しつつ、High-NAの商業量産検収を確認する。"
+              }
+            ]
+          }
+        ]
+      },
+      ko: {
+        "title": "밸류에이션 및 매수 구간: 기준 목표가 $1,720(+25.7%), 이미 좌측 매수 구간 진입",
+        "stance": "현재가 $1,368.07 기준 약세/기준/강세 목표가 $1,180 / $1,720 / $2,050, 손익비 1.88:1, 좌측 매수 존 $1,250–$1,400",
+        "summary": "31.6% 급락 후 ASML은 FY27E 핵심 이익의 24.2배($57.5 기준 약 23.8배)에 거래된다. 역사적 중위 30배만 회복해도 기준 목표가 $1,720(+25.7%)이며 하방은 -13.7%에 불과해 $1,250–$1,400 좌측 분할 매수 구간에 안착했다.",
+        "scenarios": {
+          "caption": "현재가 $1,368.07 기준: 향후 12개월 3개 시나리오 목표가 척도",
+          "cards": [
+            {
+              "tag": "약세 시나리오 · 사이클 조정",
+              "title": "AI 설비투자 둔화 + 수출 통제 강화 + 멀티플 압축",
+              "headline": "$1,180 (-13.7%)",
+              "tone": "bear",
+              "range": {
+                "min": 1180,
+                "max": 1180,
+                "scaleMax": 2150,
+                "baseline": 1368.07,
+                "baselineLabel": "현재가 $1,368",
+                "unit": "달러"
+              },
+              "metrics": [
+                {
+                  "label": "핵심 가정",
+                  "value": "증설 둔화 / 마진 압박"
+                },
+                {
+                  "label": "하방 여력",
+                  "value": "-13.7%"
+                }
+              ],
+              "premise": "파운드리 발주 축소와 유지보수 제한이 겹쳐 이익 하향과 멀티플 압축이 동반된다.",
+              "verdict": "유일 독점 장벽과 대규모 자사주 매입이 견고한 하단을 지지한다."
+            },
+            {
+              "tag": "기준 시나리오 · 멀티플 회복",
+              "title": "FY27 매출 534억 유로 + 마진 57.5% + PER 30배 복귀",
+              "headline": "$1,720 (+25.7%)",
+              "tone": "base",
+              "range": {
+                "min": 1720,
+                "max": 1720,
+                "scaleMax": 2150,
+                "baseline": 1368.07,
+                "baselineLabel": "현재가 $1,368",
+                "unit": "달러"
+              },
+              "metrics": [
+                {
+                  "label": "FY27E 핵심 EPS",
+                  "value": "~$57.5"
+                },
+                {
+                  "label": "목표 PER",
+                  "value": "~30.0x P/E"
+                }
+              ],
+              "premise": "2027년 EUV 생산능력 30% 증설이 순조롭게 진행되며 30배 중위 밸류에이션을 회복한다.",
+              "verdict": "손익비 1.88:1로 현재가 $1,368에서 좌측 분할 매수가 유효하다."
+            },
+            {
+              "tag": "강세 시나리오 · 데이비스 더블 플레이",
+              "title": "High-NA 조기 양산 + AI 슈퍼사이클 지속 + PER 35배+",
+              "headline": "$2,050 (+49.8%)",
+              "tone": "bull",
+              "range": {
+                "min": 2050,
+                "max": 2050,
+                "scaleMax": 2150,
+                "baseline": 1368.07,
+                "baselineLabel": "현재가 $1,368",
+                "unit": "달러"
+              },
+              "metrics": [
+                {
+                  "label": "핵심 동력",
+                  "value": "High-NA 검수 서프라이즈"
+                },
+                {
+                  "label": "상방 여력",
+                  "value": "+49.8%"
+                }
+              ],
+              "premise": "AI 로직·HBM 수요 폭발이 이어지며 주가가 직전 고점 부근으로 복귀한다.",
+              "verdict": "조정폭을 전부 만회하고 사상 최고치를 경신한다."
+            }
+          ],
+          "gauges": {
+            "title": "5대 핵심 반증 레드라인 (도달 시 재평가)",
+            "items": [
+              {
+                "index": "01",
+                "label": "파운드리 발주 연기",
+                "signal": "선두 파운드리가 AI CapEx를 대폭 삭감하고 EUV 인도를 연기"
+              },
+              {
+                "index": "02",
+                "label": "High-NA 난항",
+                "signal": "EXE:5200 수율 개선 및 고객 검수가 12개월 초과 지연"
+              },
+              {
+                "index": "03",
+                "label": "유지보수 전면 금지",
+                "signal": "미국·네덜란드가 중국 기존 DUV 장비 유지보수·업그레이드를 전면 금지"
+              },
+              {
+                "index": "04",
+                "label": "매출총이익률 붕괴",
+                "signal": "종합 매출총이익률이 53% 방어선 하회 (현재 57.5%)"
+              },
+              {
+                "index": "05",
+                "label": "자본배분 일탈",
+                "signal": "대규모 자사주 매입을 포기하고 저시너지 고가 M&A 단행"
+              }
+            ]
+          }
+        },
+        "deepDives": [
+          {
+            "tag": "향후 12개월 핵심 촉매 캘린더",
+            "prompt": "일정 점검: 2027년 $1,720 돌파를 결정지을 4대 분수령은?",
+            "summary": "핵심 결론: 2027년 1월 4분기 실적부터 하반기 High-NA 검수까지 4개 분기 연속으로 증설과 수요 탄력을 검증한다.",
+            "points": [
+              {
+                "label": "2027년 1월 & 2~3월: 4분기 연간 실적 + TSMC/SK하이닉스 CapEx",
+                "value": "4분기 142~152억 유로 가이던스 달성 검증",
+                "text": "2026년 완벽한 마무리를 확인하고 주요 고객 설비투자 예산으로 2027년 수주 가시성을 확보한다."
+              },
+              {
+                "label": "2027년 4월 & 하반기: 1분기 증설 가동 + High-NA 공식 검수",
+                "value": "2027년 EUV 생산능력 +30% 실현",
+                "text": "증설에도 57.5% 매출총이익률 유지와 High-NA 상업 양산 검수 통과를 검증한다."
+              }
+            ]
+          }
+        ]
       },
     },
   ],
