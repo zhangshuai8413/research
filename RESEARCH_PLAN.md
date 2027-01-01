@@ -448,7 +448,7 @@ hynix/yangtze/fuyao 需补齐 en、ja、ko；moutai 仅补 ja、ko；alibaba 需
 
 > **协作说明**：依据 `agent.md` 第 0 节与第 12.6 节硬分工，所有名片内容补写、日/韩/英翻译、多语术语词典扩充与口播稿均由 Gemini Task 批量执行，不占用 Antigravity 额度；前端交互与架构改造由 Antigravity 另行推进（见 `PLAN.md` 第 12 节）。
 
-- [ ] **G7-1 · 补齐 13 本核心书缺失的「30 秒大白话名片」（`lib/plain-cards.ts` · `zh` + `en`）· P0**
+- [x] **G7-1 · 补齐 13 本核心书缺失的「30 秒大白话名片」（`lib/plain-cards.ts` · `zh` + `en`）· P0**（2027-01-01 已全部补齐 13 本中英名片，`tsc` 0 报错）
   - 缺失名单（13 本）：`nvda`、`amd`、`amazon`、`microsoft`、`visa`、`hkex`、`intel`、`catl`、`cnooc`、`wuxi`、`luxshare`、`baijiu`、`us-h2`
   - 验收要求：修复 `/compare` 默认首屏「AI 芯片三强（`nvda`/`amd`/`broadcom`）」前两列空白问题，每本补齐 `oneLiner` / `what` / `money` / `watch` / `risk` 五字段（数值与对应 `lib/books/*.ts` 100% 一致，中文禁用 `M/B/bps/YoY`）。
 - [ ] **G7-2 · 补齐 44 本缺失的日/韩「30 秒大白话名片」（`lib/plain-cards-i18n.ts` · `ja` + `ko`）· P0**
@@ -456,7 +456,7 @@ hynix/yangtze/fuyao 需补齐 en、ja、ko；moutai 仅补 ja、ko；alibaba 需
 - [ ] **G7-3 · 扩充全站四语专业术语词典（`lib/glossary.ts` · `zh` / `en` / `ja` / `ko`）· P1**
   - 补充 Sprint 5–9 新行业高频专业词（`EUV`、`High-NA EUV`、`EDA`、`Take-or-Pay`、`ARR`、`NDR`、`MDI`、`VMS`、`8.6 代 OLED`、`净息差`、`拨备覆盖率`、`达芬奇机器人`、`长协煤`、`双反关税`等），并将 `en`（当前 67 条）、`ja`/`ko`（当前各 39 条）核心财经高频词条扩充至 ≥100 条对齐体验。
 - [ ] **G7-4 · 听书文稿（`audioScript`）全库分批补齐（`lib/books/*.ts` · 先中文后多语）· P1/P2**
-  - 当前进度：全库 74 本中仅 `nvda.ts` 已配专属口播稿 `audioScript`（其余 73 本走 DOM 文本兜底朗读）；后续所有听书文稿撰写与多语翻译一律交由 Gemini Task 执行。
+  - 当前进度：已完成 `nvda.ts` + 第一批 Batch 1（2027-01-01：`tsmc.ts` 9 章、`apple.ts` 6 章、`microsoft.ts` 6 章，中文 `zh.audioScript` 全覆盖，`tsc` 0 报错）；第一批剩余 9 本待续。
   - **第一批（高流量 12 强优先）**：`tsmc`、`apple`、`microsoft`、`tencent`、`alibaba`、`broadcom`、`lilly`、`asml`、`moutai`、`shosha`、`hynix`、`micron`
   - **第二批（其余 61 本按批次推进）**：先补中文 `zh.audioScript`（每章 3–4 段自然口播，数字口语化、跳过密表符号），再按需补 `en` / `ja` / `ko` 对应 `audioScript`。
 

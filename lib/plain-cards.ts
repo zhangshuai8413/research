@@ -996,6 +996,214 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "Overseas growth stalling, EM currency shocks, renewed zero-down-payment price wars, or missed dividend commitments.",
     },
   },
+  nvda: {
+    zh: {
+      oneLiner: "十号季报零重述排掉造假尾险，但六千三百六十亿美元表外承诺与担保让它告别二十五倍旧估值。",
+      what: "全球人工智能算力总引擎，靠显卡芯片、高速互联网络和软件生态垄断大模型训练与数据中心升级。",
+      money: "最新一季营收首破一千亿美元，营业利润率近六成七，且主动把员工股权激励算进真实成本。",
+      watch: "下季毛利率七十一点五的阶段谷底能否稳住、应收账款回收天数，以及小云厂信用违约风险。",
+      risk: "毛利率连续两季跌破六成九、下游客户违约触发千亿美元担保代偿，或云巨头大幅削减资本开支。",
+    },
+    en: {
+      oneLiner: "Zero-restatement 10-Q clears fraud risk at 9.6x FY28E, but $636B in off-BS obligations ends the old 25x multiple.",
+      what: "The global AI compute backbone dominating frontier training via GPUs, NVLink/Spectrum-X networking, and CUDA.",
+      money: "Q3 FY27 revenue cleared $115.84B at 66.9% GAAP OPM, with SBC kept inside Non-GAAP for top earnings quality.",
+      watch: "Whether Q4's 71.5% gross margin holds as the trough, A/R DSO (64 days), and Neocloud credit health.",
+      risk: "Gross margin breaking below 69% for two quarters, customer defaults triggering $118B guarantees, or hyperscaler CapEx cuts.",
+    },
+  },
+  amd: {
+    zh: {
+      oneLiner: "用三点二亿股权证换来大云厂十二吉瓦订单是破壁阳谋，但估值必须按全稀释股本并扣股权激励重算。",
+      what: "全球第二大人工智能通用算力与服务器处理器巨头，是云巨头用来制衡英伟达定价权的刚性备选。",
+      money: "靠数据中心处理器和新一代大显存加速卡放量拉动盈利，同时靠递延税对冲早期利润波动。",
+      watch: "大客户订单落地节奏、下一代机架实际出货良率，以及按近二十亿全权证股本计算的真实每股盈利。",
+      risk: "大客户采购慢于预期、软件生态追赶受阻，或高估值叠加权证稀释压制股价弹性。",
+    },
+    en: {
+      oneLiner: "Trading 320M warrants for 12 GW of hyperscaler orders breaks CUDA's monopoly—price it on 1.995B diluted shares.",
+      what: "The #2 AI GPU and server CPU challenger serving as hyperscalers' essential counterweight to NVIDIA pricing power.",
+      money: "Data Center CPU share gains and memory-rich AI accelerators drive operating leverage alongside R&D scale.",
+      watch: "Helios/MI455X rack ramp milestones, actual hyperscaler deployment cadence, and post-warrant, post-SBC EPS.",
+      risk: "Slower ROCm adoption, delayed rack volume, or multiple compression once full 320M warrant dilution is priced in.",
+    },
+  },
+  amazon: {
+    zh: {
+      oneLiner: "账面自由现金流转负是两千多亿美元工业建厂砸出来的，底层握着近五千八百亿云订单和两千多亿影子家底。",
+      what: "全球云计算霸主加北美电商与零售广告巨头，正把赚来的零售现金全速砸进人工智能数据中心。",
+      money: "云业务与高毛利站内广告是核心印钞机，零售靠仓配规模效应压低成本、持续扩大营业利润。",
+      watch: "云业务未履约订单转化为收入的斜率、资本开支见顶拐点，以及自研训练芯片的降本进度。",
+      risk: "四千六百多亿美元广义债租包袱在需求放缓时反噬利润率，或大模型投资股权大幅缩水。",
+    },
+    en: {
+      oneLiner: "Negative headline FCF masks a $220B industrial buildout backed by $578B AWS RPO and a $230B Anthropic cushion.",
+      what: "The global cloud leader paired with North America's dominant e-commerce logistics network and retail ad engine.",
+      money: "AWS cloud and high-margin retail ads drive core profit while regionalized fulfillment lifts retail operating margins.",
+      watch: "AWS backlog conversion pace, CapEx intensity peaking, and custom Trainium silicon cost savings.",
+      risk: "$465.8B in broad debt and lease obligations biting if AI demand slows, or sharp markdowns in strategic AI stakes.",
+    },
+  },
+  microsoft: {
+    zh: {
+      oneLiner: "剥掉股权浮盈后核心市盈率回落至二十二点六倍，但须穿透大客户占云收入三成与三千六百亿美元表外租赁冰山。",
+      what: "全球企业级办公软件与云端基础设施霸主，深度绑定企业日常工作流与人工智能助手商业化。",
+      money: "办公软件与身份安全守住六成高利润底座，云业务单季暴涨近五成拉动增长，营业利润率近五成。",
+      watch: "云业务剔除单一最大客户后的真实内生增速、按用量收费转型进度，以及折旧对毛利率的拖累幅度。",
+      risk: "核心人工智能大客户商业化失速、巨额数据中心租赁折旧持续压低毛利率，或企业软件按人头收费承压。",
+    },
+    en: {
+      oneLiner: "Core FY27E P/E sits at 22.6x ex-equity gains, yet 30.1% OpenAI Azure share and $364.6B off-BS leases demand discipline.",
+      what: "The enterprise software and cloud titan anchoring global corporate workflows across Microsoft 365 and Azure.",
+      money: "Productivity software and identity security deliver ~60% OPM while Azure (+48.2% YoY) powers top-line scale.",
+      watch: "Non-OpenAI Azure RPO growth, Copilot/Agent usage-based monetization, and depreciation drag on cloud gross margin.",
+      risk: "OpenAI revenue shortfall, heavy data-center lease depreciation compressing margins, or seat-based SaaS erosion.",
+    },
+  },
+  visa: {
+    zh: {
+      oneLiner: "含股权激励营利率高达六成七、稳定币已被招安并网，但近二十九倍市盈率叠加返点攀升让门票偏贵。",
+      what: "全球最大的银行卡与数字支付清算网络，像跨国高速公路收费站一样从每笔刷卡和跨境消费抽成。",
+      money: "几乎零库存轻资产，靠支付量、跨境消费与增值服务收费，年营收大增一成五并真金白银缩股超过三个百分点。",
+      watch: "给发卡行的客户返点占比是否突破三成、跨境支付增速，以及美国司法部借记卡反垄断案进展。",
+      risk: "大客户续约推高返点压缩利润率、商户诉讼拨备长期化，或实时账户直连支付分流借记卡份额。",
+    },
+    en: {
+      oneLiner: "67.5% post-SBC OPM and stablecoins absorbed into its rails—great tollbooth, yet pricey at 28.8x FY27E P/E.",
+      what: "The world's largest payment network collecting a small toll on global card, cross-border, and digital transactions.",
+      money: "Asset-light scale drove +15% FY26 net revenue, 57.8% ROIC, and -3.24% net share shrinkage via buybacks.",
+      watch: "Client incentives nearing 30% of gross revenue, cross-border volume growth, and DOJ debit antitrust rulings.",
+      risk: "Incentive creep during renewal years, recurring litigation payouts, or A2A/real-time rails eroding debit fees.",
+    },
+  },
+  hkex: {
+    zh: {
+      oneLiner: "港股唯一官方交易与清算收费站，穿透两千八百亿受限押金后，二十二倍半市盈率已落入十年下沿。",
+      what: "香港股票、衍生品与伦敦金属交易所的唯一制度性垄断运营方，靠成交量、新股上市与清算抽佣。",
+      money: "轻资产高杠杆，息税折旧摊销前利润率高达八成，九成高派息率叠加近四个点股息率。",
+      watch: "港股日均成交额中枢、南向资金与新股募资热度，以及保证金降费对净投资收益的拖累斜率。",
+      risk: "港股成交长期萎缩、利率下行叠加上调返还比例压缩保证金利息，或伦敦金属交易所法律索赔升级。",
+    },
+    en: {
+      oneLiner: "Hong Kong's sole equity and LME clearing monopoly trading near its 10-year P/E floor at 22.5x with a 3.91% yield.",
+      what: "The statutory monopoly operating Hong Kong's stock, derivatives, Stock Connect, and LME metals clearing markets.",
+      money: "80.5% EBITDA margin on cash-equity, Connect (+33%), IPO (+57%), and LME fees with a 90% dividend payout.",
+      watch: "Hong Kong average daily turnover (ADT), IPO fundraising pipeline, and margin-fund NII fee cuts through 2029.",
+      risk: "Prolonged equity turnover slump, falling interest rates shrinking margin income, or adverse LME antitrust rulings.",
+    },
+  },
+  intel: {
+    zh: {
+      oneLiner: "个人电脑与服务器设计主业仍在印钞，成败全看国家资本托底下先进代工工艺能否止血并拿下外部大单。",
+      what: "同时设计芯片又自己建晶圆厂的老牌美国半导体巨头，正试图转型为台积电之外的西方先进代工备胎。",
+      money: "设计业务贡献正向现金流，但巨额晶圆厂折旧与良率爬坡把合并利润拖进亏损泥潭。",
+      watch: "最新一代先进工艺的外部大客户量产交付、先进封装代工订单，以及合资晶圆厂少数股东分流。",
+      risk: "外部大客户迟迟不放量导致代工持续失血、服务器份额继续被对手蚕食，或现金流被迫再度融资稀释。",
+    },
+    en: {
+      oneLiner: "Core PC and server design still prints cash, but the turnaround hinges on 18A/14A foundry winning external scale.",
+      what: "America's legacy integrated chipmaker rebuilding itself into a Western leading-edge foundry alternative to TSMC.",
+      money: "Product design generates solid operating cash, currently masked by heavy foundry depreciation and yield ramp losses.",
+      watch: "18A/14A external customer tape-outs, EMIB-T advanced packaging wins, and SCIP joint-venture minority leakage.",
+      risk: "Foundry losses persisting without anchor customers, further x86 server share loss, or fresh balance-sheet dilution.",
+    },
+  },
+  catl: {
+    zh: {
+      oneLiner: "十一倍市盈率买全球动力与储能电池绝对霸主，穿透单季现金流波动与双税迷雾后优选低折价的 A 股。",
+      what: "全球市占率第一的动力电池与储能电池龙头，靠极致规模、研发迭代和全链条成本控制统治行业。",
+      money: "靠单位瓦时超额毛利赚取稳健自由现金流，叠加欧洲建厂、北美技术授权与二百至四百亿注销回购。",
+      watch: "海外高毛利订单占比、储能电芯出货增速、碳酸锂价格波动，以及 A 股相对港股的折价变化。",
+      risk: "国内车企价格战向上游传导挤压单位盈利、欧美关税与地缘壁垒升级，或新技术路线颠覆现有产能。",
+    },
+    en: {
+      oneLiner: "Global EV and storage battery leader at 11x earnings—Buy A / Avoid H for a 6.5%–7.5% shareholder return.",
+      what: "The world's #1 EV and grid-storage battery maker anchored by scale, chemistry leadership, and cost discipline.",
+      money: "Superior profit-per-Wh across EV and ESS batteries funds overseas plants, US LRS licensing, and ¥20–40B buybacks.",
+      watch: "Overseas mix expansion, grid-storage shipment growth, lithium cost swings, and the A/H valuation spread.",
+      risk: "Automaker price wars squeezing per-Wh margins, tougher Western tariffs/policy blocks, or disruptive cell chemistries.",
+    },
+  },
+  cnooc: {
+    zh: {
+      oneLiner: "不到七倍常态市盈率的深海低成本印钞机，扣清一千二百亿弃置义务后优选港股吃近七个点高股息。",
+      what: "中国最大的海上原油与天然气开采巨头，拥有全球油企里极低的桶油完全成本和持续增长的储量。",
+      money: "桶油完全成本低至三十美元以下，只要国际油价维持中枢就能稳定吐出巨额自由现金流并高比例分红。",
+      watch: "桶油完全成本控制、圭亚那与南海产量增速、布伦特油价中枢，以及港股相对 A 股的深度折价。",
+      risk: "国际油价长期跌破六十美元、单季资产减值反复，或海外资源国税费政策调整。",
+    },
+    en: {
+      oneLiner: "Low-cost deepwater cash machine at 6.6x normal P/E—deduct full ARO and Buy H / Avoid A for a 6.9% yield.",
+      what: "China's premier offshore oil and gas producer with industry-leading lifting costs and steady reserve growth.",
+      money: "Sub-$30/bbl all-in costs generate massive FCF and high dividends across normal Brent oil cycles.",
+      watch: "All-in cost per barrel, Guyana and South China Sea output growth, Brent pricing, and the H-share discount.",
+      risk: "Brent crude slumping below $60/bbl, recurring impairment charges, or windfall tax and fiscal-term shifts abroad.",
+    },
+  },
+  wuxi: {
+    zh: {
+      oneLiner: "三季营收已超去年全年且毛利率飙破五成四，基本面烈火烹油却正面撞上美国生物安全法案地缘靴子。",
+      what: "全球药物研发与生产外包一体化龙头，从早期分子发现到商业化生产全链条帮全球药企卖水。",
+      money: "靠三千八百多个分子漏斗与减重多肽、口服小分子放量赚取五成以上高毛利与充沛现金流。",
+      watch: "美国生物安全法案最终落地的受限名单与豁免缓冲期、在手订单增速，以及真实股本稀释与汇兑损益。",
+      risk: "美国客户被迫加速脱钩转单至海外对手、法案严厉程度超预期，或港股增发摊薄每股收益。",
+    },
+    en: {
+      oneLiner: "9M revenue beat all of FY25 at 54.2% gross margin, colliding head-on with US BIOSECURE geopolitical risk.",
+      what: "A global integrated CRDMO helping biopharma companies discover, develop, and manufacture small-molecule and peptide drugs.",
+      money: "A 3,863-molecule funnel plus surging GLP-1 peptide demand drive >54% gross margins and strong cash conversion.",
+      watch: "Final BIOSECURE Act implementation/grandfathering rules, backlog growth, and share-count/FX adjustments.",
+      risk: "Accelerated US customer defection to Western/Korean CDMOs, harsher-than-expected sanctions, or equity dilution.",
+    },
+  },
+  luxshare: {
+    zh: {
+      oneLiner: "不只是苹果代工之王，正借人工智能高速铜缆与德国莱尼汽车线束双引擎完成制造跃迁，港股折价两成更划算。",
+      what: "中国精密制造龙头，从消费电子声学与整机组装切入数据中心高速互连和全球汽车线束一级供应商。",
+      money: "靠极致的制造良率与大客户深度绑定赚取规模利润，同时靠并购整合打开高毛利通信与汽车新曲线。",
+      watch: "人工智能高速铜缆与光互连出货进度、千亿短期债务与自由现金流改善，以及三成联营表外利润质量。",
+      risk: "大客户砍单或关税冲击、并购整合不及预期、现金流持续承压，或短期债务滚续成本上升。",
+    },
+    en: {
+      oneLiner: "Beyond the Apple chain: AI high-speed copper and Leoni auto wiring drive the next leg—cheaper via the 20% H-share discount.",
+      what: "China's precision manufacturing leader expanding from Apple assembly into AI interconnect and Tier-1 auto harnesses.",
+      money: "High-yield scale in consumer electronics funds M&A and R&D into higher-margin datacenter copper and auto modules.",
+      watch: "AI copper/interconnect ramp, ¥102B short-term debt and FCF recovery, and quality of 30% associate profits.",
+      risk: "Apple order cuts or tariff shocks, Leoni integration drag, negative FCF persistence, or refinancing pressure.",
+    },
+  },
+  baijiu: {
+    zh: {
+      oneLiner: "低利率时代白酒是红利防御端，但必须避开后视镜高股息陷阱，只严选全国化势能最稳的头部酒企。",
+      what: "以山西汾酒与行业七强为样本的 A 股白酒严选指南，帮你在去库存周期里分清真成长与伪红利。",
+      money: "靠品牌溢价与预收账款先款后货赚取高毛利现金流，但不同价格带在经济周期里分化极大。",
+      watch: "批价与渠道库存去化、合同负债变化、真实经营现金流，以及消费税后移改革的落地节奏。",
+      risk: "商务宴请需求长期疲软导致批价倒挂、渠道压货透支业绩，或消费税改革直接挤压酒企毛利。",
+    },
+    en: {
+      oneLiner: "In a 1.55% bond-yield world, baijiu is dividend defense—dodge rearview yield traps and stick to Moutai and Fenjiu.",
+      what: "An A-share baijiu stress test across seven leaders, spotlighting Shanxi Fenjiu's all-price-tier national moat.",
+      money: "Brand pricing power and upfront dealer prepayments produce high-margin cash, though tiers diverge sharply in downturns.",
+      watch: "Wholesale bottle prices, channel inventory clearing, contract liabilities, and consumption-tax reform timing.",
+      risk: "Weak banquet demand causing price inversion, channel stuffing masking earnings decay, or adverse tax shifts.",
+    },
+  },
+  "us-h2": {
+    zh: {
+      oneLiner: "芯片板块急跌三成七不是人工智能泡沫破灭，而是五厘美债压力下的中期出清，标普估值已回到五年均值下方。",
+      what: "复盘美股下半年剧烈回调的跨板块地图，拆解利率、算力资本开支与筹码出清五层见底信号。",
+      money: "用大盘估值水位、十年美债收益率和信贷利差，判断何时该从防御切换回左侧分批布局优质科技龙头。",
+      watch: "十年美债收益率能否回落至四点五厘下方、云巨头新一年资本开支指引，以及高收益债信用利差。",
+      risk: "通胀粘性迫使利率长期停在五厘上方、云巨头集体削减算力开支，或私募信贷市场爆发连锁违约。",
+    },
+    en: {
+      oneLiner: "SOX's -37% drop is a 5%-yield mid-cycle reset, not an AI bust—SPX at 17.5x sits below its 19.7x 5-year average.",
+      what: "A cross-sector post-mortem of H2 2026's US equity drawdown and a five-signal checklist for calling the AI bottom.",
+      money: "Pairs index valuation, 10-year Treasury yields, and credit spreads to time the shift from defense back into quality tech.",
+      watch: "10Y Treasury yield cooling below 4.5%, 2027 hyperscaler CapEx guidance, and high-yield/private-credit spreads.",
+      risk: "Sticky inflation keeping yields above 5%, synchronized hyperscaler CapEx cuts, or private-credit contagion.",
+    },
+  },
 };
 
 export function plainCardOf(bookId: string, locale: Locale): PlainCard | null {
