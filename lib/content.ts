@@ -53,6 +53,19 @@ import { isrgBook } from "./books/isrg";
 import { spgiBook } from "./books/spgi";
 import { costcoBook } from "./books/costco";
 import { bookingBook } from "./books/booking";
+import { asmlBook } from "./books/asml";
+import { gevBook } from "./books/gev";
+import { amphenolBook } from "./books/amphenol";
+import { advantestBook } from "./books/advantest";
+import { crowdstrikeBook } from "./books/crowdstrike";
+import { metaBook } from "./books/meta";
+import { csuBook } from "./books/csu";
+import { wanhuaBook } from "./books/wanhua";
+import { sailunBook } from "./books/sailun";
+import { yangnongBook } from "./books/yangnong";
+import { boeBook } from "./books/boe";
+import { hikvisionBook } from "./books/hikvision";
+import { sanyBook } from "./books/sany";
 
 function draft(id: string, zh: string, en: string): Chapter {
   return { id, released: false, zh: { title: zh }, en: { title: en } };
@@ -2369,6 +2382,19 @@ export const books: Book[] = [
   spgiBook,
   costcoBook,
   bookingBook,
+  asmlBook,
+  gevBook,
+  amphenolBook,
+  advantestBook,
+  crowdstrikeBook,
+  metaBook,
+  csuBook,
+  wanhuaBook,
+  sailunBook,
+  yangnongBook,
+  boeBook,
+  hikvisionBook,
+  sanyBook,
   alibabaBook,
   shoshaBook,
   amazonBook,

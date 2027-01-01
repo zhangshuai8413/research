@@ -1074,6 +1074,234 @@ export function BookCover({ id }: { id: string }) {
     );
   }
 
+  if (id === "asml") {
+    return (
+      <Frame spine="#00A3E0" ticker="ASML">
+        <g transform="translate(0, 2)">
+          <circle cx="47" cy="41" r="18" fill="none" stroke="#00A3E0" strokeWidth="2.4" />
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#00338D"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="13.5"
+            fontWeight="800"
+            letterSpacing="0.04em"
+          >
+            ASML
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "gev") {
+    return (
+      <Frame spine="#006B5B" ticker="GEV">
+        <g transform="translate(0, 2)">
+          <polygon points="47,21 66,41 47,61 28,41" fill="none" stroke="#006B5B" strokeWidth="2.4" />
+          <path d="M49 29 L40 43 H48 L45 53 L54 39 H46 Z" fill="#006B5B" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "amphenol") {
+    return (
+      <Frame spine="#00529B" ticker="APH">
+        <g transform="translate(0, 2)">
+          <rect x="26" y="28" width="42" height="26" rx="4" fill="#00529B" />
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#ffffff"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="14.5"
+            fontWeight="800"
+            letterSpacing="0.06em"
+          >
+            APH
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "advantest") {
+    return (
+      <Frame spine="#8C1D40" ticker="6857.T">
+        <g transform="translate(0, 2)">
+          <path d="M27 54 L47 24 L67 54 Z" fill="none" stroke="#8C1D40" strokeWidth="2.8" strokeLinejoin="round" />
+          <circle cx="47" cy="44" r="4.5" fill="#8C1D40" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "crowdstrike") {
+    return (
+      <Frame spine="#E01F3D" ticker="CRWD">
+        <g transform="translate(0, 2)">
+          <path d="M26 30 L47 22 L68 30 V45 C68 54, 47 62, 47 62 C47 62, 26 54, 26 45 Z" fill="none" stroke="#E01F3D" strokeWidth="2.6" />
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#E01F3D"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="11.5"
+            fontWeight="800"
+            letterSpacing="0.03em"
+          >
+            CRWD
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "meta") {
+    return (
+      <Frame spine="#0668E1" ticker="META">
+        <g transform="translate(0, 2)">
+          <path
+            d="M32 45 C26 45, 26 35, 34 35 C40 35, 44 45, 50 45 C56 45, 60 35, 64 35 C69 35, 69 45, 62 45 C56 45, 52 35, 46 35 C40 35, 37 45, 32 45 Z"
+            fill="none"
+            stroke="#0668E1"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "csu") {
+    return (
+      <Frame spine="#1B365D" ticker="CSU.TO">
+        <g transform="translate(0, 2)">
+          <line x1="31" y1="30" x2="63" y2="30" stroke="#1B365D" strokeWidth="1.8" />
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#1B365D"
+            fontFamily="var(--font-editorial), Georgia, serif"
+            fontSize="17"
+            fontWeight="700"
+            letterSpacing="0.06em"
+          >
+            CSU
+          </text>
+          <line x1="31" y1="53" x2="63" y2="53" stroke="#9A7B3E" strokeWidth="1.5" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "wanhua") {
+    return (
+      <Frame spine="#004B87" ticker="600309">
+        <g transform="translate(0, 2)">
+          <polygon points="47,21 64,31 64,51 47,61 30,51 30,31" fill="none" stroke="#004B87" strokeWidth="2.5" />
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#004B87"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="13.5"
+            fontWeight="800"
+          >
+            WH
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "sailun") {
+    return (
+      <Frame spine="#D91E2A" ticker="601058">
+        <g transform="translate(0, 2)">
+          <circle cx="47" cy="41" r="18" fill="none" stroke={coverInk} strokeWidth="4.5" />
+          <circle cx="47" cy="41" r="8" fill="none" stroke="#D91E2A" strokeWidth="2.4" />
+          <circle cx="47" cy="41" r="3" fill="#D91E2A" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "yangnong") {
+    return (
+      <Frame spine="#15803D" ticker="600486">
+        <g transform="translate(0, 2)">
+          <path d="M31 54 C31 34, 49 23, 64 25 C62 43, 50 56, 31 54 Z" fill="#DCFCE7" stroke="#15803D" strokeWidth="2.4" />
+          <path d="M31 54 L54 33" stroke="#15803D" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "boe") {
+    return (
+      <Frame spine="#0052A5" ticker="000725">
+        <g transform="translate(0, 2)">
+          <rect x="25" y="26" width="44" height="30" rx="3" fill="none" stroke="#0052A5" strokeWidth="2.6" />
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#0052A5"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="15"
+            fontWeight="800"
+            letterSpacing="0.06em"
+          >
+            BOE
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "hikvision") {
+    return (
+      <Frame spine="#C8102E" ticker="002415">
+        <g transform="translate(0, 2)">
+          <circle cx="47" cy="41" r="18" fill="none" stroke="#C8102E" strokeWidth="2.4" />
+          <circle cx="47" cy="41" r="9" fill="#C8102E" />
+          <circle cx="47" cy="41" r="3.5" fill="#ffffff" />
+        </g>
+      </Frame>
+    );
+  }
+
+  if (id === "sany") {
+    return (
+      <Frame spine="#D6000F" ticker="600031">
+        <g transform="translate(0, 2)">
+          <circle cx="47" cy="41" r="18" fill="none" stroke="#D6000F" strokeWidth="2.6" />
+          <text
+            x="47"
+            y="46"
+            textAnchor="middle"
+            fill="#D6000F"
+            fontFamily="var(--font-ui), sans-serif"
+            fontSize="12.5"
+            fontWeight="800"
+            letterSpacing="0.04em"
+          >
+            SANY
+          </text>
+        </g>
+      </Frame>
+    );
+  }
+
   // ── Industry & Allocation Reports (Crisp Editorial Industry Icons) ────────
   if (id === "mining") {
     return (

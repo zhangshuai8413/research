@@ -62,6 +62,19 @@ export const RESEARCH_BOOK_TITLES: Record<string, string> = {
   spgi: "标普全球（SPGI）：剥离终端回归 71.9% 指数收费站，云巨头 AI 发债潮最大收税官",
   costco: "好市多（COST）：零售史上最伟大会员复利神兽，但 48.1 倍估值透支三年空间",
   booking: "Booking（BKNG）：47% 利润率与年缩股 7.5% 却仅卖 15.8 倍，被 AI 恐慌错杀的超级现金牛",
+  asml: "ASML（ASML）：提前 4 年兑现 2030 营收目标却暴跌 32%，24 倍抄底全球唯一 EUV 垄断者",
+  gev: "GE Vernova（GEV）：手握 1,970 亿积压订单的 AI 电力之王，穿透 11.9 倍表观 FCF 幻觉",
+  amphenol: "安费诺（APH）：AI 高速互连引爆 65% 营收狂飙与 30% 利润率，静待 $65–$72 回撤良机",
+  advantest: "爱德万测试（6857.T）：54% 营业利润率的 AI 芯片测试霸主暴跌 35%，25 倍左侧掘金",
+  crowdstrike: "CrowdStrike（CRWD）：439 亿吞并 Zscaler 打造全栈网安帝国，41 倍 ARR 坚决不追高",
+  meta: "Meta（META）：AI 广告单价暴涨 14% 却把 FCF 烧成负值，重资产蜕变下的 22 倍博弈",
+  csu: "Constellation Software（CSU.TO）：被 AI 恐慌错杀 21.5%，19.5 倍抄底全球软件并购百倍复利机",
+  wanhua: "万华化学（600309.SH）：净利暴增 71% 仅卖 10 倍，穿透 1,343 亿有息债迷雾",
+  sailun: "赛轮轮胎（601058.SH）：胶价暴涨砸出 24% 黄金坑，9.6 倍抄底中国轮胎出海霸主",
+  yangnong: "扬农化工（600486.SH）：零负债堡垒暴跌 38.6%，12.2 倍扣现抄底全球菊酯霸主",
+  boe: "京东方 A（000725.SZ）：腰斩 56% 遇 Q3 巨亏，322 亿现金流与折旧拐点博弈",
+  hikvision: "海康威视（002415.SZ）：扣非净利狂飙 41.5% + 应收逆势大降，AIoT 现金牛全面反转",
+  sany: "三一重工（600031.SH）：应收猛降 29% + 承诺 50% 高分红，穿透 12.8 亿扣非差",
 };
 
 export function resolveBookTitle(bookId: string): string {

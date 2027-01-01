@@ -788,6 +788,214 @@ export const plainCards: Record<string, LocalizedPlainCard> = {
       risk: "AI agents inflating traffic acquisition costs, EU DMA take-rate pressure, or a prolonged European travel downturn.",
     },
   },
+  asml: {
+    zh: {
+      oneLiner: "提前 4 年兑现 2030 营收目标却暴跌 32%：24 倍抄底全球唯一 EUV 光刻机绝对垄断者。",
+      what: "全球唯一能造极紫外（EUV / High-NA EUV）光刻机的芯片设备绝对霸主，没有第二家替代者。",
+      money: "Q3 营收 116.6 亿欧元（+55.2%）、毛利率 57.5%、剔除 Mistral AI 浮盈后核心净利仍暴涨 109.5%。",
+      watch: "2027 年 1 月底 2027 指引、新增净订单（Net Bookings）节奏，以及扣除 93 亿欧元客户预付款后的真实净现金。",
+      risk: "对华 DUV 出口与维保限制升级、台积电/三星/英特尔资本开支周期放缓，或 High-NA 交付延期。",
+    },
+    en: {
+      oneLiner: "Hit its 2030 revenue target four years early yet fell 32%—buy the world's sole EUV lithography monopoly at 24.2x FY27E.",
+      what: "The world's sole supplier of EUV and High-NA EUV lithography machines essential for leading-edge AI chips.",
+      money: "Q3 revenue surged +55.2% to €11.66B at 57.5% gross margin, with core net income up +109.5% ex-Mistral AI gains.",
+      watch: "Late-Jan 2027 guidance, quarterly net bookings cadence, and strict net cash after deducting €9.3B customer prepayments.",
+      risk: "Tighter China DUV/service export curbs, foundry CapEx pauses at TSMC/Samsung/Intel, or High-NA ramp delays.",
+    },
+  },
+  gev: {
+    zh: {
+      oneLiner: "手握 1,970 亿美元积压订单的 AI 电力之王，穿透 11.9 倍表观现金流幻觉后静待 $700–$780 击球。",
+      what: "从通用电气分拆出的重型燃气轮机（122 GW 积压）与高压电网设备全球霸主，直接卡位 AI 算力供电瓶颈。",
+      money: "Q3 订单暴增 96% 至 290 亿、调整后 EBITDA 率跳升至 15.4%，但全年 160–170 亿 FCF 含超百亿槽位预付款浮存金。",
+      watch: "2027 年 1 月底燃机交期与电价指引、海上风电亏损收口进度，以及翻倍至 200 亿美元的股票回购执行。",
+      risk: "剔除预付款后常态 FCF 估值仍有 33–36 倍，若北美数据中心并网放缓或预付款逆转，估值弹性承压。",
+    },
+    en: {
+      oneLiner: "AI power king with a $197B backlog—look past the 11.9x headline FCF illusion (>$10B prepayments) and wait for $700–$780.",
+      what: "Global leader in heavy gas turbines (122 GW backlog) and high-voltage grid gear powering AI data centers.",
+      money: "Q3 orders surged +96% to $29B with 15.4% Adj EBITDA margin, though $16–17B FY26 FCF includes >$10B slot prepayments.",
+      watch: "Late-Jan 2027 turbine pricing/lead-time guide, offshore-wind loss wrap-up, and execution of the doubled $20B buyback.",
+      risk: "Normalized ex-prepayment FCF still trades at 33–36x; any data-center grid delay or prepayment unwind hits multiples.",
+    },
+  },
+  amphenol: {
+    zh: {
+      oneLiner: "AI 高速互连引爆 65% 营收狂飙与 30% 创纪录利润率，20 年 30 倍并购机器静待 $65–$72 回撤。",
+      what: "全球高速铜缆/背板连接器与传感器霸主，以 200+ 极度去中心化事业部与精准并购（康普等）闻名。",
+      money: "Q3 营收 102 亿美元（有机 +37%）、调整后营利率冲破 30%，净负债仅 1.0 倍 EBITDA 并新批 40 亿美元回购。",
+      watch: "康普（CommScope）51 亿美元并购整合协同、30% 高利润率可持续性，以及铜缆与 CPO 光互连演进边界。",
+      risk: "利润率显著高于 20%–22% 历史中枢，若 AI 机柜互连增速放缓，23.6 倍前瞻估值面临均值回归。",
+    },
+    en: {
+      oneLiner: "AI high-speed interconnects sparked +65% revenue growth and a record 30% margin—wait for a $65–$72 pullback.",
+      what: "Global leader in high-speed connectors and sensors built on 200+ decentralized units and disciplined M&A.",
+      money: "Q3 revenue hit $10.2B (+37% organic) at ~30% Non-GAAP OPM with 1.0x net debt/EBITDA and a new $4B buyback.",
+      watch: "CommScope ($5.1B) integration synergies, defending 30% OPM vs 20%–22% history, and copper-to-optical transition pace.",
+      risk: "Margin normalization if AI rack interconnect growth cools from peak levels.",
+    },
+  },
+  advantest: {
+    zh: {
+      oneLiner: "54% 营业利润率的 AI 芯片测试霸主暴跌 35%：剔除 570 亿投资浮盈后 25.3 倍左侧掘金。",
+      what: "全球 AI GPU 与 HBM4 芯片测试机台绝对霸主，单颗先进 AI 芯片复杂度翻倍直接拉长测试机台时长。",
+      money: "上半财年营收 8,452 亿日元（+60.5%）、Q2 营利率冲上 55.9%，严口径净现金超 3,700 亿日元。",
+      watch: "2027 年 1 月底 Q3 业绩验证 1.86 万亿全年指引、3,524 亿高存货周转，以及英伟达 Rubin 测试机订单。",
+      risk: "高存货叠加周期顶部高利润率，若 AI 芯片测试需求阶段性消化或泰瑞达（TER）抢单，盈利弹性大。",
+    },
+    en: {
+      oneLiner: "Down 35% despite a 54% operating margin—buy the AI GPU and HBM4 chip-testing leader at 25.3x FY27E core P/E.",
+      what: "Global #1 supplier of automated test equipment (ATE) for AI GPUs and HBM4 memory.",
+      money: "1H revenue rose +60.5% to ¥845.2B at 54.0% OPM (Q2 55.9%), with ¥370B+ strict net cash ex-¥57B revaluation gain.",
+      watch: "Late-Jan 2027 Q3 print vs ¥1.86T FY26 guide, ¥352.4B inventory turnover, and Rubin-gen tester orders.",
+      risk: "High inventory and peak margins expose earnings if AI chip testing demand pauses or Teradyne gains share.",
+    },
+  },
+  crowdstrike: {
+    zh: {
+      oneLiner: "439 亿全股吞并 Zscaler 打造全栈网安帝国，但 41 倍 ARR / 145 倍 FCF 泡沫严重坚决不追高。",
+      what: "全球终端与云网络安全领军平台（Falcon），通过 439 亿美元全股收购 Zscaler 打造零信任全栈霸主。",
+      money: "Q3 ARR 达 62.6 亿（+27% 连续五季加速）、净新增 ARR 4.19 亿（+58%），但备考市值高达 3,240 亿美元。",
+      watch: "Zscaler 整合进度、扣除高额股权激励后的真实自由现金流，以及能否回调至 $170–$200 合理区间。",
+      risk: "41 倍 ARR 与超 200 倍扣 SBC 自由现金流估值零容错，任何增速放缓或并购摩擦都可能引发腰斩级回调。",
+    },
+    en: {
+      oneLiner: "$43.9B all-stock Zscaler buyout builds a cyber empire, but 41x ARR / 145x FCF is a severe bubble—do not chase.",
+      what: "Global cybersecurity platform leader (Falcon) merging with Zscaler to unite endpoint and zero-trust network security.",
+      money: "Q3 ARR hit $6.26B (+27%, 5th straight acceleration), yet pro-forma ~$324B market cap implies >200x ex-SBC FCF.",
+      watch: "Zscaler integration execution, ex-SBC free cash flow conversion, and a pullback toward $170–$200.",
+      risk: "Zero margin of safety at 41x ARR; any integration hiccup or growth deceleration risks severe multiple compression.",
+    },
+  },
+  meta: {
+    zh: {
+      oneLiner: "AI 广告单价暴涨 14% 却把自由现金流烧成负值：重资产蜕变下的 22 倍博弈，静待 $590–$650 买区。",
+      what: "全球最大社交广告帝国（Facebook / Instagram / WhatsApp），正砸千亿级资本开支转型重资产 AI 算力巨头。",
+      money: "Q3 营收 646 亿美元（+26.1%）、员工裁减 15%、剔除 98.9 亿和解费核心营利率 35.4%，但 349 亿单季 CapEx 令 FCF 转负。",
+      watch: "2027 年初资本开支指引是否见顶、净债务 296.4 亿美元扩张节奏，以及 Reality Labs 百亿亏损边界。",
+      risk: "资本开支失控把轻资产印钞机变成重折旧机器，若广告增速回落将同时遭遇利润率与估值双杀。",
+    },
+    en: {
+      oneLiner: "AI lifted ad pricing +14% while $34.9B Q3 CapEx turned FCF negative—wait for $590–$650 amid its heavy-asset pivot.",
+      what: "Global social-ad leader (Facebook, Instagram, WhatsApp) spending heavily to build frontier AI compute infrastructure.",
+      money: "Q3 revenue rose +26.1% to $64.6B with 35.4% core OPM (ex-$9.89B settlement), but CapEx flipped FCF to -$2.12B and net debt to -$29.6B.",
+      watch: "Early-2027 CapEx ceiling, net-debt trajectory, and Reality Labs loss containment.",
+      risk: "Runaway AI depreciation compressing margins if ad-pricing momentum cools.",
+    },
+  },
+  csu: {
+    zh: {
+      oneLiner: "被 AI 恐慌错杀 21.5%：19.5 倍抄底全球垂直软件并购百倍复利机，有机正增长证伪颠覆论。",
+      what: "全球最传奇的垂直行业软件（VMS）永续小额并购平台，旗下掌握数百家极高粘性的行业刚需软件公司。",
+      money: "Q3 营收 35 亿美元（+19%、有机增速 +2%–4% 证伪 AI 替代）、单季自由现金流 6.98 亿（为 GAAP 净利 3.3 倍）。",
+      watch: "年度并购资本投放规模、有机维护费零流失率，以及 AI 编程工具反而帮旗下软件降本增效的利润率拐点。",
+      risk: "百亿体量下资本再投资回报率（ROIIC）自然衰减，或极端 AI 颠覆冲击小众垂直软件护城河。",
+    },
+    en: {
+      oneLiner: "Unfairly sold off 21.5% on AI fears—buy the legendary vertical-software serial acquirer at ~19.5x FY27E EV/FCFA2S.",
+      what: "The world's premier vertical market software (VMS) permanent-capital compounder owning hundreds of sticky niche apps.",
+      money: "Q3 revenue grew +19% to US$3.5B (+2%–4% organic, refuting AI disruption) with US$698M FCF (3.3x GAAP net income).",
+      watch: "Annual M&A capital deployment pace, zero-churn maintenance retention, and AI-driven R&D margin expansion.",
+      risk: "Gradual ROIIC moderation at larger scale, or AI eroding niche software switching costs.",
+    },
+  },
+  wanhua: {
+    zh: {
+      oneLiner: "前三季归母净利暴增 71% 仅卖 10.3 倍，穿透 1,343 亿有息债迷雾后左侧逢低配置。",
+      what: "全球聚氨酯（MDI 份额超 30% 全球第一）与精细化工成本霸主，手握烟台/宁波/福建一体化化工帝国。",
+      money: "9M 2026 归母净利 156.58 亿（+71%，扣非纯度 97.9%），但有息负债飙至 1,343 亿（严口径净债 878.6 亿）压制分红与估值。",
+      watch: "2027 年 3–4 月年报资本开支是否见顶、有息负债 1,500 亿红线、分红率能否提至 40%+ 及 MDI 价差。",
+      risk: "重资本扩张不止吞噬自由现金流、石化与电池材料转固后持续亏损拖累 ROE，或全球需求衰退。",
+    },
+    en: {
+      oneLiner: "Net profit surged +71% yet trades at 10.3x P/E—accumulate on dips while watching RMB 134.3B interest-bearing debt.",
+      what: "Global #1 MDI producer (>30% share) and lowest-cost integrated polyurethane and fine-chemical titan.",
+      money: "9M26 net profit jumped +71% to RMB 15.66B (97.9% core purity), but RMB 87.9B strict net debt caps its 2.05% yield and multiple.",
+      watch: "FY26 annual report for CapEx peaking, debt staying below RMB 150B, payout rising >40%, and MDI spreads.",
+      risk: "Unchecked CapEx draining FCF, petrochemical/battery-material depreciation drag, or a global manufacturing downturn.",
+    },
+  },
+  sailun: {
+    zh: {
+      oneLiner: "天然胶暴涨压低 Q3 利润砸出 24% 黄金坑：9.6 倍抄底液体黄金 + 四大海外基地轮胎霸主。",
+      what: "中国轮胎出海绝对龙头，凭独家“液体黄金”技术与越/柬/印/墨四大海外基地规避欧美双反关税。",
+      money: "9M 2026 营收逆势大增 11.96% 至 308.85 亿、扣非纯度 95.7%，2027E 盈利修复至 43 亿对应仅 9.6 倍市盈率。",
+      watch: "天然橡胶期货高位回落节奏、2027 年 4 月一季报毛利环比反转，以及印尼/墨西哥基地与 63 寸巨胎放量。",
+      risk: "美国对东南亚/墨西哥同步加征极端高关税，或橡胶长期高位导致提价受阻、毛利率连破 20%。",
+    },
+    en: {
+      oneLiner: "Rubber-price spikes drove a 24% pullback to 9.6x FY27E P/E—buy China's global tire leader with four overseas plants.",
+      what: "China's #1 overseas tire champion combining proprietary Liquid Gold tech with Vietnam, Cambodia, Indonesia, and Mexico hubs.",
+      money: "9M26 revenue grew +11.96% to RMB 30.89B (95.7% core purity); FY27E rebound to RMB 4.3B implies just 9.6x P/E.",
+      watch: "Natural rubber price easing, Q1 2027 gross margin inflection, and Indonesia/Mexico/giant-OTR tire ramp.",
+      risk: "Sweeping >35% US tariffs across all four overseas hubs, or prolonged rubber inflation pushing gross margin below 20%.",
+    },
+  },
+  yangnong: {
+    zh: {
+      oneLiner: "零负债钢铁堡垒暴跌 38.6% 至 1.79 倍市净率：扣现 12.2 倍抄底全球菊酯原药霸主。",
+      what: "全球拟除虫菊酯杀虫剂原药绝对龙头，背靠先正达集团，辽宁葫芦岛百亿级新基地正步入放量期。",
+      money: "9M 2026 归母净利 10.56 亿企稳转正，负债率仅 34.7%、有息债仅 2 亿、严口径净现金 16.04 亿。",
+      watch: "2027 年春耕联苯菊酯/功夫菊酯原药报价拐头、葫芦岛一期跨越折旧盈亏点，以及先正达定制订单落地。",
+      risk: "全球农化去库证伪、印度原药厂低价倾销抢占欧美份额，或新基地环保与产能爬坡受阻。",
+    },
+    en: {
+      oneLiner: "A near-zero-debt fortress down 38.6% to 1.79x P/B—buy the global pyrethroid leader at 12.2x ex-cash FY27E P/E.",
+      what: "Global #1 pyrethroid insecticide producer backed by Syngenta, scaling a new multi-billion Huludao chemical base.",
+      money: "9M26 net profit stabilized at RMB 1.06B with 34.7% debt ratio, only RMB 200M interest-bearing debt, and RMB 1.60B net cash.",
+      watch: "Spring 2027 agrochemical restocking quotes, Huludao Phase 1 turning profitable past depreciation, and Syngenta orders.",
+      risk: "Extended agrochemical destocking, Indian generic dumping, or Huludao ramp/environmental delays.",
+    },
+  },
+  boe: {
+    zh: {
+      oneLiner: "腰斩 56% 遇 Q3 近 10 亿亏损砸出 1.16 倍市净率情绪底：322 亿经营现金流与 LCD 折旧拐点博弈。",
+      what: "中国 LCD 双寡头之一，掌控全球超 70% 电视面板产能，同时推进成都 630 亿 8.6 代 AMOLED 产线。",
+      money: "旧高世代 LCD 折旧已过 2025 峰值转下行，9M 2026 经营现金流高达 322.12 亿，但短期受存储涨价与金融浮亏冲击。",
+      watch: "2027 年 2 月 72% 控产能否稳住 3 月面板报价、4 月年报折旧降幅与 8.6 代 OLED 资本开支纪律。",
+      risk: "寡头按需生产同盟破裂、存储芯片长期暴涨扼杀电视/手机出货，或 8.6 代 OLED 陷入长期亏损折旧黑洞。",
+    },
+    en: {
+      oneLiner: "Down 56% to 1.16x P/B after a Q3 loss—a speculative bottom play on RMB 32.2B OCF and peaking LCD depreciation.",
+      what: "Global LCD display giant (>70% China duopoly share in TV panels) building a RMB 63B Gen-8.6 AMOLED fab.",
+      money: "Legacy LCD depreciation peaked in 2025, supporting RMB 32.2B 9M OCF despite Q3 memory-cost and fair-value hits.",
+      watch: "72% Feb utilization cuts holding March panel prices, FY26 depreciation decline, and Gen-8.6 OLED CapEx discipline.",
+      risk: "Panel-maker utilization discipline breaking, prolonged memory inflation hurting TV/phone demand, or OLED losses.",
+    },
+  },
+  hikvision: {
+    zh: {
+      oneLiner: "扣非净利狂飙 41.5% 创五年新高 + 应收账款逆势大降 14.5 亿，AIoT 高息现金牛全面反转。",
+      what: "全球物联感知与安防绝对霸主，正凭观澜大模型与机器人、汽车电子、热成像创新业务跃迁为 AIoT 龙头。",
+      money: "9M 2026 营收 +12.6%、归母 +38.55%（纯度 98.3%），应收压降至 283.66 亿，前瞻股息率冲向 3.8%–4.2%。",
+      watch: "2027 年 2 月业绩快报破 180 亿、4 月年报分红提振与应收继续瘦身，以及机器人/汽车电子盈利释放。",
+      risk: "地方财政回款再度恶化令应收反弹破 330 亿、国内安防重启价格战，或欧美二次制裁波及非美新兴市场。",
+    },
+    en: {
+      oneLiner: "Core net profit surged +41.5% to a 5-year high while receivables shrank RMB 1.45B—a high-yield AIoT turnaround.",
+      what: "Global #1 AIoT and security-sensing leader expanding via Guanlan AI models, robotics, automotive electronics, and thermal imaging.",
+      money: "9M26 revenue rose +12.6% and net profit +38.55% (98.3% core purity) with a ~3.8%–4.2% forward dividend yield.",
+      watch: "Feb 2027 preliminary earnings (>RMB 18B), April dividend hike, continued receivable reduction, and innovation-unit profits.",
+      risk: "Receivables rebounding past RMB 33B, renewed domestic price wars, or secondary sanctions hitting emerging markets.",
+    },
+  },
+  sany: {
+    zh: {
+      oneLiner: "应收猛砍 29% 重回 158 亿净现金 + 承诺 2027 分红 ≥50%，穿透 12.8 亿扣非差后左侧布局。",
+      what: "中国工程机械绝对龙头，熬过国内地产低谷后海外高毛利占比超 60%，借电动化与性价比对标卡特彼勒。",
+      money: "9M 2026 营收 +18.6%、毛利率 27.99%、应收骤降 72.58 亿，但归母 80 亿含 12.8 亿非经常收益须扣水分估值。",
+      watch: "2027 年春季挖机内外销增速、4 月年报扣非净利增速反超表观，以及 2027 年 12% ROE 与 50% 分红兑现。",
+      risk: "海外增速骤降至个位数、新兴市场汇率动荡、国内重演零首付价格战，或 50% 分红承诺落空。",
+    },
+    en: {
+      oneLiner: "Receivables plunged 29% back to RMB 15.8B net cash with a ≥50% FY27 payout pledge—buy while watching the RMB 1.28B non-core gap.",
+      what: "China's #1 construction machinery giant with >60% overseas high-margin revenue challenging Caterpillar via electrification.",
+      money: "9M26 revenue rose +18.6% at 27.99% gross margin with RMB 15.8B net cash, though core profit (RMB 6.72B) trailed headline (RMB 8.00B).",
+      watch: "Spring 2027 excavator sales, core profit outgrowing headline in April's report, and 12% ROE / ≥50% payout execution.",
+      risk: "Overseas growth stalling, EM currency shocks, renewed zero-down-payment price wars, or missed dividend commitments.",
+    },
+  },
 };
 
 export function plainCardOf(bookId: string, locale: Locale): PlainCard | null {

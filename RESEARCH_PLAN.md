@@ -229,6 +229,19 @@
 | P1 | `spgi.ts`（标普全球 SPGI） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
 | P1 | `costco.ts`（好市多 COST） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
 | P1 | `booking.ts`（Booking BKNG） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `asml.ts`（ASML） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `gev.ts`（GE Vernova GEV） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `amphenol.ts`（安费诺 APH） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `advantest.ts`（爱德万测试 6857.T） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `crowdstrike.ts`（CrowdStrike CRWD） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `meta.ts`（Meta META） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `csu.ts`（Constellation Software CSU.TO） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `wanhua.ts`（万华化学 600309.SH） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 3 章 `deepDives`，`tsc` 通过） |
+| P1 | `sailun.ts`（赛轮轮胎 601058.SH） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `yangnong.ts`（扬农化工 600486.SH） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `boe.ts`（京东方 A 000725.SZ） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `hikvision.ts`（海康威视 002415.SZ） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
+| P1 | `sany.ts`（三一重工 600031.SH） | 待试读 | [x] | [ ] | [ ] | [ ] | 2026-12-31 完成中文网页书（5 章 + 2 章 `deepDives`，`tsc` 通过） |
 
 ### T2 存量书库（13 本，均已中英双语稳定，列为第三批按需补齐 `ja`/`ko`）
 
