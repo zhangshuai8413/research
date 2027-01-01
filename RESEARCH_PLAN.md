@@ -456,9 +456,9 @@ hynix/yangtze/fuyao 需补齐 en、ja、ko；moutai 仅补 ja、ko；alibaba 需
 - [ ] **G7-3 · 扩充全站四语专业术语词典（`lib/glossary.ts` · `zh` / `en` / `ja` / `ko`）· P1**
   - 补充 Sprint 5–9 新行业高频专业词（`EUV`、`High-NA EUV`、`EDA`、`Take-or-Pay`、`ARR`、`NDR`、`MDI`、`VMS`、`8.6 代 OLED`、`净息差`、`拨备覆盖率`、`达芬奇机器人`、`长协煤`、`双反关税`等），并将 `en`（当前 67 条）、`ja`/`ko`（当前各 39 条）核心财经高频词条扩充至 ≥100 条对齐体验。
 - [ ] **G7-4 · 听书文稿（`audioScript`）全库分批补齐（`lib/books/*.ts` · 先中文后多语）· P1/P2**
-  - 当前进度：已完成 `nvda.ts` + **第一批高流量 12 强全数收官（12/12）**（2027-01-01：Batch 1 `tsmc`/`apple`/`microsoft` 21 章 + Batch 2 `tencent`/`alibaba`/`broadcom` 19 章 + Batch 3 `lilly`/`asml`/`moutai` 20 章 + Batch 4 `shosha` 4 章/`hynix` 6 章/`micron` 6 章）+ **第二批首批 3 本**（2027-01-01：`amazon` 9 章/`amd` 9 章/`meta` 5 章），累计新增 15 本共 99 章中文 `zh.audioScript`（`tsc` 0 报错）；第二批剩余 58 本按每批 ~6 家推进。
+  - 当前进度：已完成 `nvda.ts` + **第一批高流量 12 强全数收官（12/12）**（2027-01-01：Batch 1 `tsmc`/`apple`/`microsoft` 21 章 + Batch 2 `tencent`/`alibaba`/`broadcom` 19 章 + Batch 3 `lilly`/`asml`/`moutai` 20 章 + Batch 4 `shosha` 4 章/`hynix` 6 章/`micron` 6 章）+ **第二批前 9 本（9/61）**（2027-01-01：`amazon` 9 章/`amd` 9 章/`meta` 5 章 + Batch 5 `jpm` 5 章/`visa` 5 章/`hkex` 5 章/`meituan` 4 章/`catl` 9 章/`zijin` 9 章），累计新增 21 本共 136 章中文 `zh.audioScript`（`tsc` 0 报错）；第二批剩余 52 本按每批 ~6 家推进。
   - **第一批（高流量 12 强 · ✅ 12/12 收官）**：`tsmc`、`apple`、`microsoft`、`tencent`、`alibaba`、`broadcom`、`lilly`、`asml`、`moutai`、`shosha`、`hynix`、`micron`
-  - **第二批（其余 61 本 · 进行中 3/61）**：已完成 `amazon`、`amd`、`meta`；先补中文 `zh.audioScript`（每章 3–4 段自然口播，数字口语化、跳过密表符号），再按需补 `en` / `ja` / `ko` 对应 `audioScript`。
+  - **第二批（其余 61 本 · 进行中 9/61）**：已完成 `amazon`、`amd`、`meta`、`jpm`、`visa`、`hkex`、`meituan`、`catl`、`zijin`；先补中文 `zh.audioScript`（每章 3–4 段自然口播，数字口语化、跳过密表符号），再按需补 `en` / `ja` / `ko` 对应 `audioScript`。
 
 **提示词 G7-1 & G7-2（复制发给 Gemini Task，建议分批：先跑 G7-1 13 本中英，再分 2–3 批跑 G7-2 44 本日韩）：**
 ```text
