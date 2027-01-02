@@ -14,7 +14,9 @@ import type {
   RecentVisit,
   RecentVisitPage,
   TechEnvironmentInsights,
+  VisitorAccountInfo,
   VisitorActionItem,
+  VisitorDeviceRecord,
   VisitorIpRecord,
 } from "./types";
 
@@ -602,12 +604,19 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     if (!parentActor.has(root)) parentActor.set(root, root);
     return root;
   };
+  const actorPriority = (id: string): number => {
+    if (id.startsWith("uid:")) return 3;
+    if (id.startsWith("vid:")) return 2;
+    return 1;
+  };
   const unionActors = (a: string, b: string) => {
     const ra = findActor(a);
     const rb = findActor(b);
     if (ra === rb) return;
-    // Prefer persistent vid:* as canonical root over sess:*
-    if (rb.startsWith("vid:") && !ra.startsWith("vid:")) {
+    // Never merge two distinct authenticated Google accounts even if they share a device or IP
+    if (ra.startsWith("uid:") && rb.startsWith("uid:")) return;
+    // Prefer canonical authenticated account uid:* > persistent vid:* > sess:*
+    if (actorPriority(rb) > actorPriority(ra)) {
       parentActor.set(ra, rb);
     } else {
       parentActor.set(rb, ra);
@@ -615,6 +624,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
   };
 
   const sessionActorMap = new Map<string, string>();
+  const accountByUidActor = new Map<string, VisitorAccountInfo>();
   const ipFpAnchor = new Map<string, string>();
   const cityFpAnchor = new Map<string, { actor: string; ts: number }>();
   const proxyBridgeFpAnchor = new Map<string, { actor: string; ts: number; isProxy: boolean }>();
@@ -624,6 +634,36 @@ export async function summarizeRange(appId: string, from: string, to: string): P
   for (const event of allEvents) {
     const actor = resolveRawActor(event);
     findActor(actor);
+
+    const authUserId =
+      typeof event.meta?.authUserId === "string" && event.meta.authUserId.trim()
+        ? event.meta.authUserId.trim()
+        : undefined;
+    if (authUserId) {
+      const uidActor = `uid:${authUserId}`;
+      findActor(uidActor);
+      unionActors(uidActor, actor);
+      const email =
+        typeof event.meta?.authUserEmail === "string" && event.meta.authUserEmail.trim()
+          ? event.meta.authUserEmail.trim()
+          : undefined;
+      const name =
+        typeof event.meta?.authUserName === "string" && event.meta.authUserName.trim()
+          ? event.meta.authUserName.trim()
+          : undefined;
+      const provider =
+        typeof event.meta?.authProvider === "string" && event.meta.authProvider.trim()
+          ? event.meta.authProvider.trim()
+          : undefined;
+      const prevAcc = accountByUidActor.get(uidActor);
+      accountByUidActor.set(uidActor, {
+        userId: authUserId,
+        provider: provider || prevAcc?.provider,
+        email: email || prevAcc?.email,
+        name: name || prevAcc?.name,
+      });
+    }
+
     const prevSessActor = sessionActorMap.get(event.sessionId);
     if (prevSessActor) {
       unionActors(prevSessActor, actor);
@@ -735,7 +775,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     }
 
     if (event.type === "pageview") {
-      const src = parseSource(event.referrer, event.path, event.ua);
+      const src = parseSource(event.referrer, event.path, event.ua, appId, event.meta);
       const srcRow = sourceMap.get(src) ?? { views: 0, sessions: new Set<string>() };
       srcRow.views += 1;
       srcRow.sessions.add(event.sessionId);
@@ -1025,11 +1065,39 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     }
   }
 
+  type DeviceBucket = {
+    deviceLabel: string;
+    osLabel: string;
+    browser: string;
+    appHost?: string;
+    deviceFp?: string;
+    screen?: string;
+    ip: string;
+    location: string;
+    isp?: string;
+    isProxy?: boolean;
+    sessions: Set<string>;
+    viewCount: number;
+    firstTs: number;
+    lastTs: number;
+    ips: Set<string>;
+  };
+
+  const resolveDeviceBucketKey = (event: AnalyticsEvent, tech: ParsedDeviceProfile): string => {
+    if (tech.deviceFp && tech.fpConfidence && tech.fpConfidence !== "low") {
+      return `fp:${tech.deviceFp}`;
+    }
+    const label = tech.hardwareLabel || parseDevice(event.ua);
+    const host = tech.appHost || tech.browser;
+    return `dev:${label}::${tech.osLabel}::${host}`;
+  };
+
   const visitorBuckets = new Map<
     string,
     {
       visitorKey: string;
       latest: AnalyticsEvent;
+      latestDeviceKey: string;
       richestMetaEvent?: AnalyticsEvent;
       events: AnalyticsEvent[];
       sessions: Set<string>;
@@ -1044,18 +1112,23 @@ export async function summarizeRange(appId: string, from: string, to: string): P
       externalSource?: string;
       nonInternalSource?: string;
       ipMap: Map<string, VisitorIpRecord>;
+      deviceMap: Map<string, DeviceBucket>;
       rawActors: Set<string>;
     }
   >();
 
   for (const event of sortedPageviews) {
     const visitorKey = resolveVisitorKey(event);
+    const evTech =
+      parsedPageviewCache.get(event) ?? parseDetailedDevice(event.ua, event.meta, event.location);
+    const devKey = resolveDeviceBucketKey(event, evTech);
 
     let bucket = visitorBuckets.get(visitorKey);
     if (!bucket) {
       bucket = {
         visitorKey,
         latest: event,
+        latestDeviceKey: devKey,
         richestMetaEvent: event.meta ? event : undefined,
         events: [],
         sessions: new Set<string>(),
@@ -1067,10 +1140,12 @@ export async function summarizeRange(appId: string, from: string, to: string): P
         totalStayMs: 0,
         stayKeys: new Set<string>(),
         ipMap: new Map<string, VisitorIpRecord>(),
+        deviceMap: new Map<string, DeviceBucket>(),
         rawActors: new Set<string>(),
       };
       visitorBuckets.set(visitorKey, bucket);
     } else if (
+      devKey === bucket.latestDeviceKey &&
       event.meta &&
       (!bucket.richestMetaEvent?.meta ||
         Object.keys(event.meta).length > Object.keys(bucket.richestMetaEvent.meta).length)
@@ -1082,9 +1157,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
     const ipVal = event.ip || "—";
     const locVal = event.location || "未知地域";
     const ipRecordKey = `${event.ipHash || ipVal}::${locVal}`;
-    if (!bucket.ipMap.has(ipRecordKey) && bucket.ipMap.size < 10) {
-      const evTech =
-        parsedPageviewCache.get(event) ?? parseDetailedDevice(event.ua, event.meta, event.location);
+    if (!bucket.ipMap.has(ipRecordKey) && bucket.ipMap.size < 12) {
       bucket.ipMap.set(ipRecordKey, {
         ip: ipVal,
         location: locVal,
@@ -1092,6 +1165,42 @@ export async function summarizeRange(appId: string, from: string, to: string): P
         isProxy: evTech.isProxySuspected,
         lastTs: event.ts,
       });
+    }
+
+    let devBucket = bucket.deviceMap.get(devKey);
+    if (!devBucket) {
+      devBucket = {
+        deviceLabel: evTech.hardwareLabel || parseDevice(event.ua),
+        osLabel: evTech.osLabel,
+        browser: evTech.browser,
+        appHost: evTech.appHost,
+        deviceFp: evTech.deviceFp,
+        screen: evTech.screen,
+        ip: ipVal,
+        location: locVal,
+        isp: evTech.isp,
+        isProxy: evTech.isProxySuspected,
+        sessions: new Set<string>([event.sessionId]),
+        viewCount: 1,
+        firstTs: event.ts,
+        lastTs: event.ts,
+        ips: new Set<string>(ipVal !== "—" ? [ipVal] : []),
+      };
+      bucket.deviceMap.set(devKey, devBucket);
+    } else {
+      devBucket.sessions.add(event.sessionId);
+      devBucket.viewCount += 1;
+      if (event.ts < devBucket.firstTs) devBucket.firstTs = event.ts;
+      if (event.ts > devBucket.lastTs) {
+        devBucket.lastTs = event.ts;
+        devBucket.ip = ipVal;
+        devBucket.location = locVal;
+        if (evTech.isp) devBucket.isp = evTech.isp;
+        devBucket.isProxy = evTech.isProxySuspected;
+      }
+      if (!devBucket.screen && evTech.screen) devBucket.screen = evTech.screen;
+      if (!devBucket.isp && evTech.isp) devBucket.isp = evTech.isp;
+      if (ipVal !== "—" && devBucket.ips.size < 6) devBucket.ips.add(ipVal);
     }
 
     bucket.events.push(event);
@@ -1133,7 +1242,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
           : pageScroll;
     }
 
-    const src = parseSource(event.referrer, event.path, event.ua);
+    const src = parseSource(event.referrer, event.path, event.ua, appId, event.meta);
     if (!bucket.externalSource && src !== "站内跳转" && src !== "直接访问") {
       bucket.externalSource = src;
     }
@@ -1161,6 +1270,27 @@ export async function summarizeRange(appId: string, from: string, to: string): P
         .sort((a, b) => b.ts - a.ts)
         .slice(0, 20);
       const ipHistory = Array.from(bucket.ipMap.values()).sort((a, b) => b.lastTs - a.lastTs);
+      const account = accountByUidActor.get(bucket.visitorKey);
+      const deviceLogins: VisitorDeviceRecord[] = Array.from(bucket.deviceMap.values())
+        .sort((a, b) => b.lastTs - a.lastTs)
+        .slice(0, 10)
+        .map((d) => ({
+          deviceLabel: d.deviceLabel,
+          osLabel: d.osLabel,
+          browser: d.browser,
+          appHost: d.appHost,
+          deviceFp: d.deviceFp,
+          screen: d.screen,
+          ip: d.ip,
+          location: d.location,
+          isp: d.isp,
+          isProxy: d.isProxy,
+          sessionCount: d.sessions.size,
+          viewCount: d.viewCount,
+          firstTs: d.firstTs,
+          lastTs: d.lastTs,
+          ips: d.ips.size > 1 ? Array.from(d.ips) : undefined,
+        }));
       return {
         ts: event.ts,
         path: event.path,
@@ -1171,7 +1301,7 @@ export async function summarizeRange(appId: string, from: string, to: string): P
         source:
           bucket.externalSource ||
           bucket.nonInternalSource ||
-          parseSource(event.referrer, event.path, event.ua),
+          parseSource(event.referrer, event.path, event.ua, appId, event.meta),
         staySec: Math.round(bucket.totalStayMs / 1000),
         scrollPct: bucket.maxScrollPct,
         visitCount: bucket.events.length,
@@ -1184,6 +1314,8 @@ export async function summarizeRange(appId: string, from: string, to: string): P
         rawUa: event.ua || metaSource.ua,
         ipHistory,
         unifiedIdentities: bucket.rawActors.size > 1 ? bucket.rawActors.size : undefined,
+        account,
+        deviceLogins: deviceLogins.length ? deviceLogins : undefined,
         actions: visitorActions.length ? visitorActions : undefined,
       };
     });

@@ -118,12 +118,27 @@ function resolveFirstTouch(): { firstSrc?: string; firstPath?: string } {
     if (!src && document.referrer) {
       try {
         const refHost = new URL(document.referrer).hostname.replace(/^www\./, "").toLowerCase();
-        if (refHost && !refHost.endsWith(SHARED_COOKIE_ROOT) && refHost !== "localhost") {
+        if (refHost && refHost !== window.location.hostname.toLowerCase() && refHost !== "localhost") {
           src = refHost;
         }
       } catch {
         // ignore invalid referrer
       }
+    }
+    if (!src) {
+      const ua = navigator.userAgent || "";
+      if (/wxwork/i.test(ua)) src = "企业微信会话";
+      else if (/MicroMessenger/i.test(ua)) src = "微信分享";
+      else if (/Lark|Feishu/i.test(ua)) src = "飞书会话";
+      else if (/DingTalk/i.test(ua)) src = "钉钉会话";
+      else if (/xhsdiscover|Xiaohongshu/i.test(ua)) src = "小红书 App";
+      else if (/Zhihu|osee2unifiedRelease/i.test(ua)) src = "知乎 App";
+      else if (/Weibo/i.test(ua)) src = "微博 App";
+      else if (/aweme|BytedanceWebview/i.test(ua)) src = "抖音 App";
+      else if (/NewsArticle/i.test(ua)) src = "今日头条 App";
+      else if (/BiliApp/i.test(ua)) src = "B站 App";
+      else if (/QQ\/\d/i.test(ua)) src = "QQ 会话";
+      else if (/Telegram/i.test(ua)) src = "Telegram";
     }
     if (!src) src = "direct";
     const firstPath = window.location.pathname.slice(0, 120);
@@ -421,6 +436,7 @@ export function sendAnalytics(body: Record<string, unknown>) {
     headers: { "Content-Type": "application/json" },
     body: payload,
     keepalive: true,
+    credentials: "include",
     mode: "cors",
   }).catch(() => undefined);
 }

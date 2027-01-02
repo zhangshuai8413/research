@@ -237,9 +237,32 @@ export function parseDevice(ua?: string | null): string {
   return "其他桌面";
 }
 
-export function parseSource(referrer?: string | null, fullPath?: string | null, ua?: string | null): string {
-  if (fullPath && fullPath.includes("utm_source=")) {
-    const match = fullPath.match(/[?&]utm_source=([^&]+)/i);
+export function parseAppSourceFromUa(ua?: string | null): string | null {
+  if (!ua) return null;
+  if (/wxwork/i.test(ua)) return "企业微信会话";
+  if (/MicroMessenger/i.test(ua)) return "微信分享";
+  if (/Lark|Feishu/i.test(ua)) return "飞书会话";
+  if (/DingTalk/i.test(ua)) return "钉钉会话";
+  if (/xhsdiscover|Xiaohongshu/i.test(ua)) return "小红书 App";
+  if (/Zhihu|osee2unifiedRelease/i.test(ua)) return "知乎 App";
+  if (/Weibo/i.test(ua)) return "微博 App";
+  if (/aweme|BytedanceWebview/i.test(ua)) return "抖音 App";
+  if (/NewsArticle/i.test(ua)) return "今日头条 App";
+  if (/BiliApp/i.test(ua)) return "B站 App";
+  if (/QQ\/\d/i.test(ua)) return "QQ 会话";
+  if (/Telegram/i.test(ua)) return "Telegram";
+  return null;
+}
+
+export function parseSource(
+  referrer?: string | null,
+  fullPath?: string | null,
+  ua?: string | null,
+  appId?: string,
+  meta?: Record<string, unknown>,
+): string {
+  if (fullPath && (fullPath.includes("utm_source=") || fullPath.includes("from="))) {
+    const match = fullPath.match(/[?&](?:utm_source|from)=([^&]+)/i);
     if (match?.[1]) {
       try {
         return `UTM:${decodeURIComponent(match[1]).slice(0, 24)}`;
@@ -248,34 +271,46 @@ export function parseSource(referrer?: string | null, fullPath?: string | null, 
       }
     }
   }
-  if (ua && !referrer) {
-    if (/wxwork/i.test(ua)) return "企业微信会话";
-    if (/MicroMessenger/i.test(ua)) return "微信分享";
-    if (/Lark|Feishu/i.test(ua)) return "飞书会话";
-    if (/DingTalk/i.test(ua)) return "钉钉会话";
-    if (/xhsdiscover|Xiaohongshu/i.test(ua)) return "小红书 App";
-    if (/Zhihu|osee2unifiedRelease/i.test(ua)) return "知乎 App";
-    if (/Weibo/i.test(ua)) return "微博 App";
-    if (/aweme|BytedanceWebview/i.test(ua)) return "抖音 App";
-    if (/NewsArticle/i.test(ua)) return "今日头条 App";
-    if (/BiliApp/i.test(ua)) return "B站 App";
-    if (/QQ\/\d/i.test(ua)) return "QQ 会话";
-    if (/Telegram/i.test(ua)) return "Telegram";
+  const metaUtm =
+    typeof meta?.utmSource === "string" && meta.utmSource.trim()
+      ? meta.utmSource.trim().slice(0, 24)
+      : undefined;
+  if (metaUtm) {
+    return `UTM:${metaUtm}`;
   }
-  if (!referrer) return "直接访问";
+  if (!referrer) {
+    const appSrc = parseAppSourceFromUa(ua);
+    if (appSrc) return appSrc;
+    return "直接访问";
+  }
   try {
     const host = new URL(referrer).hostname.replace(/^www\./, "").toLowerCase();
-    if (!host) return "直接访问";
-    if (host.includes("alan-design.win") || host === "localhost" || host === "127.0.0.1") return "站内跳转";
+    if (!host) {
+      return parseAppSourceFromUa(ua) || "直接访问";
+    }
+    if (host.includes("alan-design.win")) {
+      if (appId === "logoDesign" && host.startsWith("research.")) return "财报站导流";
+      if (appId === "research" && host.startsWith("home.")) return "设计站导流";
+      if (host === "alan-design.win" && (appId === "logoDesign" || appId === "research")) {
+        return "主站入口导流";
+      }
+      return "站内跳转";
+    }
+    if (host === "localhost" || host === "127.0.0.1") return "站内跳转";
     if (host.includes("google.")) return "Google 搜索";
     if (host.includes("bing.")) return "Bing 搜索";
     if (host.includes("baidu.")) return "百度搜索";
     if (host === "t.co" || host.includes("twitter.") || host === "x.com") return "X / Twitter";
     if (host.includes("weixin.") || host.includes("wechat.") || host.includes("qq.com")) return "微信 / QQ";
-    if (host.includes("xiaohongshu.")) return "小红书";
+    if (host.includes("xiaohongshu.") || host.includes("xhslink.")) return "小红书";
     if (host.includes("zhihu.")) return "知乎";
+    if (host.includes("weibo.")) return "微博";
+    if (host.includes("douyin.") || host.includes("iesdouyin.")) return "抖音";
+    if (host.includes("bilibili.") || host === "b23.tv") return "B站";
     if (host.includes("github.")) return "GitHub";
     if (host.includes("feishu.") || host.includes("larksuite.")) return "飞书";
+    if (host.includes("dingtalk.")) return "钉钉";
+    if (host === "t.me" || host.includes("telegram.")) return "Telegram";
     return host;
   } catch {
     return "外部链接";

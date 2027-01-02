@@ -252,6 +252,8 @@ export const ui = {
     copySummaryCopied: "已复制研报摘要 Markdown（可直接粘贴到 Notion / Obsidian）",
     bookUpdatedBadge: "有更新",
     compareNav: "横向对比",
+    moreActions: "更多",
+    moreActionsTitle: "阅读操作",
   },
   en: {
     site: "Alan Research",
@@ -502,6 +504,8 @@ export const ui = {
     copySummaryCopied: "Copied Markdown summary (ready for Notion / Obsidian)",
     bookUpdatedBadge: "Updated",
     compareNav: "Compare",
+    moreActions: "More",
+    moreActionsTitle: "Reading actions",
   },
   ja: {
     site: "Alan Research",
@@ -752,6 +756,8 @@ export const ui = {
     copySummaryCopied: "Markdown 要約をコピーしました（Notion / Obsidian 貼付可）",
     bookUpdatedBadge: "更新あり",
     compareNav: "企業比較",
+    moreActions: "その他",
+    moreActionsTitle: "操作メニュー",
   },
   ko: {
     site: "Alan Research",
@@ -1002,6 +1008,8 @@ export const ui = {
     copySummaryCopied: "Markdown 요약을 복사했습니다 (Notion / Obsidian 붙여넣기 가능)",
     bookUpdatedBadge: "업데이트",
     compareNav: "기업 비교",
+    moreActions: "더보기",
+    moreActionsTitle: "읽기 도구",
   },
 } as const;
 

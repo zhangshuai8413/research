@@ -80,6 +80,32 @@ export type VisitorActionItem = {
   detail?: string;
 };
 
+export type VisitorAccountInfo = {
+  userId: string;
+  /** Login provider when known (e.g. "google", "facebook", "email"); unification always uses canonical userId. */
+  provider?: string;
+  email?: string;
+  name?: string;
+};
+
+export type VisitorDeviceRecord = {
+  deviceLabel: string;
+  osLabel: string;
+  browser: string;
+  appHost?: string;
+  deviceFp?: string;
+  screen?: string;
+  ip: string;
+  location: string;
+  isp?: string;
+  isProxy?: boolean;
+  sessionCount: number;
+  viewCount: number;
+  firstTs: number;
+  lastTs: number;
+  ips?: string[];
+};
+
 export type RecentVisit = {
   ts: number;
   path: string;
@@ -110,6 +136,10 @@ export type RecentVisit = {
   ipHistory?: VisitorIpRecord[];
   /** Number of distinct browser/app storage identities automatically unified into this single device user. */
   unifiedIdentities?: number;
+  /** Authenticated Google account info when this visitor signed in (merges iPad/iPhone/Mac into one user). */
+  account?: VisitorAccountInfo;
+  /** Per-device login & network breakdown for this user (especially useful for multi-device Google logins). */
+  deviceLogins?: VisitorDeviceRecord[];
   /** Interactive events performed by this visitor (copied snippets, glossary clicks, votes, deep dives). */
   actions?: VisitorActionItem[];
 };

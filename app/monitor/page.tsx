@@ -8,7 +8,9 @@ import type {
   CopySnippetStat,
   DimensionStat,
   TechEnvironmentInsights,
+  VisitorAccountInfo,
   VisitorActionItem,
+  VisitorDeviceRecord,
   VisitorIpRecord,
 } from "@/lib/analytics/types";
 
@@ -72,6 +74,8 @@ type RecentVisit = {
   rawUa?: string;
   ipHistory?: VisitorIpRecord[];
   unifiedIdentities?: number;
+  account?: VisitorAccountInfo;
+  deviceLogins?: VisitorDeviceRecord[];
   actions?: VisitorActionItem[];
   mergedCount?: number;
 };
@@ -345,6 +349,8 @@ export default function AdminAnalyticsPage() {
   const [filterTz, setFilterTz] = useState("all");
   const [filterSpecial, setFilterSpecial] = useState<
     | "all"
+    | "auth_account"
+    | "multi_device"
     | "overseas_direct"
     | "overseas_chinese"
     | "proxy"
@@ -1066,6 +1072,12 @@ export default function AdminAnalyticsPage() {
               const mergedMap = new Map<string, RecentVisit>();
               const out: RecentVisit[] = [];
               for (const v of rawVisits) {
+                // Authenticated Google users are already canonically merged server-side by UID;
+                // never collapse two distinct Google accounts that share a hardware fingerprint.
+                if (v.account) {
+                  out.push(v);
+                  continue;
+                }
                 const fp = v.tech?.deviceFp;
                 const conf = v.tech?.fpConfidence;
                 if (!fp || !conf || conf === "low") {
@@ -1079,6 +1091,7 @@ export default function AdminAnalyticsPage() {
                     recentPages: [...(v.recentPages ?? [])],
                     recentPaths: [...(v.recentPaths ?? [])],
                     ipHistory: [...(v.ipHistory ?? [])],
+                    deviceLogins: v.deviceLogins ? [...v.deviceLogins] : undefined,
                     actions: v.actions ? [...v.actions] : undefined,
                     mergedCount: 1,
                   };
@@ -1086,6 +1099,7 @@ export default function AdminAnalyticsPage() {
                   out.push(clone);
                 } else {
                   existing.mergedCount = (existing.mergedCount ?? 1) + 1;
+                  if (!existing.account && v.account) existing.account = v.account;
                   existing.staySec += v.staySec;
                   existing.visitCount = (existing.visitCount ?? 0) + (v.visitCount ?? 0);
                   existing.sessionCount = (existing.sessionCount ?? 0) + (v.sessionCount ?? 0);
@@ -1104,6 +1118,20 @@ export default function AdminAnalyticsPage() {
                       seenIps.add(k);
                       existing.ipHistory = [...(existing.ipHistory ?? []), rec];
                     }
+                  }
+                  if (v.deviceLogins?.length) {
+                    const existingDevs = existing.deviceLogins ?? [];
+                    const seenDevs = new Set(
+                      existingDevs.map((d) => d.deviceFp || `${d.deviceLabel}::${d.osLabel}::${d.browser}`),
+                    );
+                    for (const dev of v.deviceLogins) {
+                      const dk = dev.deviceFp || `${dev.deviceLabel}::${dev.osLabel}::${dev.browser}`;
+                      if (!seenDevs.has(dk)) {
+                        seenDevs.add(dk);
+                        existingDevs.push(dev);
+                      }
+                    }
+                    existing.deviceLogins = existingDevs.sort((a, b) => b.lastTs - a.lastTs);
                   }
                   existing.recentPages = [...(existing.recentPages ?? []), ...(v.recentPages ?? [])]
                     .sort((a, b) => b.ts - a.ts)
@@ -1157,6 +1185,8 @@ export default function AdminAnalyticsPage() {
               return false;
             }
           }
+          if (filterSpecial === "auth_account" && !v.account) return false;
+          if (filterSpecial === "multi_device" && (v.deviceLogins?.length ?? 0) <= 1) return false;
           if (filterSpecial === "overseas_direct" && t?.audienceTier !== "overseas_direct") return false;
           if (filterSpecial === "overseas_chinese" && t?.audienceTier !== "overseas_chinese") return false;
           if (filterSpecial === "proxy" && !t?.isProxySuspected) return false;
@@ -1175,6 +1205,9 @@ export default function AdminAnalyticsPage() {
               v.source,
               v.path,
               v.title,
+              v.account?.email,
+              v.account?.name,
+              v.account?.userId,
               t?.hardwareLabel,
               t?.rawModel,
               t?.osLabel,
@@ -1187,6 +1220,7 @@ export default function AdminAnalyticsPage() {
               t?.lang,
               t?.deviceFp,
               ...(v.ipHistory ?? []).map((r) => `${r.location} ${r.ip} ${r.isp ?? ""}`),
+              ...(v.deviceLogins ?? []).map((d) => `${d.deviceLabel} ${d.osLabel} ${d.browser} ${d.ip} ${d.location}`),
             ]
               .filter(Boolean)
               .join(" ")
@@ -1345,6 +1379,8 @@ export default function AdminAnalyticsPage() {
                   setFilterSpecial(
                     e.target.value as
                       | "all"
+                      | "auth_account"
+                      | "multi_device"
                       | "overseas_direct"
                       | "overseas_chinese"
                       | "proxy"
@@ -1355,9 +1391,11 @@ export default function AdminAnalyticsPage() {
                   );
                   setVisitPage(1);
                 }}
-                aria-label="按跨 IP、海外直连或代理特征筛选"
+                aria-label="按账号、多端设备、跨 IP 或代理特征筛选"
               >
-                <option value="all">全部网络特征</option>
+                <option value="all">全部账号与网络特征</option>
+                <option value="auth_account">已登录真实用户</option>
+                <option value="multi_device">多端设备登录（已合并）</option>
                 <option value="overseas_direct">真·海外直连（非代理）</option>
                 <option value="overseas_chinese">海外华人 / 港澳台直连</option>
                 <option value="proxy">疑似国内挂代理</option>
@@ -1526,6 +1564,50 @@ export default function AdminAnalyticsPage() {
                           ) : null}
                         </td>
                         <td style={{ minWidth: "220px" }}>
+                          {visit.account ? (
+                            <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", marginBottom: "3px" }}>
+                              <button
+                                type="button"
+                                className="admin-google-badge"
+                                style={{ cursor: "pointer" }}
+                                title={`已登录用户：${visit.account.name || "未设置用户名"}${visit.account.email ? ` · 邮箱：${visit.account.email}` : ""} · UID: ${visit.account.userId}（点击筛选该用户）`}
+                                onClick={() => {
+                                  const key = (visit.account?.name || visit.account?.email || visit.account?.userId || "").trim();
+                                  if (!key) return;
+                                  setVisitQuery(q === key.toLowerCase() ? "" : key);
+                                  setVisitPage(1);
+                                }}
+                              >
+                                用户 · {visit.account.name || visit.account.email || visit.account.userId.slice(0, 8)}
+                              </button>
+                              {visit.account.name && visit.account.email ? (
+                                <span className="muted" style={{ fontSize: "11.5px" }}>
+                                  {visit.account.email}
+                                </span>
+                              ) : null}
+                              {(visit.deviceLogins?.length ?? 0) > 1 ? (
+                                <span
+                                  className="admin-multidevice-badge"
+                                  title={visit.deviceLogins!
+                                    .map((d) => `${d.deviceLabel} (${d.osLabel}) · ${d.location} (${d.ip})`)
+                                    .join("\n")}
+                                >
+                                  多端 · {visit.deviceLogins!.length} 台设备
+                                </span>
+                              ) : null}
+                            </div>
+                          ) : (visit.deviceLogins?.length ?? 0) > 1 ? (
+                            <div style={{ marginBottom: "3px" }}>
+                              <span
+                                className="admin-multidevice-badge"
+                                title={visit.deviceLogins!
+                                  .map((d) => `${d.deviceLabel} (${d.osLabel}) · ${d.location} (${d.ip})`)
+                                  .join("\n")}
+                              >
+                                多端 · {visit.deviceLogins!.length} 台设备
+                              </span>
+                            </div>
+                          ) : null}
                           <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
                             <span style={{ fontWeight: 600 }}>
                               {tech ? tech.hardwareLabel : visit.device}
@@ -1710,7 +1792,9 @@ export default function AdminAnalyticsPage() {
                     <div className="deep-dive-dialog-shell">
                       <div className="deep-dive-dialog-head">
                         <h3 className="deep-dive-dialog-title">
-                          访客轨迹 · {activeVisitor.location}（{activeVisitor.ip}）
+                          {activeVisitor.account
+                            ? `已登录用户 · ${activeVisitor.account.name || activeVisitor.account.email || activeVisitor.account.userId.slice(0, 8)}`
+                            : `访客轨迹 · ${activeVisitor.location}（${activeVisitor.ip}）`}
                         </h3>
                         <button
                           type="button"
@@ -1721,13 +1805,87 @@ export default function AdminAnalyticsPage() {
                         </button>
                       </div>
                       <div className="deep-dive-dialog-body">
+                        {activeVisitor.account ? (
+                          <div className="admin-account-banner">
+                            <span className="admin-google-badge">真实账号已归一</span>
+                            <span>
+                              {activeVisitor.account.name ? <strong>{activeVisitor.account.name}</strong> : null}
+                              {activeVisitor.account.email ? (
+                                <span style={{ marginLeft: activeVisitor.account.name ? "6px" : 0 }}>
+                                  {activeVisitor.account.email}
+                                </span>
+                              ) : null}
+                            </span>
+                            <span className="muted" style={{ fontSize: "12px" }}>
+                              UID: <code>{activeVisitor.account.userId.slice(0, 8)}…</code>
+                            </span>
+                            {(activeVisitor.deviceLogins?.length ?? 0) > 1 ? (
+                              <span className="admin-multidevice-badge">
+                                共 {activeVisitor.deviceLogins!.length} 台登录设备
+                              </span>
+                            ) : null}
+                          </div>
+                        ) : null}
+
                         <p className="deep-dive-dialog-intro">
-                          {activeVisitor.device} · 来源：{activeVisitor.source} ·{" "}
+                          最近活跃：{activeVisitor.device} · {activeVisitor.location}（{activeVisitor.ip}） · 来源：{activeVisitor.source} ·{" "}
                           {d24v > 0
                             ? `近 24h ${d24s} 次（${d24v} 页）`
                             : `时段 ${activeVisitor.sessionCount ?? 1} 次（${activeVisitor.visitCount ?? detailPages.length} 页）`}{" "}
                           · 总停留 {formatStay(activeVisitor.staySec)}
                         </p>
+
+                        {activeVisitor.deviceLogins &&
+                        (activeVisitor.deviceLogins.length > 1 || activeVisitor.account) ? (
+                          <div className="admin-device-logins-box">
+                            <h4 style={{ margin: "0 0 8px", fontSize: "13.5px" }}>
+                              多端设备登录详情（共 {activeVisitor.deviceLogins.length} 台设备）
+                            </h4>
+                            <div className="admin-device-logins-list">
+                              {activeVisitor.deviceLogins.map((dev, idx) => (
+                                <div
+                                  key={`${dev.deviceFp || dev.deviceLabel}-${dev.osLabel}-${idx}`}
+                                  className="admin-device-login-card"
+                                >
+                                  <div className="admin-device-login-top">
+                                    <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+                                      <strong>{dev.deviceLabel}</strong>
+                                      <span className="muted" style={{ fontSize: "12px" }}>
+                                        {dev.osLabel} · {dev.appHost ? `${dev.appHost} (${dev.browser})` : dev.browser}
+                                      </span>
+                                      {dev.deviceFp ? (
+                                        <span className="admin-kind-tag">#{dev.deviceFp}</span>
+                                      ) : null}
+                                      {dev.screen ? (
+                                        <span className="muted" style={{ fontSize: "11.5px" }}>{dev.screen}</span>
+                                      ) : null}
+                                    </div>
+                                    <span className="muted" style={{ fontSize: "12px", whiteSpace: "nowrap" }}>
+                                      最近 {formatTime(dev.lastTs)}
+                                    </span>
+                                  </div>
+                                  <div className="admin-device-login-meta">
+                                    <span>
+                                      {dev.location}
+                                      {dev.isp ? ` · ${dev.isp}` : ""} · IP: <code>{dev.ip}</code>
+                                    </span>
+                                    {dev.isProxy ? (
+                                      <span className="sheet-pill is-warn">疑似代理</span>
+                                    ) : null}
+                                    <span className="muted">
+                                      {dev.sessionCount} 次会话 · {dev.viewCount} 页
+                                    </span>
+                                  </div>
+                                  {dev.ips && dev.ips.length > 1 ? (
+                                    <div className="muted" style={{ fontSize: "11.5px", marginTop: "4px" }}>
+                                      该设备曾用 IP：{dev.ips.join(" / ")}
+                                    </div>
+                                  ) : null}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        ) : null}
 
                         {activeVisitor.tech ? (() => {
                           const t = activeVisitor.tech;

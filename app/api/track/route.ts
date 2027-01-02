@@ -4,6 +4,7 @@ import { appendEvent, isAllowedAppId } from "@/lib/analytics/store";
 import type { AnalyticsEvent, AnalyticsEventType } from "@/lib/analytics/types";
 import { analyticsCorsOrigins } from "@/lib/env";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
+import { getUserFromRequest } from "@/lib/user-auth";
 
 export const runtime = "nodejs";
 
@@ -155,6 +156,32 @@ export async function POST(request: Request) {
   }
   const location = formatLocation(cf, rawIp);
 
+  // Strip any client-spoofed server-authoritative auth keys on all event types
+  if (meta) {
+    for (const authKey of ["authUserId", "authUserEmail", "authUserName", "authProvider"]) {
+      delete meta[authKey];
+    }
+  }
+
+  // Attach canonical authenticated user identity on pageview / custom events (provider-agnostic:
+  // works for Google, Facebook, email, or any future non-guest login backed by users.id;
+  // skips high-frequency heartbeat/leave since store.ts already unifies events by sessionId)
+  let authMeta: Record<string, unknown> | undefined;
+  if (type === "pageview" || type === "event") {
+    try {
+      const authUser = await getUserFromRequest(request);
+      if (authUser && !authUser.isGuest) {
+        authMeta = {
+          authUserId: authUser.id,
+          ...(authUser.email ? { authUserEmail: authUser.email.slice(0, 120) } : {}),
+          ...(authUser.name ? { authUserName: authUser.name.slice(0, 80) } : {}),
+        };
+      }
+    } catch {
+      // non-fatal: continue recording analytics even if auth lookup fails
+    }
+  }
+
   // Enrich pageview events with Cloudflare edge network intelligence + HTTP Client Hints fallback
   if (type === "pageview") {
     const enriched: Record<string, unknown> = { ...(meta ?? {}) };
@@ -172,7 +199,7 @@ export async function POST(request: Request) {
     ]) {
       delete enriched[serverKey];
     }
-    const serverFields: Record<string, unknown> = {};
+    const serverFields: Record<string, unknown> = { ...(authMeta ?? {}) };
     if (cf) {
       if (cf.country) serverFields.cfCountry = String(cf.country).slice(0, 8);
       if (cf.postalCode) serverFields.cfPostal = String(cf.postalCode).slice(0, 16);
@@ -223,6 +250,8 @@ export async function POST(request: Request) {
     }
 
     meta = sanitizeMeta(enriched) ?? sanitizeMeta(serverFields);
+  } else if (authMeta) {
+    meta = sanitizeMeta({ ...(meta ?? {}), ...authMeta }) ?? authMeta;
   }
 
   const event: AnalyticsEvent = {

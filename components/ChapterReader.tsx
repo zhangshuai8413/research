@@ -1,9 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent, ReactNode } from "react";
-import { BookActionBar, BookFavoriteButton } from "@/components/BookActionBar";
+import {
+  BookActionBar,
+  BookFavoriteButton,
+  BookmarkIcon as FavoriteIcon,
+} from "@/components/BookActionBar";
 import { ChapterBody } from "@/components/ChapterBody";
 import { GlossaryText } from "@/components/GlossaryText";
 import { LayoutGlyph } from "@/components/LayoutGlyph";
@@ -34,6 +38,7 @@ const QuestionBox = dynamic(
 );
 import {
   recordBookVisit,
+  toggleBookFavorite,
   useBookInteractions,
   type ParagraphBookmark,
 } from "@/lib/book-interactions";
@@ -179,6 +184,9 @@ export function ChapterReader({
   const [isBarStuck, setIsBarStuck] = useState(false);
   const [tocOpen, setTocOpen] = useState(false);
   const [bmPopoverOpen, setBmPopoverOpen] = useState(false);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const moreMenuId = useId();
+  const moreBtnRef = useRef<HTMLButtonElement | null>(null);
   const [pickMode, setPickMode] = useState(false);
   const [bmDraft, setBmDraft] = useState<BookmarkDraft | null>(null);
   const [quoteCard, setQuoteCard] = useState<QuoteCardPayload | null>(null);
@@ -258,7 +266,8 @@ export function ChapterReader({
     [items],
   );
 
-  const { bookmarks, hydrated: interactionsHydrated } = useBookInteractions();
+  const { bookmarks, favoriteSet, hydrated: interactionsHydrated } = useBookInteractions();
+  const isBookFavorited = favoriteSet.has(bookId);
   const bookBookmarks = useMemo(
     () => bookmarks.filter((item) => item.bookId === bookId),
     [bookmarks, bookId],
@@ -339,9 +348,9 @@ export function ChapterReader({
     return () => observer.disconnect();
   }, []);
 
-  // Close TOC / Bookmark popovers on outside click or Escape
+  // Close TOC / Bookmark / More popovers on outside click or Escape
   useEffect(() => {
-    if (!tocOpen && !bmPopoverOpen) return;
+    if (!tocOpen && !bmPopoverOpen && !moreMenuOpen) return;
     const onPointerDown = (event: MouseEvent | TouchEvent) => {
       const targetNode = event.target as Node;
       const bar = stickyBarRef.current;
@@ -349,12 +358,18 @@ export function ChapterReader({
       if (bar && !bar.contains(targetNode) && !(dock && dock.contains(targetNode))) {
         setTocOpen(false);
         setBmPopoverOpen(false);
+        setMoreMenuOpen(false);
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        const wasMoreOpen = moreMenuOpen;
         setTocOpen(false);
         setBmPopoverOpen(false);
+        setMoreMenuOpen(false);
+        if (wasMoreOpen) {
+          moreBtnRef.current?.focus();
+        }
       }
     };
     document.addEventListener("mousedown", onPointerDown);
@@ -365,7 +380,7 @@ export function ChapterReader({
       document.removeEventListener("touchstart", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [tocOpen, bmPopoverOpen]);
+  }, [tocOpen, bmPopoverOpen, moreMenuOpen]);
 
   const scrollToBookmarkParagraph = useCallback(
     (bm: ParagraphBookmark) => {
@@ -1591,7 +1606,7 @@ export function ChapterReader({
 
   // Mobile auto-hide sticky top bar on downward scroll, reveal on upward scroll
   useEffect(() => {
-    if (inOverview || tocOpen || bmPopoverOpen || pickMode) {
+    if (inOverview || tocOpen || bmPopoverOpen || moreMenuOpen || pickMode) {
       setMobileChromeHidden(false);
       return;
     }
@@ -1623,7 +1638,7 @@ export function ChapterReader({
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [bmPopoverOpen, inOverview, pickMode, tocOpen]);
+  }, [bmPopoverOpen, inOverview, moreMenuOpen, pickMode, tocOpen]);
 
   const stickyBarClass = [
     "reader-nav-sticky",
@@ -1663,69 +1678,95 @@ export function ChapterReader({
               ) : (
                 <span className="book-nav-meta">{overview.metaText}</span>
               )}
+              <div className="reader-desktop-actions">
+                <button
+                  type="button"
+                  className={bmPopoverOpen ? "reader-bm-btn is-open" : "reader-bm-btn"}
+                  aria-expanded={bmPopoverOpen}
+                  aria-label={ui.bookmarkLabel}
+                  onClick={() => {
+                    setTocOpen(false);
+                    setMoreMenuOpen(false);
+                    setBmPopoverOpen((prev) => !prev);
+                  }}
+                >
+                  <BookmarkIcon filled={bookBookmarks.length > 0} />
+                  <span className="reader-bm-label">{ui.bookmarkLabel}</span>
+                  {bookBookmarks.length > 0 ? (
+                    <span className="reader-bm-badge">{bookBookmarks.length}</span>
+                  ) : null}
+                </button>
+                <BookFavoriteButton bookId={bookId} locale={locale} variant="nav" />
+                <button
+                  type="button"
+                  className={
+                    ttsStatus !== "idle"
+                      ? "reader-tts-nav-btn is-tts-active"
+                      : "reader-tts-nav-btn"
+                  }
+                  aria-label={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
+                  title={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
+                  onClick={handleToggleTts}
+                >
+                  <HeadphonesIcon />
+                  <span className="reader-tts-nav-label">{ui.ttsListen}</span>
+                </button>
+                {items.length > 0 ? (
+                  <a
+                    className="reader-export-btn"
+                    href={`/${locale}/compare?books=${encodeURIComponent(bookId)}`}
+                    title={ui.compareNav}
+                  >
+                    <span className="reader-export-label">{ui.compareNav}</span>
+                  </a>
+                ) : null}
+                {items.length > 0 ? (
+                  <button
+                    type="button"
+                    className="reader-export-btn"
+                    aria-label={ui.copySummaryMd}
+                    title={ui.copySummaryMd}
+                    onClick={() => void handleCopySummaryMd()}
+                  >
+                    <span className="reader-export-label">{ui.copySummaryMd}</span>
+                  </button>
+                ) : null}
+                {items.length > 0 ? (
+                  <button
+                    type="button"
+                    className="reader-export-btn"
+                    aria-label={ui.exportPosterBtn}
+                    title={ui.exportPosterCta}
+                    onClick={() => setExportModalOpen(true)}
+                  >
+                    <PosterExportIcon />
+                    <span className="reader-export-label">{ui.exportPosterBtn}</span>
+                  </button>
+                ) : null}
+              </div>
               <button
+                ref={moreBtnRef}
                 type="button"
-                className={bmPopoverOpen ? "reader-bm-btn is-open" : "reader-bm-btn"}
-                aria-expanded={bmPopoverOpen}
-                aria-label={ui.bookmarkLabel}
+                className={moreMenuOpen ? "reader-more-btn is-open" : "reader-more-btn"}
+                aria-expanded={moreMenuOpen}
+                aria-controls={moreMenuId}
+                aria-label={ui.moreActionsTitle}
                 onClick={() => {
                   setTocOpen(false);
-                  setBmPopoverOpen((prev) => !prev);
+                  setBmPopoverOpen(false);
+                  setMoreMenuOpen((prev) => !prev);
                 }}
               >
-                <BookmarkIcon filled={bookBookmarks.length > 0} />
-                <span className="reader-bm-label">{ui.bookmarkLabel}</span>
-                {bookBookmarks.length > 0 ? (
-                  <span className="reader-bm-badge">{bookBookmarks.length}</span>
+                <svg className="bm-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="4.5" cy="10" r="1.45" fill="currentColor" />
+                  <circle cx="10" cy="10" r="1.45" fill="currentColor" />
+                  <circle cx="15.5" cy="10" r="1.45" fill="currentColor" />
+                </svg>
+                <span className="reader-more-label">{ui.moreActions}</span>
+                {bookBookmarks.length > 0 || isBookFavorited || ttsStatus !== "idle" ? (
+                  <span className="reader-more-dot" aria-hidden="true" />
                 ) : null}
               </button>
-              <BookFavoriteButton bookId={bookId} locale={locale} variant="nav" />
-              <button
-                type="button"
-                className={
-                  ttsStatus !== "idle"
-                    ? "reader-tts-nav-btn is-tts-active"
-                    : "reader-tts-nav-btn"
-                }
-                aria-label={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
-                title={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
-                onClick={handleToggleTts}
-              >
-                <HeadphonesIcon />
-                <span className="reader-tts-nav-label">{ui.ttsListen}</span>
-              </button>
-              {items.length > 0 ? (
-                <a
-                  className="reader-export-btn"
-                  href={`/${locale}/compare?books=${encodeURIComponent(bookId)}`}
-                  title={ui.compareNav}
-                >
-                  <span className="reader-export-label">{ui.compareNav}</span>
-                </a>
-              ) : null}
-              {items.length > 0 ? (
-                <button
-                  type="button"
-                  className="reader-export-btn"
-                  aria-label={ui.copySummaryMd}
-                  title={ui.copySummaryMd}
-                  onClick={() => void handleCopySummaryMd()}
-                >
-                  <span className="reader-export-label">{ui.copySummaryMd}</span>
-                </button>
-              ) : null}
-              {items.length > 0 ? (
-                <button
-                  type="button"
-                  className="reader-export-btn"
-                  aria-label={ui.exportPosterBtn}
-                  title={ui.exportPosterCta}
-                  onClick={() => setExportModalOpen(true)}
-                >
-                  <PosterExportIcon />
-                  <span className="reader-export-label">{ui.exportPosterBtn}</span>
-                </button>
-              ) : null}
               {resumeTargetChapter ? (
                 <a
                   className="reader-start-pill"
@@ -1733,6 +1774,7 @@ export function ChapterReader({
                   onClick={(event) => {
                     if (isModifiedClick(event)) return;
                     event.preventDefault();
+                    setMoreMenuOpen(false);
                     jumpToChapter(resumeTargetIndex);
                   }}
                 >
@@ -1759,98 +1801,126 @@ export function ChapterReader({
                 {bookTitle}
               </a>
 
-              <button
-                type="button"
-                className={bmPopoverOpen ? "reader-bm-btn is-open" : "reader-bm-btn"}
-                aria-expanded={bmPopoverOpen}
-                aria-label={ui.bookmarkLabel}
-                onClick={() => {
-                  setTocOpen(false);
-                  setBmPopoverOpen((prev) => !prev);
-                }}
-              >
-                <BookmarkIcon filled={bookBookmarks.length > 0} />
-                <span className="reader-bm-label">{ui.bookmarkLabel}</span>
-                {bookBookmarks.length > 0 ? (
-                  <span className="reader-bm-badge">{bookBookmarks.length}</span>
+              <div className="reader-desktop-actions">
+                <button
+                  type="button"
+                  className={bmPopoverOpen ? "reader-bm-btn is-open" : "reader-bm-btn"}
+                  aria-expanded={bmPopoverOpen}
+                  aria-label={ui.bookmarkLabel}
+                  onClick={() => {
+                    setTocOpen(false);
+                    setMoreMenuOpen(false);
+                    setBmPopoverOpen((prev) => !prev);
+                  }}
+                >
+                  <BookmarkIcon filled={bookBookmarks.length > 0} />
+                  <span className="reader-bm-label">{ui.bookmarkLabel}</span>
+                  {bookBookmarks.length > 0 ? (
+                    <span className="reader-bm-badge">{bookBookmarks.length}</span>
+                  ) : null}
+                </button>
+
+                <BookFavoriteButton bookId={bookId} locale={locale} variant="nav" />
+
+                <button
+                  type="button"
+                  className={
+                    ttsStatus !== "idle"
+                      ? "reader-tts-nav-btn is-tts-active"
+                      : "reader-tts-nav-btn"
+                  }
+                  aria-label={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
+                  title={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
+                  onClick={handleToggleTts}
+                >
+                  <HeadphonesIcon />
+                  <span className="reader-tts-nav-label">{ui.ttsListen}</span>
+                </button>
+
+                {items.length > 0 ? (
+                  <button
+                    type="button"
+                    className="reader-export-btn"
+                    aria-label={ui.exportPosterBtn}
+                    title={ui.exportPosterCta}
+                    onClick={() => setExportModalOpen(true)}
+                  >
+                    <PosterExportIcon />
+                    <span className="reader-export-label">{ui.exportPosterBtn}</span>
+                  </button>
                 ) : null}
-              </button>
 
-              <BookFavoriteButton bookId={bookId} locale={locale} variant="nav" />
-
-              <button
-                type="button"
-                className={
-                  ttsStatus !== "idle"
-                    ? "reader-tts-nav-btn is-tts-active"
-                    : "reader-tts-nav-btn"
-                }
-                aria-label={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
-                title={ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
-                onClick={handleToggleTts}
-              >
-                <HeadphonesIcon />
-                <span className="reader-tts-nav-label">{ui.ttsListen}</span>
-              </button>
-
-              {items.length > 0 ? (
                 <button
                   type="button"
                   className="reader-export-btn"
-                  aria-label={ui.exportPosterBtn}
-                  title={ui.exportPosterCta}
-                  onClick={() => setExportModalOpen(true)}
+                  aria-label={ui.copySummaryMd}
+                  title={ui.copySummaryMd}
+                  onClick={() => void handleCopySummaryMd()}
                 >
-                  <PosterExportIcon />
-                  <span className="reader-export-label">{ui.exportPosterBtn}</span>
+                  <span className="reader-export-label">{ui.copySummaryMd}</span>
                 </button>
-              ) : null}
+
+                <button
+                  type="button"
+                  className="reader-export-btn"
+                  aria-label={ui.shortcutFocus}
+                  title={`${ui.shortcutFocus} (F)`}
+                  onClick={() => {
+                    setTocOpen(false);
+                    setBmPopoverOpen(false);
+                    setMoreMenuOpen(false);
+                    setFocusMode(true);
+                  }}
+                >
+                  <span className="reader-export-label">{ui.focusEnter}</span>
+                </button>
+
+                <span className="reader-eta-pill" aria-hidden="true">
+                  {ui.remainingMinutes(remainingMinutes)}
+                </span>
+
+                <button
+                  type="button"
+                  className="reader-share-btn"
+                  aria-label={ui.shareChapter}
+                  title={ui.shareChapter}
+                  onClick={() => void handleShareChapter()}
+                >
+                  <svg className="bm-icon" viewBox="0 0 20 20" aria-hidden="true">
+                    <path
+                      d="M10 3.25v9M6.75 6.5 10 3.25l3.25 3.25M4.5 11.25v3.5a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
 
               <button
+                ref={moreBtnRef}
                 type="button"
-                className="reader-export-btn"
-                aria-label={ui.copySummaryMd}
-                title={ui.copySummaryMd}
-                onClick={() => void handleCopySummaryMd()}
-              >
-                <span className="reader-export-label">{ui.copySummaryMd}</span>
-              </button>
-
-              <button
-                type="button"
-                className="reader-export-btn"
-                aria-label={ui.shortcutFocus}
-                title={`${ui.shortcutFocus} (F)`}
+                className={moreMenuOpen ? "reader-more-btn is-open" : "reader-more-btn"}
+                aria-expanded={moreMenuOpen}
+                aria-controls={moreMenuId}
+                aria-label={ui.moreActionsTitle}
                 onClick={() => {
                   setTocOpen(false);
                   setBmPopoverOpen(false);
-                  setFocusMode(true);
+                  setMoreMenuOpen((prev) => !prev);
                 }}
               >
-                <span className="reader-export-label">{ui.focusEnter}</span>
-              </button>
-
-              <span className="reader-eta-pill" aria-hidden="true">
-                {ui.remainingMinutes(remainingMinutes)}
-              </span>
-
-              <button
-                type="button"
-                className="reader-share-btn"
-                aria-label={ui.shareChapter}
-                title={ui.shareChapter}
-                onClick={() => void handleShareChapter()}
-              >
                 <svg className="bm-icon" viewBox="0 0 20 20" aria-hidden="true">
-                  <path
-                    d="M10 3.25v9M6.75 6.5 10 3.25l3.25 3.25M4.5 11.25v3.5a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+                  <circle cx="4.5" cy="10" r="1.45" fill="currentColor" />
+                  <circle cx="10" cy="10" r="1.45" fill="currentColor" />
+                  <circle cx="15.5" cy="10" r="1.45" fill="currentColor" />
                 </svg>
+                <span className="reader-more-label">{ui.moreActions}</span>
+                {bookBookmarks.length > 0 || isBookFavorited || ttsStatus !== "idle" ? (
+                  <span className="reader-more-dot" aria-hidden="true" />
+                ) : null}
               </button>
 
               <button
@@ -1859,6 +1929,7 @@ export function ChapterReader({
                 aria-expanded={tocOpen}
                 onClick={() => {
                   setBmPopoverOpen(false);
+                  setMoreMenuOpen(false);
                   setTocOpen((prev) => !prev);
                 }}
               >
@@ -1891,6 +1962,167 @@ export function ChapterReader({
             style={{ transform: `scaleX(${initialRatio.toFixed(4)})` }}
           />
         </div>
+
+        {moreMenuOpen ? (
+          <div
+            id={moreMenuId}
+            className="reader-more-popover"
+            role="region"
+            aria-label={ui.moreActionsTitle}
+          >
+            <div className="reader-more-group">
+              <button
+                type="button"
+                className={isBookFavorited ? "reader-more-item is-active" : "reader-more-item"}
+                aria-pressed={isBookFavorited}
+                onClick={() => {
+                  void toggleBookFavorite(bookId);
+                }}
+              >
+                <span className="reader-more-item-icon" aria-hidden="true">
+                  <FavoriteIcon filled={isBookFavorited} />
+                </span>
+                <span className="reader-more-item-label">
+                  {isBookFavorited ? ui.favoriteSaved : ui.favoriteAdd}
+                </span>
+                {isBookFavorited ? (
+                  <span className="reader-more-item-badge">✓</span>
+                ) : null}
+              </button>
+
+              <button
+                type="button"
+                className={bookBookmarks.length > 0 ? "reader-more-item is-active" : "reader-more-item"}
+                onClick={() => {
+                  setMoreMenuOpen(false);
+                  setTocOpen(false);
+                  setBmPopoverOpen(true);
+                }}
+              >
+                <span className="reader-more-item-icon" aria-hidden="true">
+                  <BookmarkIcon filled={bookBookmarks.length > 0} />
+                </span>
+                <span className="reader-more-item-label">{ui.bookmarkLabel}</span>
+                {bookBookmarks.length > 0 ? (
+                  <span className="reader-more-item-badge">{bookBookmarks.length}</span>
+                ) : null}
+              </button>
+
+              <button
+                type="button"
+                className={ttsStatus !== "idle" ? "reader-more-item is-active" : "reader-more-item"}
+                onClick={() => {
+                  setMoreMenuOpen(false);
+                  handleToggleTts();
+                }}
+              >
+                <span className="reader-more-item-icon" aria-hidden="true">
+                  <HeadphonesIcon />
+                </span>
+                <span className="reader-more-item-label">
+                  {ttsStatus === "playing" ? ui.ttsPause : ui.ttsListen}
+                </span>
+              </button>
+            </div>
+
+            <hr aria-hidden="true" className="reader-more-divider" />
+
+            <div className="reader-more-group">
+              <button
+                type="button"
+                className="reader-more-item"
+                onClick={() => {
+                  setMoreMenuOpen(false);
+                  void handleShareChapter();
+                }}
+              >
+                <span className="reader-more-item-icon" aria-hidden="true">
+                  <svg className="bm-icon" viewBox="0 0 20 20">
+                    <path
+                      d="M10 3.25v9M6.75 6.5 10 3.25l3.25 3.25M4.5 11.25v3.5a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="reader-more-item-label">{ui.shareChapter}</span>
+              </button>
+
+              {items.length > 0 ? (
+                <button
+                  type="button"
+                  className="reader-more-item"
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    setExportModalOpen(true);
+                  }}
+                >
+                  <span className="reader-more-item-icon" aria-hidden="true">
+                    <PosterExportIcon />
+                  </span>
+                  <span className="reader-more-item-label">{ui.exportPosterBtn}</span>
+                </button>
+              ) : null}
+
+              {items.length > 0 ? (
+                <button
+                  type="button"
+                  className="reader-more-item"
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    void handleCopySummaryMd();
+                  }}
+                >
+                  <span className="reader-more-item-icon" aria-hidden="true">
+                    <svg className="bm-icon" viewBox="0 0 20 20">
+                      <rect x="6.25" y="6.25" width="9.5" height="10.5" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.55" />
+                      <path d="M13.5 6.25V4.8a1.55 1.55 0 0 0-1.55-1.55H5.8A1.55 1.55 0 0 0 4.25 4.8v8.45a1.55 1.55 0 0 0 1.55 1.55h.45" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                  <span className="reader-more-item-label">{ui.copySummaryMd}</span>
+                </button>
+              ) : null}
+
+              {items.length > 0 ? (
+                <a
+                  className="reader-more-item"
+                  href={`/${locale}/compare?books=${encodeURIComponent(bookId)}`}
+                  onClick={() => setMoreMenuOpen(false)}
+                >
+                  <span className="reader-more-item-icon" aria-hidden="true">
+                    <svg className="bm-icon" viewBox="0 0 20 20">
+                      <path d="M4 15.5V9.5M10 15.5V4.5M16 15.5V7.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                  <span className="reader-more-item-label">{ui.compareNav}</span>
+                </a>
+              ) : null}
+
+              {!inOverview ? (
+                <button
+                  type="button"
+                  className="reader-more-item"
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    setTocOpen(false);
+                    setBmPopoverOpen(false);
+                    setFocusMode(true);
+                  }}
+                >
+                  <span className="reader-more-item-icon" aria-hidden="true">
+                    <svg className="bm-icon" viewBox="0 0 20 20">
+                      <path d="M3.5 7V4.5a1 1 0 0 1 1-1H7M13 3.5h2.5a1 1 0 0 1 1 1V7M16.5 13v2.5a1 1 0 0 1-1 1H13M7 16.5H4.5a1 1 0 0 1-1-1V13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <span className="reader-more-item-label">{ui.shortcutFocus}</span>
+                </button>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
 
         {tocOpen && !inOverview ? (
           <div className="reader-toc-popover" role="dialog" aria-label={ui.tocLabel}>
@@ -2758,6 +2990,7 @@ export function ChapterReader({
             onClick={() => {
               setMobileChromeHidden(false);
               setBmPopoverOpen(false);
+              setMoreMenuOpen(false);
               setTocOpen((prev) => !prev);
             }}
           >
@@ -2786,6 +3019,7 @@ export function ChapterReader({
             onClick={() => {
               setMobileChromeHidden(false);
               setTocOpen(false);
+              setMoreMenuOpen(false);
               setBmPopoverOpen((prev) => !prev);
             }}
           >
